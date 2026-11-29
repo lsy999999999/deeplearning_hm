@@ -1,0 +1,34 @@
+{
+  "implementation_commit": "51d2d9c",
+  "local_related_tests_passed": 41,
+  "server_related_tests_passed": 41,
+  "component_cases_replayed_twice": 34,
+  "server_research_audit_equals_local": true,
+  "protected_demo_files_unchanged": 228,
+  "prior_manifests": [
+    {
+      "path": "results/upstream-diagnosis-20261129",
+      "manifest_files_verified": 98
+    },
+    {
+      "path": "results/conservative-repair-20261129",
+      "manifest_files_verified": 19
+    }
+  ],
+  "prior_reports_unchanged_from": "9aeb7d2",
+  "prior_journal_prefixes_preserved": true,
+  "new_api_requests": 22,
+  "new_total_tokens": 14525,
+  "no_reference_fields_in_new_model_input": true,
+  "scripted_secret_pattern_scan_passed": true,
+  "paid_calls_stopped": true,
+  "finite_development_gate_passed": true,
+  "automatic_default_deployment": false,
+  "complete_agent_QA_experiment": false,
+  "limitations": [
+    "same-family semantic critic, not an independent correctness oracle",
+    "newly recovered political case remains incorrect under dataset scoring",
+    "valid-citation wrong-target probe only tested lexical validator, not critic",
+    "exposed development cases and constructed controls, not independent blind test"
+  ]
+}

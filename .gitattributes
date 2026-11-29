@@ -7,3 +7,5 @@ results/upstream-diagnosis-20261129/RSI_ITERATIONS.md -whitespace
 # Preserve the exact patch and its embedded journal copy.
 results/conservative-repair-20261129/repair.diff -whitespace
 results/conservative-repair-20261129/RSI_ITERATIONS.md -whitespace
+results/evidence-selection-20261129/repair.diff -whitespace
+results/evidence-selection-20261129/RSI_ITERATIONS.md -whitespace

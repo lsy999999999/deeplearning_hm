@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "e43f5504-a79a-4703-9209-f64bff45aea2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"status\":\"select\",\"requested_relation\":\"director of Silver Harbor\",\"decisions\":[{\"name\":\"Mira Stone\",\"action\":\"keep\",\"quote\":\"Silver Harbor was directed by Mira Stone.\",\"reason\":\"The quote explicitly states Mira Stone directed Silver Harbor, satisfying the requested relation.\"},{\"name\":\"Owen Reed\",\"action\":\"exclude\",\"quote\":\"Owen Reed starred in Silver Harbor.\",\"reason\":\"The quote states Owen Reed starred in the film, not that he directed it, so the relation fails.\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939483,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 106,
+      "prompt_tokens": 261,
+      "total_tokens": 367,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 261
+    }
+  },
+  "seconds": 1.0022821659222245
+}

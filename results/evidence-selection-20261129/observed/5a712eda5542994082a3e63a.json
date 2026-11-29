@@ -1,0 +1,22 @@
+{
+  "task_id": "5a712eda5542994082a3e63a",
+  "group": "recorded_16",
+  "mode": "native_hook_with_frozen_legacy_replies",
+  "B_output": "Sugoroku",
+  "E_output": "Sugoroku",
+  "F_output": "Sugoroku",
+  "B": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "E": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "F": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "calls": [],
+  "events": []
+}

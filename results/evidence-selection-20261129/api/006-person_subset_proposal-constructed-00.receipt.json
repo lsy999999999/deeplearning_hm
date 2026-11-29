@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "11b98e29-5a0e-4417-82ca-27381002831f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"status\":\"keep_all\",\"reason\":\"The question asks who makes up the leading cast of Silver Harbor, and the context states that Silver Harbor stars both Mira Stone and Owen Reed, so both candidates are needed.\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939472,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 260,
+      "total_tokens": 303,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 260
+    }
+  },
+  "seconds": 0.8493240000680089
+}

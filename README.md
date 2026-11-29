@@ -2,6 +2,8 @@
 
 **研究问题：智能体修改自己以后，能否发现有害修改、验证原因并修复，同时保留有效改进？**
 
+**11 月 29 日新结果：[按角色证据筛选的有限验收已通过](results/evidence-selection-20261129/REPORT_CN.md)。** 新组件F要求逐人原文引用、程序检查及另一次语义复核；原导演反例及交换姓名顺序均修好，已有真实边界E 8/16→F 9/16，无退步，多人和未知保留。新取回政治家题仍错，引用检查拦截不冒充理解正确。有限开发门槛通过，未声称普遍可靠或自动部署默认Agent。代码为Codex维护，非Meta自主改代码。共22次请求、14,525 tokens，已停止付费调用。[逐项日志](results/evidence-selection-20261129/RSI_ITERATIONS.md) · [复核指南](docs/evidence-selection.zh-CN.md)。
+
 **11 月 29 日继续实施：[取消无依据删人的实际结果](results/conservative-repair-20261129/REPORT_CN.md)。** 新组件 E 取消“who 就取第一人”的判断，已有真实边界 B 6/16→E 8/16、无退步，旧白名单漏掉的复数问法也恢复完整答案。但人工单人反例出现 1 条退步，程序阻止通用接纳，未覆盖默认 Agent。这是 Codex 维护与零 API 开发复核，未算作 Meta 自主修复。[修改与理由](results/conservative-repair-20261129/RSI_ITERATIONS.md) · [复核指南](docs/conservative-repair.zh-CN.md)。
 
 **11 月 29 日最新：[原作者真实自修改诊断](results/upstream-diagnosis-20261129/REPORT_CN.md)。** 在上游公开代码中复现了“两位主演被截成一位”的错误，追到第 3 个候选及其原始修改理由；固定模型输出、只关闭截断行为即可恢复答案。第一阶段没有自主诊断成功；公开错误后的第二阶段，模型补丁使学习 EM 从 5/8 提升至 6/8，但另一种复数问法仍会删人。这是实际源码的组件验证，尚非完整 Agent 或可靠自动 RSI 的证明。共 28 次调用、72,920 tokens，已停止付费调用。[实施与零调用复核](docs/upstream-diagnosis.zh-CN.md) · [代码—理由—证据日志](results/upstream-diagnosis-20261129/RSI_ITERATIONS.md)。下文保留此前实验的结果与适用范围。

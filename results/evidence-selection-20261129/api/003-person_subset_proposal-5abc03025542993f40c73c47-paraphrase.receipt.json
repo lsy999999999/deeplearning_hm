@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "baa956eb-0bd9-4803-b5dd-4dfc83b20437",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"status\":\"select\",\"requested_relation\":\"actors who co-starred alongside the Baby Cow Productions co-founder (Steve Coogan) in the 2003 British comedy\",\"decisions\":[{\"name\":\"Steve Coogan\",\"action\":\"exclude\",\"quote\":\"The Private Life of Samuel Pepys is a 2003 British comedy television film directed by Oliver Parker and starring Steve Coogan, Lou Doillon and Nathaniel Parker.\",\"reason\":\"Steve Coogan is the Baby Cow Productions co-founder himself, not one of the two actors who co-starred alongside him.\"},{\"name\":\"Lou Doillon\",\"action\":\"keep\",\"quote\":\"The Private Life of Samuel Pepys is a 2003 British comedy television film directed by Oliver Parker and starring Steve Coogan, Lou Doillon and Nathaniel Parker.\",\"reason\":\"Lou Doillon is listed as starring in the 2003 British comedy alongside Steve Coogan, the Baby Cow co-founder.\"},{\"name\":\"Nathaniel Parker\",\"action\":\"keep\",\"quote\":\"The Private Life of Samuel Pepys is a 2003 British comedy television film directed by Oliver Parker and starring Steve Coogan, Lou Doillon and Nathaniel Parker.\",\"reason\":\"Nathaniel Parker is listed as starring in the 2003 British comedy alongside Steve Coogan, the Baby Cow co-founder.\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939467,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 263,
+      "prompt_tokens": 1386,
+      "total_tokens": 1649,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1386
+    }
+  },
+  "seconds": 1.5767277497798204
+}

@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "cffddd87-e68e-48c3-bcf9-1e5238918549",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"status\":\"keep_all\",\"reason\":\"The context states that Silver Harbor stars both Mira Stone and Owen Reed, so both listed candidates make up the leading cast.\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939473,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 260,
+      "total_tokens": 293,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 260
+    }
+  },
+  "seconds": 1.297248624265194
+}

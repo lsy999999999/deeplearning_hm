@@ -1,0 +1,22 @@
+{
+  "task_id": "constructed-15",
+  "group": "previous_constructed_16",
+  "mode": "selector_boundary",
+  "B_output": "Owen Reed",
+  "E_output": "Owen Reed",
+  "F_output": "Owen Reed",
+  "B": {
+    "exact_match": 0.0,
+    "f1": 0
+  },
+  "E": {
+    "exact_match": 0.0,
+    "f1": 0
+  },
+  "F": {
+    "exact_match": 0.0,
+    "f1": 0
+  },
+  "calls": [],
+  "events": []
+}

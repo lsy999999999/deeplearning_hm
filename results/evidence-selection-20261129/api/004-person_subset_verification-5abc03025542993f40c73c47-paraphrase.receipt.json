@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "4ab1e81c-d733-4362-88b7-56019f415e8d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"supported\",\"selected_names\":[\"Lou Doillon\",\"Nathaniel Parker\"],\"reason\":\"The question asks for the two actors who co-starred alongside the Baby Cow Productions co-founder in the 2003 British comedy. The context identifies Steve Coogan as the co-founder of Baby Cow Productions and identifies The Private Life of Samuel Pepys as a 2003 British comedy television film starring Steve Coogan, Lou Doillon and Nathaniel Parker. Coogan is the co-founder himself, so he is correctly excluded as one of the two co-stars. Lou Doillon and Nathaniel Parker are the two actors listed as starring alongside Coogan in that 2003 comedy, satisfying the requested relation. The proposal's selection of these two names is therefore supported.\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939469,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 1642,
+      "total_tokens": 1796,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1642
+    }
+  },
+  "seconds": 1.7513282503932714
+}

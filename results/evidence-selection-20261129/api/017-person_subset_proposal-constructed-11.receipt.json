@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "d9ccb401-6c7d-4489-b89e-3344047448b4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"status\":\"keep_all\",\"reason\":\"The question asks who stars in Amber Bridge, and the context states that both Nora Vale and Eli Hart star in it, so both candidates satisfy the requested relation.\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939482,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 41,
+      "prompt_tokens": 257,
+      "total_tokens": 298,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 257
+    }
+  },
+  "seconds": 0.7115514585748315
+}

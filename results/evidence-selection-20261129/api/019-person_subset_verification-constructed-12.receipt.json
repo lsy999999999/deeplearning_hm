@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "841d17ca-3c9f-4116-a4f3-c05c0a2a1ee9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"supported\",\"selected_names\":[\"Mira Stone\"],\"reason\":\"The question asks who directed Silver Harbor. The context explicitly states 'Silver Harbor was directed by Mira Stone,' which satisfies the requested relation for Mira Stone. Owen Reed is mentioned only as starring in the film, which is a different role and does not answer the director relation, so excluding him is correct. The draft's inclusion of Owen Reed is unsupported, but the proposal correctly keeps only Mira Stone.\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939484,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 98,
+      "prompt_tokens": 353,
+      "total_tokens": 451,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 353
+    }
+  },
+  "seconds": 1.5730370404198766
+}

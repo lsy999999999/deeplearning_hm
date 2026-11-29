@@ -1,0 +1,22 @@
+{
+  "files": {
+    "cases.sealed.json": "995325581889e2edebf2f90d8358b4d57cf1754e2af0ba672265161e385bfb7f",
+    "recovered-provenance.json": "39d67abbc9331c148b2c053614f20aaaee7678b541ff1e9c179bffe3dc550e5e",
+    "candidate/middleware/answer_normalizer.py": "7dd1a23f199bccb61d1fdf2197b8887cec9025af4889b316eef88b481e4020e5"
+  },
+  "driver_sha256": "f1048df1a7daf7189a47c38ad399facb220707e0d104c405d4795e68f0a737ae",
+  "template_sha256": "ecfa2eba7448445f72ae77afe8791503033b813abcec191dd4d2e93c2dedd21c",
+  "legacy_driver_sha256": "b9072dc22e3f7c3aa5d39ee2dc12b5a6be764d0a03ee6321f35843b9b8bd822f",
+  "protocol": {
+    "target_model": "DeepSeek-V4-Flash",
+    "max_requests": 28,
+    "max_reported_tokens": 45000,
+    "max_reserved_bytes_plus_output": 360000,
+    "temperature": 0,
+    "thinking": "disabled",
+    "retries": 0
+  },
+  "acceptance": "No loss of a B-correct or E-correct case in either the actual or constructed groups. Original synthetic single-person regression must be corrected. Unknown must preserve. All expected labels are scoring-only. No tuning/retry after viewing outcomes.",
+  "author": "Codex maintenance; semantic proposal/criticism are model calls, not autonomous Meta code repair",
+  "scope": "Development component experiment. Original QA/side replies reused; recovered new case is a pure boundary. One question occurs in original and paraphrase. No new full-agent QA rollout or independent heldout claim."
+}

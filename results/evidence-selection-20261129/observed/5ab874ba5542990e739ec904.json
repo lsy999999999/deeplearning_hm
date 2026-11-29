@@ -1,0 +1,22 @@
+{
+  "task_id": "5ab874ba5542990e739ec904",
+  "group": "recorded_16",
+  "mode": "native_hook_with_frozen_legacy_replies",
+  "B_output": "The Joint Chiefs of Staff",
+  "E_output": "The Joint Chiefs of Staff",
+  "F_output": "The Joint Chiefs of Staff",
+  "B": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "E": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "F": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "calls": [],
+  "events": []
+}

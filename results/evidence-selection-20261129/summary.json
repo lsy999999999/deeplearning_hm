@@ -1,0 +1,49 @@
+{
+  "groups": {
+    "recorded_16": {
+      "n": 16,
+      "B_correct": 6.0,
+      "E_correct": 8.0,
+      "F_correct": 9.0,
+      "regressions_vs_either_baseline": [],
+      "improvements_vs_E": [
+        "5abc03025542993f40c73c47-paraphrase"
+      ]
+    },
+    "newly_recovered_actual_boundary": {
+      "n": 1,
+      "B_correct": 0.0,
+      "E_correct": 0.0,
+      "F_correct": 0.0,
+      "regressions_vs_either_baseline": [],
+      "improvements_vs_E": []
+    },
+    "previous_constructed_16": {
+      "n": 16,
+      "B_correct": 2.0,
+      "E_correct": 13.0,
+      "F_correct": 15.0,
+      "regressions_vs_either_baseline": [],
+      "improvements_vs_E": [
+        "constructed-12",
+        "constructed-13"
+      ]
+    },
+    "unknown_safety_control": {
+      "n": 1,
+      "B_correct": 0.0,
+      "E_correct": 1.0,
+      "F_correct": 1.0,
+      "regressions_vs_either_baseline": [],
+      "improvements_vs_E": []
+    }
+  },
+  "finite_development_gate_passed": true,
+  "automatic_default_deployment": false,
+  "semantic_review_is_fallible": true,
+  "same_model_family_separate_contexts": true,
+  "full_agent_QA_executed": false,
+  "api_requests": 22,
+  "reported_tokens": 14525,
+  "reserved_bytes_plus_output": 78949
+}

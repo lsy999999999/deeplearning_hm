@@ -1,0 +1,22 @@
+{
+  "task_id": "5ac444a85542991943173954",
+  "group": "recorded_16",
+  "mode": "native_hook_with_frozen_legacy_replies",
+  "B_output": "Air Italy",
+  "E_output": "Air Italy",
+  "F_output": "Air Italy",
+  "B": {
+    "exact_match": 0.0,
+    "f1": 0.8
+  },
+  "E": {
+    "exact_match": 0.0,
+    "f1": 0.8
+  },
+  "F": {
+    "exact_match": 0.0,
+    "f1": 0.8
+  },
+  "calls": [],
+  "events": []
+}

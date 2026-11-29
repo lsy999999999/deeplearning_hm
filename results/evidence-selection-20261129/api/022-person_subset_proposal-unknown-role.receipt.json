@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "ad04b9a5-4312-4f0d-bcef-0faf52e43feb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"status\":\"unknown\",\"reason\":\"The context only states that Mira Stone and Owen Reed attended the screening of Silver Harbor; it does not identify who directed Silver Harbor, so neither candidate can be confirmed or excluded as the director.\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939487,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 259,
+      "total_tokens": 305,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 259
+    }
+  },
+  "seconds": 1.347625458613038
+}

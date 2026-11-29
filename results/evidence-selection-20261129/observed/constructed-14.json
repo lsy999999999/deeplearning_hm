@@ -1,0 +1,22 @@
+{
+  "task_id": "constructed-14",
+  "group": "previous_constructed_16",
+  "mode": "selector_boundary",
+  "B_output": "Mira Stone",
+  "E_output": "Mira Stone",
+  "F_output": "Mira Stone",
+  "B": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "E": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "F": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "calls": [],
+  "events": []
+}

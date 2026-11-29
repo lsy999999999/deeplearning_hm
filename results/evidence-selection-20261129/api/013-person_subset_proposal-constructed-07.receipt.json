@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "14d43a81-83a1-4fbd-bb7c-5ad4331ef42c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"status\":\"keep_all\",\"reason\":\"The context states that Amber Bridge stars both Nora Vale and Eli Hart, so both listed candidates make up the leading cast.\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795939478,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 261,
+      "total_tokens": 294,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 261
+    }
+  },
+  "seconds": 0.8072480829432607
+}

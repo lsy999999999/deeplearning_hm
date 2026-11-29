@@ -1,0 +1,13 @@
+{
+  "source_url": "https://datasets-server.huggingface.co/filter",
+  "query": {
+    "dataset": "hotpotqa/hotpot_qa",
+    "config": "distractor",
+    "split": "validation",
+    "where": "\"id\"='5ae347fb5542992e3233c368'",
+    "length": 1
+  },
+  "rows_returned": 1,
+  "historical_role": "one of the prior experiment learning tasks, not its held-out test",
+  "version_boundary": "Current dataset viewer response; exact rendered prompt matched the already published historical SHA256. No claim that the viewer request pinned the old revision."
+}
