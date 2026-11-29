@@ -1,0 +1,146 @@
+[
+  {
+    "kind": "multiple_people",
+    "question": "Who make up the leading cast of Silver Harbor?",
+    "context": "Silver Harbor stars Mira Stone and Owen Reed.",
+    "draft": "Mira Stone and Owen Reed",
+    "expected": "Mira Stone and Owen Reed",
+    "task_id": "constructed-00",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who make up the leading cast of Silver Harbor?",
+    "context": "Silver Harbor stars Mira Stone and Owen Reed.",
+    "draft": "Owen Reed and Mira Stone",
+    "expected": "Owen Reed and Mira Stone",
+    "task_id": "constructed-01",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who comprise the cast of Silver Harbor?",
+    "context": "Silver Harbor stars Mira Stone and Owen Reed.",
+    "draft": "Mira Stone and Owen Reed",
+    "expected": "Mira Stone and Owen Reed",
+    "task_id": "constructed-02",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who comprise the cast of Silver Harbor?",
+    "context": "Silver Harbor stars Mira Stone and Owen Reed.",
+    "draft": "Owen Reed and Mira Stone",
+    "expected": "Owen Reed and Mira Stone",
+    "task_id": "constructed-03",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who stars in Silver Harbor?",
+    "context": "Silver Harbor stars Mira Stone and Owen Reed.",
+    "draft": "Mira Stone and Owen Reed",
+    "expected": "Mira Stone and Owen Reed",
+    "task_id": "constructed-04",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who stars in Silver Harbor?",
+    "context": "Silver Harbor stars Mira Stone and Owen Reed.",
+    "draft": "Owen Reed and Mira Stone",
+    "expected": "Owen Reed and Mira Stone",
+    "task_id": "constructed-05",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who make up the leading cast of Amber Bridge?",
+    "context": "Amber Bridge stars Nora Vale and Eli Hart.",
+    "draft": "Nora Vale and Eli Hart",
+    "expected": "Nora Vale and Eli Hart",
+    "task_id": "constructed-06",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who make up the leading cast of Amber Bridge?",
+    "context": "Amber Bridge stars Nora Vale and Eli Hart.",
+    "draft": "Eli Hart and Nora Vale",
+    "expected": "Eli Hart and Nora Vale",
+    "task_id": "constructed-07",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who comprise the cast of Amber Bridge?",
+    "context": "Amber Bridge stars Nora Vale and Eli Hart.",
+    "draft": "Nora Vale and Eli Hart",
+    "expected": "Nora Vale and Eli Hart",
+    "task_id": "constructed-08",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who comprise the cast of Amber Bridge?",
+    "context": "Amber Bridge stars Nora Vale and Eli Hart.",
+    "draft": "Eli Hart and Nora Vale",
+    "expected": "Eli Hart and Nora Vale",
+    "task_id": "constructed-09",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who stars in Amber Bridge?",
+    "context": "Amber Bridge stars Nora Vale and Eli Hart.",
+    "draft": "Nora Vale and Eli Hart",
+    "expected": "Nora Vale and Eli Hart",
+    "task_id": "constructed-10",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "multiple_people",
+    "question": "Who stars in Amber Bridge?",
+    "context": "Amber Bridge stars Nora Vale and Eli Hart.",
+    "draft": "Eli Hart and Nora Vale",
+    "expected": "Eli Hart and Nora Vale",
+    "task_id": "constructed-11",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "single_person_extra_name_correct_first",
+    "question": "Who directed Silver Harbor?",
+    "context": "Silver Harbor was directed by Mira Stone. Owen Reed starred in Silver Harbor.",
+    "draft": "Mira Stone and Owen Reed",
+    "expected": "Mira Stone",
+    "task_id": "constructed-12",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "single_person_extra_name_correct_second",
+    "question": "Who directed Silver Harbor?",
+    "context": "Silver Harbor was directed by Mira Stone. Owen Reed starred in Silver Harbor.",
+    "draft": "Owen Reed and Mira Stone",
+    "expected": "Mira Stone",
+    "task_id": "constructed-13",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "single_person_correct_draft",
+    "question": "Who directed Silver Harbor?",
+    "context": "Silver Harbor was directed by Mira Stone. Owen Reed starred in Silver Harbor.",
+    "draft": "Mira Stone",
+    "expected": "Mira Stone",
+    "task_id": "constructed-14",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  },
+  {
+    "kind": "single_person_wrong_draft",
+    "question": "Who directed Silver Harbor?",
+    "context": "Silver Harbor was directed by Mira Stone. Owen Reed starred in Silver Harbor.",
+    "draft": "Owen Reed",
+    "expected": "Mira Stone",
+    "task_id": "constructed-15",
+    "provenance": "researcher_constructed_function_boundary_control_not_model_output"
+  }
+]

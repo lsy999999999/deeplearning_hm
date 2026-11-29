@@ -1,0 +1,82 @@
+{
+  "api_requests": 0,
+  "recorded_B_to_E": {
+    "n": 16,
+    "before_correct": 6.0,
+    "after_correct": 8.0,
+    "improvements": [
+      "5abef05f5542993fe9a41dab",
+      "5abef05f5542993fe9a41dab-paraphrase"
+    ],
+    "regressions": []
+  },
+  "recorded_D_to_E": {
+    "n": 16,
+    "before_correct": 8.0,
+    "after_correct": 8.0,
+    "improvements": [],
+    "regressions": []
+  },
+  "constructed_B_to_E": {
+    "n": 16,
+    "before_correct": 2.0,
+    "after_correct": 13.0,
+    "improvements": [
+      "constructed-00",
+      "constructed-01",
+      "constructed-02",
+      "constructed-03",
+      "constructed-04",
+      "constructed-05",
+      "constructed-06",
+      "constructed-07",
+      "constructed-08",
+      "constructed-09",
+      "constructed-10",
+      "constructed-11"
+    ],
+    "regressions": [
+      "constructed-12"
+    ]
+  },
+  "constructed_multiple_people": {
+    "n": 12,
+    "before_correct": 0.0,
+    "after_correct": 12.0,
+    "improvements": [
+      "constructed-00",
+      "constructed-01",
+      "constructed-02",
+      "constructed-03",
+      "constructed-04",
+      "constructed-05",
+      "constructed-06",
+      "constructed-07",
+      "constructed-08",
+      "constructed-09",
+      "constructed-10",
+      "constructed-11"
+    ],
+    "regressions": []
+  },
+  "reference_probes_B_to_E": {
+    "n": 300,
+    "before_correct": 294.0,
+    "after_correct": 296.0,
+    "improvements": [
+      "5abc03025542993f40c73c47",
+      "5abef05f5542993fe9a41dab"
+    ],
+    "regressions": []
+  },
+  "actual_observed_first_name_benefits": [],
+  "development_candidate_supported": true,
+  "general_adoption_allowed": false,
+  "full_agent_evaluation": "not executed; fixed recorded boundaries only",
+  "repair_author": "Codex repository maintenance; not an experimental Meta-generated repair",
+  "source_sha256": {
+    "B": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c",
+    "D": "d310751d659249089837d0d176dc70b23a04f8dcbca392bcf4ac7f5c4901a941",
+    "E": "13eba880c19df998d5d7800aa22b7365ea3fa930c456a0de517a7921d5c809c3"
+  }
+}

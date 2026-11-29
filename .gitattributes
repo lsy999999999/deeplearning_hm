@@ -4,3 +4,6 @@ results/RSI_ITERATIONS.md whitespace=-blank-at-eol
 # Preserve literal diff context in immutable experiment evidence.
 results/upstream-diagnosis-20261129/followup/repair.diff -whitespace
 results/upstream-diagnosis-20261129/RSI_ITERATIONS.md -whitespace
+# Preserve the exact patch and its embedded journal copy.
+results/conservative-repair-20261129/repair.diff -whitespace
+results/conservative-repair-20261129/RSI_ITERATIONS.md -whitespace

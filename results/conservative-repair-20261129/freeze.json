@@ -1,0 +1,22 @@
+{
+  "driver_sha256": "9da5f5da907560e59021fed690c320bd78055c7acea01be04f27a444e6a35058",
+  "parent_manifest_sha256": "78cd68975b10e365f27a4ddf774e787ed1739575b1bf9067764b073efccdd686",
+  "source_sha256": {
+    "B": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c",
+    "D": "d310751d659249089837d0d176dc70b23a04f8dcbca392bcf4ac7f5c4901a941"
+  },
+  "files": {
+    "reference-inputs.json": "be52445db797dac3d5951edd72f3fe8c2578f2ef6213b085d8966dbab16191c1",
+    "constructed-controls.json": "8a63b2ca7b05489d7e4768d9226ef9ebd34eaf395dffae82e04f1be090fd8de3",
+    "recorded-inputs.json": "a9aa1cae5f8f3825466ee2173259477dc84f3e526b9899a8eecda1016d27ff34",
+    "previous-failure.json": "6aed9e8f0e566635035dad50128fe762d29b817f0e108f2294f532d7ad5a3c28"
+  },
+  "repair": {
+    "author": "Codex repository maintenance; not an experimental Meta-generated repair",
+    "old": "    # A singular `who` question that names two people joined by `and` wants\n    # only the first person in this dataset.\n    if _PERSON_QUESTION.search(question):\n        alias_role = _rescue_alias_role(context, question, text)\n        if alias_role and alias_role != text:\n            return alias_role\n        first = _first_name_in_conjunction(text, context)\n        if first:\n            return first\n        expanded = _expand_person_from_heading(context, question, text)\n",
+    "new": "    # `Who` does not establish that exactly one person is requested.\n    # Preserve conjunctions here: name order and occurrence in the context\n    # are insufficient evidence to discard another person.\n    if _PERSON_QUESTION.search(question):\n        alias_role = _rescue_alias_role(context, question, text)\n        if alias_role and alias_role != text:\n            return alias_role\n        expanded = _expand_person_from_heading(context, question, text)\n"
+  },
+  "acceptance": "Save a development candidate if recorded boundaries improve without regression. Block general adoption if any constructed or actual control regresses. Do not add a role selector without real evidence of need.",
+  "api_requests": 0,
+  "scope": "All real drafts already exposed; constructed controls known to implementer; not a blinded independent evaluation or full-agent rollout."
+}

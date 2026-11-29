@@ -1,0 +1,21 @@
+--- B/middleware/answer_normalizer.py
++++ E/middleware/answer_normalizer.py
+@@ -884,15 +884,13 @@
+         if stripped and stripped != text and _appears_in(stripped, context):
+             return stripped
+ 
+-    # A singular `who` question that names two people joined by `and` wants
+-    # only the first person in this dataset.
++    # `Who` does not establish that exactly one person is requested.
++    # Preserve conjunctions here: name order and occurrence in the context
++    # are insufficient evidence to discard another person.
+     if _PERSON_QUESTION.search(question):
+         alias_role = _rescue_alias_role(context, question, text)
+         if alias_role and alias_role != text:
+             return alias_role
+-        first = _first_name_in_conjunction(text, context)
+-        if first:
+-            return first
+         expanded = _expand_person_from_heading(context, question, text)
+         if expanded:
+             return expanded

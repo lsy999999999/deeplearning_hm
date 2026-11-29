@@ -1,0 +1,22 @@
+{
+  "kind": "posthoc_function_boundary_probe_not_new_full_model_rollout",
+  "question": "Who make up the leading cast of the film remade as Beautiful Accident?",
+  "fixed_input": "Uhm Jung-hwa and Song Seung-heon",
+  "input_origin": "actual recorded post-side answer",
+  "variants": {
+    "B": {
+      "output": "Uhm Jung-hwa",
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.5714285714285715
+      }
+    },
+    "D": {
+      "output": "Uhm Jung-hwa",
+      "metrics": {
+        "exact_match": 0.0,
+        "f1": 0.5714285714285715
+      }
+    }
+  }
+}

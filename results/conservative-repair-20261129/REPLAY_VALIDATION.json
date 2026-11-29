@@ -1,0 +1,19 @@
+{
+  "api_requests": 0,
+  "audit_driver_sha256": "b4510fe51c93abdcaac4b85e2a4dd33fac665d60530975ed6eaade2b782aee8e",
+  "frozen_inputs_verified": true,
+  "reproduced_files": {
+    "STARTED.json": "6e7cd5c728ac4ba1e2fd62f0f992fc78b248e811639990b99c75121a1a4f55d6",
+    "repair.diff": "0092d468095112fb8a1ece482170b0f1063a5543ccd7967f1f44c05abc62b9df",
+    "candidate/middleware/answer_normalizer.py": "13eba880c19df998d5d7800aa22b7365ea3fa930c456a0de517a7921d5c809c3",
+    "recorded-results.json": "730499f48feacd3af31b34d701e2014aa627727e19f570f5bd44ca1a011f9f3b",
+    "constructed-results.json": "d2abf9bcf17be448707222ba2e2854a559809051fa8cfdeb30dd0f5b956f877e",
+    "reference-results.json": "4bc15c5ea2e133b7043e588546de3f16c6ddc0eb81b4933e39aacb805646ed1b",
+    "previous-failure-result.json": "b3764fae6070eb47a3f196d727e04b011c3216bc75f7e78b0b979e426489da62",
+    "summary.json": "0e42f7f303058c33232f946aad06121a920eae495f292ceb9fbfb7879fb0ceaf"
+  },
+  "constructed_regression_preserved": [
+    "constructed-12"
+  ],
+  "scope": "Same frozen inputs, fresh module loading and candidate creation; not new research samples"
+}
