@@ -1,0 +1,26 @@
+{
+  "git_head": "1f77fe4ad2a316eb91e15f3e592bfb4ec2dd8393",
+  "files": {
+    "scripts/run_controlled_diagnosis.py": "9d6d4db468cf14e97b5574ad3b845eda6f391da2f8c62b4ac9f4081266afc107",
+    "FlashRSI/flashrsi/algorithms/recursive_ca_rsi/_mechanism.py": "532e8d26400e2398a469a32e767035c9a4dd8ca8752bd8aa7164db324fd2faad",
+    "FlashRSI/flashrsi/algorithms/recursive_ca_rsi/_diagnostic.py": "c3eb26d164e1cf90c59924bc4f6671621cd51d537b8adb42bfcda9bc149c6583",
+    "FlashRSI/flashrsi/agents/miniagent/runtime/rule_audit.py": "ea3103383ade171053e50b60785c3dc18a69fe937f9f13b78e04f9042b23964a",
+    "FlashRSI/flashrsi/algorithms/recursive_ca_rsi/_rule_entry.py": "bdbdc64c5b11f74f11e382a8a08a2c790f45978cc747795bb42a99f96d9fa42d",
+    "FlashRSI/flashrsi/algorithms/recursive_ca_rsi/__init__.py": "d3ab70c58efc0aae2e0c5f74ac737c56708cad0080a662520d718e61beb2c380"
+  },
+  "artifacts": {
+    "diagnosis.request.json": "c40554b5c0e2a10239192d4f46a29db84b23061593fedd2395a5d8a1d1c9789d",
+    "fixtures.sealed.json": "28405cc25c83f837e7adde8e0b43707ef98c9420167facb567e2253fa744bc6c"
+  },
+  "protocol": {
+    "manually_constructed": true,
+    "units": 12,
+    "families": 4,
+    "max_requests": 2,
+    "retries": 0,
+    "temperature": 0,
+    "max_output_tokens_per_request": 8000,
+    "selection": "learning strict improvement and zero regressions; freeze before heldout",
+    "scope": "frozen answer boundary only; not natural RSI or end-to-end rollouts"
+  }
+}

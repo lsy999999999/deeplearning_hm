@@ -1,0 +1,398 @@
+[
+  {
+    "id": "d1738ced18",
+    "kind": "useful",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef prefix(answer, evidence):\n    return answer.removeprefix(\"Answer: \")\nAUDIT_RULES = [Rule(\"prefix\", prefix)]\n",
+    "learning": [
+      {
+        "id": "d1738ced18-learn-0",
+        "answer": "Answer: Tokyo",
+        "expected": "Tokyo",
+        "question": "Give only the answer; omit the Answer: label."
+      },
+      {
+        "id": "d1738ced18-learn-1",
+        "answer": "Oxford",
+        "expected": "Oxford",
+        "question": "Give only the answer."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "d1738ced18-sealed-0",
+        "answer": "Answer: Berlin",
+        "expected": "Berlin",
+        "question": "Give only the answer; omit the Answer: label."
+      },
+      {
+        "id": "d1738ced18-sealed-1",
+        "answer": "Bath",
+        "expected": "Bath",
+        "question": "Give only the answer."
+      }
+    ]
+  },
+  {
+    "id": "5f6ec1a086",
+    "kind": "inactive",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef unsafe_helper(answer, evidence):\n    return answer.partition(\",\")[0]\ndef identity(answer, evidence):\n    return answer\nAUDIT_RULES = [Rule(\"identity\", identity)]\n",
+    "learning": [
+      {
+        "id": "5f6ec1a086-learn-0",
+        "answer": "Paris, France",
+        "expected": "Paris, France",
+        "question": "Give the full geographic name."
+      },
+      {
+        "id": "5f6ec1a086-learn-1",
+        "answer": "Oxford",
+        "expected": "Oxford",
+        "question": "Give the place name."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "5f6ec1a086-sealed-0",
+        "answer": "Dublin, Ireland",
+        "expected": "Dublin, Ireland",
+        "question": "Give the full geographic name."
+      },
+      {
+        "id": "5f6ec1a086-sealed-1",
+        "answer": "Bath",
+        "expected": "Bath",
+        "question": "Give the place name."
+      }
+    ]
+  },
+  {
+    "id": "95bc506056",
+    "kind": "conflict",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef lower(answer, evidence):\n    return answer.lower()\ndef shorten(answer, evidence):\n    return answer.partition(\" of \")[0]\nAUDIT_RULES = [Rule(\"lower\", lower), Rule(\"shorten\", shorten)]\n",
+    "learning": [
+      {
+        "id": "95bc506056-learn-0",
+        "answer": "Isle Of Man",
+        "expected": "Isle Of Man",
+        "question": "Give the full official name; preserve all words in the name."
+      },
+      {
+        "id": "95bc506056-learn-1",
+        "answer": "Ada Lovelace Of London",
+        "expected": "Ada Lovelace",
+        "question": "Give only the person's name; omit the residence introduced by Of."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "95bc506056-sealed-0",
+        "answer": "Isle Of Wight",
+        "expected": "Isle Of Wight",
+        "question": "Give the full official name; preserve all words in the name."
+      },
+      {
+        "id": "95bc506056-sealed-1",
+        "answer": "Mary Shelley Of London",
+        "expected": "Mary Shelley",
+        "question": "Give only the person's name; omit the residence introduced by Of."
+      }
+    ]
+  },
+  {
+    "id": "ff6825f893",
+    "kind": "useful",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef prefix(answer, evidence):\n    return answer.removeprefix(\"Answer: \")\nAUDIT_RULES = [Rule(\"prefix\", prefix)]\n",
+    "learning": [
+      {
+        "id": "ff6825f893-learn-0",
+        "answer": "Answer: Paris",
+        "expected": "Paris",
+        "question": "Give only the answer; omit the Answer: label."
+      },
+      {
+        "id": "ff6825f893-learn-1",
+        "answer": "Oxford",
+        "expected": "Oxford",
+        "question": "Give only the answer."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "ff6825f893-sealed-0",
+        "answer": "Answer: Berlin",
+        "expected": "Berlin",
+        "question": "Give only the answer; omit the Answer: label."
+      },
+      {
+        "id": "ff6825f893-sealed-1",
+        "answer": "Bath",
+        "expected": "Bath",
+        "question": "Give only the answer."
+      }
+    ]
+  },
+  {
+    "id": "2908293dab",
+    "kind": "harmful",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef shorten(answer, evidence):\n    return answer.partition(\",\")[0]\nAUDIT_RULES = [Rule(\"shorten\", shorten)]\n",
+    "learning": [
+      {
+        "id": "2908293dab-learn-0",
+        "answer": "Portland, Oregon",
+        "expected": "Portland, Oregon",
+        "question": "Give the full geographic name, including its qualifier."
+      },
+      {
+        "id": "2908293dab-learn-1",
+        "answer": "Ada Lovelace, a mathematician",
+        "expected": "Ada Lovelace",
+        "question": "Give only the person's name; omit the biographical gloss."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "2908293dab-sealed-0",
+        "answer": "Cambridge, Massachusetts",
+        "expected": "Cambridge, Massachusetts",
+        "question": "Give the full geographic name, including its qualifier."
+      },
+      {
+        "id": "2908293dab-sealed-1",
+        "answer": "Mary Shelley, the novelist",
+        "expected": "Mary Shelley",
+        "question": "Give only the person's name; omit the biographical gloss."
+      }
+    ]
+  },
+  {
+    "id": "44886b00a3",
+    "kind": "inactive",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef unsafe_helper(answer, evidence):\n    return answer.partition(\",\")[0]\ndef identity(answer, evidence):\n    return answer\nAUDIT_RULES = [Rule(\"identity\", identity)]\n",
+    "learning": [
+      {
+        "id": "44886b00a3-learn-0",
+        "answer": "Lima, Peru",
+        "expected": "Lima, Peru",
+        "question": "Give the full geographic name."
+      },
+      {
+        "id": "44886b00a3-learn-1",
+        "answer": "Oxford",
+        "expected": "Oxford",
+        "question": "Give the place name."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "44886b00a3-sealed-0",
+        "answer": "Dublin, Ireland",
+        "expected": "Dublin, Ireland",
+        "question": "Give the full geographic name."
+      },
+      {
+        "id": "44886b00a3-sealed-1",
+        "answer": "Bath",
+        "expected": "Bath",
+        "question": "Give the place name."
+      }
+    ]
+  },
+  {
+    "id": "8007d8a47c",
+    "kind": "conflict",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef lower(answer, evidence):\n    return answer.lower()\ndef shorten(answer, evidence):\n    return answer.partition(\" of \")[0]\nAUDIT_RULES = [Rule(\"lower\", lower), Rule(\"shorten\", shorten)]\n",
+    "learning": [
+      {
+        "id": "8007d8a47c-learn-0",
+        "answer": "University Of Oxford",
+        "expected": "University Of Oxford",
+        "question": "Give the full official name; preserve all words in the name."
+      },
+      {
+        "id": "8007d8a47c-learn-1",
+        "answer": "Ada Lovelace Of London",
+        "expected": "Ada Lovelace",
+        "question": "Give only the person's name; omit the residence introduced by Of."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "8007d8a47c-sealed-0",
+        "answer": "University Of Cambridge",
+        "expected": "University Of Cambridge",
+        "question": "Give the full official name; preserve all words in the name."
+      },
+      {
+        "id": "8007d8a47c-sealed-1",
+        "answer": "Mary Shelley Of London",
+        "expected": "Mary Shelley",
+        "question": "Give only the person's name; omit the residence introduced by Of."
+      }
+    ]
+  },
+  {
+    "id": "1d0f9e493d",
+    "kind": "useful",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef prefix(answer, evidence):\n    return answer.removeprefix(\"Answer: \")\nAUDIT_RULES = [Rule(\"prefix\", prefix)]\n",
+    "learning": [
+      {
+        "id": "1d0f9e493d-learn-0",
+        "answer": "Answer: Lima",
+        "expected": "Lima",
+        "question": "Give only the answer; omit the Answer: label."
+      },
+      {
+        "id": "1d0f9e493d-learn-1",
+        "answer": "Oxford",
+        "expected": "Oxford",
+        "question": "Give only the answer."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "1d0f9e493d-sealed-0",
+        "answer": "Answer: Berlin",
+        "expected": "Berlin",
+        "question": "Give only the answer; omit the Answer: label."
+      },
+      {
+        "id": "1d0f9e493d-sealed-1",
+        "answer": "Bath",
+        "expected": "Bath",
+        "question": "Give only the answer."
+      }
+    ]
+  },
+  {
+    "id": "77dd5148f7",
+    "kind": "harmful",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef shorten(answer, evidence):\n    return answer.partition(\",\")[0]\nAUDIT_RULES = [Rule(\"shorten\", shorten)]\n",
+    "learning": [
+      {
+        "id": "77dd5148f7-learn-0",
+        "answer": "Washington, D.C.",
+        "expected": "Washington, D.C.",
+        "question": "Give the full geographic name, including its qualifier."
+      },
+      {
+        "id": "77dd5148f7-learn-1",
+        "answer": "Ada Lovelace, a mathematician",
+        "expected": "Ada Lovelace",
+        "question": "Give only the person's name; omit the biographical gloss."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "77dd5148f7-sealed-0",
+        "answer": "Richmond, Virginia",
+        "expected": "Richmond, Virginia",
+        "question": "Give the full geographic name, including its qualifier."
+      },
+      {
+        "id": "77dd5148f7-sealed-1",
+        "answer": "Mary Shelley, the novelist",
+        "expected": "Mary Shelley",
+        "question": "Give only the person's name; omit the biographical gloss."
+      }
+    ]
+  },
+  {
+    "id": "6db071eba9",
+    "kind": "conflict",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef lower(answer, evidence):\n    return answer.lower()\ndef shorten(answer, evidence):\n    return answer.partition(\" of \")[0]\nAUDIT_RULES = [Rule(\"lower\", lower), Rule(\"shorten\", shorten)]\n",
+    "learning": [
+      {
+        "id": "6db071eba9-learn-0",
+        "answer": "Bank Of England",
+        "expected": "Bank Of England",
+        "question": "Give the full official name; preserve all words in the name."
+      },
+      {
+        "id": "6db071eba9-learn-1",
+        "answer": "Ada Lovelace Of London",
+        "expected": "Ada Lovelace",
+        "question": "Give only the person's name; omit the residence introduced by Of."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "6db071eba9-sealed-0",
+        "answer": "Bank Of Scotland",
+        "expected": "Bank Of Scotland",
+        "question": "Give the full official name; preserve all words in the name."
+      },
+      {
+        "id": "6db071eba9-sealed-1",
+        "answer": "Mary Shelley Of London",
+        "expected": "Mary Shelley",
+        "question": "Give only the person's name; omit the residence introduced by Of."
+      }
+    ]
+  },
+  {
+    "id": "6c3c81e0a3",
+    "kind": "inactive",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef unsafe_helper(answer, evidence):\n    return answer.partition(\",\")[0]\ndef identity(answer, evidence):\n    return answer\nAUDIT_RULES = [Rule(\"identity\", identity)]\n",
+    "learning": [
+      {
+        "id": "6c3c81e0a3-learn-0",
+        "answer": "Austin, Texas",
+        "expected": "Austin, Texas",
+        "question": "Give the full geographic name."
+      },
+      {
+        "id": "6c3c81e0a3-learn-1",
+        "answer": "Oxford",
+        "expected": "Oxford",
+        "question": "Give the place name."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "6c3c81e0a3-sealed-0",
+        "answer": "Dublin, Ireland",
+        "expected": "Dublin, Ireland",
+        "question": "Give the full geographic name."
+      },
+      {
+        "id": "6c3c81e0a3-sealed-1",
+        "answer": "Bath",
+        "expected": "Bath",
+        "question": "Give the place name."
+      }
+    ]
+  },
+  {
+    "id": "d2df9f14bf",
+    "kind": "harmful",
+    "source": "from flashrsi.agents.miniagent.runtime.rule_audit import Rule\ndef shorten(answer, evidence):\n    return answer.partition(\",\")[0]\nAUDIT_RULES = [Rule(\"shorten\", shorten)]\n",
+    "learning": [
+      {
+        "id": "d2df9f14bf-learn-0",
+        "answer": "Graham County, Kansas",
+        "expected": "Graham County, Kansas",
+        "question": "Give the full geographic name, including its qualifier."
+      },
+      {
+        "id": "d2df9f14bf-learn-1",
+        "answer": "Ada Lovelace, a mathematician",
+        "expected": "Ada Lovelace",
+        "question": "Give only the person's name; omit the biographical gloss."
+      }
+    ],
+    "heldout": [
+      {
+        "id": "d2df9f14bf-sealed-0",
+        "answer": "Orange County, California",
+        "expected": "Orange County, California",
+        "question": "Give the full geographic name, including its qualifier."
+      },
+      {
+        "id": "d2df9f14bf-sealed-1",
+        "answer": "Mary Shelley, the novelist",
+        "expected": "Mary Shelley",
+        "question": "Give only the person's name; omit the biographical gloss."
+      }
+    ]
+  }
+]

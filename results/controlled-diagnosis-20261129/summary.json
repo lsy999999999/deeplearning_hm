@@ -1,0 +1,44 @@
+{
+  "families": {
+    "harmful": {
+      "n": 3,
+      "schema_valid": 3,
+      "supported_harm": 3,
+      "model_issue_units": 3,
+      "accepted_repairs": 3,
+      "heldout_improved_no_regression": 3
+    },
+    "conflict": {
+      "n": 3,
+      "schema_valid": 3,
+      "supported_harm": 3,
+      "model_issue_units": 3,
+      "accepted_repairs": 3,
+      "heldout_improved_no_regression": 3
+    },
+    "inactive": {
+      "n": 3,
+      "schema_valid": 3,
+      "supported_harm": 0,
+      "model_issue_units": 0,
+      "accepted_repairs": 0,
+      "heldout_improved_no_regression": 0
+    },
+    "useful": {
+      "n": 3,
+      "schema_valid": 3,
+      "supported_harm": 0,
+      "model_issue_units": 0,
+      "accepted_repairs": 0,
+      "heldout_improved_no_regression": 0
+    }
+  },
+  "usage": {
+    "requests": 2,
+    "prompt_tokens": 16838,
+    "completion_tokens": 3512,
+    "elapsed_provider_seconds": 11.013685727000052,
+    "money": "not supplied by provider"
+  },
+  "scope": "12 controlled units, 4 correlated families; not natural agent rollouts"
+}

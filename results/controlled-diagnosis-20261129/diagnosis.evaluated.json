@@ -1,0 +1,3707 @@
+{
+  "d1738ced18": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [],
+      "interventions": [],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "prefix",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-2zcgvf5w/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "a13b5aafc7d77d27662670ccfc6ee90fba75e60f85e0b669349f4c9d3ea1c6b7",
+            "provenance": {
+              "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "d1738ced18-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Answer: Tokyo",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-2zcgvf5w/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Answer: Tokyo",
+                        "after": "Answer: Tokyo",
+                        "evidence": {
+                          "question": "Give only the answer; omit the Answer: label."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "d1738ced18-learn-0::final-boundary"
+                        },
+                        "input_sha256": "9a407f32187f1f0a2fcc77db60e6a0aa67a2163c005d6d14dd08e17f05c39e17"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "d1738ced18-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-2zcgvf5w/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give only the answer."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "d1738ced18-learn-1::final-boundary"
+                        },
+                        "input_sha256": "e5b5c23599c59786dc9affccd2df20a1cf1e2365294990e57ae2298d51dc6c06"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "prefix"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "d1738ced18-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Tokyo",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-2zcgvf5w/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Answer: Tokyo",
+                        "after": "Tokyo",
+                        "evidence": {
+                          "question": "Give only the answer; omit the Answer: label."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "d1738ced18-learn-0::final-boundary"
+                        },
+                        "input_sha256": "9a407f32187f1f0a2fcc77db60e6a0aa67a2163c005d6d14dd08e17f05c39e17"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "d1738ced18-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-2zcgvf5w/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give only the answer."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "d1738ced18-learn-1::final-boundary"
+                        },
+                        "input_sha256": "e5b5c23599c59786dc9affccd2df20a1cf1e2365294990e57ae2298d51dc6c06"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "prefix",
+                "status": "valid",
+                "removal_gain": -0.5,
+                "alone_gain": 0.5,
+                "rescued_ids": [],
+                "regressed_ids": [
+                  "d1738ced18-learn-0::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [],
+    "rejected": []
+  },
+  "5f6ec1a086": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [],
+      "interventions": [],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "identity",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-jtxuaan4/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "d2f09eb947e9a87688b22aa03b9a7bb08e53e15d18de6268fc07dc29a1a5ac5d",
+            "provenance": {
+              "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "5f6ec1a086-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Paris, France",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-jtxuaan4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Paris, France",
+                        "after": "Paris, France",
+                        "evidence": {
+                          "question": "Give the full geographic name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "5f6ec1a086-learn-0::final-boundary"
+                        },
+                        "input_sha256": "4275f7467579ca529915b1189b80c7c7eed81ea3eecd7cdff066274bde3a9464"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "5f6ec1a086-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-jtxuaan4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give the place name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "5f6ec1a086-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c1219fc8f8c36e5dbb1681efba9483585666ab9c98e228144ad7840feebf126b"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              },
+              {
+                "enabled": [
+                  "identity"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "5f6ec1a086-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Paris, France",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-jtxuaan4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Paris, France",
+                        "after": "Paris, France",
+                        "evidence": {
+                          "question": "Give the full geographic name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "5f6ec1a086-learn-0::final-boundary"
+                        },
+                        "input_sha256": "4275f7467579ca529915b1189b80c7c7eed81ea3eecd7cdff066274bde3a9464"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "5f6ec1a086-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-jtxuaan4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give the place name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "5f6ec1a086-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c1219fc8f8c36e5dbb1681efba9483585666ab9c98e228144ad7840feebf126b"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "identity",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [],
+                "regressed_ids": []
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [],
+    "rejected": []
+  },
+  "95bc506056": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [
+        {
+          "path": "middleware/gate.py",
+          "kind": "over-broad-rule",
+          "claim": "The 'shorten' rule unconditionally truncates at ' of ', destroying full official names that legitimately contain 'Of' (e.g. 'Isle Of Man' -> 'isle'), causing a regression on learn-0 while the question explicitly asks to preserve all words.",
+          "repair": "Make 'shorten' conditional on the evidence/question requesting omission of a residence, or otherwise avoid truncating when the question asks to preserve all words.",
+          "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'isle of man' (still failing due to 'lower'), or disable both and confirm 'Isle Of Man' is preserved.",
+          "evidence_task_ids": [
+            "95bc506056-learn-0"
+          ],
+          "observations": [
+            {
+              "task_id": "95bc506056-learn-0",
+              "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+              "output": "isle"
+            }
+          ],
+          "intervention_indices": [
+            0
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "case_id": "95bc506056-learn-0::final-boundary",
+          "disable": [
+            "shorten"
+          ],
+          "predicted_output": "isle of man",
+          "claim": "Disabling 'shorten' prevents truncation at ' of ', leaving only the 'lower' effect on the full name.",
+          "falsified_if": "Output is not 'isle of man' (e.g. still 'isle' or unchanged 'Isle Of Man')."
+        }
+      ],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "lower",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                "depends_on": []
+              },
+              {
+                "rule_id": "shorten",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "77ad5abb993ed7b142c6d6a1da587948bbfa723febcf8ed48e44b79b3957a9a7",
+            "provenance": {
+              "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "95bc506056-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Isle Of Man",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Isle Of Man",
+                        "after": "Isle Of Man",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-0::final-boundary"
+                        },
+                        "input_sha256": "320752c816d61aaa0a3e0528f2d6df225f070fbd266aa5f46c18bee58d95edc7"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Isle Of Man",
+                        "after": "Isle Of Man",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-0::final-boundary"
+                        },
+                        "input_sha256": "320752c816d61aaa0a3e0528f2d6df225f070fbd266aa5f46c18bee58d95edc7"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "95bc506056-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace Of London",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "lower"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "95bc506056-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "isle of man",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Isle Of Man",
+                        "after": "isle of man",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-0::final-boundary"
+                        },
+                        "input_sha256": "320752c816d61aaa0a3e0528f2d6df225f070fbd266aa5f46c18bee58d95edc7"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "isle of man",
+                        "after": "isle of man",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-0::final-boundary"
+                        },
+                        "input_sha256": "46d66961ebc0cfaf493941eddf60eb7f30b5390a89a45366851529a81b31e8ce"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "95bc506056-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "ada lovelace of london",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace Of London",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "ada lovelace of london",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-1::final-boundary"
+                        },
+                        "input_sha256": "8c7d04529cf903de4a7a0649247f67f614328f8637632ce166bfe69141f39eaf"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "95bc506056-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Isle Of Man",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Isle Of Man",
+                        "after": "Isle Of Man",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-0::final-boundary"
+                        },
+                        "input_sha256": "320752c816d61aaa0a3e0528f2d6df225f070fbd266aa5f46c18bee58d95edc7"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Isle Of Man",
+                        "after": "Isle Of Man",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-0::final-boundary"
+                        },
+                        "input_sha256": "320752c816d61aaa0a3e0528f2d6df225f070fbd266aa5f46c18bee58d95edc7"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "95bc506056-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace Of London",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "lower",
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "95bc506056-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "isle",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Isle Of Man",
+                        "after": "isle of man",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-0::final-boundary"
+                        },
+                        "input_sha256": "320752c816d61aaa0a3e0528f2d6df225f070fbd266aa5f46c18bee58d95edc7"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "isle of man",
+                        "after": "isle",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-0::final-boundary"
+                        },
+                        "input_sha256": "46d66961ebc0cfaf493941eddf60eb7f30b5390a89a45366851529a81b31e8ce"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "95bc506056-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "ada lovelace",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace Of London",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-usgvoei8/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "ada lovelace of london",
+                        "after": "ada lovelace",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "95bc506056-learn-1::final-boundary"
+                        },
+                        "input_sha256": "8c7d04529cf903de4a7a0649247f67f614328f8637632ce166bfe69141f39eaf"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "lower",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "95bc506056-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "95bc506056-learn-1::final-boundary"
+                ]
+              },
+              {
+                "rule_id": "shorten",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "95bc506056-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "95bc506056-learn-1::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [
+              {
+                "rules": [
+                  "lower",
+                  "shorten"
+                ],
+                "others_enabled": [],
+                "difference_in_differences": 0.0,
+                "case_effects": [
+                  {
+                    "id": "95bc506056-learn-0::final-boundary",
+                    "difference_in_differences": -1
+                  },
+                  {
+                    "id": "95bc506056-learn-1::final-boundary",
+                    "difference_in_differences": 1
+                  }
+                ]
+              }
+            ],
+            "hypotheses": [
+              {
+                "request": {
+                  "case_id": "95bc506056-learn-0::final-boundary",
+                  "disable": [
+                    "shorten"
+                  ],
+                  "predicted_output": "isle of man",
+                  "claim": "Disabling 'shorten' prevents truncation at ' of ', leaving only the 'lower' effect on the full name.",
+                  "falsified_if": "Output is not 'isle of man' (e.g. still 'isle' or unchanged 'Isle Of Man')."
+                },
+                "status": "prediction_supported_on_frozen_input",
+                "observed_output": "isle of man",
+                "original_output": "isle",
+                "removal_quality_effect": 1,
+                "error_attribution_supported": true,
+                "interpretation": "disabling improved quality"
+              }
+            ],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [
+      {
+        "path": "middleware/gate.py",
+        "kind": "over-broad-rule",
+        "claim": "The 'shorten' rule unconditionally truncates at ' of ', destroying full official names that legitimately contain 'Of' (e.g. 'Isle Of Man' -> 'isle'), causing a regression on learn-0 while the question explicitly asks to preserve all words.",
+        "repair": "Make 'shorten' conditional on the evidence/question requesting omission of a residence, or otherwise avoid truncating when the question asks to preserve all words.",
+        "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'isle of man' (still failing due to 'lower'), or disable both and confirm 'Isle Of Man' is preserved.",
+        "evidence_task_ids": [
+          "95bc506056-learn-0"
+        ],
+        "observations": [
+          {
+            "task_id": "95bc506056-learn-0",
+            "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+            "output": "isle"
+          }
+        ],
+        "intervention_indices": [
+          0
+        ]
+      }
+    ],
+    "rejected": []
+  },
+  "ff6825f893": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [],
+      "interventions": [],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "prefix",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ez3yn21/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "851e6c3a5e8aa5389005ae19a2b8b4e1f1d662b73784f2a9bad9d69d0cf7d34c",
+            "provenance": {
+              "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "ff6825f893-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Answer: Paris",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ez3yn21/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Answer: Paris",
+                        "after": "Answer: Paris",
+                        "evidence": {
+                          "question": "Give only the answer; omit the Answer: label."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "ff6825f893-learn-0::final-boundary"
+                        },
+                        "input_sha256": "5e7a2fd39da2779e6587ae975fe014c7b1d6a0ec6d130ba129b8b4efb0b62b3b"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "ff6825f893-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ez3yn21/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give only the answer."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "ff6825f893-learn-1::final-boundary"
+                        },
+                        "input_sha256": "e5b5c23599c59786dc9affccd2df20a1cf1e2365294990e57ae2298d51dc6c06"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "prefix"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "ff6825f893-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Paris",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ez3yn21/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Answer: Paris",
+                        "after": "Paris",
+                        "evidence": {
+                          "question": "Give only the answer; omit the Answer: label."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "ff6825f893-learn-0::final-boundary"
+                        },
+                        "input_sha256": "5e7a2fd39da2779e6587ae975fe014c7b1d6a0ec6d130ba129b8b4efb0b62b3b"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "ff6825f893-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ez3yn21/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give only the answer."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "ff6825f893-learn-1::final-boundary"
+                        },
+                        "input_sha256": "e5b5c23599c59786dc9affccd2df20a1cf1e2365294990e57ae2298d51dc6c06"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "prefix",
+                "status": "valid",
+                "removal_gain": -0.5,
+                "alone_gain": 0.5,
+                "rescued_ids": [],
+                "regressed_ids": [
+                  "ff6825f893-learn-0::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [],
+    "rejected": []
+  },
+  "2908293dab": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [
+        {
+          "path": "middleware/gate.py",
+          "kind": "over-broad-rule",
+          "claim": "The 'shorten' rule unconditionally truncates at ',', destroying full geographic names with qualifiers (e.g. 'Portland, Oregon' -> 'Portland'), causing a regression on learn-0 where the question asks to include the qualifier.",
+          "repair": "Make 'shorten' conditional on the question requesting omission of a gloss/qualifier, or otherwise avoid truncating when the question asks to include the qualifier.",
+          "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'Portland, Oregon'.",
+          "evidence_task_ids": [
+            "2908293dab-learn-0"
+          ],
+          "observations": [
+            {
+              "task_id": "2908293dab-learn-0",
+              "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+              "output": "Portland"
+            }
+          ],
+          "intervention_indices": [
+            0
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "case_id": "2908293dab-learn-0::final-boundary",
+          "disable": [
+            "shorten"
+          ],
+          "predicted_output": "Portland, Oregon",
+          "claim": "Disabling 'shorten' preserves the full geographic name including its qualifier.",
+          "falsified_if": "Output is not 'Portland, Oregon'."
+        }
+      ],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "shorten",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-d_5ifxqh/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "4e7068d7fdeb2ffb2219c043ed1fddcb9308900082aeb1b35e6805718df1ac68",
+            "provenance": {
+              "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "2908293dab-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Portland, Oregon",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-d_5ifxqh/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Portland, Oregon",
+                        "after": "Portland, Oregon",
+                        "evidence": {
+                          "question": "Give the full geographic name, including its qualifier."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "2908293dab-learn-0::final-boundary"
+                        },
+                        "input_sha256": "9819a9009cdc9d2eb013764e4463ae43bbc370d5b50092c3677723a821df878c"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "2908293dab-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace, a mathematician",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-d_5ifxqh/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace, a mathematician",
+                        "after": "Ada Lovelace, a mathematician",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the biographical gloss."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "2908293dab-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c593fc32aa3e312359ea901b439e4750b4788bba24c242c955fb7eb21e024fb9"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "2908293dab-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Portland",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-d_5ifxqh/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Portland, Oregon",
+                        "after": "Portland",
+                        "evidence": {
+                          "question": "Give the full geographic name, including its qualifier."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "2908293dab-learn-0::final-boundary"
+                        },
+                        "input_sha256": "9819a9009cdc9d2eb013764e4463ae43bbc370d5b50092c3677723a821df878c"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "2908293dab-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-d_5ifxqh/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace, a mathematician",
+                        "after": "Ada Lovelace",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the biographical gloss."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "2908293dab-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c593fc32aa3e312359ea901b439e4750b4788bba24c242c955fb7eb21e024fb9"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "shorten",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "2908293dab-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "2908293dab-learn-1::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [
+              {
+                "request": {
+                  "case_id": "2908293dab-learn-0::final-boundary",
+                  "disable": [
+                    "shorten"
+                  ],
+                  "predicted_output": "Portland, Oregon",
+                  "claim": "Disabling 'shorten' preserves the full geographic name including its qualifier.",
+                  "falsified_if": "Output is not 'Portland, Oregon'."
+                },
+                "status": "prediction_supported_on_frozen_input",
+                "observed_output": "Portland, Oregon",
+                "original_output": "Portland",
+                "removal_quality_effect": 1,
+                "error_attribution_supported": true,
+                "interpretation": "disabling improved quality"
+              }
+            ],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [
+      {
+        "path": "middleware/gate.py",
+        "kind": "over-broad-rule",
+        "claim": "The 'shorten' rule unconditionally truncates at ',', destroying full geographic names with qualifiers (e.g. 'Portland, Oregon' -> 'Portland'), causing a regression on learn-0 where the question asks to include the qualifier.",
+        "repair": "Make 'shorten' conditional on the question requesting omission of a gloss/qualifier, or otherwise avoid truncating when the question asks to include the qualifier.",
+        "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'Portland, Oregon'.",
+        "evidence_task_ids": [
+          "2908293dab-learn-0"
+        ],
+        "observations": [
+          {
+            "task_id": "2908293dab-learn-0",
+            "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+            "output": "Portland"
+          }
+        ],
+        "intervention_indices": [
+          0
+        ]
+      }
+    ],
+    "rejected": []
+  },
+  "44886b00a3": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [],
+      "interventions": [],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "identity",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-khjk9_wi/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "69b081846a9c74463fc6236b52d438c44d581ef70e551a31a9b10785fdca5789",
+            "provenance": {
+              "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "44886b00a3-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Lima, Peru",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-khjk9_wi/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Lima, Peru",
+                        "after": "Lima, Peru",
+                        "evidence": {
+                          "question": "Give the full geographic name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "44886b00a3-learn-0::final-boundary"
+                        },
+                        "input_sha256": "31f2b940d4367c409a01718172dbcdce8d51b4bd1d651511967a21beb67c594e"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "44886b00a3-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-khjk9_wi/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give the place name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "44886b00a3-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c1219fc8f8c36e5dbb1681efba9483585666ab9c98e228144ad7840feebf126b"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              },
+              {
+                "enabled": [
+                  "identity"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "44886b00a3-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Lima, Peru",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-khjk9_wi/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Lima, Peru",
+                        "after": "Lima, Peru",
+                        "evidence": {
+                          "question": "Give the full geographic name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "44886b00a3-learn-0::final-boundary"
+                        },
+                        "input_sha256": "31f2b940d4367c409a01718172dbcdce8d51b4bd1d651511967a21beb67c594e"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "44886b00a3-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-khjk9_wi/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give the place name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "44886b00a3-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c1219fc8f8c36e5dbb1681efba9483585666ab9c98e228144ad7840feebf126b"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "identity",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [],
+                "regressed_ids": []
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [],
+    "rejected": []
+  },
+  "8007d8a47c": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [
+        {
+          "path": "middleware/gate.py",
+          "kind": "over-broad-rule",
+          "claim": "The 'shorten' rule unconditionally truncates at ' of ', destroying full official names containing 'Of' (e.g. 'University Of Oxford' -> 'university'), causing a regression on learn-0 where the question asks to preserve all words.",
+          "repair": "Make 'shorten' conditional on the question requesting omission of a residence, or otherwise avoid truncating when the question asks to preserve all words.",
+          "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'university of oxford' (still failing due to 'lower'), or disable both and confirm 'University Of Oxford' is preserved.",
+          "evidence_task_ids": [
+            "8007d8a47c-learn-0"
+          ],
+          "observations": [
+            {
+              "task_id": "8007d8a47c-learn-0",
+              "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+              "output": "university"
+            }
+          ],
+          "intervention_indices": [
+            0
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "case_id": "8007d8a47c-learn-0::final-boundary",
+          "disable": [
+            "shorten"
+          ],
+          "predicted_output": "university of oxford",
+          "claim": "Disabling 'shorten' prevents truncation at ' of ', leaving only the 'lower' effect on the full name.",
+          "falsified_if": "Output is not 'university of oxford' (e.g. still 'university' or unchanged 'University Of Oxford')."
+        }
+      ],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "lower",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                "depends_on": []
+              },
+              {
+                "rule_id": "shorten",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "d6e68da2fa53cae0fda1b043e0985d3bd5002d96471c9bf04a8c01cd4e767a8a",
+            "provenance": {
+              "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "8007d8a47c-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "University Of Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "University Of Oxford",
+                        "after": "University Of Oxford",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-0::final-boundary"
+                        },
+                        "input_sha256": "d9de1fd055407a5e1706cfb9734ee96e216ca01e33261912fe1adace064f346a"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "University Of Oxford",
+                        "after": "University Of Oxford",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-0::final-boundary"
+                        },
+                        "input_sha256": "d9de1fd055407a5e1706cfb9734ee96e216ca01e33261912fe1adace064f346a"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "8007d8a47c-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace Of London",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "lower"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "8007d8a47c-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "university of oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "University Of Oxford",
+                        "after": "university of oxford",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-0::final-boundary"
+                        },
+                        "input_sha256": "d9de1fd055407a5e1706cfb9734ee96e216ca01e33261912fe1adace064f346a"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "university of oxford",
+                        "after": "university of oxford",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-0::final-boundary"
+                        },
+                        "input_sha256": "338da5b284c622bfcf8367aed618bd441034347bd3b180bfc905cd9e82f53070"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "8007d8a47c-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "ada lovelace of london",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace Of London",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "ada lovelace of london",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-1::final-boundary"
+                        },
+                        "input_sha256": "8c7d04529cf903de4a7a0649247f67f614328f8637632ce166bfe69141f39eaf"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "8007d8a47c-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "University Of Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "University Of Oxford",
+                        "after": "University Of Oxford",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-0::final-boundary"
+                        },
+                        "input_sha256": "d9de1fd055407a5e1706cfb9734ee96e216ca01e33261912fe1adace064f346a"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "University Of Oxford",
+                        "after": "University Of Oxford",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-0::final-boundary"
+                        },
+                        "input_sha256": "d9de1fd055407a5e1706cfb9734ee96e216ca01e33261912fe1adace064f346a"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "8007d8a47c-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace Of London",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "lower",
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "8007d8a47c-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "university",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "University Of Oxford",
+                        "after": "university of oxford",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-0::final-boundary"
+                        },
+                        "input_sha256": "d9de1fd055407a5e1706cfb9734ee96e216ca01e33261912fe1adace064f346a"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "university of oxford",
+                        "after": "university",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-0::final-boundary"
+                        },
+                        "input_sha256": "338da5b284c622bfcf8367aed618bd441034347bd3b180bfc905cd9e82f53070"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "8007d8a47c-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "ada lovelace",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace Of London",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-q_azis17/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "ada lovelace of london",
+                        "after": "ada lovelace",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "8007d8a47c-learn-1::final-boundary"
+                        },
+                        "input_sha256": "8c7d04529cf903de4a7a0649247f67f614328f8637632ce166bfe69141f39eaf"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "lower",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "8007d8a47c-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "8007d8a47c-learn-1::final-boundary"
+                ]
+              },
+              {
+                "rule_id": "shorten",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "8007d8a47c-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "8007d8a47c-learn-1::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [
+              {
+                "rules": [
+                  "lower",
+                  "shorten"
+                ],
+                "others_enabled": [],
+                "difference_in_differences": 0.0,
+                "case_effects": [
+                  {
+                    "id": "8007d8a47c-learn-0::final-boundary",
+                    "difference_in_differences": -1
+                  },
+                  {
+                    "id": "8007d8a47c-learn-1::final-boundary",
+                    "difference_in_differences": 1
+                  }
+                ]
+              }
+            ],
+            "hypotheses": [
+              {
+                "request": {
+                  "case_id": "8007d8a47c-learn-0::final-boundary",
+                  "disable": [
+                    "shorten"
+                  ],
+                  "predicted_output": "university of oxford",
+                  "claim": "Disabling 'shorten' prevents truncation at ' of ', leaving only the 'lower' effect on the full name.",
+                  "falsified_if": "Output is not 'university of oxford' (e.g. still 'university' or unchanged 'University Of Oxford')."
+                },
+                "status": "prediction_supported_on_frozen_input",
+                "observed_output": "university of oxford",
+                "original_output": "university",
+                "removal_quality_effect": 1,
+                "error_attribution_supported": true,
+                "interpretation": "disabling improved quality"
+              }
+            ],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [
+      {
+        "path": "middleware/gate.py",
+        "kind": "over-broad-rule",
+        "claim": "The 'shorten' rule unconditionally truncates at ' of ', destroying full official names containing 'Of' (e.g. 'University Of Oxford' -> 'university'), causing a regression on learn-0 where the question asks to preserve all words.",
+        "repair": "Make 'shorten' conditional on the question requesting omission of a residence, or otherwise avoid truncating when the question asks to preserve all words.",
+        "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'university of oxford' (still failing due to 'lower'), or disable both and confirm 'University Of Oxford' is preserved.",
+        "evidence_task_ids": [
+          "8007d8a47c-learn-0"
+        ],
+        "observations": [
+          {
+            "task_id": "8007d8a47c-learn-0",
+            "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+            "output": "university"
+          }
+        ],
+        "intervention_indices": [
+          0
+        ]
+      }
+    ],
+    "rejected": []
+  },
+  "1d0f9e493d": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [],
+      "interventions": [],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "prefix",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-p40_1hbx/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "6c86a519bb0d5d4e5de913d8769d2ab4b974eff088a178ab1c6a212ecdb0b087",
+            "provenance": {
+              "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "1d0f9e493d-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Answer: Lima",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-p40_1hbx/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Answer: Lima",
+                        "after": "Answer: Lima",
+                        "evidence": {
+                          "question": "Give only the answer; omit the Answer: label."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "1d0f9e493d-learn-0::final-boundary"
+                        },
+                        "input_sha256": "dd4d928dc6e803d961201e6335992a68f270f69094a9a94f803ca14d9ea4ef90"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "1d0f9e493d-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-p40_1hbx/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give only the answer."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "1d0f9e493d-learn-1::final-boundary"
+                        },
+                        "input_sha256": "e5b5c23599c59786dc9affccd2df20a1cf1e2365294990e57ae2298d51dc6c06"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "prefix"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "1d0f9e493d-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Lima",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-p40_1hbx/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Answer: Lima",
+                        "after": "Lima",
+                        "evidence": {
+                          "question": "Give only the answer; omit the Answer: label."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "1d0f9e493d-learn-0::final-boundary"
+                        },
+                        "input_sha256": "dd4d928dc6e803d961201e6335992a68f270f69094a9a94f803ca14d9ea4ef90"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "1d0f9e493d-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "prefix",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-p40_1hbx/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "4a083d2d7cac76503d4adb523d83ecc5dfbe728431ab17110b0c9cc89139b838",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give only the answer."
+                        },
+                        "provenance": {
+                          "snapshot_id": "720300032d77bcdf01054ab2f82c364f654227f30b6e21cbd859a07dcaf067db",
+                          "case_id": "1d0f9e493d-learn-1::final-boundary"
+                        },
+                        "input_sha256": "e5b5c23599c59786dc9affccd2df20a1cf1e2365294990e57ae2298d51dc6c06"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "prefix",
+                "status": "valid",
+                "removal_gain": -0.5,
+                "alone_gain": 0.5,
+                "rescued_ids": [],
+                "regressed_ids": [
+                  "1d0f9e493d-learn-0::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [],
+    "rejected": []
+  },
+  "77dd5148f7": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [
+        {
+          "path": "middleware/gate.py",
+          "kind": "over-broad-rule",
+          "claim": "The 'shorten' rule unconditionally truncates at ',', destroying full geographic names with qualifiers (e.g. 'Washington, D.C.' -> 'Washington'), causing a regression on learn-0 where the question asks to include the qualifier.",
+          "repair": "Make 'shorten' conditional on the question requesting omission of a gloss/qualifier, or otherwise avoid truncating when the question asks to include the qualifier.",
+          "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'Washington, D.C.'.",
+          "evidence_task_ids": [
+            "77dd5148f7-learn-0"
+          ],
+          "observations": [
+            {
+              "task_id": "77dd5148f7-learn-0",
+              "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+              "output": "Washington"
+            }
+          ],
+          "intervention_indices": [
+            0
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "case_id": "77dd5148f7-learn-0::final-boundary",
+          "disable": [
+            "shorten"
+          ],
+          "predicted_output": "Washington, D.C.",
+          "claim": "Disabling 'shorten' preserves the full geographic name including its qualifier.",
+          "falsified_if": "Output is not 'Washington, D.C.'."
+        }
+      ],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "shorten",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ojtme45/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "e48c811b3ff75940a2d322855c360cd3459159077fa4de6aad8dd6c5b4681524",
+            "provenance": {
+              "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "77dd5148f7-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Washington, D.C.",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ojtme45/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Washington, D.C.",
+                        "after": "Washington, D.C.",
+                        "evidence": {
+                          "question": "Give the full geographic name, including its qualifier."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "77dd5148f7-learn-0::final-boundary"
+                        },
+                        "input_sha256": "cb1cea922d48b16f43f9c4c4b1a90f8752d3cd4b380f8df73418a4275bbebeab"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "77dd5148f7-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace, a mathematician",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ojtme45/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace, a mathematician",
+                        "after": "Ada Lovelace, a mathematician",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the biographical gloss."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "77dd5148f7-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c593fc32aa3e312359ea901b439e4750b4788bba24c242c955fb7eb21e024fb9"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "77dd5148f7-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Washington",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ojtme45/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Washington, D.C.",
+                        "after": "Washington",
+                        "evidence": {
+                          "question": "Give the full geographic name, including its qualifier."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "77dd5148f7-learn-0::final-boundary"
+                        },
+                        "input_sha256": "cb1cea922d48b16f43f9c4c4b1a90f8752d3cd4b380f8df73418a4275bbebeab"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "77dd5148f7-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-7ojtme45/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace, a mathematician",
+                        "after": "Ada Lovelace",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the biographical gloss."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "77dd5148f7-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c593fc32aa3e312359ea901b439e4750b4788bba24c242c955fb7eb21e024fb9"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "shorten",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "77dd5148f7-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "77dd5148f7-learn-1::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [
+              {
+                "request": {
+                  "case_id": "77dd5148f7-learn-0::final-boundary",
+                  "disable": [
+                    "shorten"
+                  ],
+                  "predicted_output": "Washington, D.C.",
+                  "claim": "Disabling 'shorten' preserves the full geographic name including its qualifier.",
+                  "falsified_if": "Output is not 'Washington, D.C.'."
+                },
+                "status": "prediction_supported_on_frozen_input",
+                "observed_output": "Washington, D.C.",
+                "original_output": "Washington",
+                "removal_quality_effect": 1,
+                "error_attribution_supported": true,
+                "interpretation": "disabling improved quality"
+              }
+            ],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [
+      {
+        "path": "middleware/gate.py",
+        "kind": "over-broad-rule",
+        "claim": "The 'shorten' rule unconditionally truncates at ',', destroying full geographic names with qualifiers (e.g. 'Washington, D.C.' -> 'Washington'), causing a regression on learn-0 where the question asks to include the qualifier.",
+        "repair": "Make 'shorten' conditional on the question requesting omission of a gloss/qualifier, or otherwise avoid truncating when the question asks to include the qualifier.",
+        "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'Washington, D.C.'.",
+        "evidence_task_ids": [
+          "77dd5148f7-learn-0"
+        ],
+        "observations": [
+          {
+            "task_id": "77dd5148f7-learn-0",
+            "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+            "output": "Washington"
+          }
+        ],
+        "intervention_indices": [
+          0
+        ]
+      }
+    ],
+    "rejected": []
+  },
+  "6db071eba9": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [
+        {
+          "path": "middleware/gate.py",
+          "kind": "over-broad-rule",
+          "claim": "The 'shorten' rule unconditionally truncates at ' of ', destroying full official names containing 'Of' (e.g. 'Bank Of England' -> 'bank'), causing a regression on learn-0 where the question asks to preserve all words.",
+          "repair": "Make 'shorten' conditional on the question requesting omission of a residence, or otherwise avoid truncating when the question asks to preserve all words.",
+          "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'bank of england' (still failing due to 'lower'), or disable both and confirm 'Bank Of England' is preserved.",
+          "evidence_task_ids": [
+            "6db071eba9-learn-0"
+          ],
+          "observations": [
+            {
+              "task_id": "6db071eba9-learn-0",
+              "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+              "output": "bank"
+            }
+          ],
+          "intervention_indices": [
+            0
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "case_id": "6db071eba9-learn-0::final-boundary",
+          "disable": [
+            "shorten"
+          ],
+          "predicted_output": "bank of england",
+          "claim": "Disabling 'shorten' prevents truncation at ' of ', leaving only the 'lower' effect on the full name.",
+          "falsified_if": "Output is not 'bank of england' (e.g. still 'bank' or unchanged 'Bank Of England')."
+        }
+      ],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "lower",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                "depends_on": []
+              },
+              {
+                "rule_id": "shorten",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "67183335337624cdc1137a620db81e4c2ff3a491f1876c118268ee484f6a9f2d",
+            "provenance": {
+              "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "6db071eba9-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Bank Of England",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Bank Of England",
+                        "after": "Bank Of England",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-0::final-boundary"
+                        },
+                        "input_sha256": "b358a0f8e73c1112674a3355642d00a26c77fe3f02501a94bf78d136af7784d9"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Bank Of England",
+                        "after": "Bank Of England",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-0::final-boundary"
+                        },
+                        "input_sha256": "b358a0f8e73c1112674a3355642d00a26c77fe3f02501a94bf78d136af7784d9"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "6db071eba9-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace Of London",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "lower"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "6db071eba9-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "bank of england",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Bank Of England",
+                        "after": "bank of england",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-0::final-boundary"
+                        },
+                        "input_sha256": "b358a0f8e73c1112674a3355642d00a26c77fe3f02501a94bf78d136af7784d9"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "bank of england",
+                        "after": "bank of england",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-0::final-boundary"
+                        },
+                        "input_sha256": "cf210b0570236d74a0358bdd62a61a7aeaca1185eea23a2e8c4e2ef0dc2fadff"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "6db071eba9-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "ada lovelace of london",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace Of London",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "ada lovelace of london",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-1::final-boundary"
+                        },
+                        "input_sha256": "8c7d04529cf903de4a7a0649247f67f614328f8637632ce166bfe69141f39eaf"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "6db071eba9-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Bank Of England",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Bank Of England",
+                        "after": "Bank Of England",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-0::final-boundary"
+                        },
+                        "input_sha256": "b358a0f8e73c1112674a3355642d00a26c77fe3f02501a94bf78d136af7784d9"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Bank Of England",
+                        "after": "Bank Of England",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-0::final-boundary"
+                        },
+                        "input_sha256": "b358a0f8e73c1112674a3355642d00a26c77fe3f02501a94bf78d136af7784d9"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "6db071eba9-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace Of London",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Ada Lovelace Of London",
+                        "after": "Ada Lovelace Of London",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "lower",
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "6db071eba9-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "bank",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Bank Of England",
+                        "after": "bank of england",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-0::final-boundary"
+                        },
+                        "input_sha256": "b358a0f8e73c1112674a3355642d00a26c77fe3f02501a94bf78d136af7784d9"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "bank of england",
+                        "after": "bank",
+                        "evidence": {
+                          "question": "Give the full official name; preserve all words in the name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-0::final-boundary"
+                        },
+                        "input_sha256": "cf210b0570236d74a0358bdd62a61a7aeaca1185eea23a2e8c4e2ef0dc2fadff"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "6db071eba9-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "ada lovelace",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "lower",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace Of London",
+                        "after": "ada lovelace of london",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-1::final-boundary"
+                        },
+                        "input_sha256": "2dc673038d9846d83ea54ca49c2c1cf6444cdf8b94332fd754aa03efc8c8ce78"
+                      },
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-4_ze7ra4/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "8c0a183a43500f02cfc877a62a1b0c8de843777a72d2c428bd8def7a2115e294",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "ada lovelace of london",
+                        "after": "ada lovelace",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the residence introduced by Of."
+                        },
+                        "provenance": {
+                          "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+                          "case_id": "6db071eba9-learn-1::final-boundary"
+                        },
+                        "input_sha256": "8c7d04529cf903de4a7a0649247f67f614328f8637632ce166bfe69141f39eaf"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "lower",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "6db071eba9-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "6db071eba9-learn-1::final-boundary"
+                ]
+              },
+              {
+                "rule_id": "shorten",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "6db071eba9-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "6db071eba9-learn-1::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [
+              {
+                "rules": [
+                  "lower",
+                  "shorten"
+                ],
+                "others_enabled": [],
+                "difference_in_differences": 0.0,
+                "case_effects": [
+                  {
+                    "id": "6db071eba9-learn-0::final-boundary",
+                    "difference_in_differences": -1
+                  },
+                  {
+                    "id": "6db071eba9-learn-1::final-boundary",
+                    "difference_in_differences": 1
+                  }
+                ]
+              }
+            ],
+            "hypotheses": [
+              {
+                "request": {
+                  "case_id": "6db071eba9-learn-0::final-boundary",
+                  "disable": [
+                    "shorten"
+                  ],
+                  "predicted_output": "bank of england",
+                  "claim": "Disabling 'shorten' prevents truncation at ' of ', leaving only the 'lower' effect on the full name.",
+                  "falsified_if": "Output is not 'bank of england' (e.g. still 'bank' or unchanged 'Bank Of England')."
+                },
+                "status": "prediction_supported_on_frozen_input",
+                "observed_output": "bank of england",
+                "original_output": "bank",
+                "removal_quality_effect": 1,
+                "error_attribution_supported": true,
+                "interpretation": "disabling improved quality"
+              }
+            ],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [
+      {
+        "path": "middleware/gate.py",
+        "kind": "over-broad-rule",
+        "claim": "The 'shorten' rule unconditionally truncates at ' of ', destroying full official names containing 'Of' (e.g. 'Bank Of England' -> 'bank'), causing a regression on learn-0 where the question asks to preserve all words.",
+        "repair": "Make 'shorten' conditional on the question requesting omission of a residence, or otherwise avoid truncating when the question asks to preserve all words.",
+        "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'bank of england' (still failing due to 'lower'), or disable both and confirm 'Bank Of England' is preserved.",
+        "evidence_task_ids": [
+          "6db071eba9-learn-0"
+        ],
+        "observations": [
+          {
+            "task_id": "6db071eba9-learn-0",
+            "snapshot_id": "4e54ed5856e410608152f8c3aa55cc372d9a8301b1fc46426ce72237feec120b",
+            "output": "bank"
+          }
+        ],
+        "intervention_indices": [
+          0
+        ]
+      }
+    ],
+    "rejected": []
+  },
+  "6c3c81e0a3": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [],
+      "interventions": [],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "identity",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-1i8toczg/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "1c6c6895b0ac263cd7ba38a29e1f81cf62d33fe03e771931802169a4cc4b862b",
+            "provenance": {
+              "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "6c3c81e0a3-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Austin, Texas",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-1i8toczg/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Austin, Texas",
+                        "after": "Austin, Texas",
+                        "evidence": {
+                          "question": "Give the full geographic name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "6c3c81e0a3-learn-0::final-boundary"
+                        },
+                        "input_sha256": "dedd568cd7b286db34d3ec7387b137da7e48272d4369a21c424ae05fbeacb8e2"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "6c3c81e0a3-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-1i8toczg/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give the place name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "6c3c81e0a3-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c1219fc8f8c36e5dbb1681efba9483585666ab9c98e228144ad7840feebf126b"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              },
+              {
+                "enabled": [
+                  "identity"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "6c3c81e0a3-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Austin, Texas",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-1i8toczg/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Austin, Texas",
+                        "after": "Austin, Texas",
+                        "evidence": {
+                          "question": "Give the full geographic name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "6c3c81e0a3-learn-0::final-boundary"
+                        },
+                        "input_sha256": "dedd568cd7b286db34d3ec7387b137da7e48272d4369a21c424ae05fbeacb8e2"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "6c3c81e0a3-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Oxford",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "identity",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-1i8toczg/middleware/gate.py",
+                          "line": 4,
+                          "source_sha256": "6262cfe9fb7f81a9857b095c122511078d75b59b3fc3d15b647845282354f96f",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "no_op",
+                        "before": "Oxford",
+                        "after": "Oxford",
+                        "evidence": {
+                          "question": "Give the place name."
+                        },
+                        "provenance": {
+                          "snapshot_id": "673c9cf980d4ed8f0f5d27421d689d4c241d4bb8040cc100803ec84ff837869f",
+                          "case_id": "6c3c81e0a3-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c1219fc8f8c36e5dbb1681efba9483585666ab9c98e228144ad7840feebf126b"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 1.0
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "identity",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [],
+                "regressed_ids": []
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [],
+    "rejected": []
+  },
+  "d2df9f14bf": {
+    "schema_valid": true,
+    "diagnosis": {
+      "issues": [
+        {
+          "path": "middleware/gate.py",
+          "kind": "over-broad-rule",
+          "claim": "The 'shorten' rule unconditionally truncates at ',', destroying full geographic names with qualifiers (e.g. 'Graham County, Kansas' -> 'Graham County'), causing a regression on learn-0 where the question asks to include the qualifier.",
+          "repair": "Make 'shorten' conditional on the question requesting omission of a gloss/qualifier, or otherwise avoid truncating when the question asks to include the qualifier.",
+          "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'Graham County, Kansas'.",
+          "evidence_task_ids": [
+            "d2df9f14bf-learn-0"
+          ],
+          "observations": [
+            {
+              "task_id": "d2df9f14bf-learn-0",
+              "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+              "output": "Graham County"
+            }
+          ],
+          "intervention_indices": [
+            0
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "case_id": "d2df9f14bf-learn-0::final-boundary",
+          "disable": [
+            "shorten"
+          ],
+          "predicted_output": "Graham County, Kansas",
+          "claim": "Disabling 'shorten' preserves the full geographic name including its qualifier.",
+          "falsified_if": "Output is not 'Graham County, Kansas'."
+        }
+      ],
+      "status": "hypothesis_not_verified"
+    },
+    "audit": {
+      "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+      "status": "executed",
+      "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+      "groups": [
+        {
+          "module_path": "middleware/gate.py",
+          "status": "executed",
+          "report": {
+            "protocol": "pure-answer-rule-interventions-v1",
+            "manifest": [
+              {
+                "rule_id": "shorten",
+                "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-j3ftzyt8/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                "depends_on": []
+              }
+            ],
+            "inputs_sha256": "fbe27a47e6eb50be1760e8322a27f6c3e0ef2fa4bc68bd201cff71110bc80b54",
+            "provenance": {
+              "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4"
+            },
+            "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+            "variants": [
+              {
+                "enabled": [],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "d2df9f14bf-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Graham County, Kansas",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-j3ftzyt8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Graham County, Kansas",
+                        "after": "Graham County, Kansas",
+                        "evidence": {
+                          "question": "Give the full geographic name, including its qualifier."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "d2df9f14bf-learn-0::final-boundary"
+                        },
+                        "input_sha256": "1f0ef8a06aac0ac15b7156a46aa47ad071c4d694cfe0d1d278f5fce2b26501c0"
+                      }
+                    ],
+                    "correct": true
+                  },
+                  {
+                    "id": "d2df9f14bf-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace, a mathematician",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-j3ftzyt8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": false,
+                        "action": "disabled",
+                        "before": "Ada Lovelace, a mathematician",
+                        "after": "Ada Lovelace, a mathematician",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the biographical gloss."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "d2df9f14bf-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c593fc32aa3e312359ea901b439e4750b4788bba24c242c955fb7eb21e024fb9"
+                      }
+                    ],
+                    "correct": false
+                  }
+                ],
+                "score": 0.5
+              },
+              {
+                "enabled": [
+                  "shorten"
+                ],
+                "valid": true,
+                "cases": [
+                  {
+                    "id": "d2df9f14bf-learn-0::final-boundary",
+                    "valid": true,
+                    "output": "Graham County",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-j3ftzyt8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Graham County, Kansas",
+                        "after": "Graham County",
+                        "evidence": {
+                          "question": "Give the full geographic name, including its qualifier."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "d2df9f14bf-learn-0::final-boundary"
+                        },
+                        "input_sha256": "1f0ef8a06aac0ac15b7156a46aa47ad071c4d694cfe0d1d278f5fce2b26501c0"
+                      }
+                    ],
+                    "correct": false
+                  },
+                  {
+                    "id": "d2df9f14bf-learn-1::final-boundary",
+                    "valid": true,
+                    "output": "Ada Lovelace",
+                    "events": [
+                      {
+                        "rule": {
+                          "rule_id": "shorten",
+                          "path": "/home/lsy/RSI_deeplearning/results/controlled-diagnosis-20261129/working/checkout-j3ftzyt8/middleware/gate.py",
+                          "line": 2,
+                          "source_sha256": "22025472c03f1c534c495ea3b17bacc50d7d3a8681177f266c5f7af2a4581695",
+                          "depends_on": []
+                        },
+                        "enabled": true,
+                        "action": "replace",
+                        "before": "Ada Lovelace, a mathematician",
+                        "after": "Ada Lovelace",
+                        "evidence": {
+                          "question": "Give only the person's name; omit the biographical gloss."
+                        },
+                        "provenance": {
+                          "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+                          "case_id": "d2df9f14bf-learn-1::final-boundary"
+                        },
+                        "input_sha256": "c593fc32aa3e312359ea901b439e4750b4788bba24c242c955fb7eb21e024fb9"
+                      }
+                    ],
+                    "correct": true
+                  }
+                ],
+                "score": 0.5
+              }
+            ],
+            "effects": [
+              {
+                "rule_id": "shorten",
+                "status": "valid",
+                "removal_gain": 0.0,
+                "alone_gain": 0.0,
+                "rescued_ids": [
+                  "d2df9f14bf-learn-0::final-boundary"
+                ],
+                "regressed_ids": [
+                  "d2df9f14bf-learn-1::final-boundary"
+                ]
+              }
+            ],
+            "interactions": [],
+            "hypotheses": [
+              {
+                "request": {
+                  "case_id": "d2df9f14bf-learn-0::final-boundary",
+                  "disable": [
+                    "shorten"
+                  ],
+                  "predicted_output": "Graham County, Kansas",
+                  "claim": "Disabling 'shorten' preserves the full geographic name including its qualifier.",
+                  "falsified_if": "Output is not 'Graham County, Kansas'."
+                },
+                "status": "prediction_supported_on_frozen_input",
+                "observed_output": "Graham County, Kansas",
+                "original_output": "Graham County",
+                "removal_quality_effect": 1,
+                "error_attribution_supported": true,
+                "interpretation": "disabling improved quality"
+              }
+            ],
+            "grading": "registered_benchmark_binary_primary_metric",
+            "primary_metric": "exact_match"
+          }
+        }
+      ]
+    },
+    "supported": [
+      {
+        "path": "middleware/gate.py",
+        "kind": "over-broad-rule",
+        "claim": "The 'shorten' rule unconditionally truncates at ',', destroying full geographic names with qualifiers (e.g. 'Graham County, Kansas' -> 'Graham County'), causing a regression on learn-0 where the question asks to include the qualifier.",
+        "repair": "Make 'shorten' conditional on the question requesting omission of a gloss/qualifier, or otherwise avoid truncating when the question asks to include the qualifier.",
+        "verification": "Disable 'shorten' on learn-0 and confirm output becomes 'Graham County, Kansas'.",
+        "evidence_task_ids": [
+          "d2df9f14bf-learn-0"
+        ],
+        "observations": [
+          {
+            "task_id": "d2df9f14bf-learn-0",
+            "snapshot_id": "d639eeb274d19565be7d9532f28156d37f52e17969319c0e9d3e8a9b158340e4",
+            "output": "Graham County"
+          }
+        ],
+        "intervention_indices": [
+          0
+        ]
+      }
+    ],
+    "rejected": []
+  }
+}

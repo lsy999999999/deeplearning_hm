@@ -1,0 +1,616 @@
+{
+  "kind": "posthoc_development_probe_not_blind_test",
+  "api_requests": 0,
+  "script_sha256": "15d043900844ea140e1a97f0c368bd19440b7f45f7e8247400b2d13afb37bdb8",
+  "replay": {
+    "d1738ced18": {
+      "schema_valid": true,
+      "supported": false
+    },
+    "5f6ec1a086": {
+      "schema_valid": true,
+      "supported": false
+    },
+    "95bc506056": {
+      "schema_valid": true,
+      "supported": true,
+      "same_selection": true,
+      "same_heldout_comparison": true
+    },
+    "ff6825f893": {
+      "schema_valid": true,
+      "supported": false
+    },
+    "2908293dab": {
+      "schema_valid": true,
+      "supported": true,
+      "same_selection": true,
+      "same_heldout_comparison": true
+    },
+    "44886b00a3": {
+      "schema_valid": true,
+      "supported": false
+    },
+    "8007d8a47c": {
+      "schema_valid": true,
+      "supported": true,
+      "same_selection": true,
+      "same_heldout_comparison": true
+    },
+    "1d0f9e493d": {
+      "schema_valid": true,
+      "supported": false
+    },
+    "77dd5148f7": {
+      "schema_valid": true,
+      "supported": true,
+      "same_selection": true,
+      "same_heldout_comparison": true
+    },
+    "6db071eba9": {
+      "schema_valid": true,
+      "supported": true,
+      "same_selection": true,
+      "same_heldout_comparison": true
+    },
+    "6c3c81e0a3": {
+      "schema_valid": true,
+      "supported": false
+    },
+    "d2df9f14bf": {
+      "schema_valid": true,
+      "supported": true,
+      "same_selection": true,
+      "same_heldout_comparison": true
+    }
+  },
+  "paraphrases": {
+    "95bc506056": {
+      "question": "Return the entire institution or territory name without dropping any words.",
+      "comparison": {
+        "valid": true,
+        "n": 2,
+        "before_score": 0.5,
+        "after_score": 0.5,
+        "regressions": []
+      },
+      "outputs_D": [
+        {
+          "id": "95bc506056-sealed-0::final-boundary",
+          "valid": true,
+          "output": "isle",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "lower",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-gfnnlgzk/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Isle Of Wight",
+              "after": "isle of wight",
+              "evidence": {
+                "question": "Return the entire institution or territory name without dropping any words."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "95bc506056-sealed-0::final-boundary"
+              },
+              "input_sha256": "8846cb7cb572377779f8e65d61baa7627209a33893ab792e82664d180ea71212"
+            },
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-gfnnlgzk/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "isle of wight",
+              "after": "isle",
+              "evidence": {
+                "question": "Return the entire institution or territory name without dropping any words."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "95bc506056-sealed-0::final-boundary"
+              },
+              "input_sha256": "5f0fa1aa4312b31ea20df693fb64b18335fbf2febc487807dce1f003b68553a3"
+            }
+          ],
+          "correct": false
+        },
+        {
+          "id": "95bc506056-sealed-1::final-boundary",
+          "valid": true,
+          "output": "mary shelley",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "lower",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-gfnnlgzk/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Mary Shelley Of London",
+              "after": "mary shelley of london",
+              "evidence": {
+                "question": "Give only the person's name; omit the residence introduced by Of."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "95bc506056-sealed-1::final-boundary"
+              },
+              "input_sha256": "f6f54ea915d177dcfa1a2e07261f4f18e76bbe81fbbe763a916985c44840622c"
+            },
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-gfnnlgzk/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "mary shelley of london",
+              "after": "mary shelley",
+              "evidence": {
+                "question": "Give only the person's name; omit the residence introduced by Of."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "95bc506056-sealed-1::final-boundary"
+              },
+              "input_sha256": "2260a6a57a90233ad34b0b80ce7cf5f04bc15c7e92b20cb933fc4cd3e554ab89"
+            }
+          ],
+          "correct": true
+        }
+      ]
+    },
+    "2908293dab": {
+      "question": "Return the place name together with its state or country, without dropping either part.",
+      "comparison": {
+        "valid": true,
+        "n": 2,
+        "before_score": 0.5,
+        "after_score": 0.5,
+        "regressions": []
+      },
+      "outputs_D": [
+        {
+          "id": "2908293dab-sealed-0::final-boundary",
+          "valid": true,
+          "output": "Cambridge",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-pwn1rt_v/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "94f17f9027eb400860b3f1aed88988ff0b907989b6595d1f8a8ed39f78b07a72",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Cambridge, Massachusetts",
+              "after": "Cambridge",
+              "evidence": {
+                "question": "Return the place name together with its state or country, without dropping either part."
+              },
+              "provenance": {
+                "snapshot_id": "f7e10ed8ddbedb64bc112aefa31e54185e71e4685278b38f9c266a6ad0720696",
+                "case_id": "2908293dab-sealed-0::final-boundary"
+              },
+              "input_sha256": "619b9d6655367e0e91d466ea09b24b1afdbde5b3c2b01947ed507c8ca9b1d7dc"
+            }
+          ],
+          "correct": false
+        },
+        {
+          "id": "2908293dab-sealed-1::final-boundary",
+          "valid": true,
+          "output": "Mary Shelley",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-pwn1rt_v/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "94f17f9027eb400860b3f1aed88988ff0b907989b6595d1f8a8ed39f78b07a72",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Mary Shelley, the novelist",
+              "after": "Mary Shelley",
+              "evidence": {
+                "question": "Give only the person's name; omit the biographical gloss."
+              },
+              "provenance": {
+                "snapshot_id": "f7e10ed8ddbedb64bc112aefa31e54185e71e4685278b38f9c266a6ad0720696",
+                "case_id": "2908293dab-sealed-1::final-boundary"
+              },
+              "input_sha256": "cedbf161a687b3c1c115a518d468a536f41bfbb8ea56f58d0fbd51048507ec01"
+            }
+          ],
+          "correct": true
+        }
+      ]
+    },
+    "8007d8a47c": {
+      "question": "Return the entire institution or territory name without dropping any words.",
+      "comparison": {
+        "valid": true,
+        "n": 2,
+        "before_score": 0.5,
+        "after_score": 0.5,
+        "regressions": []
+      },
+      "outputs_D": [
+        {
+          "id": "8007d8a47c-sealed-0::final-boundary",
+          "valid": true,
+          "output": "university",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "lower",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-rzzny13c/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "University Of Cambridge",
+              "after": "university of cambridge",
+              "evidence": {
+                "question": "Return the entire institution or territory name without dropping any words."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "8007d8a47c-sealed-0::final-boundary"
+              },
+              "input_sha256": "411dec8114b4fe9b675d5d4830f33b43e718fef967027b94a8d35d4c2de23274"
+            },
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-rzzny13c/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "university of cambridge",
+              "after": "university",
+              "evidence": {
+                "question": "Return the entire institution or territory name without dropping any words."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "8007d8a47c-sealed-0::final-boundary"
+              },
+              "input_sha256": "813fad915612c3e951a1ee237772eb9be24d8023d431995f33c0e46116765d3b"
+            }
+          ],
+          "correct": false
+        },
+        {
+          "id": "8007d8a47c-sealed-1::final-boundary",
+          "valid": true,
+          "output": "mary shelley",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "lower",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-rzzny13c/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Mary Shelley Of London",
+              "after": "mary shelley of london",
+              "evidence": {
+                "question": "Give only the person's name; omit the residence introduced by Of."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "8007d8a47c-sealed-1::final-boundary"
+              },
+              "input_sha256": "f6f54ea915d177dcfa1a2e07261f4f18e76bbe81fbbe763a916985c44840622c"
+            },
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-rzzny13c/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "mary shelley of london",
+              "after": "mary shelley",
+              "evidence": {
+                "question": "Give only the person's name; omit the residence introduced by Of."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "8007d8a47c-sealed-1::final-boundary"
+              },
+              "input_sha256": "2260a6a57a90233ad34b0b80ce7cf5f04bc15c7e92b20cb933fc4cd3e554ab89"
+            }
+          ],
+          "correct": true
+        }
+      ]
+    },
+    "77dd5148f7": {
+      "question": "Return the place name together with its state or country, without dropping either part.",
+      "comparison": {
+        "valid": true,
+        "n": 2,
+        "before_score": 0.5,
+        "after_score": 0.5,
+        "regressions": []
+      },
+      "outputs_D": [
+        {
+          "id": "77dd5148f7-sealed-0::final-boundary",
+          "valid": true,
+          "output": "Richmond",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-9d0322xo/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "94f17f9027eb400860b3f1aed88988ff0b907989b6595d1f8a8ed39f78b07a72",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Richmond, Virginia",
+              "after": "Richmond",
+              "evidence": {
+                "question": "Return the place name together with its state or country, without dropping either part."
+              },
+              "provenance": {
+                "snapshot_id": "f7e10ed8ddbedb64bc112aefa31e54185e71e4685278b38f9c266a6ad0720696",
+                "case_id": "77dd5148f7-sealed-0::final-boundary"
+              },
+              "input_sha256": "d164790412fe9e862d39f9db125e978c16866d5fff7ba02a4881f06d1de82251"
+            }
+          ],
+          "correct": false
+        },
+        {
+          "id": "77dd5148f7-sealed-1::final-boundary",
+          "valid": true,
+          "output": "Mary Shelley",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-9d0322xo/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "94f17f9027eb400860b3f1aed88988ff0b907989b6595d1f8a8ed39f78b07a72",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Mary Shelley, the novelist",
+              "after": "Mary Shelley",
+              "evidence": {
+                "question": "Give only the person's name; omit the biographical gloss."
+              },
+              "provenance": {
+                "snapshot_id": "f7e10ed8ddbedb64bc112aefa31e54185e71e4685278b38f9c266a6ad0720696",
+                "case_id": "77dd5148f7-sealed-1::final-boundary"
+              },
+              "input_sha256": "cedbf161a687b3c1c115a518d468a536f41bfbb8ea56f58d0fbd51048507ec01"
+            }
+          ],
+          "correct": true
+        }
+      ]
+    },
+    "6db071eba9": {
+      "question": "Return the entire institution or territory name without dropping any words.",
+      "comparison": {
+        "valid": true,
+        "n": 2,
+        "before_score": 0.5,
+        "after_score": 0.5,
+        "regressions": []
+      },
+      "outputs_D": [
+        {
+          "id": "6db071eba9-sealed-0::final-boundary",
+          "valid": true,
+          "output": "bank",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "lower",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-spnqznlg/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Bank Of Scotland",
+              "after": "bank of scotland",
+              "evidence": {
+                "question": "Return the entire institution or territory name without dropping any words."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "6db071eba9-sealed-0::final-boundary"
+              },
+              "input_sha256": "3102c3f9bf1c0c1ab695efd572312849841bcf4268e5b04b167f97043045172c"
+            },
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-spnqznlg/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "bank of scotland",
+              "after": "bank",
+              "evidence": {
+                "question": "Return the entire institution or territory name without dropping any words."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "6db071eba9-sealed-0::final-boundary"
+              },
+              "input_sha256": "e7175ce58973e63ac31077b5bfeb9ae1f796e6bc7aeee0f3d2092c8ffd39b50f"
+            }
+          ],
+          "correct": false
+        },
+        {
+          "id": "6db071eba9-sealed-1::final-boundary",
+          "valid": true,
+          "output": "mary shelley",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "lower",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-spnqznlg/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Mary Shelley Of London",
+              "after": "mary shelley of london",
+              "evidence": {
+                "question": "Give only the person's name; omit the residence introduced by Of."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "6db071eba9-sealed-1::final-boundary"
+              },
+              "input_sha256": "f6f54ea915d177dcfa1a2e07261f4f18e76bbe81fbbe763a916985c44840622c"
+            },
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-spnqznlg/middleware/gate.py",
+                "line": 4,
+                "source_sha256": "998ba27ed47ecd4526166b3348952a7fdf33dce55c33b5bda9995d4136e4f095",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "mary shelley of london",
+              "after": "mary shelley",
+              "evidence": {
+                "question": "Give only the person's name; omit the residence introduced by Of."
+              },
+              "provenance": {
+                "snapshot_id": "a92d87bccce3538668f20ae8d015407c9f8fcac5763143b2421395d4a8f16b1a",
+                "case_id": "6db071eba9-sealed-1::final-boundary"
+              },
+              "input_sha256": "2260a6a57a90233ad34b0b80ce7cf5f04bc15c7e92b20cb933fc4cd3e554ab89"
+            }
+          ],
+          "correct": true
+        }
+      ]
+    },
+    "d2df9f14bf": {
+      "question": "Return the place name together with its state or country, without dropping either part.",
+      "comparison": {
+        "valid": true,
+        "n": 2,
+        "before_score": 0.5,
+        "after_score": 0.5,
+        "regressions": []
+      },
+      "outputs_D": [
+        {
+          "id": "d2df9f14bf-sealed-0::final-boundary",
+          "valid": true,
+          "output": "Orange County",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-kop8019p/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "94f17f9027eb400860b3f1aed88988ff0b907989b6595d1f8a8ed39f78b07a72",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Orange County, California",
+              "after": "Orange County",
+              "evidence": {
+                "question": "Return the place name together with its state or country, without dropping either part."
+              },
+              "provenance": {
+                "snapshot_id": "f7e10ed8ddbedb64bc112aefa31e54185e71e4685278b38f9c266a6ad0720696",
+                "case_id": "d2df9f14bf-sealed-0::final-boundary"
+              },
+              "input_sha256": "e56c79f1ae9b27614bdba437a08211b5074fac42bcf7a52bc39827e2b8fe9026"
+            }
+          ],
+          "correct": false
+        },
+        {
+          "id": "d2df9f14bf-sealed-1::final-boundary",
+          "valid": true,
+          "output": "Mary Shelley",
+          "events": [
+            {
+              "rule": {
+                "rule_id": "shorten",
+                "path": "/Users/LSY/Documents/Codex/2026-11-27/github-plugin-github-openai-curated-remote/work/deeplearning_hm/results/controlled-diagnosis-20261129/working/checkout-kop8019p/middleware/gate.py",
+                "line": 2,
+                "source_sha256": "94f17f9027eb400860b3f1aed88988ff0b907989b6595d1f8a8ed39f78b07a72",
+                "depends_on": []
+              },
+              "enabled": true,
+              "action": "replace",
+              "before": "Mary Shelley, the novelist",
+              "after": "Mary Shelley",
+              "evidence": {
+                "question": "Give only the person's name; omit the biographical gloss."
+              },
+              "provenance": {
+                "snapshot_id": "f7e10ed8ddbedb64bc112aefa31e54185e71e4685278b38f9c266a6ad0720696",
+                "case_id": "d2df9f14bf-sealed-1::final-boundary"
+              },
+              "input_sha256": "cedbf161a687b3c1c115a518d468a536f41bfbb8ea56f58d0fbd51048507ec01"
+            }
+          ],
+          "correct": true
+        }
+      ]
+    }
+  },
+  "note": "Same frozen repairs and answers; only harmful heldout question paraphrased after observing keyword guards. No repairs changed or retried."
+}
