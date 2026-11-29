@@ -237,6 +237,22 @@ def interpret_variants(variants, ids, hypotheses=()):
                 + cells[0]["score"]
                 if all(c["valid"] for c in cells)
                 else None,
+                # Opposite effects on different tasks can cancel in the mean.
+                # Keep the same contrast per frozen case for diagnosis.
+                "case_effects": [
+                    {
+                        "id": cid,
+                        "difference_in_differences": int(rows[3]["correct"])
+                        - int(rows[1]["correct"])
+                        - int(rows[2]["correct"])
+                        + int(rows[0]["correct"])
+                        if all(row.get("valid") for row in rows)
+                        else None,
+                    }
+                    for cid, rows in zip(
+                        case_ids, zip(*(cell["cases"] for cell in cells))
+                    )
+                ],
             }
         )
     checks = []
