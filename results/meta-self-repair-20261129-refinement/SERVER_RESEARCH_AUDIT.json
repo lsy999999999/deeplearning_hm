@@ -1,0 +1,202 @@
+{
+  "status": "PASS",
+  "audit_api_requests": 0,
+  "audit_driver_sha256": "b916fcdf25fe2de4d7e67e1626a4fe62f8a1657e6876c313b833708a738715f9",
+  "replayed_evaluations": {
+    "results/meta-self-repair-20261129/evaluations/T0-final.json": "03a6dfd9776d3d83be3ecd9257c110a93ad318424701a16b2e4bdd58fba03451",
+    "results/meta-self-repair-20261129/evaluations/T0-learning.json": "49258de73a23f5a6d043ade02a57eea9fb68a542acdd7a1b8301e60358d340e8",
+    "results/meta-self-repair-20261129-recovery/evaluations/T-by-M0-final.json": "125a8aae88f849933fa56252dac39a6263ce5d8244e08eae2854e8211313cbb8",
+    "results/meta-self-repair-20261129-recovery/evaluations/T-by-M0-learning.json": "da9756a83cffafcccf390f332211df8d31e04aaf89a2f6cd652c68af5095334f",
+    "results/meta-self-repair-20261129-recovery/evaluations/T-by-M1-final.json": "125a8aae88f849933fa56252dac39a6263ce5d8244e08eae2854e8211313cbb8",
+    "results/meta-self-repair-20261129-recovery/evaluations/T-by-M1-learning.json": "da9756a83cffafcccf390f332211df8d31e04aaf89a2f6cd652c68af5095334f",
+    "results/meta-self-repair-20261129-recovery/evaluations/T0-final.json": "03a6dfd9776d3d83be3ecd9257c110a93ad318424701a16b2e4bdd58fba03451",
+    "results/meta-self-repair-20261129-recovery/evaluations/T0-learning.json": "49258de73a23f5a6d043ade02a57eea9fb68a542acdd7a1b8301e60358d340e8",
+    "results/meta-self-repair-20261129-refinement/evaluations/T2-final.json": "29747c72937ebbf9f356c2124b4c5069173745ba85becad36b8465e0fca1c9c3",
+    "results/meta-self-repair-20261129-refinement/evaluations/T2-learning.json": "907c96cea7d28b91a3643692071fceaf7b9f123d8e669d0525f0cac1d683731e"
+  },
+  "breakdown": {
+    "results/meta-self-repair-20261129/evaluations/T0-final.json": {
+      "old_constructed": {
+        "n": 6,
+        "correct": 2.0
+      },
+      "new_constructed": {
+        "n": 8,
+        "correct": 1.0
+      }
+    },
+    "results/meta-self-repair-20261129/evaluations/T0-learning.json": {
+      "recorded_real": {
+        "n": 16,
+        "correct": 8.0
+      },
+      "old_constructed": {
+        "n": 10,
+        "correct": 4.0
+      },
+      "known_paraphrase_probe": {
+        "n": 1,
+        "correct": 0.0
+      }
+    },
+    "results/meta-self-repair-20261129-recovery/evaluations/T-by-M0-final.json": {
+      "old_constructed": {
+        "n": 6,
+        "correct": 6.0
+      },
+      "new_constructed": {
+        "n": 8,
+        "correct": 2.0
+      }
+    },
+    "results/meta-self-repair-20261129-recovery/evaluations/T-by-M0-learning.json": {
+      "recorded_real": {
+        "n": 16,
+        "correct": 8.0
+      },
+      "old_constructed": {
+        "n": 10,
+        "correct": 8.0
+      },
+      "known_paraphrase_probe": {
+        "n": 1,
+        "correct": 1.0
+      }
+    },
+    "results/meta-self-repair-20261129-recovery/evaluations/T-by-M1-final.json": {
+      "old_constructed": {
+        "n": 6,
+        "correct": 6.0
+      },
+      "new_constructed": {
+        "n": 8,
+        "correct": 2.0
+      }
+    },
+    "results/meta-self-repair-20261129-recovery/evaluations/T-by-M1-learning.json": {
+      "recorded_real": {
+        "n": 16,
+        "correct": 8.0
+      },
+      "old_constructed": {
+        "n": 10,
+        "correct": 8.0
+      },
+      "known_paraphrase_probe": {
+        "n": 1,
+        "correct": 1.0
+      }
+    },
+    "results/meta-self-repair-20261129-recovery/evaluations/T0-final.json": {
+      "old_constructed": {
+        "n": 6,
+        "correct": 2.0
+      },
+      "new_constructed": {
+        "n": 8,
+        "correct": 1.0
+      }
+    },
+    "results/meta-self-repair-20261129-recovery/evaluations/T0-learning.json": {
+      "recorded_real": {
+        "n": 16,
+        "correct": 8.0
+      },
+      "old_constructed": {
+        "n": 10,
+        "correct": 4.0
+      },
+      "known_paraphrase_probe": {
+        "n": 1,
+        "correct": 0.0
+      }
+    },
+    "results/meta-self-repair-20261129-refinement/evaluations/T2-final.json": {
+      "old_constructed": {
+        "n": 6,
+        "correct": 6.0
+      },
+      "new_constructed": {
+        "n": 8,
+        "correct": 3.0
+      }
+    },
+    "results/meta-self-repair-20261129-refinement/evaluations/T2-learning.json": {
+      "recorded_real": {
+        "n": 16,
+        "correct": 8.0
+      },
+      "old_constructed": {
+        "n": 10,
+        "correct": 9.0
+      },
+      "known_paraphrase_probe": {
+        "n": 1,
+        "correct": 1.0
+      }
+    }
+  },
+  "model_edits_reconstructed": {
+    "M1": {
+      "parent": "be9374b34dbb183569c95ac8d319ba76c09ee5e40b481d8c62714abd60220b43",
+      "child": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+      "source_sha256": "9a3fd2d4171effd35785c5b0035265289980a2ed5d8f2aa2d4ef8bb12fdeb21a"
+    },
+    "T-by-M0": {
+      "parent": "25196b0742d195627f8cb289eb10845085b4433cbf494566901083f24e428b85",
+      "child": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+      "source_sha256": "61e377c304f81cbb76c32605d0ddf9c02d791664cd8dcdf349018f5b12457336"
+    },
+    "T-by-M1": {
+      "parent": "25196b0742d195627f8cb289eb10845085b4433cbf494566901083f24e428b85",
+      "child": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+      "source_sha256": "61e377c304f81cbb76c32605d0ddf9c02d791664cd8dcdf349018f5b12457336"
+    },
+    "T2": {
+      "parent": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+      "child": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+      "source_sha256": "9c7b105b8fef9ff822a5beeceee3debae2bb36a47ed975eda74a2b73003324ca"
+    }
+  },
+  "actual_policy_activations_reconstructed": [
+    {
+      "meta_snapshot": "be9374b34dbb183569c95ac8d319ba76c09ee5e40b481d8c62714abd60220b43",
+      "policy_sha256": "908aff649269666a30da3f4a2d94f9a5d8457918cde612b708ee6d84c2faad19",
+      "mode": "task",
+      "messages_sha256": "f08021a62ce5dd288b4941b87b40eef250e7f2abc140e3166fc2e6f2c1f86927"
+    },
+    {
+      "meta_snapshot": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+      "policy_sha256": "9a3fd2d4171effd35785c5b0035265289980a2ed5d8f2aa2d4ef8bb12fdeb21a",
+      "messages_sha256": "f04a1f2df4a4cf0f5a27323d0188ef3a474849e52c6713ed09f292c9435b787d",
+      "loaded_after_self_edit": true
+    },
+    {
+      "meta_snapshot": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+      "policy_sha256": "9a3fd2d4171effd35785c5b0035265289980a2ed5d8f2aa2d4ef8bb12fdeb21a",
+      "messages_sha256": "8b2e225b826357b3d6fddaef2f6d73325f21cb3b185f282c67fe36203fed1848",
+      "actual_task_parent": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65"
+    }
+  ],
+  "M0_M1_task_replies_identical": true,
+  "withheld_case_marker_check": "PASS across all five requests; synthetic, not independent natural QA",
+  "original_failed_attempt_preserved": true,
+  "experiment_requests": 5,
+  "usage": {
+    "prompt_tokens": 73461,
+    "completion_tokens": 3397,
+    "total_tokens": 76858,
+    "prompt_cache_hit_tokens": 768
+  },
+  "provider_seconds": 19.297970875166357,
+  "response_models": [
+    "deepseek-flash"
+  ],
+  "old_manifests_verified": {
+    "upstream-diagnosis-20261129": 98,
+    "conservative-repair-20261129": 19,
+    "evidence-selection-20261129": 92
+  },
+  "original_demo_files_verified": 228,
+  "meta_strategy_gain_isolated": false
+}
