@@ -9,6 +9,7 @@ from flashrsi.core.snapshot import Snapshot
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from run_meta_self_repair import META_PATH, acceptable, commit_model_edit, compare, execute_policy, source_of, validate_code  # noqa: E402
+from continue_meta_self_repair import corrected_validator  # noqa: E402
 sys.path.pop(0)
 
 
@@ -40,3 +41,11 @@ def test_self_policy_cannot_replace_the_controller_or_read_files():
     source = (ROOT / "experiments/meta_self_repair_seed" / META_PATH).read_text()
     with pytest.raises(ValueError):
         validate_code(source.replace("return evidence", "return open('/tmp/hidden').read()"), "meta")
+
+
+def test_inherited_getattr_is_not_reported_as_a_new_io_operation():
+    original = 'def unchanged(ctx):\n    return getattr(ctx, "value", None)\n\ndef _question_expects_multiple_people(question):\n    return False\n'
+    revised = original.replace('return False', 'return True')
+    corrected_validator(revised, "task", original)
+    with pytest.raises(ValueError, match="introduced"):
+        corrected_validator(revised.replace('return True', 'return getattr(question, "secret")'), "task", original)
