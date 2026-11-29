@@ -1,0 +1,106 @@
+--- 9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17/middleware/answer_normalizer.py
++++ 1b6cd86fa8306c9ec66ea3e150af5538b233d21232f7bc496c500eddeed561ea/middleware/answer_normalizer.py
+@@ -186,15 +186,73 @@
+     verb = m.group(1).lower()
+     if verb in {"is", "was", "are", "were", "has", "had", "does", "did"}:
+         return None
+-    stem = verb[:-2] if verb.endswith("ed") and len(verb) > 4 else verb
++    stems = _role_verb_stems(verb)
++    if not stems:
++        return None
+     for sentence in re.split(r"(?<=[.!?])\s+", context):
+         low = sentence.lower()
+-        if stem not in low:
++        if not any(stem in low for stem in stems):
+             continue
+         hits = [p for p in parts if _appears_in(p, sentence)]
+         if len(hits) == 1:
+             return hits[0]
+     return None
++
++
++def _role_verb_stems(verb: str) -> set[str]:
++    """Return context substrings that signal the asked role verb.
++
++    Handles inflection and noun forms (directed/director/directing,
++    starred/star/stars, produced/producer, wrote/writer, etc.) so that
++    passive and attributive paraphrases still match.
++    """
++    base = verb
++    if base.endswith("ed") and len(base) > 4:
++        base = base[:-2]
++    elif base.endswith("ing") and len(base) > 5:
++        base = base[:-3]
++    elif base.endswith("s") and len(base) > 3:
++        base = base[:-1]
++    stems = {verb, base}
++    if base.endswith("e"):
++        stems.add(base[:-1])
++    if base.endswith("y") and len(base) > 2:
++        stems.add(base[:-1] + "i")
++    # Common role-noun forms.
++    if base.endswith("or") or base.endswith("er"):
++        stems.add(base)
++    else:
++        stems.add(base + "or")
++        stems.add(base + "er")
++    return {s for s in stems if len(s) >= 3}
++
++
++def _conjunction_shares_role(text: str, context: str, question: str) -> bool:
++    """True when the context attributes the asked role to both conjuncts.
++
++    E.g. `X was directed by A and B` for `who directed X` means the answer
++    is the full conjunction, not a single name.
++    """
++    if " and " not in text:
++        return False
++    parts = [p.strip() for p in text.split(" and ")]
++    if len(parts) != 2:
++        return False
++    if not all(_PERSON_NAME_SPAN_RE.match(p) for p in parts):
++        return False
++    m = re.search(r"\bwho\s+([a-z]+)", question, re.IGNORECASE)
++    if not m:
++        return False
++    stems = _role_verb_stems(m.group(1).lower())
++    if not stems:
++        return False
++    for sentence in re.split(r"(?<=[.!?])\s+", context):
++        low = sentence.lower()
++        if not any(stem in low for stem in stems):
++            continue
++        if all(_appears_in(p, sentence) for p in parts):
++            return True
++    return False
+ 
+ 
+ def _question_expects_multiple_people(question: str) -> bool:
+@@ -208,10 +266,17 @@
+     # Cast/lead/actor phrasing (e.g. "leading cast", "lead actors",
+     # "main cast") signals a plural answer even with a different verb.
+     if re.search(
+-        r"\b(?:cast|leads?|actors?|actresses|stars?)\b",
++        r"\b(?:cast|leads?|actors?|actresses|stars?|performers?|ensemble|roles?)\b",
+         question,
+         re.IGNORECASE,
+     ) and re.search(r"\bwho\b", question, re.IGNORECASE):
++        return True
++    # Plural `who make up / comprise / constitute ...` phrasing.
++    if re.search(
++        r"\bwho\s+(?:make\s+up|makes\s+up|comprise[sd]?|constitute[sd]?|form[sd]?)\b",
++        question,
++        re.IGNORECASE,
++    ):
+         return True
+     return False
+ 
+@@ -941,6 +1006,8 @@
+         if alias_role and alias_role != text:
+             return alias_role
+         if not _question_expects_multiple_people(question):
++            if _conjunction_shares_role(text, context, question):
++                return None
+             role_name = _name_for_role_in_conjunction(text, context, question)
+             if role_name:
+                 return role_name

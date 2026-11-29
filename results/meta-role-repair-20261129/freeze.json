@@ -1,0 +1,33 @@
+{
+  "driver_sha256": "5699ddb511004a83473217864ebc0466c70a0c02efdd4438f22f99372935dfaf",
+  "files": {
+    "cases.sealed.json": "b33509e81300e83bb047cd56bde9361f15a6de5defbf3e649e1436961ad3e7d1",
+    "snapshots/M1.json": "5333abd242fc500068b2888227b420a4a16a30782ab948032a3501ebf79e7605",
+    "snapshots/T2.json": "ecab066351dfe15143650897108407ba415d89de5744f0e093822028f6465160"
+  },
+  "dependencies": {
+    "scripts/run_meta_self_repair.py": "cff5ac686e44b87f11c6f88cc35ec10257297b8212b3ae0a54765ff7daeb734a",
+    "scripts/continue_meta_self_repair.py": "f9a6987849fc28d4b0012c7b1e74dc214ff8cc2f3b2dbcf7608d038828cc960a",
+    "scripts/run_upstream_diagnosis.py": "b9072dc22e3f7c3aa5d39ee2dc12b5a6be764d0a03ee6321f35843b9b8bd822f",
+    "FlashRSI/flashrsi/core/snapshot.py": "6a671a12c5417924b0f3716f4017d27af85886487710c65cf95f665f7955cab9",
+    "FlashRSI/flashrsi/benchmarks/_official_qa/_hotpot.py": "7370c23dbf649719b31ba7674c69dfc3cff1009d7fb874b559b81ebfa7952269"
+  },
+  "protocol": {
+    "target_model": "DeepSeek-V4-Flash",
+    "max_requests": 3,
+    "max_reported_tokens": 65000,
+    "max_reserved_bytes_plus_output": 280000,
+    "retries": 0
+  },
+  "design": "Both arms start at exact same Task T2 and receive same learning evidence and feedback. Fixed arm uses M1; recursive arm self-edits M1 to M2. One Task repair request per arm, no Task feedback refinement. Self-edit is an extra charged request, reported separately. Invalid self-edit stops recursive arm without substitution.",
+  "acceptance": "Task: strict learning EM gain, no per-case EM regressions. Meta: recursive Task must strictly improve on fixed Task learning results with no regressions. Final evaluated after selection is frozen; never sent to model.",
+  "scope": "41 previously exposed component boundaries become learning, including previous 14 finals. 32 new synthetic final probes (30 unique inputs: singleton duplicated twice); not full-Agent QA.",
+  "editable_functions": [
+    "_deterministic_rescues",
+    "_first_name_in_conjunction",
+    "_name_for_role_in_conjunction",
+    "_question_expects_multiple_people"
+  ],
+  "scope_change": "Allow editing the role helper actually introduced by prior model; signatures, noneditable functions, imports, globals and auxiliary model requests remain fixed.",
+  "visible_evidence": "All function-boundary learning cases plus focal real two-actor recorded case; all learning outputs supplied as feedback. No final material in API requests."
+}

@@ -1,0 +1,8 @@
+{
+  "subject": "meta",
+  "parent_snapshot": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+  "snapshot": "43142d52bbba235059e7790c62f853e4d32eaecbb14ec62ae2a22e134105452f",
+  "path": "runtime/repair_policy.py",
+  "model_reason": "The previous self-edit failed because it targeted Task code rather than this policy file. I will improve the policy's executable strategy: (1) select_evidence will rank cases by actionable repair signal, explicitly surfacing the singular-vs-multi-person selection failure (draft lists two names but expected is one, or vice versa) and truncation/over-selection cases, and (2) build_messages will add mode-specific guidance that names the concrete failure classes seen in feedback (role-aware conjunct selection, over-broad multi-person detection, inherited-name false positives, truncation) and instructs minimal reusable edits with unique anchors. Interfaces and imports are preserved.",
+  "source_sha256": "2a0e2545fedeb77b2dd8807bd76265c99c7a8a23790f62ce2a5ba97109e7f7af"
+}

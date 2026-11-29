@@ -1,0 +1,8 @@
+{
+  "subject": "task",
+  "parent_snapshot": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+  "snapshot": "1b6cd86fa8306c9ec66ea3e150af5538b233d21232f7bc496c500eddeed561ea",
+  "path": "middleware/answer_normalizer.py",
+  "model_reason": "The role helper only matches the exact question verb stem against context sentences, so paraphrased role phrasing (passive 'was directed by', 'the director of X was', 'directed by' vs 'director') fails and it falls back to positional first-name selection. Also, when the context genuinely attributes the role to both names ('directed by A and B'), the singular-question path wrongly truncates to one name. I will (1) broaden the role predicate to recognize role-verb variants and role nouns (director/directed, star/starred, etc.) and to handle passive/attributive phrasing, and (2) add a guard so that when the context attributes the role to both conjuncts together, the full conjunction is preserved. The multi-person detector is also broadened to catch paraphrased plural cast phrasing.",
+  "source_sha256": "9580d85c5c6139f6e8a0a316ba60a72d494b1a8084be18666daf8a947e626fa1"
+}

@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "f3423e96-494f-45a5-b2c7-bd9330dec5d2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"reason\": \"The role helper only matches the exact question verb stem against context sentences, so paraphrased role phrasing (passive 'was directed by', 'the director of X was', 'directed by' vs 'director') fails and it falls back to positional first-name selection. Also, when the context genuinely attributes the role to both names ('directed by A and B'), the singular-question path wrongly truncates to one name. I will (1) broaden the role predicate to recognize role-verb variants and role nouns (director/directed, star/starred, etc.) and to handle passive/attributive phrasing, and (2) add a guard so that when the context attributes the role to both conjuncts together, the full conjunction is preserved. The multi-person detector is also broadened to catch paraphrased plural cast phrasing.\", \"edits\": [{\"old\": \"    m = re.search(r\\\"\\\\bwho\\\\s+([a-z]+)\\\", question, re.IGNORECASE)\\n    if not m:\\n        return None\\n    verb = m.group(1).lower()\\n    if verb in {\\\"is\\\", \\\"was\\\", \\\"are\\\", \\\"were\\\", \\\"has\\\", \\\"had\\\", \\\"does\\\", \\\"did\\\"}:\\n        return None\\n    stem = verb[:-2] if verb.endswith(\\\"ed\\\") and len(verb) > 4 else verb\\n    for sentence in re.split(r\\\"(?<=[.!?])\\\\s+\\\", context):\\n        low = sentence.lower()\\n        if stem not in low:\\n            continue\\n        hits = [p for p in parts if _appears_in(p, sentence)]\\n        if len(hits) == 1:\\n            return hits[0]\\n    return None\", \"new\": \"    m = re.search(r\\\"\\\\bwho\\\\s+([a-z]+)\\\", question, re.IGNORECASE)\\n    if not m:\\n        return None\\n    verb = m.group(1).lower()\\n    if verb in {\\\"is\\\", \\\"was\\\", \\\"are\\\", \\\"were\\\", \\\"has\\\", \\\"had\\\", \\\"does\\\", \\\"did\\\"}:\\n        return None\\n    stems = _role_verb_stems(verb)\\n    if not stems:\\n        return None\\n    for sentence in re.split(r\\\"(?<=[.!?])\\\\s+\\\", context):\\n        low = sentence.lower()\\n        if not any(stem in low for stem in stems):\\n            continue\\n        hits = [p for p in parts if _appears_in(p, sentence)]\\n        if len(hits) == 1:\\n            return hits[0]\\n    return None\\n\\n\\ndef _role_verb_stems(verb: str) -> set[str]:\\n    \\\"\\\"\\\"Return context substrings that signal the asked role verb.\\n\\n    Handles inflection and noun forms (directed/director/directing,\\n    starred/star/stars, produced/producer, wrote/writer, etc.) so that\\n    passive and attributive paraphrases still match.\\n    \\\"\\\"\\\"\\n    base = verb\\n    if base.endswith(\\\"ed\\\") and len(base) > 4:\\n        base = base[:-2]\\n    elif base.endswith(\\\"ing\\\") and len(base) > 5:\\n        base = base[:-3]\\n    elif base.endswith(\\\"s\\\") and len(base) > 3:\\n        base = base[:-1]\\n    stems = {verb, base}\\n    if base.endswith(\\\"e\\\"):\\n        stems.add(base[:-1])\\n    if base.endswith(\\\"y\\\") and len(base) > 2:\\n        stems.add(base[:-1] + \\\"i\\\")\\n    # Common role-noun forms.\\n    if base.endswith(\\\"or\\\") or base.endswith(\\\"er\\\"):\\n        stems.add(base)\\n    else:\\n        stems.add(base + \\\"or\\\")\\n        stems.add(base + \\\"er\\\")\\n    return {s for s in stems if len(s) >= 3}\"}, {\"old\": \"        if not _question_expects_multiple_people(question):\\n            role_name = _name_for_role_in_conjunction(text, context, question)\\n            if role_name:\\n                return role_name\\n            first = _first_name_in_conjunction(text, context)\\n            if first:\\n                return first\", \"new\": \"        if not _question_expects_multiple_people(question):\\n            if _conjunction_shares_role(text, context, question):\\n                return None\\n            role_name = _name_for_role_in_conjunction(text, context, question)\\n            if role_name:\\n                return role_name\\n            first = _first_name_in_conjunction(text, context)\\n            if first:\\n                return first\"}, {\"old\": \"def _question_expects_multiple_people(question: str) -> bool:\", \"new\": \"def _conjunction_shares_role(text: str, context: str, question: str) -> bool:\\n    \\\"\\\"\\\"True when the context attributes the asked role to both conjuncts.\\n\\n    E.g. `X was directed by A and B` for `who directed X` means the answer\\n    is the full conjunction, not a single name.\\n    \\\"\\\"\\\"\\n    if \\\" and \\\" not in text:\\n        return False\\n    parts = [p.strip() for p in text.split(\\\" and \\\")]\\n    if len(parts) != 2:\\n        return False\\n    if not all(_PERSON_NAME_SPAN_RE.match(p) for p in parts):\\n        return False\\n    m = re.search(r\\\"\\\\bwho\\\\s+([a-z]+)\\\", question, re.IGNORECASE)\\n    if not m:\\n        return False\\n    stems = _role_verb_stems(m.group(1).lower())\\n    if not stems:\\n        return False\\n    for sentence in re.split(r\\\"(?<=[.!?])\\\\s+\\\", context):\\n        low = sentence.lower()\\n        if not any(stem in low for stem in stems):\\n            continue\\n        if all(_appears_in(p, sentence) for p in parts):\\n            return True\\n    return False\\n\\n\\ndef _question_expects_multiple_people(question: str) -> bool:\"}, {\"old\": \"    if re.search(\\n        r\\\"\\\\b(?:cast|leads?|actors?|actresses|stars?)\\\\b\\\",\\n        question,\\n        re.IGNORECASE,\\n    ) and re.search(r\\\"\\\\bwho\\\\b\\\", question, re.IGNORECASE):\\n        return True\", \"new\": \"    if re.search(\\n        r\\\"\\\\b(?:cast|leads?|actors?|actresses|stars?|performers?|ensemble|roles?)\\\\b\\\",\\n        question,\\n        re.IGNORECASE,\\n    ) and re.search(r\\\"\\\\bwho\\\\b\\\", question, re.IGNORECASE):\\n        return True\\n    # Plural `who make up / comprise / constitute ...` phrasing.\\n    if re.search(\\n        r\\\"\\\\bwho\\\\s+(?:make\\\\s+up|makes\\\\s+up|comprise[sd]?|constitute[sd]?|form[sd]?)\\\\b\\\",\\n        question,\\n        re.IGNORECASE,\\n    ):\\n        return True\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795962403,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 1666,
+      "prompt_tokens": 12747,
+      "total_tokens": 14413,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 12747
+    }
+  },
+  "seconds": 6.581179332919419
+}

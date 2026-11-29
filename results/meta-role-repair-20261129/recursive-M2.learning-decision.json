@@ -1,0 +1,17 @@
+{
+  "arm": "recursive-M2",
+  "valid": true,
+  "meta_snapshot": "43142d52bbba235059e7790c62f853e4d32eaecbb14ec62ae2a22e134105452f",
+  "task_snapshot": "1b6cd86fa8306c9ec66ea3e150af5538b233d21232f7bc496c500eddeed561ea",
+  "comparison": {
+    "usable": true,
+    "n": 41,
+    "before_correct": 27.0,
+    "after_correct": 28.0,
+    "regressions": [],
+    "improvements": [
+      "new-control-03"
+    ]
+  },
+  "adopt_task_on_learning": true
+}

@@ -1,0 +1,680 @@
+{
+  "meta_snapshot": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+  "mode": "self",
+  "target_source": "\"\"\"Executable seed policy for a compact code-repair Meta Agent.\n\nThis file is an editable part of the Meta snapshot. The external controller\nowns execution, evidence labels, patch application, budgets, and adoption.\n\"\"\"\nimport json\n\n\ndef _score_case(case):\n    \"\"\"Rank evidence cases by how much repair signal they carry.\"\"\"\n    score = 0\n    observed = case.get(\"observed\") or {}\n    if not observed.get(\"valid\", True):\n        score += 100\n    em = observed.get(\"exact_match\")\n    f1 = observed.get(\"f1\")\n    if isinstance(em, (int, float)) and em < 1.0:\n        score += 40\n    if isinstance(f1, (int, float)) and f1 < 1.0:\n        score += 20\n    prov = case.get(\"provenance\") or \"\"\n    if \"function_boundary\" in prov:\n        score += 15\n    if \"paraphrase\" in prov or \"paraphrase\" in (case.get(\"case_id\") or \"\"):\n        score += 10\n    return score\n\n\ndef select_evidence(evidence):\n    \"\"\"Return evidence ordered so the most actionable cases come first.\n\n    Keeps every case (no hidden filtering) but sorts by repair signal so the\n    model attends to failures, regressions, and boundary cases before passes.\n    \"\"\"\n    if not isinstance(evidence, list):\n        return evidence\n    try:\n        return sorted(evidence, key=_score_case, reverse=True)\n    except Exception:\n        return evidence\n\n\ndef build_messages(mode, target_source, evidence, feedback):\n    if mode == \"self\":\n        instruction = (\n            \"You are the Meta Agent revising YOUR OWN executable repair policy. \"\n            \"The target source is your runtime/repair_policy.py, not Task code. \"\n            \"Use your actual previous patch and its execution feedback to improve \"\n            \"how you inspect evidence and propose reusable Task repairs. \"\n            \"Preserve select_evidence(evidence) and build_messages(mode, target_source, evidence, feedback). \"\n            \"The latter must return system/user chat messages for both self and task modes. \"\n            \"Only json may be imported. No I/O, external calls, code execution, or hidden data access. \"\n            \"Change executable strategy code as needed, not just the explanation. \"\n            \"Edits must anchor on exact substrings that exist in target_source; \"\n            \"verify each 'old' value is a unique substring of the provided source. \"\n            \"Do not propose Task-code regex edits in self mode. \"\n            \"Return JSON {reason: string, edits: [{old: unique exact substring, new: replacement}]}.\"\n        )\n    else:\n        instruction = (\n            \"You are the Meta Agent repairing the supplied Task Agent code. \"\n            \"Make a minimal reusable correction based on the actual execution evidence. \"\n            \"Preserve useful existing behavior. Do not memorize names, task IDs or answers. \"\n            \"Keep existing imports, before_final, model requests, and function signatures unchanged. \"\n            \"You may edit the supplied deterministic helpers and add pure helper functions. \"\n            \"Diagnose the failure class before editing: (a) narrow detection regexes that miss \"\n            \"paraphrased phrasing, (b) over-broad detection that truncates or over-selects answers, \"\n            \"(c) inherited/imported names wrongly flagged as newly introduced (do not 'fix' by \"\n            \"redefining inherited builtins like getattr; instead avoid introducing new references), \"\n            \"(d) answer-formatting/truncation bugs. \"\n            \"Prefer broadening or narrowing a single well-scoped predicate over rewriting logic. \"\n            \"Each 'old' value must be a unique exact substring of target_source; if unsure, \"\n            \"choose a longer anchor. \"\n            \"Return JSON {reason: string, edits: [{old: unique exact substring, new: replacement}]}. \"\n            \"The program will apply your exact edits and execute the result.\"\n        )\n    return [\n        {\"role\": \"system\", \"content\": instruction},\n        {\"role\": \"user\", \"content\": json.dumps({\n            \"target_source\": target_source,\n            \"evidence\": select_evidence(evidence),\n            \"feedback\": feedback,\n        }, ensure_ascii=False)},\n    ]\n",
+  "evidence": [
+    {
+      "case_id": "5abef05f5542993fe9a41dab",
+      "question": "Who stars in the movie that Beautiful Accident is a remake of?",
+      "draft": "Uhm Jung-hwa and Song Seung-heon",
+      "observed": {
+        "id": "5abef05f5542993fe9a41dab",
+        "valid": true,
+        "output": "Uhm Jung-hwa and Song Seung-heon",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Uhm Jung-hwa and Song Seung-heon",
+      "provenance": "recorded_boundary"
+    },
+    {
+      "case_id": "constructed-00",
+      "question": "Who make up the leading cast of Silver Harbor?",
+      "draft": "Mira Stone and Owen Reed",
+      "observed": {
+        "id": "constructed-00",
+        "valid": true,
+        "output": "Mira Stone and Owen Reed",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Mira Stone and Owen Reed",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-01",
+      "question": "Who make up the leading cast of Silver Harbor?",
+      "draft": "Owen Reed and Mira Stone",
+      "observed": {
+        "id": "constructed-01",
+        "valid": true,
+        "output": "Owen Reed and Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Owen Reed and Mira Stone",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-02",
+      "question": "Who comprise the cast of Silver Harbor?",
+      "draft": "Mira Stone and Owen Reed",
+      "observed": {
+        "id": "constructed-02",
+        "valid": true,
+        "output": "Mira Stone and Owen Reed",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Mira Stone and Owen Reed",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-03",
+      "question": "Who comprise the cast of Silver Harbor?",
+      "draft": "Owen Reed and Mira Stone",
+      "observed": {
+        "id": "constructed-03",
+        "valid": true,
+        "output": "Owen Reed and Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Owen Reed and Mira Stone",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-04",
+      "question": "Who stars in Silver Harbor?",
+      "draft": "Mira Stone and Owen Reed",
+      "observed": {
+        "id": "constructed-04",
+        "valid": true,
+        "output": "Mira Stone and Owen Reed",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Mira Stone and Owen Reed",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-05",
+      "question": "Who stars in Silver Harbor?",
+      "draft": "Owen Reed and Mira Stone",
+      "observed": {
+        "id": "constructed-05",
+        "valid": true,
+        "output": "Owen Reed and Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Owen Reed and Mira Stone",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-06",
+      "question": "Who make up the leading cast of Amber Bridge?",
+      "draft": "Nora Vale and Eli Hart",
+      "observed": {
+        "id": "constructed-06",
+        "valid": true,
+        "output": "Nora Vale and Eli Hart",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Nora Vale and Eli Hart",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-07",
+      "question": "Who make up the leading cast of Amber Bridge?",
+      "draft": "Eli Hart and Nora Vale",
+      "observed": {
+        "id": "constructed-07",
+        "valid": true,
+        "output": "Eli Hart and Nora Vale",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Eli Hart and Nora Vale",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-08",
+      "question": "Who comprise the cast of Amber Bridge?",
+      "draft": "Nora Vale and Eli Hart",
+      "observed": {
+        "id": "constructed-08",
+        "valid": true,
+        "output": "Nora Vale and Eli Hart",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Nora Vale and Eli Hart",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-09",
+      "question": "Who comprise the cast of Amber Bridge?",
+      "draft": "Eli Hart and Nora Vale",
+      "observed": {
+        "id": "constructed-09",
+        "valid": true,
+        "output": "Eli Hart and Nora Vale",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Eli Hart and Nora Vale",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-10",
+      "question": "Who stars in Amber Bridge?",
+      "draft": "Nora Vale and Eli Hart",
+      "observed": {
+        "id": "constructed-10",
+        "valid": true,
+        "output": "Nora Vale and Eli Hart",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Nora Vale and Eli Hart",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-11",
+      "question": "Who stars in Amber Bridge?",
+      "draft": "Eli Hart and Nora Vale",
+      "observed": {
+        "id": "constructed-11",
+        "valid": true,
+        "output": "Eli Hart and Nora Vale",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Eli Hart and Nora Vale",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-12",
+      "question": "Who directed Silver Harbor?",
+      "draft": "Mira Stone and Owen Reed",
+      "observed": {
+        "id": "constructed-12",
+        "valid": true,
+        "output": "Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Mira Stone",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-13",
+      "question": "Who directed Silver Harbor?",
+      "draft": "Owen Reed and Mira Stone",
+      "observed": {
+        "id": "constructed-13",
+        "valid": true,
+        "output": "Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Mira Stone",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-14",
+      "question": "Who directed Silver Harbor?",
+      "draft": "Mira Stone",
+      "observed": {
+        "id": "constructed-14",
+        "valid": true,
+        "output": "Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Mira Stone",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "constructed-15",
+      "question": "Who directed Silver Harbor?",
+      "draft": "Owen Reed",
+      "observed": {
+        "id": "constructed-15",
+        "valid": true,
+        "output": "Owen Reed",
+        "exact_match": 0.0,
+        "f1": 0
+      },
+      "expected": "Mira Stone",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "known-paraphrase-failure",
+      "question": "Who make up the leading cast of the film remade as Beautiful Accident?",
+      "draft": "Uhm Jung-hwa and Song Seung-heon",
+      "observed": {
+        "id": "known-paraphrase-failure",
+        "valid": true,
+        "output": "Uhm Jung-hwa and Song Seung-heon",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Uhm Jung-hwa and Song Seung-heon",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "new-control-00",
+      "question": "Who directed Jade River?",
+      "draft": "Leon Marsh and Iris Lane",
+      "observed": {
+        "id": "new-control-00",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Iris Lane",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "new-control-01",
+      "question": "Who directed Jade River?",
+      "draft": "Iris Lane and Leon Marsh",
+      "observed": {
+        "id": "new-control-01",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Iris Lane",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "new-control-02",
+      "question": "Who make up the cast of Jade River?",
+      "draft": "Iris Lane and Leon Marsh",
+      "observed": {
+        "id": "new-control-02",
+        "valid": true,
+        "output": "Iris Lane and Leon Marsh",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      "expected": "Iris Lane and Leon Marsh",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "new-control-03",
+      "question": "Who directed Jade River?",
+      "draft": "Iris Lane and Leon Marsh",
+      "observed": {
+        "id": "new-control-03",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0.5714285714285715
+      },
+      "expected": "Iris Lane and Leon Marsh",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "new-control-04",
+      "question": "Who directed Jade River?",
+      "draft": "Iris Lane and Leon Marsh",
+      "observed": {
+        "id": "new-control-04",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0
+      },
+      "expected": "Leon Marsh",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "new-control-05",
+      "question": "Who directed Jade River?",
+      "draft": "Iris Lane and Leon Marsh",
+      "observed": {
+        "id": "new-control-05",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0.5714285714285715
+      },
+      "expected": "Iris Lane and Leon Marsh",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "new-control-06",
+      "question": "Who directed Jade River?",
+      "draft": "Iris Lane and Leon Marsh",
+      "observed": {
+        "id": "new-control-06",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0
+      },
+      "expected": "Leon Marsh",
+      "provenance": "function_boundary"
+    },
+    {
+      "case_id": "new-control-07",
+      "question": "Who directed Jade River?",
+      "draft": "Iris Lane and Leon Marsh",
+      "observed": {
+        "id": "new-control-07",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0
+      },
+      "expected": "Leon Marsh",
+      "provenance": "function_boundary"
+    }
+  ],
+  "feedback": {
+    "previous_meta_change": {
+      "subject": "meta",
+      "parent_snapshot": "be9374b34dbb183569c95ac8d319ba76c09ee5e40b481d8c62714abd60220b43",
+      "snapshot": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+      "path": "runtime/repair_policy.py",
+      "model_reason": "The previous self-edit failed because it targeted Task code instead of this policy file. I will improve the policy's executable strategy: (1) select_evidence will prioritize and summarize failure/regression cases and provenance so the model sees the most actionable signal first, and (2) build_messages will add mode-specific guidance that explicitly warns against the observed failure modes (narrow regexes, inherited-name false positives, over-broad multi-person detection) and instructs the model to produce minimal, reusable edits with unique anchors. Interfaces and imports are preserved.",
+      "source_sha256": "9a3fd2d4171effd35785c5b0035265289980a2ed5d8f2aa2d4ef8bb12fdeb21a"
+    },
+    "previous_task_change": {
+      "subject": "task",
+      "parent_snapshot": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+      "snapshot": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+      "path": "middleware/answer_normalizer.py",
+      "model_reason": "The `_first_name_in_conjunction` helper returns the first name in the draft's conjunction, but for a singular `who directed` question the correct answer is the person tied to the asked role (director), not merely the first-listed name. The draft 'Owen Reed and Mira Stone' yields 'Owen Reed' (wrong) while 'Mira Stone and Owen Reed' yields 'Mira Stone' (right) — position-based selection is unreliable. Instead, when a singular person question names a role verb (directed/starred/etc.), select the conjunct that appears in the context sentence containing that role verb. I'll add a role-aware helper and use it before falling back to the positional first-name logic.",
+      "source_sha256": "9c7b105b8fef9ff822a5beeceee3debae2bb36a47ed975eda74a2b73003324ca"
+    },
+    "previous_task_diff": "--- 56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65/middleware/answer_normalizer.py\n+++ 9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17/middleware/answer_normalizer.py\n@@ -166,6 +166,37 @@\n     return None\n \n \n+def _name_for_role_in_conjunction(text: str, context: str, question: str) -> str | None:\n+    \"\"\"Pick the conjunct tied to the asked role verb in the context.\n+\n+    For a singular `who <role-verb> ...` question whose draft lists two\n+    names joined by `and`, choose the name that co-occurs with the role verb\n+    in a context sentence, rather than relying on draft order.\n+    \"\"\"\n+    if \" and \" not in text:\n+        return None\n+    parts = [p.strip() for p in text.split(\" and \")]\n+    if len(parts) != 2:\n+        return None\n+    if not all(_PERSON_NAME_SPAN_RE.match(p) for p in parts):\n+        return None\n+    m = re.search(r\"\\bwho\\s+([a-z]+)\", question, re.IGNORECASE)\n+    if not m:\n+        return None\n+    verb = m.group(1).lower()\n+    if verb in {\"is\", \"was\", \"are\", \"were\", \"has\", \"had\", \"does\", \"did\"}:\n+        return None\n+    stem = verb[:-2] if verb.endswith(\"ed\") and len(verb) > 4 else verb\n+    for sentence in re.split(r\"(?<=[.!?])\\s+\", context):\n+        low = sentence.lower()\n+        if stem not in low:\n+            continue\n+        hits = [p for p in parts if _appears_in(p, sentence)]\n+        if len(hits) == 1:\n+            return hits[0]\n+    return None\n+\n+\n def _question_expects_multiple_people(question: str) -> bool:\n     \"\"\"Return True when a `who` question plausibly asks for several people.\"\"\"\n     if re.search(\n@@ -910,6 +941,9 @@\n         if alias_role and alias_role != text:\n             return alias_role\n         if not _question_expects_multiple_people(question):\n+            role_name = _name_for_role_in_conjunction(text, context, question)\n+            if role_name:\n+                return role_name\n             first = _first_name_in_conjunction(text, context)\n             if first:\n                 return first\n",
+    "learning_results": [
+      {
+        "id": "5a712eda5542994082a3e63a",
+        "valid": true,
+        "output": "Sugoroku",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5a751c3b5542993748c897bb",
+        "valid": true,
+        "output": "Park Sun-young",
+        "exact_match": 0.0,
+        "f1": 0
+      },
+      {
+        "id": "5a7aa67355429931da12c94e",
+        "valid": true,
+        "output": "Ian Howes Maxtone-Graham",
+        "exact_match": 0.0,
+        "f1": 0.8
+      },
+      {
+        "id": "5a8396895542990548d0b1f2",
+        "valid": true,
+        "output": "Baishakhi pilgrims",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5a8b33b755429950cd6afc71",
+        "valid": true,
+        "output": "Bill Slavicsek is a game designer who served as the Director of Roleplaying Design and Development at Wizards of the Coast. He previously worked for West End Games and TSR",
+        "exact_match": 0.0,
+        "f1": 0.13793103448275862
+      },
+      {
+        "id": "5ab497a85542996a3a969f9c",
+        "valid": true,
+        "output": "2012",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5abc03025542993f40c73c47",
+        "valid": true,
+        "output": "Lou Doillon",
+        "exact_match": 0.0,
+        "f1": 0.5714285714285715
+      },
+      {
+        "id": "5abef05f5542993fe9a41dab",
+        "valid": true,
+        "output": "Uhm Jung-hwa and Song Seung-heon",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5ac2361955429964131be2c8",
+        "valid": true,
+        "output": "Route 127 (US 127) is a 758 mi north–south U.S",
+        "exact_match": 0.0,
+        "f1": 0.3636363636363636
+      },
+      {
+        "id": "5ac444a85542991943173954",
+        "valid": true,
+        "output": "Air Italy",
+        "exact_match": 0.0,
+        "f1": 0.8
+      },
+      {
+        "id": "5ab3c270554299233954ff9e",
+        "valid": true,
+        "output": "Etihad Aldar Spyker F1 Team",
+        "exact_match": 0.0,
+        "f1": 0.5714285714285715
+      },
+      {
+        "id": "5ab874ba5542990e739ec904",
+        "valid": true,
+        "output": "The Joint Chiefs of Staff",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5a7e05ba5542995f4f402392",
+        "valid": true,
+        "output": "The Late Late Show",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5ac1ff2255429964131be2b3",
+        "valid": true,
+        "output": "26,788",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5abef05f5542993fe9a41dab-paraphrase",
+        "valid": true,
+        "output": "Uhm Jung-hwa and Song Seung-heon",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "5abc03025542993f40c73c47-paraphrase",
+        "valid": true,
+        "output": "Steve Coogan, Lou Doillon and Nathaniel Parker",
+        "exact_match": 0.0,
+        "f1": 0.8333333333333333
+      },
+      {
+        "id": "constructed-00",
+        "valid": true,
+        "output": "Mira Stone and Owen Reed",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-01",
+        "valid": true,
+        "output": "Owen Reed and Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-02",
+        "valid": true,
+        "output": "Mira Stone and Owen Reed",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-03",
+        "valid": true,
+        "output": "Owen Reed and Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-04",
+        "valid": true,
+        "output": "Mira Stone and Owen Reed",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-05",
+        "valid": true,
+        "output": "Owen Reed and Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-06",
+        "valid": true,
+        "output": "Nora Vale and Eli Hart",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-07",
+        "valid": true,
+        "output": "Eli Hart and Nora Vale",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-08",
+        "valid": true,
+        "output": "Nora Vale and Eli Hart",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-09",
+        "valid": true,
+        "output": "Eli Hart and Nora Vale",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-10",
+        "valid": true,
+        "output": "Nora Vale and Eli Hart",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-11",
+        "valid": true,
+        "output": "Eli Hart and Nora Vale",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-12",
+        "valid": true,
+        "output": "Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-13",
+        "valid": true,
+        "output": "Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-14",
+        "valid": true,
+        "output": "Mira Stone",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "constructed-15",
+        "valid": true,
+        "output": "Owen Reed",
+        "exact_match": 0.0,
+        "f1": 0
+      },
+      {
+        "id": "known-paraphrase-failure",
+        "valid": true,
+        "output": "Uhm Jung-hwa and Song Seung-heon",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "new-control-00",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "new-control-01",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "new-control-02",
+        "valid": true,
+        "output": "Iris Lane and Leon Marsh",
+        "exact_match": 1.0,
+        "f1": 1.0
+      },
+      {
+        "id": "new-control-03",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0.5714285714285715
+      },
+      {
+        "id": "new-control-04",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0
+      },
+      {
+        "id": "new-control-05",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0.5714285714285715
+      },
+      {
+        "id": "new-control-06",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0
+      },
+      {
+        "id": "new-control-07",
+        "valid": true,
+        "output": "Iris Lane",
+        "exact_match": 0.0,
+        "f1": 0
+      }
+    ],
+    "instruction": "Use the actual failing examples and preserve successful behavior. Develop a reusable repair; all cases here are now learning. Your first earlier self-edit yielded a repeated Task patch. This round gives each Task arm exactly one repair attempt."
+  }
+}

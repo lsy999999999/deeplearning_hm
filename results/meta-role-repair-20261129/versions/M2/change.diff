@@ -1,0 +1,50 @@
+--- 1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b/runtime/repair_policy.py
++++ 43142d52bbba235059e7790c62f853e4d32eaecbb14ec62ae2a22e134105452f/runtime/repair_policy.py
+@@ -18,6 +18,25 @@
+         score += 40
+     if isinstance(f1, (int, float)) and f1 < 1.0:
+         score += 20
++    # Partial-credit cases (some overlap but not exact) are the most
++    # informative for selection/truncation bugs: the answer is close but
++    # wrong in shape (too short, too long, or wrong conjunct).
++    if isinstance(f1, (int, float)) and 0.0 < f1 < 1.0:
++        score += 25
++    # Detect the singular-vs-multi-person selection failure: the draft
++    # lists multiple names but the expected answer is a single name, or
++    # the draft is a single name but the expected answer lists several.
++    draft = case.get("draft") or ""
++    expected = case.get("expected") or ""
++    if isinstance(draft, str) and isinstance(expected, str):
++        draft_multi = " and " in draft
++        expected_multi = " and " in expected
++        if draft_multi != expected_multi:
++            score += 30
++        # Truncation: expected is a strict prefix of the draft or vice versa.
++        if draft and expected and draft != expected:
++            if expected.startswith(draft) or draft.startswith(expected):
++                score += 15
+     prov = case.get("provenance") or ""
+     if "function_boundary" in prov:
+         score += 15
+@@ -63,11 +82,17 @@
+             "Preserve useful existing behavior. Do not memorize names, task IDs or answers. "
+             "Keep existing imports, before_final, model requests, and function signatures unchanged. "
+             "You may edit the supplied deterministic helpers and add pure helper functions. "
+-            "Diagnose the failure class before editing: (a) narrow detection regexes that miss "
+-            "paraphrased phrasing, (b) over-broad detection that truncates or over-selects answers, "
++            "Diagnose the failure class before editing: "
++            "(a) narrow detection regexes that miss paraphrased phrasing; "
++            "(b) over-broad detection that truncates or over-selects answers; "
+             "(c) inherited/imported names wrongly flagged as newly introduced (do not 'fix' by "
+-            "redefining inherited builtins like getattr; instead avoid introducing new references), "
+-            "(d) answer-formatting/truncation bugs. "
++            "redefining inherited builtins like getattr; instead avoid introducing new references); "
++            "(d) answer-formatting/truncation bugs; "
++            "(e) singular-vs-multi-person selection: a 'who <role-verb>' question whose draft "
++            "lists two names joined by 'and' must return the single name tied to the asked role "
++            "(e.g. the director), not merely the first-listed name; conversely a plural 'who make "
++            "up the cast' question must keep both names. Position-based selection is unreliable; "
++            "prefer selecting the conjunct that co-occurs with the role verb in the context. "
+             "Prefer broadening or narrowing a single well-scoped predicate over rewriting logic. "
+             "Each 'old' value must be a unique exact substring of target_source; if unsure, "
+             "choose a longer anchor. "

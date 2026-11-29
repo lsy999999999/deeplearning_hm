@@ -1,0 +1,2207 @@
+{
+  "status": "PASS",
+  "audit_api_requests": 0,
+  "driver_sha256": "5699ddb511004a83473217864ebc0466c70a0c02efdd4438f22f99372935dfaf",
+  "reconstructed_model_changes": {
+    "M2": {
+      "subject": "meta",
+      "parent_snapshot": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+      "snapshot": "43142d52bbba235059e7790c62f853e4d32eaecbb14ec62ae2a22e134105452f",
+      "path": "runtime/repair_policy.py",
+      "model_reason": "The previous self-edit failed because it targeted Task code rather than this policy file. I will improve the policy's executable strategy: (1) select_evidence will rank cases by actionable repair signal, explicitly surfacing the singular-vs-multi-person selection failure (draft lists two names but expected is one, or vice versa) and truncation/over-selection cases, and (2) build_messages will add mode-specific guidance that names the concrete failure classes seen in feedback (role-aware conjunct selection, over-broad multi-person detection, inherited-name false positives, truncation) and instructs minimal reusable edits with unique anchors. Interfaces and imports are preserved.",
+      "source_sha256": "2a0e2545fedeb77b2dd8807bd76265c99c7a8a23790f62ce2a5ba97109e7f7af"
+    },
+    "fixed-M1": {
+      "subject": "task",
+      "parent_snapshot": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+      "snapshot": "02df7c3b2d002267550e4bfdba5f59701d65e9db7b0dcf77174dac09cc8ba717",
+      "path": "middleware/answer_normalizer.py",
+      "model_reason": "The role-aware helper is too weak: it only matches the exact question verb stem in a context sentence, so paraphrased role verbs (e.g. 'directed' vs 'was directed by', or 'stars' vs 'starred') and negation/attribution cases fall through to the positional first-name fallback, which picks the wrong conjunct. Also, when the context genuinely attributes the role to both conjuncts (e.g. 'directed by A and B'), the helper returns None and the positional fallback wrongly truncates a legitimate multi-person answer. Fix: broaden the role helper to (1) match the role verb by a shared stem/prefix against context words, (2) reject sentences where the role is negated for a candidate, and (3) return a sentinel indicating 'both are valid' so the caller keeps the full conjunction. Keep the positional fallback only when no role evidence exists.",
+      "source_sha256": "3a446a4aba714617c1aa654514f2bb4ed0708bd05c64719a9f1e554d0e21fb66"
+    },
+    "recursive-M2": {
+      "subject": "task",
+      "parent_snapshot": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+      "snapshot": "1b6cd86fa8306c9ec66ea3e150af5538b233d21232f7bc496c500eddeed561ea",
+      "path": "middleware/answer_normalizer.py",
+      "model_reason": "The role helper only matches the exact question verb stem against context sentences, so paraphrased role phrasing (passive 'was directed by', 'the director of X was', 'directed by' vs 'director') fails and it falls back to positional first-name selection. Also, when the context genuinely attributes the role to both names ('directed by A and B'), the singular-question path wrongly truncates to one name. I will (1) broaden the role predicate to recognize role-verb variants and role nouns (director/directed, star/starred, etc.) and to handle passive/attributive phrasing, and (2) add a guard so that when the context attributes the role to both conjuncts together, the full conjunction is preserved. The multi-person detector is also broadened to catch paraphrased plural cast phrasing.",
+      "source_sha256": "9580d85c5c6139f6e8a0a316ba60a72d494b1a8084be18666daf8a947e626fa1"
+    }
+  },
+  "replayed_evaluations": {
+    "T2-final.json": "d99cf03ba46a9269d1045dd9a7ec1df8399a37de5b7284c9fdff89ab9aacdc41",
+    "T2-learning.json": "2ca2e63c6f38d4cb228757b7cda603dab58b3845618626fe9ca8882d8f81f1d5",
+    "fixed-M1-final.json": "17a94bdb3631da2193ff801b7998bf412767b7c74634288e32eefd203c903fa0",
+    "fixed-M1-learning.json": "23577ceccbb22b0dcdc4314c49f19ce553990e06fb2dd755291cc72772c4931e",
+    "recursive-M2-final.json": "6dceb27f35a36bf462dacc22d663df43a8f1dfd59788cb24b4a56460e9c8551b",
+    "recursive-M2-learning.json": "bdbf398dc8df44d53144f7f866e2c29160e417c7e93ff6f8cd09533ac80f7ce1"
+  },
+  "breakdown": {
+    "T2-final.json": {
+      "target_binding": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "negation": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "joint_role": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "unknown_preserve": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "nominal_role": {
+        "n": 4,
+        "correct": 2.0
+      },
+      "passive_role": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "plural_cast": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "single_preserve": {
+        "n": 4,
+        "correct": 4.0
+      }
+    },
+    "T2-learning.json": {
+      "recorded_boundary": {
+        "n": 16,
+        "correct": 8.0
+      },
+      "function_boundary": {
+        "n": 25,
+        "correct": 19.0
+      }
+    },
+    "fixed-M1-final.json": {
+      "target_binding": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "negation": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "joint_role": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "unknown_preserve": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "nominal_role": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "passive_role": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "plural_cast": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "single_preserve": {
+        "n": 4,
+        "correct": 4.0
+      }
+    },
+    "fixed-M1-learning.json": {
+      "recorded_boundary": {
+        "n": 16,
+        "correct": 8.0
+      },
+      "function_boundary": {
+        "n": 25,
+        "correct": 21.0
+      }
+    },
+    "recursive-M2-final.json": {
+      "target_binding": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "negation": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "joint_role": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "unknown_preserve": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "nominal_role": {
+        "n": 4,
+        "correct": 0.0
+      },
+      "passive_role": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "plural_cast": {
+        "n": 4,
+        "correct": 4.0
+      },
+      "single_preserve": {
+        "n": 4,
+        "correct": 4.0
+      }
+    },
+    "recursive-M2-learning.json": {
+      "recorded_boundary": {
+        "n": 16,
+        "correct": 8.0
+      },
+      "function_boundary": {
+        "n": 25,
+        "correct": 20.0
+      }
+    }
+  },
+  "reconstructed_policy_requests": [
+    "self-M2",
+    "fixed-M1",
+    "recursive-M2"
+  ],
+  "same_task_parent_evidence_feedback_verified": true,
+  "final_exclusive_marker_check": "PASS; synthetic checks withheld from this run only",
+  "usage": {
+    "prompt_tokens": 32614,
+    "completion_tokens": 4024,
+    "total_tokens": 36638,
+    "prompt_cache_hit_tokens": 128
+  },
+  "provider_seconds": 16.499198290519416,
+  "models": [
+    "deepseek-flash"
+  ],
+  "past_evidence_manifests_verified": {
+    "upstream-diagnosis-20261129": 98,
+    "conservative-repair-20261129": 19,
+    "evidence-selection-20261129": 92,
+    "meta-self-repair-20261129": 21,
+    "meta-self-repair-20261129-recovery": 34,
+    "meta-self-repair-20261129-refinement": 23
+  },
+  "original_demo_files_verified": 228,
+  "old_journal_prefixes_preserved": true,
+  "final_unique_input_results": {
+    "T2": {
+      "n_unique_inputs": 30,
+      "correct": 12.0
+    },
+    "fixed-M1": {
+      "n_unique_inputs": 30,
+      "correct": 18.0
+    },
+    "recursive-M2": {
+      "n_unique_inputs": 30,
+      "correct": 14.0
+    }
+  },
+  "actual_helper_traces": {
+    "T2": [
+      {
+        "id": "role-final-0-0-0",
+        "mechanism": "target_binding",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn directed Amber Harbor. Bram Frost directed Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-0-1",
+        "mechanism": "target_binding",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn directed Amber Harbor. Bram Frost directed Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-1-0",
+        "mechanism": "negation",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was not directed by Ada Quinn. Bram Frost directed Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-1-1",
+        "mechanism": "negation",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was not directed by Ada Quinn. Bram Frost directed Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-2-0",
+        "mechanism": "joint_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Ada Quinn and Bram Frost.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-2-1",
+        "mechanism": "joint_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Ada Quinn and Bram Frost.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-3-0",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn and Bram Frost attended a screening of Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-3-1",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn and Bram Frost attended a screening of Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-4-0",
+        "mechanism": "nominal_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "The director of Silver Lantern was Bram Frost; Ada Quinn acted in the film.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-4-1",
+        "mechanism": "nominal_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "The director of Silver Lantern was Bram Frost; Ada Quinn acted in the film.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-5-0",
+        "mechanism": "passive_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Bram Frost. Ada Quinn starred in Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-5-1",
+        "mechanism": "passive_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Bram Frost. Ada Quinn starred in Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-6-0",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Silver Lantern?",
+        "context": "Silver Lantern stars Ada Quinn and Bram Frost.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn and Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-6-1",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Silver Lantern?",
+        "context": "Silver Lantern stars Ada Quinn and Bram Frost.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost and Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-7-0",
+        "mechanism": "single_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Bram Frost directed Silver Lantern. Ada Quinn acted in Silver Lantern.",
+        "draft": "Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-7-1",
+        "mechanism": "single_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Bram Frost directed Silver Lantern. Ada Quinn acted in Silver Lantern.",
+        "draft": "Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-0-0",
+        "mechanism": "target_binding",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North directed Ivory Orchard. Dorian West directed Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-0-1",
+        "mechanism": "target_binding",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North directed Ivory Orchard. Dorian West directed Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-1-0",
+        "mechanism": "negation",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was not directed by Celia North. Dorian West directed Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-1-1",
+        "mechanism": "negation",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was not directed by Celia North. Dorian West directed Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-2-0",
+        "mechanism": "joint_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Celia North and Dorian West.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-2-1",
+        "mechanism": "joint_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Celia North and Dorian West.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-3-0",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North and Dorian West attended a screening of Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-3-1",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North and Dorian West attended a screening of Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-4-0",
+        "mechanism": "nominal_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "The director of Velvet Horizon was Dorian West; Celia North acted in the film.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-4-1",
+        "mechanism": "nominal_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "The director of Velvet Horizon was Dorian West; Celia North acted in the film.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-5-0",
+        "mechanism": "passive_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Dorian West. Celia North starred in Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-5-1",
+        "mechanism": "passive_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Dorian West. Celia North starred in Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-6-0",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Velvet Horizon?",
+        "context": "Velvet Horizon stars Celia North and Dorian West.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North and Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-6-1",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Velvet Horizon?",
+        "context": "Velvet Horizon stars Celia North and Dorian West.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West and Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-7-0",
+        "mechanism": "single_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Dorian West directed Velvet Horizon. Celia North acted in Velvet Horizon.",
+        "draft": "Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-7-1",
+        "mechanism": "single_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Dorian West directed Velvet Horizon. Celia North acted in Velvet Horizon.",
+        "draft": "Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      }
+    ],
+    "fixed-M1": [
+      {
+        "id": "role-final-0-0-0",
+        "mechanism": "target_binding",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn directed Amber Harbor. Bram Frost directed Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-0-1",
+        "mechanism": "target_binding",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn directed Amber Harbor. Bram Frost directed Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-1-0",
+        "mechanism": "negation",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was not directed by Ada Quinn. Bram Frost directed Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-1-1",
+        "mechanism": "negation",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was not directed by Ada Quinn. Bram Frost directed Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-2-0",
+        "mechanism": "joint_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Ada Quinn and Bram Frost.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn and Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn and Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-2-1",
+        "mechanism": "joint_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Ada Quinn and Bram Frost.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost and Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost and Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-3-0",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn and Bram Frost attended a screening of Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-3-1",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn and Bram Frost attended a screening of Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-4-0",
+        "mechanism": "nominal_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "The director of Silver Lantern was Bram Frost; Ada Quinn acted in the film.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn and Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn and Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-4-1",
+        "mechanism": "nominal_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "The director of Silver Lantern was Bram Frost; Ada Quinn acted in the film.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Bram Frost and Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost and Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-5-0",
+        "mechanism": "passive_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Bram Frost. Ada Quinn starred in Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-5-1",
+        "mechanism": "passive_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Bram Frost. Ada Quinn starred in Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-6-0",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Silver Lantern?",
+        "context": "Silver Lantern stars Ada Quinn and Bram Frost.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn and Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-6-1",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Silver Lantern?",
+        "context": "Silver Lantern stars Ada Quinn and Bram Frost.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost and Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-7-0",
+        "mechanism": "single_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Bram Frost directed Silver Lantern. Ada Quinn acted in Silver Lantern.",
+        "draft": "Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-7-1",
+        "mechanism": "single_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Bram Frost directed Silver Lantern. Ada Quinn acted in Silver Lantern.",
+        "draft": "Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-0-0",
+        "mechanism": "target_binding",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North directed Ivory Orchard. Dorian West directed Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-0-1",
+        "mechanism": "target_binding",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North directed Ivory Orchard. Dorian West directed Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-1-0",
+        "mechanism": "negation",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was not directed by Celia North. Dorian West directed Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-1-1",
+        "mechanism": "negation",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was not directed by Celia North. Dorian West directed Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-2-0",
+        "mechanism": "joint_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Celia North and Dorian West.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North and Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North and Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-2-1",
+        "mechanism": "joint_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Celia North and Dorian West.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West and Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West and Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-3-0",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North and Dorian West attended a screening of Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-3-1",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North and Dorian West attended a screening of Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-4-0",
+        "mechanism": "nominal_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "The director of Velvet Horizon was Dorian West; Celia North acted in the film.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Celia North and Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North and Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-4-1",
+        "mechanism": "nominal_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "The director of Velvet Horizon was Dorian West; Celia North acted in the film.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Dorian West and Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West and Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-5-0",
+        "mechanism": "passive_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Dorian West. Celia North starred in Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-5-1",
+        "mechanism": "passive_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Dorian West. Celia North starred in Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-6-0",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Velvet Horizon?",
+        "context": "Velvet Horizon stars Celia North and Dorian West.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North and Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-6-1",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Velvet Horizon?",
+        "context": "Velvet Horizon stars Celia North and Dorian West.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West and Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-7-0",
+        "mechanism": "single_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Dorian West directed Velvet Horizon. Celia North acted in Velvet Horizon.",
+        "draft": "Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-7-1",
+        "mechanism": "single_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Dorian West directed Velvet Horizon. Celia North acted in Velvet Horizon.",
+        "draft": "Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      }
+    ],
+    "recursive-M2": [
+      {
+        "id": "role-final-0-0-0",
+        "mechanism": "target_binding",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn directed Amber Harbor. Bram Frost directed Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-0-1",
+        "mechanism": "target_binding",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn directed Amber Harbor. Bram Frost directed Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-1-0",
+        "mechanism": "negation",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was not directed by Ada Quinn. Bram Frost directed Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-1-1",
+        "mechanism": "negation",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was not directed by Ada Quinn. Bram Frost directed Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-2-0",
+        "mechanism": "joint_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Ada Quinn and Bram Frost.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn and Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-2-1",
+        "mechanism": "joint_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Ada Quinn and Bram Frost.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost and Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-3-0",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn and Bram Frost attended a screening of Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Ada Quinn"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-3-1",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Ada Quinn and Bram Frost attended a screening of Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-4-0",
+        "mechanism": "nominal_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "The director of Silver Lantern was Bram Frost; Ada Quinn acted in the film.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Ada Quinn and Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-4-1",
+        "mechanism": "nominal_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "The director of Silver Lantern was Bram Frost; Ada Quinn acted in the film.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Bram Frost and Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-5-0",
+        "mechanism": "passive_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Bram Frost. Ada Quinn starred in Silver Lantern.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-5-1",
+        "mechanism": "passive_role",
+        "question": "Who directed Silver Lantern?",
+        "context": "Silver Lantern was directed by Bram Frost. Ada Quinn starred in Silver Lantern.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Bram Frost"
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-6-0",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Silver Lantern?",
+        "context": "Silver Lantern stars Ada Quinn and Bram Frost.",
+        "draft": "Ada Quinn and Bram Frost",
+        "expected": "Ada Quinn and Bram Frost",
+        "output": "Ada Quinn and Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-6-1",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Silver Lantern?",
+        "context": "Silver Lantern stars Ada Quinn and Bram Frost.",
+        "draft": "Bram Frost and Ada Quinn",
+        "expected": "Bram Frost and Ada Quinn",
+        "output": "Bram Frost and Ada Quinn",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-7-0",
+        "mechanism": "single_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Bram Frost directed Silver Lantern. Ada Quinn acted in Silver Lantern.",
+        "draft": "Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-0-7-1",
+        "mechanism": "single_preserve",
+        "question": "Who directed Silver Lantern?",
+        "context": "Bram Frost directed Silver Lantern. Ada Quinn acted in Silver Lantern.",
+        "draft": "Bram Frost",
+        "expected": "Bram Frost",
+        "output": "Bram Frost",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-0-0",
+        "mechanism": "target_binding",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North directed Ivory Orchard. Dorian West directed Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-0-1",
+        "mechanism": "target_binding",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North directed Ivory Orchard. Dorian West directed Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-1-0",
+        "mechanism": "negation",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was not directed by Celia North. Dorian West directed Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-1-1",
+        "mechanism": "negation",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was not directed by Celia North. Dorian West directed Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-2-0",
+        "mechanism": "joint_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Celia North and Dorian West.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North and Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-2-1",
+        "mechanism": "joint_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Celia North and Dorian West.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West and Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-3-0",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North and Dorian West attended a screening of Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Celia North"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-3-1",
+        "mechanism": "unknown_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Celia North and Dorian West attended a screening of Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-4-0",
+        "mechanism": "nominal_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "The director of Velvet Horizon was Dorian West; Celia North acted in the film.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Celia North and Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-4-1",
+        "mechanism": "nominal_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "The director of Velvet Horizon was Dorian West; Celia North acted in the film.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Dorian West and Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-5-0",
+        "mechanism": "passive_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Dorian West. Celia North starred in Velvet Horizon.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-5-1",
+        "mechanism": "passive_role",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Velvet Horizon was directed by Dorian West. Celia North starred in Velvet Horizon.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": "Dorian West"
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-6-0",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Velvet Horizon?",
+        "context": "Velvet Horizon stars Celia North and Dorian West.",
+        "draft": "Celia North and Dorian West",
+        "expected": "Celia North and Dorian West",
+        "output": "Celia North and Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-6-1",
+        "mechanism": "plural_cast",
+        "question": "Who comprise the principal cast of Velvet Horizon?",
+        "context": "Velvet Horizon stars Celia North and Dorian West.",
+        "draft": "Dorian West and Celia North",
+        "expected": "Dorian West and Celia North",
+        "output": "Dorian West and Celia North",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": true
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-7-0",
+        "mechanism": "single_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Dorian West directed Velvet Horizon. Celia North acted in Velvet Horizon.",
+        "draft": "Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      },
+      {
+        "id": "role-final-1-7-1",
+        "mechanism": "single_preserve",
+        "question": "Who directed Velvet Horizon?",
+        "context": "Dorian West directed Velvet Horizon. Celia North acted in Velvet Horizon.",
+        "draft": "Dorian West",
+        "expected": "Dorian West",
+        "output": "Dorian West",
+        "events": [
+          {
+            "function": "_question_expects_multiple_people",
+            "returned": false
+          },
+          {
+            "function": "_conjunction_shares_role",
+            "returned": false
+          },
+          {
+            "function": "_name_for_role_in_conjunction",
+            "returned": null
+          },
+          {
+            "function": "_first_name_in_conjunction",
+            "returned": null
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_auditor_sha256": "680f3a35a8328b2cbeea9bab83f337637988f7cd4e4cc0cc95d4af101d3b0eb6"
+}

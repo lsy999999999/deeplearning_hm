@@ -13,3 +13,5 @@ results/evidence-selection-20261129/RSI_ITERATIONS.md -whitespace
 # Exact model-generated patches, including literal context whitespace.
 results/meta-self-repair-20261129-recovery/versions/**/change.diff -whitespace
 results/meta-self-repair-20261129-refinement/versions/**/change.diff -whitespace
+
+results/meta-role-repair-20261129/versions/**/change.diff -whitespace

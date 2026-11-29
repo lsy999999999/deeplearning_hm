@@ -1,0 +1,8 @@
+{
+  "subject": "task",
+  "parent_snapshot": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+  "snapshot": "02df7c3b2d002267550e4bfdba5f59701d65e9db7b0dcf77174dac09cc8ba717",
+  "path": "middleware/answer_normalizer.py",
+  "model_reason": "The role-aware helper is too weak: it only matches the exact question verb stem in a context sentence, so paraphrased role verbs (e.g. 'directed' vs 'was directed by', or 'stars' vs 'starred') and negation/attribution cases fall through to the positional first-name fallback, which picks the wrong conjunct. Also, when the context genuinely attributes the role to both conjuncts (e.g. 'directed by A and B'), the helper returns None and the positional fallback wrongly truncates a legitimate multi-person answer. Fix: broaden the role helper to (1) match the role verb by a shared stem/prefix against context words, (2) reject sentences where the role is negated for a candidate, and (3) return a sentinel indicating 'both are valid' so the caller keeps the full conjunction. Keep the positional fallback only when no role evidence exists.",
+  "source_sha256": "3a446a4aba714617c1aa654514f2bb4ed0708bd05c64719a9f1e554d0e21fb66"
+}

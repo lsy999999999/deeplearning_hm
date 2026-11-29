@@ -1,0 +1,35 @@
+--- 9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17/middleware/answer_normalizer.py
++++ 02df7c3b2d002267550e4bfdba5f59701d65e9db7b0dcf77174dac09cc8ba717/middleware/answer_normalizer.py
+@@ -187,13 +187,22 @@
+     if verb in {"is", "was", "are", "were", "has", "had", "does", "did"}:
+         return None
+     stem = verb[:-2] if verb.endswith("ed") and len(verb) > 4 else verb
++    if len(stem) < 3:
++        return None
++    both = False
+     for sentence in re.split(r"(?<=[.!?])\s+", context):
+         low = sentence.lower()
+-        if stem not in low:
++        if not any(w.startswith(stem) for w in re.findall(r"[a-z]+", low)):
+             continue
+         hits = [p for p in parts if _appears_in(p, sentence)]
+         if len(hits) == 1:
++            if re.search(r"\b(?:not|never|n't)\b", low):
++                continue
+             return hits[0]
++        if len(hits) == 2:
++            both = True
++    if both:
++        return text
+     return None
+ 
+ 
+@@ -942,6 +951,8 @@
+             return alias_role
+         if not _question_expects_multiple_people(question):
+             role_name = _name_for_role_in_conjunction(text, context, question)
++            if role_name == text:
++                return None
+             if role_name:
+                 return role_name
+             first = _first_name_in_conjunction(text, context)
