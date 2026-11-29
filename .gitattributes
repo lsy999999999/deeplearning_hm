@@ -1,2 +1,6 @@
 # Preserve literal space-only context lines in archived unified diffs.
 results/RSI_ITERATIONS.md whitespace=-blank-at-eol
+
+# Preserve literal diff context in immutable experiment evidence.
+results/upstream-diagnosis-20261129/followup/repair.diff -whitespace
+results/upstream-diagnosis-20261129/RSI_ITERATIONS.md -whitespace

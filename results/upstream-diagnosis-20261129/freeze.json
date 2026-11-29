@@ -1,0 +1,50 @@
+{
+  "page": "https://ruc-nlpir.github.io/FlashRSI/experiments/meta-harness-hotpotqa.html",
+  "upstream_initial_id": "b37a7ff201fa697d7382dbe4f70be61e18af8e7d638d0d4074d53cd1ec0ccc52",
+  "upstream_candidate_id": "aabf2232cc598df1e4a41d5e33ef8d295f2e165cf7b9b0f8765ea8ca1b527539",
+  "original_source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c",
+  "public_resources_sha256": "7986d374738d041d74b941dc320c3b0237a41ecbe9c7579c4cd26786dc740c55",
+  "dataset": {
+    "repository": "RUC-NLPIR/FlashRSI",
+    "revision": "5976205472dde244a54652715aec9b3bcc721fc7",
+    "split": "dev",
+    "parquet_sha256": "f87757c18052efa9a7eddc77eb458397aac578ca69f8dd881067b304b302e2ad",
+    "rows": 300
+  },
+  "archive": {
+    "path": "otherswork/meta_harness-miniagent-hotpotqa-20261126-191853-826113.zip",
+    "sha256": "e1c78f5547a85f56e13f9c62bd2b1d92657c4ddde79e7c60a8a77fab7c8043a1",
+    "member": "meta_harness-miniagent-hotpotqa-20261126-191853-826113/trajectories/00001-baseline.json",
+    "member_sha256": "eed2b2499bd3405cc90a2bd1f554037f902d08c20b78789cf5b883b41a08465a"
+  },
+  "files": {
+    "tasks.sealed.json": "20f30e7721eb18443c1f2cbc12b108e8708c5aa91636b95c6483568b3c14449d",
+    "reference-probes.json": "37a4e5fda0e5ab14b3ce3746d1fa41bb4da0e9f0d5f91603b19caeaa46cf06fb",
+    "initial-instructions.json": "6416f2aff0198d301d14b8084af5ba70ac6172133f3e596c8a8ac37f253dbd51",
+    "source/original.py": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c",
+    "source/__pycache__/original.cpython-312.pyc": "61f6bedf691be73c523a05e9ed2cc1de2076e406e9d78855ca45389d8a8b05a5"
+  },
+  "driver_sha256": "b9072dc22e3f7c3aa5d39ee2dc12b5a6be764d0a03ee6321f35843b9b8bd822f",
+  "controller_files": {
+    "FlashRSI/flashrsi/algorithms/recursive_ca_rsi/_diagnostic.py": "c3eb26d164e1cf90c59924bc4f6671621cd51d537b8adb42bfcda9bc149c6583",
+    "FlashRSI/flashrsi/algorithms/recursive_ca_rsi/__init__.py": "d3ab70c58efc0aae2e0c5f74ac737c56708cad0080a662520d718e61beb2c380",
+    "FlashRSI/flashrsi/agents/miniagent/runtime/rule_audit.py": "ea3103383ade171053e50b60785c3dc18a69fe937f9f13b78e04f9042b23964a",
+    "FlashRSI/flashrsi/benchmarks/_official_qa/_hotpot.py": "7370c23dbf649719b31ba7674c69dfc3cff1009d7fb874b559b81ebfa7952269"
+  },
+  "protocol": {
+    "target_model": "DeepSeek-V4-Flash",
+    "temperature": 0,
+    "thinking": "disabled",
+    "retries": 0,
+    "max_requests": 30,
+    "max_reported_tokens": 160000,
+    "max_reserved_bytes_plus_output": 320000,
+    "draft_max_tokens": 512,
+    "side_max_tokens": 256,
+    "diagnosis_repair_max_tokens": 3500,
+    "learning_selection": "fixed 3 dev IDs including first two-person omission probe, plus all 4 archived learning drafts",
+    "heldout": "7 fixed dev IDs; reference-probed/enriched and exposed to upstream selection, never independent test",
+    "repair_adoption": "strict EM learning improvement, zero per-case EM regressions; freeze before repair heldout replay",
+    "scope": "initial instruction QA drafts plus genuine selected before_final component; NOT complete historical Agent A/B reproduction"
+  }
+}

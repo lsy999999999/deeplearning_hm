@@ -1,0 +1,92 @@
+{
+  "task_id": "5a7aa67355429931da12c94e",
+  "source": "pinned_upstream_dev",
+  "draft": "Ian Maxtone-Graham",
+  "boundary": {
+    "output": "Ian Howes Maxtone-Graham",
+    "side_calls": [
+      {
+        "key": "fa6db895e9b89eadc0b2b5ecbf09f9a30760b3c79aeea83e2f0e2137a347dc9a",
+        "prompt": "You are an answer-extraction engine. Return only the exact answer value for the question, copied verbatim from the source material.\n\nSource material:\n\"\"\"\n24 Minutes: \"24 Minutes\" is the twenty-first episode of \"The Simpsons\"<nowiki>'</nowiki> eighteenth season. It originally aired on the Fox network in the United States on May 20, 2007 as part of the one-hour season finale, alongside the episode \"You Kent Always Say What You Want\". It was originally promoted as being the 400th episode, but was broadcast as the 399th. It was written by Ian Maxtone-Graham and Billy Kimball. It was Kimball's first writing credit.\nRaymond S. Persi: Raymond S. Persi is an American animator, director, screenwriter, producer, storyboard artist and voice actor. He has directed many episodes of \"The Simpsons\", including \"Mobile Homer\", \"The Girl Who Slept Too Little\", \"The Monkey Suit\", \"Little Big Girl\", \"24 Minutes\", \"Love, Springfieldian Style\" and the Emmy-award winning \"The Seemingly Never-Ending Story\". Persi went on to work as a sequence director for \"The Simpsons Movie\" (2007).\nMatt Selman: Matthew \"Matt\" Selman (born September 9, 1971) is an American writer and producer. Selman grew up in Massachusetts, attended the University of Pennsylvania and was editor-in-chief of student magazine \"34th Street Magazine\". After considering a career in journalism, he decided to try to become a television writer. After two years of failed spec scripts he was eventually hired to write an episode of \"Seinfeld\" in 1996. Selman then joined the writing staff of \"The Simpsons\", where he has remained, rising to the position of executive producer. He has written numerous episodes of the show, including \"Natural Born Kissers\", \"Behind the Laughter\", \"Trilogy of Error\", \"Simpsons Bible Stories\" (for which he won an Annie Award), \"The Dad Who Knew Too Little\" (for which he won a Writers Guild of America Award), and also \"The Food Wife\". He also co-wrote the 2007 film adaptation of the show, as well as the video games \"\", \"The Simpsons Hit and Run\" and \"The Simpsons Game\".\nDavid Richardson (writer): David Richardson (born 1959) is an American television writer and television producer who has written for \"The Simpsons\" (\"Homer Loves Flanders\"), \"Malcolm in the Middle\", and \"Two and a Half Men\".\nDan Greaney: Daniel \"Dan\" Greaney is an American television writer. He has written for \"The Simpsons\" and \"The Office\". He was hired during \"The Simpsons\"' seventh season after writing the first draft of the episode \"King-Size Homer\", but left after season eleven. He returned to the \"Simpsons\" staff during the thirteenth season.\nRyan Koh: Ryan Koh is an American television writer and producer. He is currently a writer and co-executive producer for \"The Simpsons\". He also served as a staff writer and co-producer on the ABC comedy series \"Cougar Town\".\nBob Bendetson: Robert \"Bob\" Bendetson (born August 28, 1954) is an American television writer and producer. He has written for a number of TV series, including \"ALF\", \"Home Improvement\" and two episodes for \"The Simpsons\" (season 12's \"Simpsons Tall Tales\" [the \"Connie Appleseed\" parody] and season 13's \"Blame It on Lisa\"). He lives with his wife Heidi and his two children Ellie and Jesse Bendetson.\nJohn Frink: John Frink (born May 5, 1964) is an American television writer and producer. He has written several episodes of the American animated sitcom \"The Simpsons\", many of which he co-wrote with his former writing partner Don Payne. Frink and Payne started their career in television writing for the short-lived sitcom \"Hope and Gloria\". They wrote their first episode of \"The Simpsons\" in 2000, and Frink still works on the show as a writer and executive producer.\nIan Maxtone-Graham: Ian Howes Maxtone-Graham (born July 3, 1959) is an American television writer and producer. He has written for \"Saturday Night Live\" (1992–1995) and \"The Simpsons\" (1995–2015), as well as serving as a co-executive producer and consulting producer for the latter.\nJulie Thacker: Julie Thacker is an American television writer. She has written for \"The Simpsons\", and along with her husband \"The Simpsons\" writer and producer Mike Scully she has co-created \"The Pitts\" and \"Complete Savages\".\n\"\"\"\n\nQuestion:\n24 Minutes of \"The Simpsons\" was co-written by which American television writer and producer born in 1959?\n\nDraft answer from another model (it may be too long, too short, or incorrect):\n\"\"\"\nIan Maxtone-Graham\n\"\"\"\n\nInstructions:\n- Return the shortest exact phrase from the source material that fully answers the question.\n- Copy the phrase exactly from the source material (same words, spelling, punctuation, and capitalization).\n- If the source material answers with a full sentence (for example, `He is credited with ...` or `The highest peak ... is ...`), return that full sentence rather than cutting it down to a bare number.\n- For person questions, return the name exactly as it appears in the part of the source material that answers the question.  Do not automatically expand a common or professional name into a longer legal name, and do not automatically shorten a fuller name; match the evidence span for the answer.\n- For official titles and awards, return the exact answer phrase as written; do not add generic words such as 'award' or 'prize' if the question already provides them.\n- For place/location questions, return the shortest place name from the source that fully answers; do not add a larger region unless the question asks for it.\n- For measurements, return the exact measurement phrase as written, including units and ranges.\n- For category questions (asking for a genre, type, style, kind, or class), return the shortest complete category phrase from the source material.  Do not add generic words such as `films` or `movies` to an already complete category word, but do keep a required head noun such as `shelter` in `no-kill shelter`.\n- If the question asks for one person and the source material lists several people joined by \"and\", return only the first named person.\n- Do not add explanations, markdown, quotes, or any text other than the answer value.\n- If the draft answer is already the exact answer value, return it unchanged.\n",
+        "purpose": "answer_normalizer",
+        "max_tokens": 256,
+        "answer": "Ian Maxtone-Graham"
+      }
+    ],
+    "events": [
+      {
+        "kind": "answer_normalizer_decision",
+        "question_type": "deterministic_rescue",
+        "original": "Ian Maxtone-Graham",
+        "draft_cleaned": "Ian Maxtone-Graham",
+        "normalized": "Ian Howes Maxtone-Graham"
+      }
+    ],
+    "functions": [
+      {
+        "function": "_deterministic_rescues",
+        "line": 781,
+        "event": "call",
+        "input": {
+          "question": "24 Minutes of \"The Simpsons\" was co-written by which American television writer and producer born in 1959?",
+          "text": "Ian Maxtone-Graham"
+        }
+      },
+      {
+        "function": "_first_name_in_conjunction",
+        "line": 155,
+        "event": "call",
+        "input": {
+          "text": "Ian Maxtone-Graham"
+        }
+      },
+      {
+        "function": "_first_name_in_conjunction",
+        "line": 158,
+        "event": "return",
+        "input": {
+          "text": "Ian Maxtone-Graham"
+        },
+        "output": null
+      },
+      {
+        "function": "_expand_person_from_heading",
+        "line": 228,
+        "event": "call",
+        "input": {
+          "question": "24 Minutes of \"The Simpsons\" was co-written by which American television writer and producer born in 1959?",
+          "text": "Ian Maxtone-Graham"
+        }
+      },
+      {
+        "function": "_expand_person_from_heading",
+        "line": 261,
+        "event": "return",
+        "input": {
+          "question": "24 Minutes of \"The Simpsons\" was co-written by which American television writer and producer born in 1959?",
+          "text": "Ian Maxtone-Graham"
+        },
+        "output": "Ian Howes Maxtone-Graham"
+      },
+      {
+        "function": "_deterministic_rescues",
+        "line": 898,
+        "event": "return",
+        "input": {
+          "question": "24 Minutes of \"The Simpsons\" was co-written by which American television writer and producer born in 1959?",
+          "text": "Ian Maxtone-Graham"
+        },
+        "output": "Ian Howes Maxtone-Graham"
+      }
+    ],
+    "source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c"
+  },
+  "A": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "B": {
+    "exact_match": 0.0,
+    "f1": 0.8
+  }
+}

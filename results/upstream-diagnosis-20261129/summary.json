@@ -1,0 +1,22 @@
+{
+  "n": 14,
+  "learning": 7,
+  "heldout": 7,
+  "actual_EM_regressions": [
+    "5a751c3b5542993748c897bb",
+    "5a7aa67355429931da12c94e",
+    "5a8b33b755429950cd6afc71",
+    "5abef05f5542993fe9a41dab",
+    "5ac2361955429964131be2c8"
+  ],
+  "actual_EM_gains": [
+    "5ac1ff2255429964131be2b3"
+  ],
+  "supported_issue_count": 0,
+  "repair_attempted": false,
+  "repair_accepted": false,
+  "calls": 22,
+  "reported_total_tokens": 54593,
+  "reserved_bytes_plus_output": 242331,
+  "scope": "initial instruction QA drafts plus genuine selected before_final component; NOT complete historical Agent A/B reproduction"
+}

@@ -1,0 +1,59 @@
+{
+  "task_id": "5ab874ba5542990e739ec904",
+  "source": "supplementary_archived_baseline",
+  "draft": "The Joint Chiefs of Staff",
+  "boundary": {
+    "output": "The Joint Chiefs of Staff",
+    "side_calls": [],
+    "events": [],
+    "functions": [
+      {
+        "function": "_deterministic_rescues",
+        "line": 781,
+        "event": "call",
+        "input": {
+          "question": "The Twelfth United States Army Group commander was the first chairman of what?",
+          "text": "The Joint Chiefs of Staff"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 169,
+        "event": "call",
+        "input": {
+          "question": "The Twelfth United States Army Group commander was the first chairman of what?",
+          "text": "The Joint Chiefs of Staff"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 179,
+        "event": "return",
+        "input": {
+          "question": "The Twelfth United States Army Group commander was the first chairman of what?",
+          "text": "The Joint Chiefs of Staff"
+        },
+        "output": null
+      },
+      {
+        "function": "_deterministic_rescues",
+        "line": 961,
+        "event": "return",
+        "input": {
+          "question": "The Twelfth United States Army Group commander was the first chairman of what?",
+          "text": "The Joint Chiefs of Staff"
+        },
+        "output": null
+      }
+    ],
+    "source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c"
+  },
+  "A": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "B": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  }
+}

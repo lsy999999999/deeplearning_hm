@@ -1,0 +1,111 @@
+{
+  "task_id": "5a751c3b5542993748c897bb",
+  "source": "pinned_upstream_dev",
+  "draft": "Hyomin",
+  "boundary": {
+    "output": "Park Sun-young",
+    "side_calls": [
+      {
+        "key": "f15ca1ca070b630cc5a8a0964b6aa90124e439c3bd483bb79d01d083cd4830b4",
+        "prompt": "You are an answer-extraction engine. Return only the exact answer value for the question, copied verbatim from the source material.\n\nSource material:\n\"\"\"\nAnother Hero Lost: \"Another Hero Lost\" is the second single from the album \"Threads of Life\" by the thrash metal band Shadows Fall. Unlike most other Shadows Fall songs, it is a soft ballad. It was written about singer Brian Fair's cousin, who died in the U.S. war in Iraq. During concerts the band dedicates the song to soldiers fighting, and ones who have died in Iraq. The song reached #40 on the Mainstream Rock Chart. On November 17, the video debuted on MTV's \"Headbanger's Ball\" and MTV2.\nShadows Fall: Shadows Fall is an American heavy metal band from Springfield, Massachusetts, formed in 1995. Although the band has experienced several line-up changes, for most of its recording career, Shadows Fall has been composed of Jonathan Donais (lead guitar), Matt Bachand (rhythm guitar), Paul Romanko (bass), Brian Fair (lead vocals), and Jason Bittner (drums).\nAll-Ohio State Fair Band: The All-Ohio State Fair Band was established in 1925 and first directed by Jack Wainwright of Fostoria. Each year, over 200 Ohio high-school musicians come to live at the Ohio State Fair for two weeks and perform multiple shows daily. The band concludes every concert with John Phillip Sousa's The Stars and Stripes Forever, a tradition dating back to its first performance. The current director of the band is Brian Dodd. The All-Ohio State Fair Band is the only state fair band in the United States.\nKeys to Tulsa: Keys to Tulsa is a 1997 film directed by Leslie Greif, and starring Eric Stoltz and James Spader. It is based on the novel of the same name by Brian Fair Berkey.\nReginald Brian: Reginald Brian was a medieval Bishop of St David's and Bishop of Worcester. He was the son of Guy Brian, Baron Brian, brother of Guy Brian the younger, and brother-in-law of Alice Brian, better known as Alice de Bryene.\nLondon Art Fair: London Art Fair is the UK's premier Modern British and contemporary art fair, returning to Islington's Business Design Centre with its 30th edition from 17–21 January 2018. Annually launching the art world year since 1988, London Art Fair provides a supportive environment for collectors of all levels. With a large display of museum quality Modern British art alongside contemporary work from today’s leading artists, covering the period from the early 20th century to today, presented by respected galleries and private collections. Alongside over 125 participating galleries in the main Fair, there are two curated sections focusing on younger galleries and new work with Art Projects and contemporary photography with Photo50.\nBrian Fair: Brian Fair (born May 30, 1975) is an American musician from Massachusetts, best known as lead vocalist of the heavy metal band Shadows Fall. He graduated from Milford High School in 1993 and went on to study literature at Boston University.\nHyomin: Park Sun-young (born May 30, 1989), better known by her stage name Hyomin, is a South Korean singer, songwriter and actress. She is a member of South Korean girl group T-ara.\nOf One Blood (album): Of One Blood is the second studio album by Shadows Fall, released on April 4, 2000. On this release, the band improved the sometimes muddy and ill-defined production of their debut, \"Somber Eyes to the Sky\". This was the band's first release on Century Media Records, featuring Brian Fair on vocals (replacing Philip Labonte). This is also the last album featuring the drummer David Germain, and the last album of the melodic death metal era of Shadows Fall. The album was remixed by Zeuss and remastered by Alan Douches for a reissue, which was released April 15, 2008. The re-release also contains new and updated artwork.\nOvercast (band): Overcast was an American metalcore band that started in the early 1990s, but broke up in 1998 after an unsuccessful tour; in 2006 they reunited to play the 2006 installment of the New England Metal and Hardcore Festival, and announced that they would release a new album entitled \"Reborn to Kill Again\" with 11 re-recorded classic tracks and two unreleased tracks. In 2011, ex-Overcast band-mates: Mike D'Antonio, Pete Cortese and Brian Fair announced the formation of their new side-project; \"Death Ray Vision\".\n\"\"\"\n\nQuestion:\nWho is younger, Brian Fair or Hyomin?\n\nDraft answer from another model (it may be too long, too short, or incorrect):\n\"\"\"\nHyomin\n\"\"\"\n\nInstructions:\n- Return the shortest exact phrase from the source material that fully answers the question.\n- Copy the phrase exactly from the source material (same words, spelling, punctuation, and capitalization).\n- If the source material answers with a full sentence (for example, `He is credited with ...` or `The highest peak ... is ...`), return that full sentence rather than cutting it down to a bare number.\n- For person questions, return the name exactly as it appears in the part of the source material that answers the question.  Do not automatically expand a common or professional name into a longer legal name, and do not automatically shorten a fuller name; match the evidence span for the answer.\n- For official titles and awards, return the exact answer phrase as written; do not add generic words such as 'award' or 'prize' if the question already provides them.\n- For place/location questions, return the shortest place name from the source that fully answers; do not add a larger region unless the question asks for it.\n- For measurements, return the exact measurement phrase as written, including units and ranges.\n- For category questions (asking for a genre, type, style, kind, or class), return the shortest complete category phrase from the source material.  Do not add generic words such as `films` or `movies` to an already complete category word, but do keep a required head noun such as `shelter` in `no-kill shelter`.\n- If the question asks for one person and the source material lists several people joined by \"and\", return only the first named person.\n- Do not add explanations, markdown, quotes, or any text other than the answer value.\n- If the draft answer is already the exact answer value, return it unchanged.\n",
+        "purpose": "answer_normalizer",
+        "max_tokens": 256,
+        "answer": "Hyomin"
+      }
+    ],
+    "events": [
+      {
+        "kind": "answer_normalizer_decision",
+        "question_type": "deterministic_rescue",
+        "original": "Hyomin",
+        "draft_cleaned": "Hyomin",
+        "normalized": "Park Sun-young"
+      }
+    ],
+    "functions": [
+      {
+        "function": "_deterministic_rescues",
+        "line": 781,
+        "event": "call",
+        "input": {
+          "question": "Who is younger, Brian Fair or Hyomin?",
+          "text": "Hyomin"
+        }
+      },
+      {
+        "function": "_first_name_in_conjunction",
+        "line": 155,
+        "event": "call",
+        "input": {
+          "text": "Hyomin"
+        }
+      },
+      {
+        "function": "_first_name_in_conjunction",
+        "line": 158,
+        "event": "return",
+        "input": {
+          "text": "Hyomin"
+        },
+        "output": null
+      },
+      {
+        "function": "_expand_person_from_heading",
+        "line": 228,
+        "event": "call",
+        "input": {
+          "question": "Who is younger, Brian Fair or Hyomin?",
+          "text": "Hyomin"
+        }
+      },
+      {
+        "function": "_expand_person_from_heading",
+        "line": 262,
+        "event": "return",
+        "input": {
+          "question": "Who is younger, Brian Fair or Hyomin?",
+          "text": "Hyomin"
+        },
+        "output": null
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 169,
+        "event": "call",
+        "input": {
+          "question": "Who is younger, Brian Fair or Hyomin?",
+          "text": "Hyomin"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 206,
+        "event": "return",
+        "input": {
+          "question": "Who is younger, Brian Fair or Hyomin?",
+          "text": "Hyomin"
+        },
+        "output": "Park Sun-young"
+      },
+      {
+        "function": "_deterministic_rescues",
+        "line": 936,
+        "event": "return",
+        "input": {
+          "question": "Who is younger, Brian Fair or Hyomin?",
+          "text": "Hyomin"
+        },
+        "output": "Park Sun-young"
+      }
+    ],
+    "source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c"
+  },
+  "A": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "B": {
+    "exact_match": 0.0,
+    "f1": 0
+  }
+}

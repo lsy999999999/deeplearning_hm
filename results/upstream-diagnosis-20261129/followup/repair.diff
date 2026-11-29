@@ -1,0 +1,34 @@
+--- B/middleware/answer_normalizer.py
++++ D/middleware/answer_normalizer.py
+@@ -166,6 +166,17 @@
+     return None
+ 
+ 
++def _question_expects_multiple_people(question: str) -> bool:
++    """Return True when a `who` question plausibly asks for several people."""
++    return bool(
++        re.search(
++            r"\bwho\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted)\b",
++            question,
++            re.IGNORECASE,
++        )
++    )
++
++
+ def _expand_comparison_person(
+     context: str, question: str, text: str
+ ) -> str | None:
+@@ -890,9 +901,10 @@
+         alias_role = _rescue_alias_role(context, question, text)
+         if alias_role and alias_role != text:
+             return alias_role
+-        first = _first_name_in_conjunction(text, context)
+-        if first:
+-            return first
++        if not _question_expects_multiple_people(question):
++            first = _first_name_in_conjunction(text, context)
++            if first:
++                return first
+         expanded = _expand_person_from_heading(context, question, text)
+         if expanded:
+             return expanded

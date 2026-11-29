@@ -1,0 +1,92 @@
+{
+  "task_id": "5a8b33b755429950cd6afc71",
+  "source": "pinned_upstream_dev",
+  "draft": "Bill Slavicsek",
+  "boundary": {
+    "output": "Bill Slavicsek is a game designer who served as the Director of Roleplaying Design and Development at Wizards of the Coast. He previously worked for West End Games and TSR",
+    "side_calls": [
+      {
+        "key": "69ec7b659b262b4bd2dc08e0eaa158f746957ea8479a01b8f8dddca67c9cae5c",
+        "prompt": "You are an answer-extraction engine. Return only the exact answer value for the question, copied verbatim from the source material.\n\nSource material:\n\"\"\"\nBill Slavicsek: Bill Slavicsek is a game designer who served as the Director of Roleplaying Design and Development at Wizards of the Coast. He previously worked for West End Games and TSR, Inc., and designed products for Dungeons & Dragons, Star Wars, Alternity, Torg, Paranoia and Ghostbusters.\nMasterbook: Masterbook is a generic role-playing game that was created by West End Games. It is a follow-up to the multi-genre role-playing game \"Torg\" and the science fiction game \"Shatterzone\", which used a modified version of the \"Torg\" system. As of January 2011, it is published by Precis Intermedia Gaming.\nTorg: Torg is a cinematic multi-genre role-playing game (RPG) created by Greg Gorden and Bill Slavicsek and released by West End Games in 1990 and, as of 2016, owned by Ulisses Spiele, which uses several innovative techniques. Players take the role of \"Storm Knights\", deliberately larger-than-life heroes engaged in fighting the invasion of Earth, to prevent it being conquered by several invading dimensions (called \"cosms\"), each with its own separate reality; cosms largely correspond with popular role-playing genres. Ulisses Spiele has announced a new edition will be released in 2016 under the title, \"Torg: Eternity\".\nStar Wars: The Roleplaying Game: Star Wars: The Roleplaying Game is a role-playing game set in the \"Star Wars\" universe, written and published by West End Games (WEG) between 1987 and 1999. The game system was slightly modified and rereleased in 2004 as \"D6 Space\", which used a generic space opera setting. An unrelated \"Star Wars\" RPG was published by Wizards of the Coast from 2000 to 2010. Since 2012 the official \"Star Wars\" role-playing game is another unrelated game, published by Fantasy Flight Games.\nKen Rolston: Ken Rolston is an American computer game and role-playing game designer best known for his work with West End Games and on the hit computer game series \"The Elder Scrolls\". In February 2007, he elected to join the staff of computer games company Big Huge Games to create a new role-playing game.\nSterling Hershey: Sterling Hershey is a full-time architect and freelance game designer, who has worked on two different incarnations of the \"Star Wars\" role-playing game for both West End Games and Wizards of the Coast and also on the Star Wars Miniatures game. He has pursued freelance writing and cartography work since the early 1990s.\nMatt James (game designer): Matt James (born 1981) is an American game designer and a decorated veteran of the United States Army. As a game designer, James is best known for his online and print works for the \"Dungeons & Dragons\" fantasy role-playing game published by Wizards of the Coast, \"Pathfinder\" role-playing game by Paizo, and Privateer Press. He has also designed game content for Wolfgang Baur's Kobold Press (formerly Open Design LLC). In 2012 James won an ENnie Award for \"\" and has been nominated for several Origins Awards. In 2014, James won an ENnie Award for \"\".\nThe World of Indiana Jones: The World of Indiana Jones is a role-playing game published by West End Games, based on the Indiana Jones franchise. West End Games acquired the rights to publish an Indiana Jones role-playing game ten years after the publication of TSR's \"The Adventures of Indiana Jones Role-Playing Game\" (1984).\nThe Adventures of Indiana Jones Role-Playing Game: The Adventures of Indiana Jones Role-Playing Game is a role-playing game based on the Indiana Jones franchise. The game was designed and published by TSR, Inc. under license in 1984. Ten years later, West End Games acquired the rights to publish their own Indiana Jones role-playing game, \"The World of Indiana Jones\".\nParanoia (role-playing game): Paranoia is a dystopian science-fiction tabletop role-playing game originally designed and written by Greg Costikyan, Dan Gelber, and Eric Goldberg, and first published in 1984 by West End Games. Since 2004 the game has been published under license by Mongoose Publishing. The game won the Origins Award for Best Roleplaying Rules of 1984 and was inducted into the Origins Awards Hall of Fame in 2007. \"Paranoia\" is notable among tabletop games for being more competitive than co-operative, with players encouraged to betray one another for their own interests, as well as for keeping a light-hearted, tongue in cheek tone despite its dystopian setting.\n\"\"\"\n\nQuestion:\nWhat game designer served as the Director of Roleplaying Design and Development at Wizards of the Coast, who designed  a cinematic multi-genre role-playing game released by West End Games in 1990 ?\n\nDraft answer from another model (it may be too long, too short, or incorrect):\n\"\"\"\nBill Slavicsek\n\"\"\"\n\nInstructions:\n- Return the shortest exact phrase from the source material that fully answers the question.\n- Copy the phrase exactly from the source material (same words, spelling, punctuation, and capitalization).\n- If the source material answers with a full sentence (for example, `He is credited with ...` or `The highest peak ... is ...`), return that full sentence rather than cutting it down to a bare number.\n- For person questions, return the name exactly as it appears in the part of the source material that answers the question.  Do not automatically expand a common or professional name into a longer legal name, and do not automatically shorten a fuller name; match the evidence span for the answer.\n- For official titles and awards, return the exact answer phrase as written; do not add generic words such as 'award' or 'prize' if the question already provides them.\n- For place/location questions, return the shortest place name from the source that fully answers; do not add a larger region unless the question asks for it.\n- For measurements, return the exact measurement phrase as written, including units and ranges.\n- For category questions (asking for a genre, type, style, kind, or class), return the shortest complete category phrase from the source material.  Do not add generic words such as `films` or `movies` to an already complete category word, but do keep a required head noun such as `shelter` in `no-kill shelter`.\n- If the question asks for one person and the source material lists several people joined by \"and\", return only the first named person.\n- Do not add explanations, markdown, quotes, or any text other than the answer value.\n- If the draft answer is already the exact answer value, return it unchanged.\n",
+        "purpose": "answer_normalizer",
+        "max_tokens": 256,
+        "answer": "Bill Slavicsek"
+      }
+    ],
+    "events": [
+      {
+        "kind": "answer_normalizer_decision",
+        "question_type": "deterministic_rescue",
+        "original": "Bill Slavicsek",
+        "draft_cleaned": "Bill Slavicsek",
+        "normalized": "Bill Slavicsek is a game designer who served as the Director of Roleplaying Design and Development at Wizards of the Coast. He previously worked for West End Games and TSR"
+      }
+    ],
+    "functions": [
+      {
+        "function": "_deterministic_rescues",
+        "line": 781,
+        "event": "call",
+        "input": {
+          "question": "What game designer served as the Director of Roleplaying Design and Development at Wizards of the Coast, who designed  a cinematic multi-genre role-playing game released by West End Games in 1990 ?",
+          "text": "Bill Slavicsek"
+        }
+      },
+      {
+        "function": "_first_name_in_conjunction",
+        "line": 155,
+        "event": "call",
+        "input": {
+          "text": "Bill Slavicsek"
+        }
+      },
+      {
+        "function": "_first_name_in_conjunction",
+        "line": 158,
+        "event": "return",
+        "input": {
+          "text": "Bill Slavicsek"
+        },
+        "output": null
+      },
+      {
+        "function": "_expand_person_from_heading",
+        "line": 228,
+        "event": "call",
+        "input": {
+          "question": "What game designer served as the Director of Roleplaying Design and Development at Wizards of the Coast, who designed  a cinematic multi-genre role-playing game released by West End Games in 1990 ?",
+          "text": "Bill Slavicsek"
+        }
+      },
+      {
+        "function": "_expand_person_from_heading",
+        "line": 261,
+        "event": "return",
+        "input": {
+          "question": "What game designer served as the Director of Roleplaying Design and Development at Wizards of the Coast, who designed  a cinematic multi-genre role-playing game released by West End Games in 1990 ?",
+          "text": "Bill Slavicsek"
+        },
+        "output": "Bill Slavicsek is a game designer who served as the Director of Roleplaying Design and Development at Wizards of the Coast. He previously worked for West End Games and TSR"
+      },
+      {
+        "function": "_deterministic_rescues",
+        "line": 898,
+        "event": "return",
+        "input": {
+          "question": "What game designer served as the Director of Roleplaying Design and Development at Wizards of the Coast, who designed  a cinematic multi-genre role-playing game released by West End Games in 1990 ?",
+          "text": "Bill Slavicsek"
+        },
+        "output": "Bill Slavicsek is a game designer who served as the Director of Roleplaying Design and Development at Wizards of the Coast. He previously worked for West End Games and TSR"
+      }
+    ],
+    "source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c"
+  },
+  "A": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "B": {
+    "exact_match": 0.0,
+    "f1": 0.13793103448275862
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "task_id": "5ac444a85542991943173954",
+  "source": "pinned_upstream_dev",
+  "draft": "Air Italy",
+  "boundary": {
+    "output": "Air Italy",
+    "side_calls": [],
+    "events": [],
+    "functions": [
+      {
+        "function": "_deterministic_rescues",
+        "line": 781,
+        "event": "call",
+        "input": {
+          "question": "Meridiana destinations are also served by which subsidiary headquartered in Milan?",
+          "text": "Air Italy"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 169,
+        "event": "call",
+        "input": {
+          "question": "Meridiana destinations are also served by which subsidiary headquartered in Milan?",
+          "text": "Air Italy"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 179,
+        "event": "return",
+        "input": {
+          "question": "Meridiana destinations are also served by which subsidiary headquartered in Milan?",
+          "text": "Air Italy"
+        },
+        "output": null
+      },
+      {
+        "function": "_deterministic_rescues",
+        "line": 961,
+        "event": "return",
+        "input": {
+          "question": "Meridiana destinations are also served by which subsidiary headquartered in Milan?",
+          "text": "Air Italy"
+        },
+        "output": null
+      }
+    ],
+    "source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c"
+  },
+  "A": {
+    "exact_match": 0.0,
+    "f1": 0.8
+  },
+  "B": {
+    "exact_match": 0.0,
+    "f1": 0.8
+  }
+}

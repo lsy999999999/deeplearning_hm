@@ -1,0 +1,59 @@
+{
+  "task_id": "5a712eda5542994082a3e63a",
+  "source": "pinned_upstream_dev",
+  "draft": "Sugoroku",
+  "boundary": {
+    "output": "Sugoroku",
+    "side_calls": [],
+    "events": [],
+    "functions": [
+      {
+        "function": "_deterministic_rescues",
+        "line": 781,
+        "event": "call",
+        "input": {
+          "question": "Which board game, Onyx or Sugoroku, refers to two different forms of a Japanese board game?",
+          "text": "Sugoroku"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 169,
+        "event": "call",
+        "input": {
+          "question": "Which board game, Onyx or Sugoroku, refers to two different forms of a Japanese board game?",
+          "text": "Sugoroku"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 179,
+        "event": "return",
+        "input": {
+          "question": "Which board game, Onyx or Sugoroku, refers to two different forms of a Japanese board game?",
+          "text": "Sugoroku"
+        },
+        "output": null
+      },
+      {
+        "function": "_deterministic_rescues",
+        "line": 961,
+        "event": "return",
+        "input": {
+          "question": "Which board game, Onyx or Sugoroku, refers to two different forms of a Japanese board game?",
+          "text": "Sugoroku"
+        },
+        "output": null
+      }
+    ],
+    "source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c"
+  },
+  "A": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  "B": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  }
+}

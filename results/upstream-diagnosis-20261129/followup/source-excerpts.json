@@ -1,0 +1,22 @@
+[
+  {
+    "start_line": 155,
+    "end_line": 166,
+    "source": "def _first_name_in_conjunction(text: str, context: str) -> str | None:\n    \"\"\"Return the first proper-name span when a draft lists two names.\"\"\"\n    if \" and \" not in text:\n        return None\n    parts = [p.strip() for p in text.split(\" and \")]\n    if len(parts) != 2:\n        return None\n    if not all(_PERSON_NAME_SPAN_RE.match(p) for p in parts):\n        return None\n    if _appears_in(parts[0], context):\n        return parts[0]\n    return None\n"
+  },
+  {
+    "start_line": 887,
+    "end_line": 910,
+    "source": "    # A singular `who` question that names two people joined by `and` wants\n    # only the first person in this dataset.\n    if _PERSON_QUESTION.search(question):\n        alias_role = _rescue_alias_role(context, question, text)\n        if alias_role and alias_role != text:\n            return alias_role\n        first = _first_name_in_conjunction(text, context)\n        if first:\n            return first\n        expanded = _expand_person_from_heading(context, question, text)\n        if expanded:\n            return expanded\n\n    # `What notable act did X do?` expects the full sentence from context.\n    if re.search(r\"\\bwhat\\s+notable\\b|\\bnotable\\s+act\\b\", question, re.IGNORECASE):\n        sentence = _sentence_containing(context, text)\n        if sentence and _norm_for_match(sentence) != _norm_for_match(text):\n            return _strip_sentence_punct(sentence)\n\n    # `How high is the mount ...` needs the mountain's highest-peak sentence,\n    # which is usually in a different paragraph from the named landmark.\n    high_mount = _rescue_high_mount(context, question, text)\n    if high_mount and high_mount != text:\n        return high_mount\n"
+  },
+  {
+    "start_line": 1319,
+    "end_line": 1326,
+    "source": "                elif is_person:\n                    # The side extractor is instructed to return the fullest\n                    # personal name from the source, so trust any verbatim\n                    # replacement.  This covers fuller names (`Jennifer\n                    # Saunders` -> `Jennifer Jane Saunders`) as well as\n                    # over-long drafts (`Ian Howes Maxtone-Graham` -> `Ian\n                    # Maxtone-Graham`).\n                    accept = True\n"
+  },
+  {
+    "start_line": 1376,
+    "end_line": 1389,
+    "source": "    rescued = _deterministic_rescues(context, question, final)\n    if rescued and rescued != final:\n        ctx.trace.event(\n            \"answer_normalizer_decision\",\n            question_type=\"deterministic_rescue\",\n            original=original,\n            draft_cleaned=final,\n            normalized=rescued,\n        )\n        final = rescued\n\n    if final != original:\n        return {\"action\": \"replace\", \"answer\": final}\n\n"
+  }
+]

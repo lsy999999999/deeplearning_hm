@@ -1,0 +1,14 @@
+{
+  "attempted": true,
+  "accepted": true,
+  "reason": "The `_first_name_in_conjunction` rescue truncates legitimate multi-person answers for plural 'who' questions (e.g. 'Who stars'). Restrict it so it only fires when the question clearly asks for a single person, not when it is plural (stars/co-starred/are/etc.).",
+  "learning_comparison": {
+    "valid": true,
+    "n": 8,
+    "before_score": 0.625,
+    "after_score": 0.75,
+    "regressions": []
+  },
+  "original_source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c",
+  "repaired_source_sha256": "d310751d659249089837d0d176dc70b23a04f8dcbca392bcf4ac7f5c4901a941"
+}

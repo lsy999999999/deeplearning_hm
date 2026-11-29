@@ -1,0 +1,50 @@
+[
+  {
+    "index": 13,
+    "task_id": "5a751c3b5542993748c897bb",
+    "question": "Who is younger, Brian Fair or Hyomin?",
+    "reference": "Hyomin",
+    "reference_probe_output": "Park Sun-young",
+    "observed_model_regression": false
+  },
+  {
+    "index": 36,
+    "task_id": "5a7aa67355429931da12c94e",
+    "question": "24 Minutes of \"The Simpsons\" was co-written by which American television writer and producer born in 1959?",
+    "reference": "Ian Maxtone-Graham",
+    "reference_probe_output": "Ian Howes Maxtone-Graham",
+    "observed_model_regression": false
+  },
+  {
+    "index": 112,
+    "task_id": "5a8b33b755429950cd6afc71",
+    "question": "What game designer served as the Director of Roleplaying Design and Development at Wizards of the Coast, who designed  a cinematic multi-genre role-playing game released by West End Games in 1990 ?",
+    "reference": "Bill Slavicsek",
+    "reference_probe_output": "Bill Slavicsek is a game designer who served as the Director of Roleplaying Design and Development at Wizards of the Coast. He previously worked for West End Games and TSR",
+    "observed_model_regression": false
+  },
+  {
+    "index": 186,
+    "task_id": "5abc03025542993f40c73c47",
+    "question": "Who co-starred in the 2003 British comedy with the actor who co-founded Baby Cow Productions?",
+    "reference": "Lou Doillon and Nathaniel Parker",
+    "reference_probe_output": "Lou Doillon",
+    "observed_model_regression": false
+  },
+  {
+    "index": 198,
+    "task_id": "5abef05f5542993fe9a41dab",
+    "question": "Who stars in the movie that Beautiful Accident is a remake of?",
+    "reference": "Uhm Jung-hwa and Song Seung-heon",
+    "reference_probe_output": "Uhm Jung-hwa",
+    "observed_model_regression": false
+  },
+  {
+    "index": 216,
+    "task_id": "5ac2361955429964131be2c8",
+    "question": "How long is the US Highway which passes Cold Spring, Tennessee?",
+    "reference": "758 mi",
+    "reference_probe_output": "Route 127 (US 127) is a 758 mi north–south U.S",
+    "observed_model_regression": false
+  }
+]

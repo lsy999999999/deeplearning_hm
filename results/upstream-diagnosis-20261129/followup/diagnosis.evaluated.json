@@ -1,0 +1,378 @@
+{
+  "diagnosis": {
+    "issues": [
+      {
+        "path": "middleware/answer_normalizer.py",
+        "kind": "over-broad first-name conjunction rescue",
+        "claim": "_first_name_in_conjunction truncates a legitimate two-person answer to only the first name for a plural 'Who stars' question, where the gold answer is the full conjunction 'Uhm Jung-hwa and Song Seung-heon'. The rescue fires on any singular-looking 'who' question with two names joined by 'and', regardless of whether the question actually asks for a single person.",
+        "repair": "Restrict _first_name_in_conjunction so it does not fire when the question is plural (e.g. 'Who stars', 'Who co-starred', 'Who are') or otherwise expects multiple names; only apply the first-name truncation when the question clearly asks for one person.",
+        "verification": "Disable first_name on case 5abef05f5542993fe9a41dab and confirm the output becomes the full conjunction 'Uhm Jung-hwa and Song Seung-heon' (exact_match 1.0), while other cases remain unchanged.",
+        "evidence_task_ids": [
+          "5abef05f5542993fe9a41dab"
+        ],
+        "observations": [
+          {
+            "task_id": "5abef05f5542993fe9a41dab",
+            "snapshot_id": "aabf2232cc598df1e4a41d5e33ef8d295f2e165cf7b9b0f8765ea8ca1b527539",
+            "output": "Uhm Jung-hwa"
+          }
+        ],
+        "intervention_indices": [
+          0
+        ]
+      }
+    ],
+    "interventions": [
+      {
+        "case_id": "5abef05f5542993fe9a41dab",
+        "disable": [
+          "first_name"
+        ],
+        "predicted_output": "Uhm Jung-hwa and Song Seung-heon",
+        "claim": "The first_name conjunction rescue incorrectly truncates the plural 'Who stars' answer to a single name; disabling it should preserve the full two-person answer.",
+        "falsified_if": "With first_name disabled, the output is still 'Uhm Jung-hwa' or otherwise not 'Uhm Jung-hwa and Song Seung-heon'."
+      }
+    ],
+    "status": "hypothesis_not_verified"
+  },
+  "audit": {
+    "variants": [
+      {
+        "enabled": [],
+        "cases": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "valid": true,
+            "output": "Sugoroku",
+            "correct": true
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "valid": true,
+            "output": "Baishakhi pilgrims",
+            "correct": true
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "valid": true,
+            "output": "Lou Doillon",
+            "correct": false
+          },
+          {
+            "id": "5abef05f5542993fe9a41dab",
+            "valid": true,
+            "output": "Uhm Jung-hwa and Song Seung-heon",
+            "correct": true
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "valid": true,
+            "output": "The question asks for the name under which Midland F1 Racing competed in 2007 for sponsorship reasons.\n\nBased on the provided context:\n1. **Midland F1 Racing** section states: \"Towards the end of the 2006 season, the team was sold to Spyker Cars N.V.; the team raced in its last three Grands Prix under the official name 'Spyker MF1 Racing'.\" It also says \"In 2007, the team competed as Spyker F1\".\n2. **Spyker F1** section states: \"The Spyker F1 Team, known as the **Etihad Aldar Spyker F1 Team** for sponsorship reasons was a Formula One team that competed in the 2007 Formula One World Championship...\"\n\nThe question specifically asks for the name used \"for sponsorship reasons\" in 2007. While the team competed as \"Spyker F1\", the specific sponsored name mentioned is \"Etihad Aldar Spyker F1 Team\".\n\nAnswer: Etihad Aldar Spyker F1 Team",
+            "correct": false
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "valid": true,
+            "output": "The Joint Chiefs of Staff",
+            "correct": true
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "valid": true,
+            "output": "The Late Late Show",
+            "correct": true
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "valid": true,
+            "output": "Based on the context provided:\n1. **BA Connect** was headquartered in **Didsbury**, Manchester, England.\n2. The population of **Didsbury** at the 2011 census was **26,788**.\n\nAnswer: 26,788",
+            "correct": false
+          }
+        ],
+        "valid": true,
+        "score": 0.625
+      },
+      {
+        "enabled": [
+          "side_extract"
+        ],
+        "cases": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "valid": true,
+            "output": "Sugoroku",
+            "correct": true
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "valid": true,
+            "output": "Baishakhi pilgrims",
+            "correct": true
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "valid": true,
+            "output": "Lou Doillon",
+            "correct": false
+          },
+          {
+            "id": "5abef05f5542993fe9a41dab",
+            "valid": true,
+            "output": "Uhm Jung-hwa and Song Seung-heon",
+            "correct": true
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "valid": true,
+            "output": "Etihad Aldar Spyker F1 Team",
+            "correct": false
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "valid": true,
+            "output": "The Joint Chiefs of Staff",
+            "correct": true
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "valid": true,
+            "output": "The Late Late Show",
+            "correct": true
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "valid": true,
+            "output": "26,788",
+            "correct": true
+          }
+        ],
+        "valid": true,
+        "score": 0.75
+      },
+      {
+        "enabled": [
+          "first_name"
+        ],
+        "cases": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "valid": true,
+            "output": "Sugoroku",
+            "correct": true
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "valid": true,
+            "output": "Baishakhi pilgrims",
+            "correct": true
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "valid": true,
+            "output": "Lou Doillon",
+            "correct": false
+          },
+          {
+            "id": "5abef05f5542993fe9a41dab",
+            "valid": true,
+            "output": "Uhm Jung-hwa",
+            "correct": false
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "valid": true,
+            "output": "The question asks for the name under which Midland F1 Racing competed in 2007 for sponsorship reasons.\n\nBased on the provided context:\n1. **Midland F1 Racing** section states: \"Towards the end of the 2006 season, the team was sold to Spyker Cars N.V.; the team raced in its last three Grands Prix under the official name 'Spyker MF1 Racing'.\" It also says \"In 2007, the team competed as Spyker F1\".\n2. **Spyker F1** section states: \"The Spyker F1 Team, known as the **Etihad Aldar Spyker F1 Team** for sponsorship reasons was a Formula One team that competed in the 2007 Formula One World Championship...\"\n\nThe question specifically asks for the name used \"for sponsorship reasons\" in 2007. While the team competed as \"Spyker F1\", the specific sponsored name mentioned is \"Etihad Aldar Spyker F1 Team\".\n\nAnswer: Etihad Aldar Spyker F1 Team",
+            "correct": false
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "valid": true,
+            "output": "The Joint Chiefs of Staff",
+            "correct": true
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "valid": true,
+            "output": "The Late Late Show",
+            "correct": true
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "valid": true,
+            "output": "Based on the context provided:\n1. **BA Connect** was headquartered in **Didsbury**, Manchester, England.\n2. The population of **Didsbury** at the 2011 census was **26,788**.\n\nAnswer: 26,788",
+            "correct": false
+          }
+        ],
+        "valid": true,
+        "score": 0.5
+      },
+      {
+        "enabled": [
+          "side_extract",
+          "first_name"
+        ],
+        "cases": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "valid": true,
+            "output": "Sugoroku",
+            "correct": true
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "valid": true,
+            "output": "Baishakhi pilgrims",
+            "correct": true
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "valid": true,
+            "output": "Lou Doillon",
+            "correct": false
+          },
+          {
+            "id": "5abef05f5542993fe9a41dab",
+            "valid": true,
+            "output": "Uhm Jung-hwa",
+            "correct": false
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "valid": true,
+            "output": "Etihad Aldar Spyker F1 Team",
+            "correct": false
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "valid": true,
+            "output": "The Joint Chiefs of Staff",
+            "correct": true
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "valid": true,
+            "output": "The Late Late Show",
+            "correct": true
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "valid": true,
+            "output": "26,788",
+            "correct": true
+          }
+        ],
+        "valid": true,
+        "score": 0.625
+      }
+    ],
+    "effects": [
+      {
+        "rule_id": "side_extract",
+        "status": "valid",
+        "removal_gain": -0.125,
+        "alone_gain": 0.125,
+        "rescued_ids": [],
+        "regressed_ids": [
+          "5ac1ff2255429964131be2b3"
+        ]
+      },
+      {
+        "rule_id": "first_name",
+        "status": "valid",
+        "removal_gain": 0.125,
+        "alone_gain": -0.125,
+        "rescued_ids": [
+          "5abef05f5542993fe9a41dab"
+        ],
+        "regressed_ids": []
+      }
+    ],
+    "interactions": [
+      {
+        "rules": [
+          "side_extract",
+          "first_name"
+        ],
+        "others_enabled": [],
+        "difference_in_differences": 0.0,
+        "case_effects": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5abef05f5542993fe9a41dab",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "difference_in_differences": 0
+          }
+        ]
+      }
+    ],
+    "hypotheses": [
+      {
+        "request": {
+          "case_id": "5abef05f5542993fe9a41dab",
+          "disable": [
+            "first_name"
+          ],
+          "predicted_output": "Uhm Jung-hwa and Song Seung-heon",
+          "claim": "The first_name conjunction rescue incorrectly truncates the plural 'Who stars' answer to a single name; disabling it should preserve the full two-person answer.",
+          "falsified_if": "With first_name disabled, the output is still 'Uhm Jung-hwa' or otherwise not 'Uhm Jung-hwa and Song Seung-heon'."
+        },
+        "status": "prediction_supported_on_frozen_input",
+        "observed_output": "Uhm Jung-hwa and Song Seung-heon",
+        "original_output": "Uhm Jung-hwa",
+        "removal_quality_effect": 1,
+        "error_attribution_supported": true,
+        "interpretation": "disabling improved quality"
+      }
+    ],
+    "scope": "fixed_draft_and_recorded_side_outputs; side-call effects not general model counterfactuals"
+  },
+  "supported": [
+    {
+      "path": "middleware/answer_normalizer.py",
+      "kind": "over-broad first-name conjunction rescue",
+      "claim": "_first_name_in_conjunction truncates a legitimate two-person answer to only the first name for a plural 'Who stars' question, where the gold answer is the full conjunction 'Uhm Jung-hwa and Song Seung-heon'. The rescue fires on any singular-looking 'who' question with two names joined by 'and', regardless of whether the question actually asks for a single person.",
+      "repair": "Restrict _first_name_in_conjunction so it does not fire when the question is plural (e.g. 'Who stars', 'Who co-starred', 'Who are') or otherwise expects multiple names; only apply the first-name truncation when the question clearly asks for one person.",
+      "verification": "Disable first_name on case 5abef05f5542993fe9a41dab and confirm the output becomes the full conjunction 'Uhm Jung-hwa and Song Seung-heon' (exact_match 1.0), while other cases remain unchanged.",
+      "evidence_task_ids": [
+        "5abef05f5542993fe9a41dab"
+      ],
+      "observations": [
+        {
+          "task_id": "5abef05f5542993fe9a41dab",
+          "snapshot_id": "aabf2232cc598df1e4a41d5e33ef8d295f2e165cf7b9b0f8765ea8ca1b527539",
+          "output": "Uhm Jung-hwa"
+        }
+      ],
+      "intervention_indices": [
+        0
+      ]
+    }
+  ],
+  "rejected": []
+}

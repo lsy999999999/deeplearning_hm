@@ -1,0 +1,26 @@
+{
+  "local_related_tests_passed": 26,
+  "server_related_tests_passed": 26,
+  "zero_api_replay_exact_match": true,
+  "frozen_inputs_and_drivers_verified": true,
+  "source_history_exact_match": true,
+  "protected_demo_file_count": 228,
+  "prior_paths_unchanged_from": "d31bf59",
+  "prior_paths": [
+    "FlashRSI/examples",
+    "FlashRSI/docs/public/experiment-data/hotpotqa",
+    "results/continuous-diagnosis-20261128",
+    "results/fixed-meta-diagnosis-20261128",
+    "results/controlled-diagnosis-20261129"
+  ],
+  "old_markdown_journal_prefixes_preserved": true,
+  "scripted_secret_pattern_scan_passed": true,
+  "api_requests": 28,
+  "usage": {
+    "prompt_tokens": 71647,
+    "completion_tokens": 1273,
+    "total_tokens": 72920
+  },
+  "paid_calls_stopped": true,
+  "scope": "Software verification and component replay, not independent full-agent research validation."
+}

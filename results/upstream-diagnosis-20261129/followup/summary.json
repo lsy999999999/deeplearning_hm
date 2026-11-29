@@ -1,0 +1,14 @@
+{
+  "role": "posthoc_development_followup_not_initial_blind_success",
+  "learning": 8,
+  "remaining": 6,
+  "supported_issue_count": 1,
+  "repair_attempted": true,
+  "repair_accepted": true,
+  "calls": 6,
+  "reported_total_tokens": 18327,
+  "reserved_bytes_plus_output": 75592,
+  "combined_calls": 28,
+  "combined_reported_tokens": 72920,
+  "combined_reserved_bytes_plus_output": 317923
+}

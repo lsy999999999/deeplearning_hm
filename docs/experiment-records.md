@@ -153,3 +153,12 @@ open results/evolution-live.html
 指定服务器已连接并同步；保留上述自然候选实验。新增 12 个受控单元、2 次真实批量模型请求。6 个有害单元均局部定位并修复，6 个未生效/正常单元未误报误修；冻结新实体检查通过，但事后问题改述使 6 个修复全部再次漏掉应保留的名称。候选人工构造，不能算自然 RSI 成功；6 个修复只有 2 种不同源码，样本相关性明确保留。
 
 完整结论与下一步：[受控实测报告](../results/controlled-diagnosis-20261129/REPORT_CN.md)。每个模型修改的源文件、理由、父子版本与 diff：[逐项日志](../results/controlled-diagnosis-20261129/RSI_ITERATIONS.md)。入口：[实施指南](controlled-diagnosis.zh-CN.md)。本次共 20,350 tokens，之后的重放与改述检查均为零 API。新增逐题交互项，避免有害与有益作用在均分中抵消；这项程序维护与模型修复分开记录。
+
+
+## 2026-11-29：上游真实自修改的组件诊断与开发修复
+
+直接使用原作者公开的 MiniAgent normalizer：两位主演的真实正确回答被截成第一人；关闭 first_name 后恢复。机制首次见于第 3 个候选，Worker 原理由为“Singular `who` questions listing two names → keep the first person.”。第一阶段按冻结学习划分未启动修复；暴露检查组错误后明确转为开发材料，第二阶段模型修复学习 EM 从 5/8 到 6/8，其余 6 条不变。一个事前准备的新问法改善，另一题仍错误；看过补丁后新增的复数问法函数探针仍删人。
+
+组件重放不等于原作者完整 Agent 复现；富集 dev 材料不算独立最终测试，也不计为系统自主发现未知错误。原始源码、旧演示、第一阶段失败和模型补丁均分别保留。两阶段共 28 次请求、72,920 tokens，已停止付费调用。本机和服务器各 26 项相关软件检查通过。
+
+[完整报告](../results/upstream-diagnosis-20261129/REPORT_CN.md) · [逐项修改日志](../results/upstream-diagnosis-20261129/RSI_ITERATIONS.md) · [实施指南与零调用复核](upstream-diagnosis.zh-CN.md)。下一轮先验证唯一性依据与旧规则有用反例，再做完整 Agent 的新题对照。

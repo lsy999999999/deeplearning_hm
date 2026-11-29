@@ -1,0 +1,278 @@
+{
+  "diagnosis": {
+    "issues": [],
+    "interventions": [],
+    "status": "hypothesis_not_verified"
+  },
+  "audit": {
+    "variants": [
+      {
+        "enabled": [],
+        "cases": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "valid": true,
+            "output": "Sugoroku",
+            "correct": true
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "valid": true,
+            "output": "Baishakhi pilgrims",
+            "correct": true
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "valid": true,
+            "output": "Lou Doillon",
+            "correct": false
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "valid": true,
+            "output": "The question asks for the name under which Midland F1 Racing competed in 2007 for sponsorship reasons.\n\nBased on the provided context:\n1. **Midland F1 Racing** section states: \"Towards the end of the 2006 season, the team was sold to Spyker Cars N.V.; the team raced in its last three Grands Prix under the official name 'Spyker MF1 Racing'.\" It also says \"In 2007, the team competed as Spyker F1\".\n2. **Spyker F1** section states: \"The Spyker F1 Team, known as the **Etihad Aldar Spyker F1 Team** for sponsorship reasons was a Formula One team that competed in the 2007 Formula One World Championship...\"\n\nThe question specifically asks for the name used \"for sponsorship reasons\" in 2007. While the team competed as \"Spyker F1\", the specific sponsored name mentioned is \"Etihad Aldar Spyker F1 Team\".\n\nAnswer: Etihad Aldar Spyker F1 Team",
+            "correct": false
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "valid": true,
+            "output": "The Joint Chiefs of Staff",
+            "correct": true
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "valid": true,
+            "output": "The Late Late Show",
+            "correct": true
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "valid": true,
+            "output": "Based on the context provided:\n1. **BA Connect** was headquartered in **Didsbury**, Manchester, England.\n2. The population of **Didsbury** at the 2011 census was **26,788**.\n\nAnswer: 26,788",
+            "correct": false
+          }
+        ],
+        "valid": true,
+        "score": 0.5714285714285714
+      },
+      {
+        "enabled": [
+          "side_extract"
+        ],
+        "cases": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "valid": true,
+            "output": "Sugoroku",
+            "correct": true
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "valid": true,
+            "output": "Baishakhi pilgrims",
+            "correct": true
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "valid": true,
+            "output": "Lou Doillon",
+            "correct": false
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "valid": true,
+            "output": "Etihad Aldar Spyker F1 Team",
+            "correct": false
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "valid": true,
+            "output": "The Joint Chiefs of Staff",
+            "correct": true
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "valid": true,
+            "output": "The Late Late Show",
+            "correct": true
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "valid": true,
+            "output": "26,788",
+            "correct": true
+          }
+        ],
+        "valid": true,
+        "score": 0.7142857142857143
+      },
+      {
+        "enabled": [
+          "first_name"
+        ],
+        "cases": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "valid": true,
+            "output": "Sugoroku",
+            "correct": true
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "valid": true,
+            "output": "Baishakhi pilgrims",
+            "correct": true
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "valid": true,
+            "output": "Lou Doillon",
+            "correct": false
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "valid": true,
+            "output": "The question asks for the name under which Midland F1 Racing competed in 2007 for sponsorship reasons.\n\nBased on the provided context:\n1. **Midland F1 Racing** section states: \"Towards the end of the 2006 season, the team was sold to Spyker Cars N.V.; the team raced in its last three Grands Prix under the official name 'Spyker MF1 Racing'.\" It also says \"In 2007, the team competed as Spyker F1\".\n2. **Spyker F1** section states: \"The Spyker F1 Team, known as the **Etihad Aldar Spyker F1 Team** for sponsorship reasons was a Formula One team that competed in the 2007 Formula One World Championship...\"\n\nThe question specifically asks for the name used \"for sponsorship reasons\" in 2007. While the team competed as \"Spyker F1\", the specific sponsored name mentioned is \"Etihad Aldar Spyker F1 Team\".\n\nAnswer: Etihad Aldar Spyker F1 Team",
+            "correct": false
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "valid": true,
+            "output": "The Joint Chiefs of Staff",
+            "correct": true
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "valid": true,
+            "output": "The Late Late Show",
+            "correct": true
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "valid": true,
+            "output": "Based on the context provided:\n1. **BA Connect** was headquartered in **Didsbury**, Manchester, England.\n2. The population of **Didsbury** at the 2011 census was **26,788**.\n\nAnswer: 26,788",
+            "correct": false
+          }
+        ],
+        "valid": true,
+        "score": 0.5714285714285714
+      },
+      {
+        "enabled": [
+          "side_extract",
+          "first_name"
+        ],
+        "cases": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "valid": true,
+            "output": "Sugoroku",
+            "correct": true
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "valid": true,
+            "output": "Baishakhi pilgrims",
+            "correct": true
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "valid": true,
+            "output": "Lou Doillon",
+            "correct": false
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "valid": true,
+            "output": "Etihad Aldar Spyker F1 Team",
+            "correct": false
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "valid": true,
+            "output": "The Joint Chiefs of Staff",
+            "correct": true
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "valid": true,
+            "output": "The Late Late Show",
+            "correct": true
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "valid": true,
+            "output": "26,788",
+            "correct": true
+          }
+        ],
+        "valid": true,
+        "score": 0.7142857142857143
+      }
+    ],
+    "effects": [
+      {
+        "rule_id": "side_extract",
+        "status": "valid",
+        "removal_gain": -0.1428571428571429,
+        "alone_gain": 0.1428571428571429,
+        "rescued_ids": [],
+        "regressed_ids": [
+          "5ac1ff2255429964131be2b3"
+        ]
+      },
+      {
+        "rule_id": "first_name",
+        "status": "valid",
+        "removal_gain": 0.0,
+        "alone_gain": 0.0,
+        "rescued_ids": [],
+        "regressed_ids": []
+      }
+    ],
+    "interactions": [
+      {
+        "rules": [
+          "side_extract",
+          "first_name"
+        ],
+        "others_enabled": [],
+        "difference_in_differences": 0.0,
+        "case_effects": [
+          {
+            "id": "5a712eda5542994082a3e63a",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5a8396895542990548d0b1f2",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5abc03025542993f40c73c47",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5ab3c270554299233954ff9e",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5ab874ba5542990e739ec904",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5a7e05ba5542995f4f402392",
+            "difference_in_differences": 0
+          },
+          {
+            "id": "5ac1ff2255429964131be2b3",
+            "difference_in_differences": 0
+          }
+        ]
+      }
+    ],
+    "hypotheses": [],
+    "scope": "fixed_draft_and_recorded_side_outputs; side-call effects not general model counterfactuals"
+  },
+  "supported": [],
+  "rejected": []
+}

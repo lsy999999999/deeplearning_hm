@@ -1,0 +1,29 @@
+{
+  "parent_freeze_sha256": "dffa1019503acda13022bc818141e31243fe2975da8834115aef57182e1cde5a",
+  "parent_summary_sha256": "469575b226e4f79567f728d8187cfba193699e76b2a9c091c6eb4d3ff93a4420",
+  "parent_diagnosis_sha256": "9bf30cf4c9b0353a50b3e0bb3d624f13c86ce5fe4b0b725e3b2b5be4a2da7d5c",
+  "focal_task_promoted_from_heldout_to_learning": "5abef05f5542993fe9a41dab",
+  "role": "posthoc_development_followup_not_initial_blind_success",
+  "driver_sha256": "716b6759b783212cd6fb45f65f3ca0f6ad6ca3ded3871aed8806e086612c9dd4",
+  "files": {
+    "source-excerpts.json": "0a1aac69dfe035d95c9dd1b7e21b56499fc2024096eb3975eaf8588b48532006",
+    "paraphrases.sealed.json": "f816a9d8f6f0d5898a1a09b073a22ed667a7cd203967c4540ea7db2fdfe9c04f"
+  },
+  "remaining_protocol": {
+    "target_model": "DeepSeek-V4-Flash",
+    "temperature": 0,
+    "thinking": "disabled",
+    "retries": 0,
+    "max_requests": 8,
+    "max_reported_tokens": 105407,
+    "max_reserved_bytes_plus_output": 77669,
+    "draft_max_tokens": 512,
+    "side_max_tokens": 256,
+    "diagnosis_repair_max_tokens": 3500,
+    "learning_selection": "fixed 3 dev IDs including first two-person omission probe, plus all 4 archived learning drafts",
+    "heldout": "7 fixed dev IDs; reference-probed/enriched and exposed to upstream selection, never independent test",
+    "repair_adoption": "strict EM learning improvement, zero per-case EM regressions; freeze before repair heldout replay",
+    "scope": "initial instruction QA drafts plus genuine selected before_final component; NOT complete historical Agent A/B reproduction"
+  },
+  "new_checks": "2 newly written question variants; same contexts/entities, no claim of new independent corpus"
+}

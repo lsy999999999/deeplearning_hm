@@ -1,0 +1,75 @@
+{
+  "task_id": "5ac1ff2255429964131be2b3",
+  "source": "supplementary_archived_baseline",
+  "draft": "Based on the context provided:\n1.  **BA Connect** was headquartered in **Didsbury**, Manchester, England.\n2.  The population of **Didsbury** at the 2011 census was **26,788**.\n\nAnswer: 26,788",
+  "boundary": {
+    "output": "26,788",
+    "side_calls": [
+      {
+        "key": "f46d1eda8afa8ab2b4a1479c111e85782ace3643dbfe489ca67cf9399bee027a",
+        "prompt": "You are an answer-extraction engine. Return only the exact answer value for the question, copied verbatim from the source material.\n\nSource material:\n\"\"\"\nBA Connect: BA Connect was a fully owned subsidiary airline of British Airways. Headquartered in Didsbury, Manchester, England, it operated a network of domestic and European services from a number of airports in the United Kingdom on behalf of British Airways. The airline operated as a low-cost carrier, with food sold via a 'buy on board' programme (except for flights to London City Airport).\nNorthenden: Northenden is a suburban area and electoral ward of the city of Manchester in North West England. The population of the ward taken at the 2011 census was 14,771. It lies on the south side of both the River Mersey and the M60 motorway, 4.2 mi west of Stockport and 5.2 mi south of Manchester city centre. Northenden is one of several areas in the Wythenshawe district of South Manchester. It is bounded by the districts of Didsbury to the north, Gatley to the east, and the rest of Wythenshawe to the south and west.\nCrumpsall: Crumpsall is a suburban area and electoral ward of the city of Manchester, in Greater Manchester, England. The Ward population at the 2011 census was 15,959. It is about 3 mi north of Manchester city centre. The area is adjacent to the Cheetham Hill, Blackley and Harpurhey wards of the City of Manchester, Broughton of the City of Salford and Prestwich town of the Metropolitan Borough of Bury.\nDidsbury: Didsbury is a suburban area of Manchester, England. It lies on the north bank of the River Mersey, 4.5 mi south of Manchester city centre. The population at the 2011 census was 26,788.\nColburn, North Yorkshire: Colburn is a town, suburban area, civil parish and electoral ward in Richmondshire district of North Yorkshire, England, approximately 2 miles west of Catterick and has a population of 3,606, rising to 4,860 at the 2011 Census.\nKingswinford: Kingswinford is a suburban area of the Metropolitan Borough of Dudley, in the West Midlands, England. In 2001, its population was 25,808, falling to 25,191 at the 2011 Census.\nChorlton-cum-Hardy: Chorlton-cum-Hardy is a suburban area of the city of Manchester, England, known locally as Chorlton. It is about four miles southwest of Manchester city centre. Chorlton contains the City of Manchester electoral ward of the same name, with a population taken at the 2011 census of 14,138. Chorlton Park is another ward in the same area. This ward had a separate population at the same census of 15,147.\nOld Moat: Old Moat is a suburban area of Manchester, England. The population of its electoral ward at the 2011 census was 14,490.\nHolambi Kalan: Holambi Kalan is a suburban area in the Narela Sub Division of the North West Delhi district of Delhi, India. The area has a railway station named Holambi Kalan (Station Code: HUK). Its distance from Delhi Junction railway station is 21 km and it is 22 km away from New Delhi railway station. Holambi Kalan has been inhabited for over 400 years. Metro Vihar is a rehabilitated colony which is in Holambi Kalan. The population of Metro Vihar is 42,392 according to 2011 census. The area has developed considerably in the last 15 years, but still there are many civic problems concerning the area.\nBrierton: Brierton is a small village and civil parish in the borough of Hartlepool and the ceremonial county of County Durham, England. The village of Brierton, is itself situated a short distance to the south-west of Hartlepool, but there is also a suburban area of Hartlepool bearing the same name. This often causes confusion, which is why the suburban area is sometimes referred to as \"Brierton Lane\" to differentiate between the two separate areas. The village is located up the lane which is a cul-de-sac, and very rural. Close by to the suburb, was \"Brierton Hospital\" which was a fever hospital. At the 2011 Census the population of the civil parish was less than 100. Details are maintained in the parish of Dalton Piercy\n\"\"\"\n\nQuestion:\nIn the 2011 census what was the population of suburban area in which BA Connect is headquartered ?\n\nDraft answer from another model (it may be too long, too short, or incorrect):\n\"\"\"\nBased on the context provided:\n1. **BA Connect** was headquartered in **Didsbury**, Manchester, England.\n2. The population of **Didsbury** at the 2011 census was **26,788**.\n\nAnswer: 26,788\n\"\"\"\n\nInstructions:\n- Return the shortest exact phrase from the source material that fully answers the question.\n- Copy the phrase exactly from the source material (same words, spelling, punctuation, and capitalization).\n- If the source material answers with a full sentence (for example, `He is credited with ...` or `The highest peak ... is ...`), return that full sentence rather than cutting it down to a bare number.\n- For person questions, return the name exactly as it appears in the part of the source material that answers the question.  Do not automatically expand a common or professional name into a longer legal name, and do not automatically shorten a fuller name; match the evidence span for the answer.\n- For official titles and awards, return the exact answer phrase as written; do not add generic words such as 'award' or 'prize' if the question already provides them.\n- For place/location questions, return the shortest place name from the source that fully answers; do not add a larger region unless the question asks for it.\n- For measurements, return the exact measurement phrase as written, including units and ranges.\n- For category questions (asking for a genre, type, style, kind, or class), return the shortest complete category phrase from the source material.  Do not add generic words such as `films` or `movies` to an already complete category word, but do keep a required head noun such as `shelter` in `no-kill shelter`.\n- If the question asks for one person and the source material lists several people joined by \"and\", return only the first named person.\n- Do not add explanations, markdown, quotes, or any text other than the answer value.\n- If the draft answer is already the exact answer value, return it unchanged.\n",
+        "purpose": "answer_normalizer",
+        "max_tokens": 256,
+        "answer": "26,788"
+      }
+    ],
+    "events": [
+      {
+        "kind": "answer_normalizer_decision",
+        "question_type": "extractive",
+        "original": "Based on the context provided:\n1.  **BA Connect** was headquartered in **Didsbury**, Manchester, England.\n2.  The population of **Didsbury** at the 2011 census was **26,788**.\n\nAnswer: 26,788",
+        "draft_cleaned": "Based on the context provided:\n1. **BA Connect** was headquartered in **Didsbury**, Manchester, England.\n2. The population of **Didsbury** at the 2011 census was **26,788**.\n\nAnswer: 26,788",
+        "normalized": "26,788"
+      }
+    ],
+    "functions": [
+      {
+        "function": "_deterministic_rescues",
+        "line": 781,
+        "event": "call",
+        "input": {
+          "question": "In the 2011 census what was the population of suburban area in which BA Connect is headquartered ?",
+          "text": "26,788"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 169,
+        "event": "call",
+        "input": {
+          "question": "In the 2011 census what was the population of suburban area in which BA Connect is headquartered ?",
+          "text": "26,788"
+        }
+      },
+      {
+        "function": "_expand_comparison_person",
+        "line": 179,
+        "event": "return",
+        "input": {
+          "question": "In the 2011 census what was the population of suburban area in which BA Connect is headquartered ?",
+          "text": "26,788"
+        },
+        "output": null
+      },
+      {
+        "function": "_deterministic_rescues",
+        "line": 961,
+        "event": "return",
+        "input": {
+          "question": "In the 2011 census what was the population of suburban area in which BA Connect is headquartered ?",
+          "text": "26,788"
+        },
+        "output": null
+      }
+    ],
+    "source_sha256": "58be738cfb8f3d4584f8aa13ab2bcfdc544aba8646cb2d73a5cfae3ba4c5015c"
+  },
+  "A": {
+    "exact_match": 0.0,
+    "f1": 0.07999999999999999
+  },
+  "B": {
+    "exact_match": 1.0,
+    "f1": 1.0
+  }
+}
