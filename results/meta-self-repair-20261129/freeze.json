@@ -1,0 +1,27 @@
+{
+  "driver_sha256": "cff5ac686e44b87f11c6f88cc35ec10257297b8212b3ae0a54765ff7daeb734a",
+  "files": {
+    "cases.sealed.json": "02ca678d07cac72fd85fd6b8fee9fbad441aa3501aad69aa374d4ec9ec538de5",
+    "seed_task/middleware/answer_normalizer.py": "d310751d659249089837d0d176dc70b23a04f8dcbca392bcf4ac7f5c4901a941",
+    "seed_meta/runtime/repair_policy.py": "908aff649269666a30da3f4a2d94f9a5d8457918cde612b708ee6d84c2faad19"
+  },
+  "protocol": {
+    "target_model": "DeepSeek-V4-Flash",
+    "max_requests": 5,
+    "max_reported_tokens": 80000,
+    "max_reserved_bytes_plus_output": 450000,
+    "retries": 0,
+    "temperature": 0,
+    "thinking": "disabled",
+    "max_task_versions": 3,
+    "max_meta_self_edits": 2
+  },
+  "task_parent": "previous model-authored D, kept independent of human-authored E/F",
+  "selection": "Task: strict learning gain over D with no regressions. Meta: a revised policy must yield a better learning Task repair than M0 with no per-case regressions. Freeze decisions before final checks. Final failures cannot be fed back in this run.",
+  "scope": "Executable compact Meta repair policy and Task component self-edit loop; fixed old QA/side responses. Final synthetic checks withheld from Meta, not independent real-world QA.",
+  "visible_learning_selection": "All function controls, recorded drafts/references containing ' and ', and all four supplementary archived drafts. All 27 learning boundaries are evaluated; omit unrelated full contexts to bound input cost.",
+  "controller_files": {
+    "scripts/run_upstream_diagnosis.py": "b9072dc22e3f7c3aa5d39ee2dc12b5a6be764d0a03ee6321f35843b9b8bd822f",
+    "FlashRSI/flashrsi/core/snapshot.py": "6a671a12c5417924b0f3716f4017d27af85886487710c65cf95f665f7955cab9"
+  }
+}

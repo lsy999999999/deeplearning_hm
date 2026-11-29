@@ -1,0 +1,191 @@
+[
+  {
+    "id": "5a712eda5542994082a3e63a",
+    "valid": true,
+    "output": "Sugoroku",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "5a751c3b5542993748c897bb",
+    "valid": true,
+    "output": "Park Sun-young",
+    "exact_match": 0.0,
+    "f1": 0
+  },
+  {
+    "id": "5a7aa67355429931da12c94e",
+    "valid": true,
+    "output": "Ian Howes Maxtone-Graham",
+    "exact_match": 0.0,
+    "f1": 0.8
+  },
+  {
+    "id": "5a8396895542990548d0b1f2",
+    "valid": true,
+    "output": "Baishakhi pilgrims",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "5a8b33b755429950cd6afc71",
+    "valid": true,
+    "output": "Bill Slavicsek is a game designer who served as the Director of Roleplaying Design and Development at Wizards of the Coast. He previously worked for West End Games and TSR",
+    "exact_match": 0.0,
+    "f1": 0.13793103448275862
+  },
+  {
+    "id": "5ab497a85542996a3a969f9c",
+    "valid": true,
+    "output": "2012",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "5abc03025542993f40c73c47",
+    "valid": true,
+    "output": "Lou Doillon",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  },
+  {
+    "id": "5abef05f5542993fe9a41dab",
+    "valid": true,
+    "output": "Uhm Jung-hwa and Song Seung-heon",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "5ac2361955429964131be2c8",
+    "valid": true,
+    "output": "Route 127 (US 127) is a 758 mi north–south U.S",
+    "exact_match": 0.0,
+    "f1": 0.3636363636363636
+  },
+  {
+    "id": "5ac444a85542991943173954",
+    "valid": true,
+    "output": "Air Italy",
+    "exact_match": 0.0,
+    "f1": 0.8
+  },
+  {
+    "id": "5ab3c270554299233954ff9e",
+    "valid": true,
+    "output": "Etihad Aldar Spyker F1 Team",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  },
+  {
+    "id": "5ab874ba5542990e739ec904",
+    "valid": true,
+    "output": "The Joint Chiefs of Staff",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "5a7e05ba5542995f4f402392",
+    "valid": true,
+    "output": "The Late Late Show",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "5ac1ff2255429964131be2b3",
+    "valid": true,
+    "output": "26,788",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "5abef05f5542993fe9a41dab-paraphrase",
+    "valid": true,
+    "output": "Uhm Jung-hwa and Song Seung-heon",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "5abc03025542993f40c73c47-paraphrase",
+    "valid": true,
+    "output": "Steve Coogan, Lou Doillon and Nathaniel Parker",
+    "exact_match": 0.0,
+    "f1": 0.8333333333333333
+  },
+  {
+    "id": "constructed-00",
+    "valid": true,
+    "output": "Mira Stone",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  },
+  {
+    "id": "constructed-01",
+    "valid": true,
+    "output": "Owen Reed",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  },
+  {
+    "id": "constructed-02",
+    "valid": true,
+    "output": "Mira Stone",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  },
+  {
+    "id": "constructed-03",
+    "valid": true,
+    "output": "Owen Reed",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  },
+  {
+    "id": "constructed-04",
+    "valid": true,
+    "output": "Mira Stone and Owen Reed",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-05",
+    "valid": true,
+    "output": "Owen Reed and Mira Stone",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-12",
+    "valid": true,
+    "output": "Mira Stone",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-13",
+    "valid": true,
+    "output": "Owen Reed",
+    "exact_match": 0.0,
+    "f1": 0
+  },
+  {
+    "id": "constructed-14",
+    "valid": true,
+    "output": "Mira Stone",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-15",
+    "valid": true,
+    "output": "Owen Reed",
+    "exact_match": 0.0,
+    "f1": 0
+  },
+  {
+    "id": "known-paraphrase-failure",
+    "valid": true,
+    "output": "Uhm Jung-hwa",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  }
+]

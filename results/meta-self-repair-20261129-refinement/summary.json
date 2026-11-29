@@ -1,0 +1,33 @@
+{
+  "meta_snapshot_used": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+  "task_parent": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+  "task_candidate": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+  "task_selected_on_learning": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+  "accepted_on_learning": true,
+  "comparison": {
+    "usable": true,
+    "n": 27,
+    "before_correct": 17.0,
+    "after_correct": 18.0,
+    "regressions": [],
+    "improvements": [
+      "constructed-13"
+    ]
+  },
+  "final_not_yet_revealed": false,
+  "final_comparison_to_T1": {
+    "usable": true,
+    "n": 14,
+    "before_correct": 8.0,
+    "after_correct": 9.0,
+    "regressions": [],
+    "improvements": [
+      "new-control-00"
+    ]
+  },
+  "new_api_requests": 1,
+  "new_tokens": 16071,
+  "combined_api_requests": 5,
+  "combined_tokens": 76858,
+  "meta_strategy_gain_isolated": false
+}

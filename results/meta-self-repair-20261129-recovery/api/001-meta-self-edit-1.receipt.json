@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "b1a73193-a1a2-4d4d-9746-bd72f3467e25",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"reason\": \"The previous self-edit failed because it targeted Task code instead of this policy file. I will improve the policy's executable strategy: (1) select_evidence will prioritize and summarize failure/regression cases and provenance so the model sees the most actionable signal first, and (2) build_messages will add mode-specific guidance that explicitly warns against the observed failure modes (narrow regexes, inherited-name false positives, over-broad multi-person detection) and instructs the model to produce minimal, reusable edits with unique anchors. Interfaces and imports are preserved.\", \"source\": \"\\\"\\\"\\\"Executable seed policy for a compact code-repair Meta Agent.\\n\\nThis file is an editable part of the Meta snapshot. The external controller\\nowns execution, evidence labels, patch application, budgets, and adoption.\\n\\\"\\\"\\\"\\nimport json\\n\\n\\ndef _score_case(case):\\n    \\\"\\\"\\\"Rank evidence cases by how much repair signal they carry.\\\"\\\"\\\"\\n    score = 0\\n    observed = case.get(\\\"observed\\\") or {}\\n    if not observed.get(\\\"valid\\\", True):\\n        score += 100\\n    em = observed.get(\\\"exact_match\\\")\\n    f1 = observed.get(\\\"f1\\\")\\n    if isinstance(em, (int, float)) and em < 1.0:\\n        score += 40\\n    if isinstance(f1, (int, float)) and f1 < 1.0:\\n        score += 20\\n    prov = case.get(\\\"provenance\\\") or \\\"\\\"\\n    if \\\"function_boundary\\\" in prov:\\n        score += 15\\n    if \\\"paraphrase\\\" in prov or \\\"paraphrase\\\" in (case.get(\\\"case_id\\\") or \\\"\\\"):\\n        score += 10\\n    return score\\n\\n\\ndef select_evidence(evidence):\\n    \\\"\\\"\\\"Return evidence ordered so the most actionable cases come first.\\n\\n    Keeps every case (no hidden filtering) but sorts by repair signal so the\\n    model attends to failures, regressions, and boundary cases before passes.\\n    \\\"\\\"\\\"\\n    if not isinstance(evidence, list):\\n        return evidence\\n    try:\\n        return sorted(evidence, key=_score_case, reverse=True)\\n    except Exception:\\n        return evidence\\n\\n\\ndef build_messages(mode, target_source, evidence, feedback):\\n    if mode == \\\"self\\\":\\n        instruction = (\\n            \\\"You are the Meta Agent revising YOUR OWN executable repair policy. \\\"\\n            \\\"The target source is your runtime/repair_policy.py, not Task code. \\\"\\n            \\\"Use your actual previous patch and its execution feedback to improve \\\"\\n            \\\"how you inspect evidence and propose reusable Task repairs. \\\"\\n            \\\"Preserve select_evidence(evidence) and build_messages(mode, target_source, evidence, feedback). \\\"\\n            \\\"The latter must return system/user chat messages for both self and task modes. \\\"\\n            \\\"Only json may be imported. No I/O, external calls, code execution, or hidden data access. \\\"\\n            \\\"Change executable strategy code as needed, not just the explanation. \\\"\\n            \\\"Edits must anchor on exact substrings that exist in target_source; \\\"\\n            \\\"verify each 'old' value is a unique substring of the provided source. \\\"\\n            \\\"Do not propose Task-code regex edits in self mode. \\\"\\n            \\\"Return JSON {reason: string, edits: [{old: unique exact substring, new: replacement}]}.\\\"\\n        )\\n    else:\\n        instruction = (\\n            \\\"You are the Meta Agent repairing the supplied Task Agent code. \\\"\\n            \\\"Make a minimal reusable correction based on the actual execution evidence. \\\"\\n            \\\"Preserve useful existing behavior. Do not memorize names, task IDs or answers. \\\"\\n            \\\"Keep existing imports, before_final, model requests, and function signatures unchanged. \\\"\\n            \\\"You may edit the supplied deterministic helpers and add pure helper functions. \\\"\\n            \\\"Diagnose the failure class before editing: (a) narrow detection regexes that miss \\\"\\n            \\\"paraphrased phrasing, (b) over-broad detection that truncates or over-selects answers, \\\"\\n            \\\"(c) inherited/imported names wrongly flagged as newly introduced (do not 'fix' by \\\"\\n            \\\"redefining inherited builtins like getattr; instead avoid introducing new references), \\\"\\n            \\\"(d) answer-formatting/truncation bugs. \\\"\\n            \\\"Prefer broadening or narrowing a single well-scoped predicate over rewriting logic. \\\"\\n            \\\"Each 'old' value must be a unique exact substring of target_source; if unsure, \\\"\\n            \\\"choose a longer anchor. \\\"\\n            \\\"Return JSON {reason: string, edits: [{old: unique exact substring, new: replacement}]}. \\\"\\n            \\\"The program will apply your exact edits and execute the result.\\\"\\n        )\\n    return [\\n        {\\\"role\\\": \\\"system\\\", \\\"content\\\": instruction},\\n        {\\\"role\\\": \\\"user\\\", \\\"content\\\": json.dumps({\\n            \\\"target_source\\\": target_source,\\n            \\\"evidence\\\": select_evidence(evidence),\\n            \\\"feedback\\\": feedback,\\n        }, ensure_ascii=False)},\\n    ]\\n\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795941731,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 1182,
+      "prompt_tokens": 4926,
+      "total_tokens": 6108,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 512
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 4414
+    }
+  },
+  "seconds": 6.5493743335828185
+}

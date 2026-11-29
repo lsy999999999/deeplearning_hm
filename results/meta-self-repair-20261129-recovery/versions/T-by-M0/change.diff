@@ -1,0 +1,31 @@
+--- 25196b0742d195627f8cb289eb10845085b4433cbf494566901083f24e428b85/middleware/answer_normalizer.py
++++ 56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65/middleware/answer_normalizer.py
+@@ -168,13 +168,21 @@
+ 
+ def _question_expects_multiple_people(question: str) -> bool:
+     """Return True when a `who` question plausibly asks for several people."""
+-    return bool(
+-        re.search(
+-            r"\bwho\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted)\b",
+-            question,
+-            re.IGNORECASE,
+-        )
+-    )
++    if re.search(
++        r"\bwho\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted|make\s+up|comprise|comprises|constitute)\b",
++        question,
++        re.IGNORECASE,
++    ):
++        return True
++    # Cast/lead/actor phrasing (e.g. "leading cast", "lead actors",
++    # "main cast") signals a plural answer even with a different verb.
++    if re.search(
++        r"\b(?:cast|leads?|actors?|actresses|stars?)\b",
++        question,
++        re.IGNORECASE,
++    ) and re.search(r"\bwho\b", question, re.IGNORECASE):
++        return True
++    return False
+ 
+ 
+ def _expand_comparison_person(

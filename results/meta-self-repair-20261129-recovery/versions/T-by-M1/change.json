@@ -1,0 +1,8 @@
+{
+  "subject": "task",
+  "parent_snapshot": "25196b0742d195627f8cb289eb10845085b4433cbf494566901083f24e428b85",
+  "snapshot": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+  "path": "middleware/answer_normalizer.py",
+  "model_reason": "The `_question_expects_multiple_people` regex only recognizes a narrow set of verbs (stars, starred, co-stars, are, were, appear, play, act). Paraphrased questions like 'Who make up the leading cast...' or 'Who comprise the cast...' are not recognized, so `_first_name_in_conjunction` truncates a valid two-person answer to just the first name. The fix is to broaden the multi-person detection to cover cast/lead/actor phrasing and 'make up'/'comprise' verbs, while keeping the existing behavior for singular 'who directed' questions (which must still pick the correct single person).",
+  "source_sha256": "61e377c304f81cbb76c32605d0ddf9c02d791664cd8dcdf349018f5b12457336"
+}

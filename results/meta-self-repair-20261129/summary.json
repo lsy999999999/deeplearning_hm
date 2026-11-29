@@ -1,0 +1,24 @@
+{
+  "task_snapshot_selected_on_learning": "25196b0742d195627f8cb289eb10845085b4433cbf494566901083f24e428b85",
+  "meta_snapshot_selected_on_learning": "be9374b34dbb183569c95ac8d319ba76c09ee5e40b481d8c62714abd60220b43",
+  "meta_self_edit_promoted_on_learning": false,
+  "trials": [
+    {
+      "meta": "M0",
+      "meta_snapshot": "be9374b34dbb183569c95ac8d319ba76c09ee5e40b481d8c62714abd60220b43",
+      "task_snapshot": null,
+      "accepted_task_on_learning": false,
+      "error": "Forbidden execution or I/O",
+      "error_type": "ValueError"
+    }
+  ],
+  "final_not_yet_revealed": false,
+  "policy_effect_and_extra_feedback_not_isolated": true,
+  "final_comparisons": [],
+  "api_requests": 2,
+  "tokens": 34612,
+  "actual_meta_self_edits": 0,
+  "actual_model_task_edits": 0,
+  "task_default_updated_in_run": false,
+  "repository_default_agent_deployed": false
+}

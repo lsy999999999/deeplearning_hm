@@ -1,0 +1,49 @@
+{
+  "meta_self_edit_executed": true,
+  "revised_meta_used_for_task_patch": true,
+  "meta_snapshot_selected_on_learning": "be9374b34dbb183569c95ac8d319ba76c09ee5e40b481d8c62714abd60220b43",
+  "meta_self_edit_promoted_on_learning": false,
+  "task_snapshot_selected_on_learning": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+  "task_selected_from": "M1",
+  "M0_comparison": {
+    "usable": true,
+    "n": 27,
+    "before_correct": 12.0,
+    "after_correct": 17.0,
+    "regressions": [],
+    "improvements": [
+      "constructed-00",
+      "constructed-01",
+      "constructed-02",
+      "constructed-03",
+      "known-paraphrase-failure"
+    ]
+  },
+  "M1_trial": {
+    "task_snapshot": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+    "comparison_to_seed": {
+      "usable": true,
+      "n": 27,
+      "before_correct": 12.0,
+      "after_correct": 17.0,
+      "regressions": [],
+      "improvements": [
+        "constructed-00",
+        "constructed-01",
+        "constructed-02",
+        "constructed-03",
+        "known-paraphrase-failure"
+      ]
+    },
+    "comparison_to_M0": {
+      "usable": true,
+      "n": 27,
+      "before_correct": 17.0,
+      "after_correct": 17.0,
+      "regressions": [],
+      "improvements": []
+    }
+  },
+  "final_not_yet_revealed": true,
+  "comparison_caveat": "M1 policy and extra feedback both differ; one paired challenge is not an isolated policy-effect estimate."
+}

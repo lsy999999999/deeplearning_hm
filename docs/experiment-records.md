@@ -180,3 +180,12 @@ open results/evolution-live.html
 从旧学习题取回政治家记录，完整prompt哈希匹配旧回执。模型倾向保留Chuck Schumer，与评分参考不符；因引用不含完整姓名被程序拒绝，仍错，未进入语义复核，不能说主动识别歧义。事后零API改为真实完整段落后引用校验可通过；没有执行该变体的语义复核，保留引用真实不等于推断正确的局限。
 
 本轮22调用（19提案/3复核）、14,525tokens，无重试，已经停止。新模型不见参考/评分字段。34组件边界分组报告，真实主流程复用旧QA和辅助输出，其他为函数边界，无完整Agent新rollout。41项相关软件检查本机/服务器通过。[报告](../results/evidence-selection-20261129/REPORT_CN.md) · [逐项日志](../results/evidence-selection-20261129/RSI_ITERATIONS.md) · [零API复核](evidence-selection.zh-CN.md)。
+
+
+## 2026-11-29 · Meta 已实际自改可执行策略并反馈续修 Task
+
+实现89d6898，恢复控制器54201f7，反馈续修20e0434。Meta自行新增案例优先排序并修改self/task指令，保存M0→M1独立Snapshot；实际加载M1生成Task。Task从旧模型D出发，M0/M1第一次补丁完全相同，学习12→17/27、最终人工检查3→8/14。向M1反馈重复及剩余学习失败后，模型递归从T1生成角色共现选择T2，学习18/27、最终9/14、无新增退步。旧真实16边界始终8/16；不把人工控制收益当新完整QA成绩。
+
+初始控制器误拒绝继承getattr、模型self模式改错文件均保留。控制器恢复逐字重用原回复；所有Meta/Task候选由模型生成，未人工补改。M1首次无额外收益，Meta策略接纳仍false；续修多一次反馈/尝试的收益未隔离为自改策略收益。5次请求、76,858tokens，停止付费。228旧演示与98+19+92旧证据哈希保持，45项软件检查通过，10份评分零调用重放一致。
+
+[完整报告](../results/meta-self-repair-20261129-refinement/REPORT_CN.md) · [代码—机器原话理由—执行与采用日志](../results/meta-self-repair-20261129-refinement/RSI_ITERATIONS.md)。下一轮让Meta自身继续修目标绑定、否定、共同角色和无依据回退，冻结新检查并做固定Meta同预算对照。

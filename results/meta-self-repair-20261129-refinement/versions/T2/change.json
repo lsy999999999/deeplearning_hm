@@ -1,0 +1,8 @@
+{
+  "subject": "task",
+  "parent_snapshot": "56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65",
+  "snapshot": "9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17",
+  "path": "middleware/answer_normalizer.py",
+  "model_reason": "The `_first_name_in_conjunction` helper returns the first name in the draft's conjunction, but for a singular `who directed` question the correct answer is the person tied to the asked role (director), not merely the first-listed name. The draft 'Owen Reed and Mira Stone' yields 'Owen Reed' (wrong) while 'Mira Stone and Owen Reed' yields 'Mira Stone' (right) — position-based selection is unreliable. Instead, when a singular person question names a role verb (directed/starred/etc.), select the conjunct that appears in the context sentence containing that role verb. I'll add a role-aware helper and use it before falling back to the positional first-name logic.",
+  "source_sha256": "9c7b105b8fef9ff822a5beeceee3debae2bb36a47ed975eda74a2b73003324ca"
+}

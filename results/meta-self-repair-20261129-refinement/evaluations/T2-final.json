@@ -1,0 +1,100 @@
+[
+  {
+    "id": "constructed-06",
+    "valid": true,
+    "output": "Nora Vale and Eli Hart",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-07",
+    "valid": true,
+    "output": "Eli Hart and Nora Vale",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-08",
+    "valid": true,
+    "output": "Nora Vale and Eli Hart",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-09",
+    "valid": true,
+    "output": "Eli Hart and Nora Vale",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-10",
+    "valid": true,
+    "output": "Nora Vale and Eli Hart",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "constructed-11",
+    "valid": true,
+    "output": "Eli Hart and Nora Vale",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "new-control-00",
+    "valid": true,
+    "output": "Iris Lane",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "new-control-01",
+    "valid": true,
+    "output": "Iris Lane",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "new-control-02",
+    "valid": true,
+    "output": "Iris Lane and Leon Marsh",
+    "exact_match": 1.0,
+    "f1": 1.0
+  },
+  {
+    "id": "new-control-03",
+    "valid": true,
+    "output": "Iris Lane",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  },
+  {
+    "id": "new-control-04",
+    "valid": true,
+    "output": "Iris Lane",
+    "exact_match": 0.0,
+    "f1": 0
+  },
+  {
+    "id": "new-control-05",
+    "valid": true,
+    "output": "Iris Lane",
+    "exact_match": 0.0,
+    "f1": 0.5714285714285715
+  },
+  {
+    "id": "new-control-06",
+    "valid": true,
+    "output": "Iris Lane",
+    "exact_match": 0.0,
+    "f1": 0
+  },
+  {
+    "id": "new-control-07",
+    "valid": true,
+    "output": "Iris Lane",
+    "exact_match": 0.0,
+    "f1": 0
+  }
+]

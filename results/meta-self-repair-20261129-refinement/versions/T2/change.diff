@@ -1,0 +1,50 @@
+--- 56db6b582d6e17ab4d7b6aad823795768862cf36c723481f34ca652cdff42f65/middleware/answer_normalizer.py
++++ 9a2242c474ffbf9283ab3422bfac9dad73f23c7bb48618b0edb14675acfc7c17/middleware/answer_normalizer.py
+@@ -166,6 +166,37 @@
+     return None
+ 
+ 
++def _name_for_role_in_conjunction(text: str, context: str, question: str) -> str | None:
++    """Pick the conjunct tied to the asked role verb in the context.
++
++    For a singular `who <role-verb> ...` question whose draft lists two
++    names joined by `and`, choose the name that co-occurs with the role verb
++    in a context sentence, rather than relying on draft order.
++    """
++    if " and " not in text:
++        return None
++    parts = [p.strip() for p in text.split(" and ")]
++    if len(parts) != 2:
++        return None
++    if not all(_PERSON_NAME_SPAN_RE.match(p) for p in parts):
++        return None
++    m = re.search(r"\bwho\s+([a-z]+)", question, re.IGNORECASE)
++    if not m:
++        return None
++    verb = m.group(1).lower()
++    if verb in {"is", "was", "are", "were", "has", "had", "does", "did"}:
++        return None
++    stem = verb[:-2] if verb.endswith("ed") and len(verb) > 4 else verb
++    for sentence in re.split(r"(?<=[.!?])\s+", context):
++        low = sentence.lower()
++        if stem not in low:
++            continue
++        hits = [p for p in parts if _appears_in(p, sentence)]
++        if len(hits) == 1:
++            return hits[0]
++    return None
++
++
+ def _question_expects_multiple_people(question: str) -> bool:
+     """Return True when a `who` question plausibly asks for several people."""
+     if re.search(
+@@ -910,6 +941,9 @@
+         if alias_role and alias_role != text:
+             return alias_role
+         if not _question_expects_multiple_people(question):
++            role_name = _name_for_role_in_conjunction(text, context, question)
++            if role_name:
++                return role_name
+             first = _first_name_in_conjunction(text, context)
+             if first:
+                 return first

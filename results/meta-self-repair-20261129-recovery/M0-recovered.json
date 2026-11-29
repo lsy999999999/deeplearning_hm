@@ -1,0 +1,18 @@
+{
+  "original_model_reply_sha256": "384d9e16a179bdf950dbf0ec7761eee192783b24795914ce2e489d280a5478a1",
+  "comparison": {
+    "usable": true,
+    "n": 27,
+    "before_correct": 12.0,
+    "after_correct": 17.0,
+    "regressions": [],
+    "improvements": [
+      "constructed-00",
+      "constructed-01",
+      "constructed-02",
+      "constructed-03",
+      "known-paraphrase-failure"
+    ]
+  },
+  "model_reply_reused_without_change": true
+}

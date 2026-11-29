@@ -1,0 +1,41 @@
+{
+  "response": {
+    "id": "8cdc7913-8d8d-4488-b513-a26e25b15303",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"reason\": \"The `_question_expects_multiple_people` regex only recognizes a narrow set of verbs (stars, starred, co-stars, are, were, appear, play, act). Paraphrased questions like 'Who make up the leading cast...' or 'Who comprise the cast...' are not recognized, so `_first_name_in_conjunction` truncates a valid two-person answer to just the first name. The fix is to broaden the multi-person detection to cover cast/lead/actor phrasing and 'make up'/'comprise' verbs, while keeping the existing behavior for singular 'who directed' questions (which must still pick the correct single person).\", \"edits\": [{\"old\": \"    return bool(\\n        re.search(\\n            r\\\"\\\\bwho\\\\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted)\\\\b\\\",\\n            question,\\n            re.IGNORECASE,\\n        )\\n    )\", \"new\": \"    if re.search(\\n        r\\\"\\\\bwho\\\\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted|make\\\\s+up|comprise|comprises|constitute)\\\\b\\\",\\n        question,\\n        re.IGNORECASE,\\n    ):\\n        return True\\n    # Cast/lead/actor phrasing (e.g. \\\"leading cast\\\", \\\"lead actors\\\",\\n    # \\\"main cast\\\") signals a plural answer even with a different verb.\\n    if re.search(\\n        r\\\"\\\\b(?:cast|leads?|actors?|actresses|stars?)\\\\b\\\",\\n        question,\\n        re.IGNORECASE,\\n    ) and re.search(r\\\"\\\\bwho\\\\b\\\", question, re.IGNORECASE):\\n        return True\\n    return False\"}]}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1795941737,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+      "completion_tokens": 445,
+      "prompt_tokens": 19622,
+      "total_tokens": 20067,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 19622
+    }
+  },
+  "seconds": 1.93701137509197
+}

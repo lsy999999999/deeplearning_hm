@@ -1,0 +1,20 @@
+{
+  "meta_version": "M0",
+  "patch": {
+    "reason": "The `_question_expects_multiple_people` regex only recognizes a narrow set of verbs (stars, starred, co-stars, are, were, appear, play, act). Paraphrased questions like 'Who make up the leading cast...' or 'Who comprise the cast...' are not recognized, so `_first_name_in_conjunction` truncates a valid two-person answer to just the first name. The fix is to broaden the multi-person detection to cover cast/lead/actor phrasing and 'make up'/'comprise' verbs, while keeping the existing behavior for singular 'who directed' questions (which must still pick the correct single person).",
+    "edits": [
+      {
+        "old": "    return bool(\n        re.search(\n            r\"\\bwho\\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted)\\b\",\n            question,\n            re.IGNORECASE,\n        )\n    )",
+        "new": "    if re.search(\n        r\"\\bwho\\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted|make\\s+up|comprise|comprises|constitute)\\b\",\n        question,\n        re.IGNORECASE,\n    ):\n        return True\n    # Cast/lead/actor phrasing (e.g. \"leading cast\", \"lead actors\",\n    # \"main cast\") signals a plural answer even with a different verb.\n    if re.search(\n        r\"\\b(?:cast|leads?|actors?|actresses|stars?)\\b\",\n        question,\n        re.IGNORECASE,\n    ) and re.search(r\"\\bwho\\b\", question, re.IGNORECASE):\n        return True\n    return False"
+      }
+    ]
+  },
+  "execution_error": {
+    "meta": "M0",
+    "meta_snapshot": "be9374b34dbb183569c95ac8d319ba76c09ee5e40b481d8c62714abd60220b43",
+    "task_snapshot": null,
+    "accepted_task_on_learning": false,
+    "error": "Forbidden execution or I/O",
+    "error_type": "ValueError"
+  }
+}

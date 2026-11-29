@@ -1,0 +1,51 @@
+{
+  "parent": "results/meta-self-repair-20261129",
+  "driver_sha256": "f9a6987849fc28d4b0012c7b1e74dc214ff8cc2f3b2dbcf7608d038828cc960a",
+  "original_driver_sha256": "cff5ac686e44b87f11c6f88cc35ec10257297b8212b3ae0a54765ff7daeb734a",
+  "parent_files": {
+    "summary.json": "5baae39b8790bf54fa7eb725af6aa162ff886440d03cd85b7fd8587dda047daa",
+    "meta-visible-learning.json": "b5d0fb71c73552d9dfea3a47b90da104cc798e919583fa88f6451eda4c5e4618",
+    "feedback-M0.json": "0a1428db9f85f522656a7a1923be54fc3b84061ab792d14929c51ee5094877c3",
+    "task-repair-M0.raw.json": "384d9e16a179bdf950dbf0ec7761eee192783b24795914ce2e489d280a5478a1",
+    "cases.sealed.json": "02ca678d07cac72fd85fd6b8fee9fbad441aa3501aad69aa374d4ec9ec538de5",
+    "self-edit-1.raw.json": "6531e7f57a9b37025455327eb852ad758e95113f68aa7eab01def188298e32d0",
+    "STARTED.json": "9c9131d6b6a554c9723b61c579763d19905afacef707b44218f54246fbc5d706",
+    "selection.before-final.json": "5afe5e68a520a452748b848e83543320c59bbcb4e1531f55f96c42ba68a19ec6",
+    "executed-policy-M0.json": "01c38dc846630554213e9ea08677ce198d3ff7868c98b0b7595c5cf3c2e4d57c",
+    "self-edit-1.rejected.json": "c17c6a61f4342663ef1d255bf52b373f06c53bc3302c561fccd2f9e901140909",
+    "freeze.json": "82a80c583b848fdbe0d0e1ecb84014839d8928c4233dfe11cd93b7096ee950b9",
+    "evaluations/T0-learning.json": "7d523a53be981bd3b46410f4e306b28b3b70e6d101d9a0017c2d7f7b8d44bbab",
+    "evaluations/T0-final.json": "50fbf2155dad63c7c75da12e38043901b35e016be65fa3436442e59e309c3a87",
+    "snapshots/M0.json": "97651c91ab97b53c26bd17019459454bdb43dbb9f324d3ee1145a32c714d1e21",
+    "snapshots/T0.json": "a3de863d5de3d11f919d3f1a6d998560a8f6c73f2255751464635fc4862fa100",
+    "api/001-task-repair-by-M0.receipt.json": "71173b2adf8241a626bdb1fc3ed7f74011bcf3ff23c96306c87dc75f4decfc56",
+    "api/002-meta-self-edit-1.receipt.json": "5dff4833b906a4b5d6316cd8fa8eb6b7fd6bd161ff7d8032b1e1347101a3f216",
+    "api/002-meta-self-edit-1.request.json": "3939a4a86e569dd554832dc0228d93d69db59c0aa4ca946b650557c18cfde36e",
+    "api/001-task-repair-by-M0.request.json": "6814e16adc793c6415c7ee74b996cf14ec5592cc3891b13c862825f1d850da06",
+    "seed_task/middleware/answer_normalizer.py": "d310751d659249089837d0d176dc70b23a04f8dcbca392bcf4ac7f5c4901a941",
+    "seed_meta/runtime/repair_policy.py": "908aff649269666a30da3f4a2d94f9a5d8457918cde612b708ee6d84c2faad19"
+  },
+  "files": {
+    "cases.sealed.json": "02ca678d07cac72fd85fd6b8fee9fbad441aa3501aad69aa374d4ec9ec538de5"
+  },
+  "controller_fix": {
+    "problem": "Task validation rejected inherited getattr as if newly introduced",
+    "inherited_names": [
+      "getattr"
+    ],
+    "patch_content_changed_by_controller": false
+  },
+  "remaining_protocol": {
+    "target_model": "DeepSeek-V4-Flash",
+    "max_requests": 3,
+    "max_reported_tokens": 45388,
+    "max_reserved_bytes_plus_output": 250000,
+    "retries": 0,
+    "temperature": 0,
+    "thinking": "disabled",
+    "max_task_versions": 3,
+    "max_meta_self_edits": 2
+  },
+  "retry_policy": "At most two explicit Meta self-edit proposals with rejection feedback, then one Task proposal under the actually revised executable policy. No transport retries.",
+  "selection": "Same learning acceptance as parent; final outcomes remain unavailable to Meta. Old final checks had no candidate to evaluate and are not fed back."
+}

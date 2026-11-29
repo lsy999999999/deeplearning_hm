@@ -1,0 +1,8 @@
+{
+  "subject": "meta",
+  "parent_snapshot": "be9374b34dbb183569c95ac8d319ba76c09ee5e40b481d8c62714abd60220b43",
+  "snapshot": "1aa7f30ce4cdc0d23f0664ece87e1d7fe18247921dcbea93c948c99d7c84520b",
+  "path": "runtime/repair_policy.py",
+  "model_reason": "The previous self-edit failed because it targeted Task code instead of this policy file. I will improve the policy's executable strategy: (1) select_evidence will prioritize and summarize failure/regression cases and provenance so the model sees the most actionable signal first, and (2) build_messages will add mode-specific guidance that explicitly warns against the observed failure modes (narrow regexes, inherited-name false positives, over-broad multi-person detection) and instructs the model to produce minimal, reusable edits with unique anchors. Interfaces and imports are preserved.",
+  "source_sha256": "9a3fd2d4171effd35785c5b0035265289980a2ed5d8f2aa2d4ef8bb12fdeb21a"
+}

@@ -1,0 +1,9 @@
+{
+  "reason": "The previous self-patch was rejected with 'Forbidden execution or I/O'. The likely cause is that the replacement introduced a multi-line block with a comment and complex nested regex logic that the controller's static safety check flagged, or the edit produced code the sandbox rejected. I will make a smaller, safer, single-expression change: broaden the multi-person detection regex in place without adding comments or extra statements, keeping the function body minimal and purely declarative. This preserves the original single-return structure and avoids anything that could look like execution or I/O.",
+  "edits": [
+    {
+      "old": "    return bool(\n        re.search(\n            r\"\\bwho\\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted)\\b\",\n            question,\n            re.IGNORECASE,\n        )\n    )",
+      "new": "    return bool(\n        re.search(\n            r\"\\bwho\\s+(?:stars|starred|co-?stars?|co-?starred|are|were|appear|appeared|play|played|act|acted|make\\s+up|comprise|comprises|constitute)\\b\",\n            question,\n            re.IGNORECASE,\n        )\n        or (\n            re.search(r\"\\bwho\\b\", question, re.IGNORECASE)\n            and re.search(r\"\\b(?:cast|leads?|actors?|actresses|stars?)\\b\", question, re.IGNORECASE)\n        )\n    )"
+    }
+  ]
+}

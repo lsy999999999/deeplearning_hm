@@ -2,6 +2,8 @@
 
 **研究问题：智能体修改自己以后，能否发现有害修改、验证原因并修复，同时保留有效改进？**
 
+**11 月 29 日最新：[Meta 已真正修改自己的策略代码，并用新策略继续修复 Task](results/meta-self-repair-20261129-refinement/REPORT_CN.md)。** 模型自改证据排序与修复指令，代码实际加载；首次 Task 补丁重复，收到执行反馈后再生成角色选择补丁。学习组件用例 12→18/27，未给 Meta 的人工检查 3→9/14，无新增退步；旧真实 16 条仍 8/16。完成自改—执行—反馈续修链，尚未显示自改策略相对固定 Meta 的额外收益。5 次请求、76,858 tokens。[逐轮源码与机器理由](results/meta-self-repair-20261129-refinement/RSI_ITERATIONS.md) · [复核与下一轮指南](docs/meta-self-repair.zh-CN.md)。
+
 **11 月 29 日新结果：[按角色证据筛选的有限验收已通过](results/evidence-selection-20261129/REPORT_CN.md)。** 新组件F要求逐人原文引用、程序检查及另一次语义复核；原导演反例及交换姓名顺序均修好，已有真实边界E 8/16→F 9/16，无退步，多人和未知保留。新取回政治家题仍错，引用检查拦截不冒充理解正确。有限开发门槛通过，未声称普遍可靠或自动部署默认Agent。代码为Codex维护，非Meta自主改代码。共22次请求、14,525 tokens，已停止付费调用。[逐项日志](results/evidence-selection-20261129/RSI_ITERATIONS.md) · [复核指南](docs/evidence-selection.zh-CN.md)。
 
 **11 月 29 日继续实施：[取消无依据删人的实际结果](results/conservative-repair-20261129/REPORT_CN.md)。** 新组件 E 取消“who 就取第一人”的判断，已有真实边界 B 6/16→E 8/16、无退步，旧白名单漏掉的复数问法也恢复完整答案。但人工单人反例出现 1 条退步，程序阻止通用接纳，未覆盖默认 Agent。这是 Codex 维护与零 API 开发复核，未算作 Meta 自主修复。[修改与理由](results/conservative-repair-20261129/RSI_ITERATIONS.md) · [复核指南](docs/conservative-repair.zh-CN.md)。
