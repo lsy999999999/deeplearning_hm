@@ -1,0 +1,159 @@
+{
+  "status": "PROPOSED_NOT_IMPLEMENTED_OR_RUN",
+  "date": "2026-12-02",
+  "server_root": "/home/lsy/RSI_deeplearning",
+  "historical_baseline_commit": "db16632413117e2d9e466ea8a8598bcb24dab5f5",
+  "model": {
+    "requested": "DeepSeek-V4-Flash",
+    "response_identity_must_be_logged": true,
+    "temperature": 0,
+    "thinking": "disabled",
+    "api_retries": 0,
+    "transport_seed_support": "must_verify_not_assume"
+  },
+  "sampling_seed": 20261202,
+  "independent_repair_repeats": [
+    43,
+    44,
+    45
+  ],
+  "benchmarks": [
+    {
+      "name": "hotpotqa",
+      "source": "hotpotqa/hotpot_qa",
+      "config": "distractor",
+      "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+      "mode": "context",
+      "scoring": "official",
+      "native_learning_split": "train",
+      "native_final_split": "validation",
+      "proposed_counts": {
+        "train": 24,
+        "dev": 24,
+        "final": 40
+      },
+      "licensing": "verify_data_and_mirror_before_freeze"
+    },
+    {
+      "name": "twowiki_multihopqa",
+      "source": "framolfese/2WikiMultihopQA",
+      "config": "default",
+      "revision": "fe713bfbd1afbca1a65246741a75890405d56a3a",
+      "mode": "context",
+      "scoring": "answer_text",
+      "native_learning_split": "train",
+      "native_final_split": "validation",
+      "proposed_counts": {
+        "train": 24,
+        "dev": 24,
+        "final": 40
+      },
+      "score_scope": "canonical answer EM/F1 only, no alias/evidence/joint-score claim",
+      "licensing": "verify_data_and_mirror_before_freeze"
+    }
+  ],
+  "shared_pools": {
+    "train_task": 16,
+    "train_meta_probe": 8,
+    "dev_task": 12,
+    "dev_meta_probe": 12,
+    "all_arms_same_ids": true,
+    "max_task_rounds": 2,
+    "freeze_all_ids_before_any_model_call": true
+  },
+  "main_arms": [
+    {
+      "id": "B0",
+      "role": "baseline",
+      "name": "同一初始完整Task，无代码修改"
+    },
+    {
+      "id": "B1",
+      "role": "baseline",
+      "name": "固定Meta，按开发集平均分选择Task候选；无结构化机制诊断/干预修复"
+    },
+    {
+      "id": "B2",
+      "role": "baseline",
+      "name": "固定Meta，执行轨迹+诊断+干预验证+Task修复+逐题退步门槛"
+    },
+    {
+      "id": "M",
+      "role": "proposed_method",
+      "name": "B2基础上由模型自改Meta策略；新策略实际加载并验证下游Task效果"
+    }
+  ],
+  "main_final_rollouts": {
+    "one_run": 320,
+    "three_runs_optional": 960,
+    "formula": "4 arms * 2 datasets * 40 questions * repetitions",
+    "note": "does not include evolution/dev calls, retries, optional ablations or auxiliary model calls"
+  },
+  "ablations": [
+    {
+      "id": "A_meta_off",
+      "change": "保持初始Meta源码冻结",
+      "reuse": "B2",
+      "isolation": "same data, feedback, Task opportunities and scope"
+    },
+    {
+      "id": "A_trace_off",
+      "change": "仅去掉具体执行轨迹，保留问题/原文/输出/分数",
+      "run_on": "mechanism suite; full-Agent extension only if budget allows"
+    },
+    {
+      "id": "A_intervention_off",
+      "change": "保留轨迹和诊断，去掉规则禁用干预及其反馈",
+      "run_on": "mechanism suite; full-Agent extension optional"
+    },
+    {
+      "id": "A_gate_off",
+      "change": "共享同一候选池，平均分选优且不要求逐题零退步",
+      "run_on": "zero-API selector replay on dev; freeze before final; not a full adaptive-trajectory comparison"
+    },
+    {
+      "id": "A_equal_total_cost",
+      "change": "把M额外self请求预算给固定Meta额外Task修复",
+      "priority": "optional",
+      "note": "hard token and request budgets; report exact realized use"
+    }
+  ],
+  "mechanism_suite": {
+    "role": "auxiliary diagnosis/repair mechanism benchmark, not a second natural dataset",
+    "planned_units": 24,
+    "planned_unique_input_cases": 96,
+    "design": "8 fault families * 3 modified-version conditions (harmful/useful/inactive) * 4 unique inputs per unit",
+    "splits": {
+      "learning": {
+        "families": 4,
+        "units": 12,
+        "inputs": 48
+      },
+      "development": {
+        "families": 2,
+        "units": 6,
+        "inputs": 24
+      },
+      "final": {
+        "families": 2,
+        "units": 6,
+        "inputs": 24
+      }
+    },
+    "group_by": "fault family + source code ancestry + story template; never randomly split paraphrase siblings",
+    "actual_case_counts_must_be_verified": true,
+    "provenance_separate": [
+      "authentic upstream edits",
+      "human-controlled mutations"
+    ],
+    "new_holdout_families_candidates": [
+      "mixed negation scope",
+      "cross-sentence reference binding"
+    ],
+    "repeat_generation": 3,
+    "repeated_deterministic_replay_is_not_an_independent_model_run": true
+  },
+  "minimum_deliverable": "two public QA datasets, B0/B1/B2/M common main table, core mechanism ablations, three failure cases, Chinese LaTeX+PDF+slides+AI disclosure+team contributions",
+  "paid_calls_in_planning_turn": 0,
+  "execution_policy": "cost-estimate and freeze manifests first; main study includes initial negative results; no manual rewrite of model candidates; no final-test feedback in same run"
+}

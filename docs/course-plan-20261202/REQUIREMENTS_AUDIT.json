@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-02",
+  "status": "planning_only_no_new_experiments",
+  "requirements_source": {
+    "file": "深度学习课程大作业要求v2.pdf",
+    "sha256": "aae001ecf66caa50f13f20eb2607dc0ac6fe48bf05a6891c1f75d6590c1ab35a",
+    "pages": 11,
+    "relevant_pages": [
+      3,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "server_repository": "/home/lsy/RSI_deeplearning",
+  "verified_server_commit": "db16632413117e2d9e466ea8a8598bcb24dab5f5",
+  "server_tracked_changes_before_plan": false,
+  "existing_untracked_user_file_preserved": "要求以及参考论文/myidea.md",
+  "items": [
+    {
+      "requirement": "明确问题和自己的方法改进或严谨分析",
+      "page": 2,
+      "status": "已有，需统一主线",
+      "evidence": [
+        "README.md",
+        "results/upstream-diagnosis-20261129/REPORT_CN.md",
+        "results/meta-role-repair-20261129/REPORT_CN.md"
+      ]
+    },
+    {
+      "requirement": "至少3个合理基线",
+      "page": 7,
+      "status": "部分完成；缺同一正式协议下3基线加完整方法",
+      "evidence": [
+        "results/continuous-diagnosis-20261128/REPORT_CN.md",
+        "results/meta-role-repair-20261129/summary.json"
+      ]
+    },
+    {
+      "requirement": "一般至少2个数据集，固定划分、提示词、预算",
+      "page": 7,
+      "status": "未完成正式双数据集主表；两组人工例子不算两个数据集",
+      "evidence": [
+        "FlashRSI/flashrsi/benchmarks/hotpotqa/__init__.py",
+        "FlashRSI/flashrsi/benchmarks/twowiki_multihopqa/__init__.py"
+      ]
+    },
+    {
+      "requirement": "任务指标及成本指标",
+      "page": 7,
+      "status": "已有局部EM/F1/tokens；缺同口径主表和完整成本分解",
+      "evidence": [
+        "results/meta-role-repair-20261129/summary.json",
+        "results/meta-role-repair-20261129/RESEARCH_AUDIT.json"
+      ]
+    },
+    {
+      "requirement": "消融定位收益来源",
+      "page": 7,
+      "status": "有局部干预与一次自改对照；缺正式单因素消融矩阵",
+      "evidence": [
+        "docs/continuous-study-protocol.zh-CN.md",
+        "scripts/run_meta_role_repair.py"
+      ]
+    },
+    {
+      "requirement": "至少3个失败案例",
+      "page": 7,
+      "status": "案例足够，需汇成原文—代码—轨迹—原因—改法",
+      "evidence": [
+        "results/meta-role-repair-20261129/EVIDENCE_AUDIT.json"
+      ]
+    },
+    {
+      "requirement": "配置、日志、依赖、原始结果、种子",
+      "page": 7,
+      "status": "多数已具备；新实验需统一冻结和一键复现",
+      "evidence": [
+        "FlashRSI/pyproject.toml",
+        "docs/meta-role-repair.zh-CN.md"
+      ]
+    },
+    {
+      "requirement": "中文LaTeX源码和PDF、论文结构",
+      "page": 8,
+      "status": "服务器仓库当前未发现项目报告tex；待完成",
+      "evidence": []
+    },
+    {
+      "requirement": "至少10篇相关论文或基线，比较差异",
+      "page": 8,
+      "status": "未发现项目bib和正式相关工作；待整理核实",
+      "evidence": []
+    },
+    {
+      "requirement": "AI使用说明，至少3案例及未采纳建议",
+      "page": 9,
+      "status": "原始日志可用；缺正式披露文件",
+      "evidence": [
+        "results/RSI_ITERATIONS.md"
+      ]
+    },
+    {
+      "requirement": "2–3人组队，分工可核验",
+      "page": 9,
+      "status": "需队员确认真实分工，不从AI提交代推成员贡献",
+      "evidence": []
+    },
+    {
+      "requirement": "PPT、数据来源/许可证、复现命令等提交包",
+      "page": 10,
+      "status": "缺最终统一提交包和项目PPT，数据许可需逐项核验",
+      "evidence": []
+    }
+  ]
+}
