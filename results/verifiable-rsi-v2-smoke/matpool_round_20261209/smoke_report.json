@@ -1,0 +1,173 @@
+{
+  "seed": 43,
+  "task_candidates_attempted": 4,
+  "invalid_task_candidates": 0,
+  "main_task_policy_selected": "seed_task",
+  "main_proposal_status": "rejected",
+  "meta_self_update": {
+    "attempted": true,
+    "promoted": false,
+    "status": "shadow_validated",
+    "initial_task_id": "seed_task",
+    "opportunities_per_meta": 1,
+    "train_meta_probe_ids": [
+      "hotpotqa:train:5ab9121555429919ba4e238a",
+      "hotpotqa:train:5a7a02235542996c55b2dcd3",
+      "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+      "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+      "gsm8k:train:70",
+      "gsm8k:train:31"
+    ],
+    "dev_meta_probe_ids": [
+      "hotpotqa:train:5ac061ab554299294b218fac",
+      "hotpotqa:train:5a74f2ff5542993748c89748",
+      "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+      "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+      "gsm8k:train:32",
+      "gsm8k:train:74"
+    ],
+    "paired_task_candidates_valid": true,
+    "dev_net_correct_gain_new_minus_old": 0.0,
+    "no_new_regressions": true,
+    "branches": {
+      "old": {
+        "policy_id": "shadow_old",
+        "status": "shadow_evaluated",
+        "effective_em": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "new": {
+        "policy_id": "shadow_new",
+        "status": "shadow_evaluated",
+        "effective_em": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "model_reason": "Improved case selection to prioritize high-entropy, low-EM cases for learning, and added explicit guidance in the proposal instruction to avoid harmful post-rules that truncate math reasoning or alter final answers. This addresses the observed GSM8K regression caused by the previous candidate's post-rules."
+  },
+  "selections": {
+    "B0": "seed_task",
+    "M(fixed)": "seed_task",
+    "M(self)": "seed_task",
+    "B1": "seed_task",
+    "B2": "round1_candidate",
+    "B3": "seed_task"
+  },
+  "usage": {
+    "actual_api_calls": 5,
+    "max_api_calls": 6,
+    "receipts": [
+      {
+        "call_id": 1,
+        "purpose": "round1_proposal",
+        "requested_model": "DeepSeek-V4-Flash",
+        "response_model": "deepseek-v4-1-flash-260910",
+        "prompt_tokens": 7316,
+        "completion_tokens": 1579,
+        "cached_tokens": 0,
+        "status": "valid_json",
+        "request_attempted": true,
+        "response_id": "021796748705162637105f9e0c7bada5e282be23591e67a42961b",
+        "finish_reason": "stop",
+        "content_sha256": "3b2ba0e9e7da22069150aa887c409a53183e1264187f6a787059ee167cacbe3c",
+        "api_latency_sec": 10.796577964909375
+      },
+      {
+        "call_id": 2,
+        "purpose": "round1_repair",
+        "requested_model": "DeepSeek-V4-Flash",
+        "response_model": "deepseek-v4-1-flash-260910",
+        "prompt_tokens": 5732,
+        "completion_tokens": 790,
+        "cached_tokens": 0,
+        "status": "valid_json",
+        "request_attempted": true,
+        "response_id": "02179674872849355bd7859e9bdce9ab882fc6e5c4df2c57ea972",
+        "finish_reason": "stop",
+        "content_sha256": "9831410303c99d6989b735bc6a02393156f2a6765f391e0e93cc1da0e8cb5583",
+        "api_latency_sec": 4.830482418183237
+      },
+      {
+        "call_id": 3,
+        "purpose": "meta_self_update",
+        "requested_model": "DeepSeek-V4-Flash",
+        "response_model": "deepseek-v4-1-flash-260910",
+        "prompt_tokens": 5909,
+        "completion_tokens": 687,
+        "cached_tokens": 0,
+        "status": "valid_json",
+        "request_attempted": true,
+        "response_id": "021796748747463c1f73ca4f9be5414660a0db4d2039ced8696cf",
+        "finish_reason": "stop",
+        "content_sha256": "d9e693adefb7df490fef859d06616763e7e87f6e9e7612aa24fae3715747a73c",
+        "api_latency_sec": 4.377600552979857
+      },
+      {
+        "call_id": 4,
+        "purpose": "shadow_old",
+        "requested_model": "DeepSeek-V4-Flash",
+        "response_model": "deepseek-v4-1-flash-260910",
+        "prompt_tokens": 7625,
+        "completion_tokens": 1427,
+        "cached_tokens": 0,
+        "status": "valid_json",
+        "request_attempted": true,
+        "response_id": "021796748761977a633002a7421b089fd65550b3782d5517c9777",
+        "finish_reason": "stop",
+        "content_sha256": "5cf8dbfc33976210a916642122c4e7fd6f6ba958f0a5835dadc46ef5ce6ad117",
+        "api_latency_sec": 9.286020922008902
+      },
+      {
+        "call_id": 5,
+        "purpose": "shadow_new",
+        "requested_model": "DeepSeek-V4-Flash",
+        "response_model": "deepseek-v4-1-flash-260910",
+        "prompt_tokens": 7657,
+        "completion_tokens": 761,
+        "cached_tokens": 0,
+        "status": "valid_json",
+        "request_attempted": true,
+        "response_id": "021796748787670ff09694d6072d8a7d915e5534de6ce67655fdf",
+        "finish_reason": "stop",
+        "content_sha256": "2dd94896d80f02fd50066c6c14c7c0c5ed539787091257469834369d6f6151b5",
+        "api_latency_sec": 7.035346234217286
+      }
+    ],
+    "missing_receipts": 0,
+    "prompt_tokens": 34239,
+    "prompt_tokens_unknown_calls": 0,
+    "completion_tokens": 5244,
+    "completion_tokens_unknown_calls": 0,
+    "cached_tokens": 0,
+    "cached_tokens_unknown_calls": 0,
+    "api_latency_sec": 36.32602809229866,
+    "api_latency_sec_unknown_calls": 0
+  },
+  "final_gold_read": false,
+  "human_modified_model_patch": false,
+  "stage3_complete": true
+}

@@ -1,0 +1,3496 @@
+.....................................................EEEFF.............. [  1%]
+...............................................F........................ [  3%]
+.........s.............................................................. [  4%]
+........................................................................ [  6%]
+...s.s.............................s.................................... [  8%]
+s......s...........sss.................................................. [  9%]
+.F........................................sssssssss.sssss............... [ 11%]
+.................................................................FFF..........FF............................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+.........................................................F......F....... [ 48%]
+........................................................................ [ 49%]
+....................F................F...............F.........F........ [ 51%]
+................................................FFs..................... [ 53%]
+.......................................................................F [ 54%]
+FFF..................................................................... [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+......FFFFsFF..............................Fssss....ss............... [ 94%]
+FFFFFFFFFFFFFFFFFFFF............................FFF..sssssssssFFF...ss.. [ 96%]
+...........FF..........................FFFFFFF.F.....Fsss............... [ 98%]
+........................................................................ [ 99%]
+.........ss                                                              [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_full_bridge_client_provenance_and_cleanup[win-finished] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_full_bridge_client_proven0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b823059e80>
+
+    @pytest.fixture
+    def fake_process(tmp_path, monkeypatch):
+        # Exercise the real subprocess protocol and HTTP bridge with a synthetic
+        # engine. No installed ALFWorld, benchmark data, or model is used.
+        script = tmp_path / "engine.py"
+        script.write_text(
+            "import importlib.util, sys, json\n"
+            + f"spec=importlib.util.spec_from_file_location('engine', {process.__file__!r})\n"
+            + "module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)\n"
+            + "class Env:\n"
+            + " def reset(self): return 'Initial observation', {'won': False}\n"
+            + " def step(self, action):\n"
+            + "  if action == 'crash': raise RuntimeError('failure')\n"
+            + "  return 'Next observation', 0, action == 'win', {'won': action == 'win'}\n"
+            + "module._serve(Env(), json.loads(sys.stdin.readline()), sys.stdin, sys.stdout)\n",
+            encoding="utf-8",
+        )
+        original = subprocess.Popen
+    
+        def spawn(args, **kwargs):
+            args = [
+                str(script) if str(a).endswith("_alfworld_process.py") else a for a in args
+            ]
+            return original(args, **kwargs)
+    
+        monkeypatch.setattr(integration.subprocess, "Popen", spawn)
+        monkeypatch.setattr(integration, "_check_runtime", lambda: None)
+>       monkeypatch.setattr(integration, "token_urlsafe", lambda size: "-fixture-token")
+E       AttributeError: <module 'flashrsi.integrations.alfworld' from '/home/lsy/RSI_deeplearning/FlashRSI/flashrsi/integrations/alfworld.py'> has no attribute 'token_urlsafe'
+
+FlashRSI/tests/test_alfworld.py:241: AttributeError
+_ ERROR at setup of test_full_bridge_client_provenance_and_cleanup[crash-error] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_full_bridge_client_proven1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82305bb90>
+
+    @pytest.fixture
+    def fake_process(tmp_path, monkeypatch):
+        # Exercise the real subprocess protocol and HTTP bridge with a synthetic
+        # engine. No installed ALFWorld, benchmark data, or model is used.
+        script = tmp_path / "engine.py"
+        script.write_text(
+            "import importlib.util, sys, json\n"
+            + f"spec=importlib.util.spec_from_file_location('engine', {process.__file__!r})\n"
+            + "module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)\n"
+            + "class Env:\n"
+            + " def reset(self): return 'Initial observation', {'won': False}\n"
+            + " def step(self, action):\n"
+            + "  if action == 'crash': raise RuntimeError('failure')\n"
+            + "  return 'Next observation', 0, action == 'win', {'won': action == 'win'}\n"
+            + "module._serve(Env(), json.loads(sys.stdin.readline()), sys.stdin, sys.stdout)\n",
+            encoding="utf-8",
+        )
+        original = subprocess.Popen
+    
+        def spawn(args, **kwargs):
+            args = [
+                str(script) if str(a).endswith("_alfworld_process.py") else a for a in args
+            ]
+            return original(args, **kwargs)
+    
+        monkeypatch.setattr(integration.subprocess, "Popen", spawn)
+        monkeypatch.setattr(integration, "_check_runtime", lambda: None)
+>       monkeypatch.setattr(integration, "token_urlsafe", lambda size: "-fixture-token")
+E       AttributeError: <module 'flashrsi.integrations.alfworld' from '/home/lsy/RSI_deeplearning/FlashRSI/flashrsi/integrations/alfworld.py'> has no attribute 'token_urlsafe'
+
+FlashRSI/tests/test_alfworld.py:241: AttributeError
+__________ ERROR at setup of test_mutated_game_rejected_before_agent ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_mutated_game_rejected_bef0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82305af60>
+
+    @pytest.fixture
+    def fake_process(tmp_path, monkeypatch):
+        # Exercise the real subprocess protocol and HTTP bridge with a synthetic
+        # engine. No installed ALFWorld, benchmark data, or model is used.
+        script = tmp_path / "engine.py"
+        script.write_text(
+            "import importlib.util, sys, json\n"
+            + f"spec=importlib.util.spec_from_file_location('engine', {process.__file__!r})\n"
+            + "module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)\n"
+            + "class Env:\n"
+            + " def reset(self): return 'Initial observation', {'won': False}\n"
+            + " def step(self, action):\n"
+            + "  if action == 'crash': raise RuntimeError('failure')\n"
+            + "  return 'Next observation', 0, action == 'win', {'won': action == 'win'}\n"
+            + "module._serve(Env(), json.loads(sys.stdin.readline()), sys.stdin, sys.stdout)\n",
+            encoding="utf-8",
+        )
+        original = subprocess.Popen
+    
+        def spawn(args, **kwargs):
+            args = [
+                str(script) if str(a).endswith("_alfworld_process.py") else a for a in args
+            ]
+            return original(args, **kwargs)
+    
+        monkeypatch.setattr(integration.subprocess, "Popen", spawn)
+        monkeypatch.setattr(integration, "_check_runtime", lambda: None)
+>       monkeypatch.setattr(integration, "token_urlsafe", lambda size: "-fixture-token")
+E       AttributeError: <module 'flashrsi.integrations.alfworld' from '/home/lsy/RSI_deeplearning/FlashRSI/flashrsi/integrations/alfworld.py'> has no attribute 'token_urlsafe'
+
+FlashRSI/tests/test_alfworld.py:241: AttributeError
+=================================== FAILURES ===================================
+______________________ test_registry_launcher_and_example ______________________
+
+    def test_registry_launcher_and_example():
+        assert _BENCHMARKS["alfworld"] is ALFWorld
+        config = load_config(Path(__file__).parents[1] / "examples/alfworld_opro.yaml")
+        plan = _launch._plan(config)
+        assert plan["extras"] == ["all"]
+>       assert not any("Docker" in item for item in plan["prerequisites"])
+E       assert not True
+E        +  where True = any(<generator object test_registry_launcher_and_example.<locals>.<genexpr> at 0x71b822f528e0>)
+
+FlashRSI/tests/test_alfworld.py:324: AssertionError
+_____________________ test_runtime_and_shell_requirements ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82309c230>
+
+    def test_runtime_and_shell_requirements(monkeypatch):
+        monkeypatch.setattr(integration.os, "name", "nt")
+        with pytest.raises(ValueError, match="Linux/WSL/macOS"):
+            integration._check_runtime()
+        monkeypatch.setattr(integration, "_check_runtime", lambda: None)
+        with pytest.raises(ValueError, match="include Bash"):
+>           integration.bind(SimpleNamespace(name="claude_code", config={}), ALFWorld({}))
+
+/home/lsy/RSI_deeplearning/FlashRSI/tests/test_alfworld.py:333: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/lsy/RSI_deeplearning/FlashRSI/flashrsi/integrations/alfworld.py:100: in bind
+    _web_tools._check_target(agent, "ALFWorld")
+/home/lsy/RSI_deeplearning/FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='claude_code', config={})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+/home/lsy/RSI_deeplearning/FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+__________ test_every_registered_benchmark_has_an_execution_contract ___________
+
+    def test_every_registered_benchmark_has_an_execution_contract():
+>       assert set(_INTEGRATIONS) == set(runner._BENCHMARKS)
+E       AssertionError: assert {'aime', 'alf...wsecomp', ...} == {'aime', 'alf...wsecomp', ...}
+E         
+E         Extra items in the right set:
+E         'spreadsheetbench'
+E         'webshop'
+E         'gisa'
+E         Use -v to get more diff
+
+FlashRSI/tests/test_benchmark_harness_contract.py:57: AssertionError
+______________ test_launcher_and_unsupported_modes[AIME-aime_row] ______________
+
+cls = <class 'flashrsi.benchmarks.aime.AIME'>
+row = <function aime_row at 0x71b883dc2520>
+
+    @pytest.mark.parametrize("cls,row", CASES)
+    def test_launcher_and_unsupported_modes(cls, row):
+        assert _BENCHMARKS[cls.name] is cls
+        cfg = load_config(
+            overrides={
+                "benchmark": {"name": cls.name},
+                "agent": {"name": "miniagent", "llm": {"model_name": "test"}},
+                "algorithm": {
+                    "name": "opro",
+                    "worker": {"type": "llm", "llm": {"model_name": "test"}},
+                },
+            }
+        )
+        plan = _launch._plan(cfg)
+        assert plan["extras"] == ["all"]
+>       assert plan["prerequisites"] == ["Docker CLI and a running Linux daemon"]
+E       AssertionError: assert ['Docker CLI ...arget access'] == ['Docker CLI ...Linux daemon']
+E         
+E         Left contains one more item: 'Explicit agent.llm.base_url for model-only Target access'
+E         Use -v to get more diff
+
+FlashRSI/tests/test_coding_math_benchmarks.py:204: AssertionError
+________ GenericLauncherTests.test_child_commands_use_selected_runtime _________
+
+self = <test_generic_launcher.GenericLauncherTests testMethod=test_child_commands_use_selected_runtime>
+
+    def test_child_commands_use_selected_runtime(self):
+        path = self.root / "experiment.yaml"
+        path.touch()
+        python = (
+            self.root
+            / "runtime"
+            / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        )
+        with (
+            patch.object(_launch, "_load", return_value=config()),
+            patch.object(_launch, "_validate_host"),
+>           patch.object(launcher, "_runtime", return_value=python),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            patch.object(launcher.subprocess, "run") as run,
+        ):
+
+FlashRSI/tests/test_generic_launcher.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/unittest/mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <unittest.mock._patch object at 0x71b8859ff890>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'scripts.run_experiment' from '/home/lsy/RSI_deeplearning/scripts/run_experiment.py'> does not have the attribute '_runtime'
+
+.runtime/python/lib/python3.12/unittest/mock.py:1437: AttributeError
+___ GenericLauncherTests.test_conflicting_profiles_get_separate_environments ___
+
+self = <test_generic_launcher.GenericLauncherTests testMethod=test_conflicting_profiles_get_separate_environments>
+
+    def test_conflicting_profiles_get_separate_environments(self):
+        def create(builder, directory):
+            exe = directory / (
+                "Scripts/python.exe" if os.name == "nt" else "bin/python"
+            )
+            exe.parent.mkdir(parents=True)
+            exe.touch()
+    
+        with (
+>           patch.object(launcher.venv.EnvBuilder, "create", create),
+                         ^^^^^^^^^^^^^
+            patch.object(launcher.subprocess, "run"),
+        ):
+E       AttributeError: module 'scripts.run_experiment' has no attribute 'venv'
+
+FlashRSI/tests/test_generic_launcher.py:246: AttributeError
+_ GenericLauncherTests.test_dependency_table_covers_runner_and_declared_extras _
+
+self = <test_generic_launcher.GenericLauncherTests testMethod=test_dependency_table_covers_runner_and_declared_extras>
+
+    def test_dependency_table_covers_runner_and_declared_extras(self):
+        self.assertEqual(set(_launch._BENCHMARK_EXTRAS), set(_BENCHMARKS))
+>       project = tomllib.loads((launcher.ROOT / "pyproject.toml").read_text())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+FlashRSI/tests/test_generic_launcher.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/lsy/RSI_deeplearning/pyproject.toml'), mode = 'r'
+buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/lsy/RSI_deeplearning/pyproject.toml'
+
+.runtime/python/lib/python3.12/pathlib.py:1013: FileNotFoundError
+_ GenericLauncherTests.test_plan_does_not_install_selected_dependencies_or_expose_keys _
+
+self = <test_generic_launcher.GenericLauncherTests testMethod=test_plan_does_not_install_selected_dependencies_or_expose_keys>
+
+    def test_plan_does_not_install_selected_dependencies_or_expose_keys(self):
+        path = self.root / "plan.yaml"
+        path.touch()
+        out = io.StringIO()
+        with (
+            patch.object(_launch, "_load", return_value=config("hle")),
+>           patch.object(launcher, "_runtime") as install,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            contextlib.redirect_stdout(out),
+        ):
+
+FlashRSI/tests/test_generic_launcher.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/unittest/mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <unittest.mock._patch object at 0x71b885a4ad20>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'scripts.run_experiment' from '/home/lsy/RSI_deeplearning/scripts/run_experiment.py'> does not have the attribute '_runtime'
+
+.runtime/python/lib/python3.12/unittest/mock.py:1437: AttributeError
+_ GenericLauncherTests.test_tau_data_uses_same_revision_as_installed_simulator _
+
+self = <test_generic_launcher.GenericLauncherTests testMethod=test_tau_data_uses_same_revision_as_installed_simulator>
+
+    def test_tau_data_uses_same_revision_as_installed_simulator(self):
+        from flashrsi.benchmarks.tau3_banking import _UPSTREAM_REVISION
+    
+        env = {k: v for k, v in os.environ.items() if k != "TAU2_DATA_DIR"}
+        with (
+            patch.dict(os.environ, env, clear=True),
+            patch(
+                "flashrsi.benchmarks._git._download_git", return_value=self.root
+            ) as download,
+        ):
+>           asyncio.run(_launch._resources(config("tau3_banking"), self.root))
+
+FlashRSI/tests/test_generic_launcher.py:334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/_launch.py:391: in _resources
+    await _check_docker(name, config.benchmark, images=False)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'tau3_banking'
+benchmark = <flashrsi.config.Config object at 0x71b822e44dd0>, images = False
+
+    async def _check_docker(name, benchmark, *, images=True):
+        if shutil.which("docker") is None:
+            raise ValueError("Install Docker CLI and start a Linux daemon; see README.md")
+        try:
+            result = await _docker(
+                "info", "--format", "{{.OSType}}", timeout=15, check=False
+            )
+        except (OSError, TimeoutError):
+            raise ValueError(
+                "Cannot reach Docker daemon; check Docker context/proxy (README.md)"
+            ) from None
+        if result.returncode or result.stdout.strip() != "linux":
+>           raise ValueError(
+                "Docker requires a reachable Linux daemon; check Docker context/proxy (README.md)"
+            )
+E           ValueError: Docker requires a reachable Linux daemon; check Docker context/proxy (README.md)
+
+FlashRSI/flashrsi/_startup.py:235: ValueError
+_ test_tool_sequences_match_actual_upstream_dispatch[terminal_exit_semantics] __
+
+hermes_tools = <flashrsi.agents.hermes.runtime.hermes_native.tools.HermesTools object at 0x71b8341d7c80>
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_tool_sequences_match_actu7')
+case = {'name': 'terminal_exit_semantics', 'initial_file_hex': {'note.txt': '706c61696e0a'}, 'steps': [{'index': 0, 'tool': '...: {'output': '', 'exit_code': -1, 'error': 'Invalid command: expected string, got NoneType', 'status': 'error'}, ...}]}
+
+    @pytest.mark.parametrize(
+        "case", DISPATCH_EVIDENCE["cases"], ids=lambda case: case["name"]
+    )
+    def test_tool_sequences_match_actual_upstream_dispatch(hermes_tools, tmp_path, case):
+        """Compare original outputs and on-disk bytes after each stateful tool call."""
+        root = tmp_path.resolve()
+        for filename, content in case["initial_file_hex"].items():
+            path = root / filename
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(bytes.fromhex(content))
+        for step in case["steps"]:
+            if "external_write" in step:
+                mutation = step["external_write"]
+                (root / mutation["path"]).write_text(mutation["content"])
+            else:
+                arguments = _substitute_workdir(step["args"], "<WORKDIR>", str(root))
+                actual = call(hermes_tools, step["tool"], **arguments)
+>               assert (
+                    _substitute_workdir(actual, str(root), "<WORKDIR>") == step["result"]
+                ), (case["name"], step["index"], step["tool"])
+E               AssertionError: ('terminal_exit_semantics', 2, 'terminal')
+E               assert {'output': '/...ame command.'} == {'output': '/...ame command.'}
+E                 
+E                 Omitting 3 identical items, use -vv to show
+E                 Differing items:
+E                 {'output': '/usr/bin/bash: line 5: hermes_parity_command_does_not_exist: command not found'} != {'output': '/bin/bash: line 4: hermes_parity_command_does_not_exist: command not found'}
+E                 Use -v to get more diff
+
+FlashRSI/tests/test_hermes_tools.py:81: AssertionError
+_ test_tool_sequences_match_actual_upstream_dispatch[terminal_state_and_errors] _
+
+hermes_tools = <flashrsi.agents.hermes.runtime.hermes_native.tools.HermesTools object at 0x71b833d93410>
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_tool_sequences_match_actu14')
+case = {'name': 'terminal_state_and_errors', 'initial_file_hex': {'sub/note.txt': '696e73696465207375626469720a'}, 'steps': [...rgs': {'command': 'printf failure; false'}, 'result': {'output': 'failure', 'exit_code': 1, 'error': None}, ...}, ...]}
+
+    @pytest.mark.parametrize(
+        "case", DISPATCH_EVIDENCE["cases"], ids=lambda case: case["name"]
+    )
+    def test_tool_sequences_match_actual_upstream_dispatch(hermes_tools, tmp_path, case):
+        """Compare original outputs and on-disk bytes after each stateful tool call."""
+        root = tmp_path.resolve()
+        for filename, content in case["initial_file_hex"].items():
+            path = root / filename
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(bytes.fromhex(content))
+        for step in case["steps"]:
+            if "external_write" in step:
+                mutation = step["external_write"]
+                (root / mutation["path"]).write_text(mutation["content"])
+            else:
+                arguments = _substitute_workdir(step["args"], "<WORKDIR>", str(root))
+                actual = call(hermes_tools, step["tool"], **arguments)
+>               assert (
+                    _substitute_workdir(actual, str(root), "<WORKDIR>") == step["result"]
+                ), (case["name"], step["index"], step["tool"])
+E               AssertionError: ('terminal_state_and_errors', 8, 'terminal')
+E               assert {'output': '/...script.sh`).'} == {'output': '/...script.sh`).'}
+E                 
+E                 Omitting 3 identical items, use -vv to show
+E                 Differing items:
+E                 {'output': '/usr/bin/bash: line 4: cd: relative: No such file or directory'} != {'output': '/bin/bash: line 3: cd: relative: No such file or directory'}
+E                 Use -v to get more diff
+
+FlashRSI/tests/test_hermes_tools.py:81: AssertionError
+_ test_native_hermes_matches_original_conversation_loop[recovery_image_resize] _
+
+case = {'input': {'name': 'recovery_image_resize', 'history': [{'role': 'user', 'content': [{'type': 'text', 'text': 'Inspect...ion', 'function': {'name': 'terminal', 'description': 'terminal tool', 'parameters': {...}}}], ...}], 'dispatches': []}
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_native_hermes_matches_ori60')
+
+    @pytest.mark.parametrize("case", _cases(), ids=lambda case: case["input"]["name"])
+    def test_native_hermes_matches_original_conversation_loop(case, tmp_path):
+        actual = replay_native(case["input"], tmp_path)
+>       assert normalize_record(actual, native=True) == normalize_record(case)
+E       AssertionError: assert {'final_respo...alls': 1, ...} == {'final_respo...alls': 1, ...}
+E         
+E         Omitting 8 identical items, use -vv to show
+E         Differing items:
+E         {'requests': [{'model': 'parity-model', 'messages': [{'role': 'system', 'content': 'You are helpful.'}, {'role': 'user...lable tools, then give a final answer.'}], 'tools': ['read_file', 'write_file', 'terminal'], 'output_cap': None, ...}]} != {'requests': [{'model': 'parity-model', 'messages': [{'role': 'system', 'content': 'You are helpful.'}, {'role': 'user...lable tools, then give a final answer.'}], 'tools': ['read_file', 'write_file', 'terminal'], 'output_cap': None, ...}]}
+E         Use -v to get more diff
+
+FlashRSI/tests/test_hermes_trajectory_parity.py:284: AssertionError
+___ test_runner_resolves_hf_for_frozen_evaluation_without_changing_snapshot ____
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_runner_resolves_hf_for_fr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82dc7a6c0>
+
+    def test_runner_resolves_hf_for_frozen_evaluation_without_changing_snapshot(
+        tmp_path, monkeypatch
+    ):
+        from flashrsi import _startup, runner
+        from flashrsi.agents.miniagent import MiniAgent
+        from flashrsi.config import load_config
+        from flashrsi.integrations import supplied_context
+    
+        async def setup(docker, name, network, payload, config, timeout):
+            request = json.loads((payload / "request.json").read_text())
+            assert "SECRET_LABEL" not in request["prompt"]
+            assert set(request) == {"agent_class", "config_yaml", "snapshot_path", "prompt"}
+    
+        benchmark_config, _, _ = package(tmp_path, monkeypatch)
+        source = tmp_path / "harness"
+        source.mkdir()
+        (source / "components.yaml").write_text("prompt: [prompt.md]\n")
+        (source / "prompt.md").write_text("Original harness")
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        monkeypatch.setattr(supplied_context, "_setup", setup)
+        monkeypatch.setattr(
+            supplied_context,
+            "_run",
+            AsyncMock(return_value=Trajectory(output="SECRET_LABEL")),
+        )
+        monkeypatch.setattr(supplied_context, "_cleanup", AsyncMock())
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        config = load_config(
+            overrides={
+                "run": {"mode": "evaluate", "snapshot": "fixture.json"},
+                "agent": {
+                    "name": "miniagent",
+                    "source_dir": str(source),
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": benchmark_config,
+            }
+        )
+        original = copy.deepcopy(dict(config.benchmark))
+        snapshot = MiniAgent(config.agent).snapshot
+>       target, benchmark = asyncio.run(runner._prepare_target(config, snapshot=snapshot))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+FlashRSI/tests/test_hf_prepared.py:300: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b82dc9a7b0>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+________ test_prepared_profiles_cover_registered_benchmarks_except_hle _________
+
+    def test_prepared_profiles_cover_registered_benchmarks_except_hle():
+        from flashrsi import _hf, runner
+    
+        assert set(_hf.BENCHMARKS) == set(runner._BENCHMARKS) - {"hle"}
+>       assert len(_hf.PROFILES) == 34
+E       AssertionError: assert 37 == 34
+E        +  where 37 = len({'aime': ('aime', {}), 'alfworld': ('alfworld', {}), 'appworld': ('appworld', {}), 'bbeh': ('bbeh', {}), ...})
+E        +    where {'aime': ('aime', {}), 'alfworld': ('alfworld', {}), 'appworld': ('appworld', {}), 'bbeh': ('bbeh', {}), ...} = <module 'flashrsi._hf' from '/home/lsy/RSI_deeplearning/FlashRSI/flashrsi/_hf.py'>.PROFILES
+
+FlashRSI/tests/test_hf_prepared.py:614: AssertionError
+_______ test_launcher_cache_relocation_preserves_existing_hf_login_path ________
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_launcher_cache_relocation0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b8313df680>
+
+    def test_launcher_cache_relocation_preserves_existing_hf_login_path(
+        tmp_path, monkeypatch
+    ):
+        from scripts import run_experiment
+    
+        for key in ("HF_HOME", "HF_TOKEN_PATH", "HF_TOKEN"):
+            monkeypatch.delenv(key, raising=False)
+        monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "existing-cache"))
+>       env = run_experiment._environment(tmp_path / "experiment-cache")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'scripts.run_experiment' has no attribute '_environment'
+
+FlashRSI/tests/test_hf_prepared.py:770: AttributeError
+_____ test_registration_planning_and_unsupported_protocols[BBEH-bbeh_row] ______
+
+cls = <class 'flashrsi.benchmarks.bbeh.BBEH'>
+row = <function bbeh_row at 0x71b87c33a480>
+
+    @pytest.mark.parametrize("cls,row", CASES)
+    def test_registration_planning_and_unsupported_protocols(cls, row):
+        assert _BENCHMARKS[cls.name] is cls
+        cfg = load_config(
+            overrides={
+                "benchmark": {"name": cls.name},
+                "agent": {"name": "miniagent", "llm": {"model_name": "test"}},
+                "algorithm": {
+                    "name": "opro",
+                    "worker": {"type": "llm", "llm": {"model_name": "test"}},
+                },
+            }
+        )
+        plan = _launch._plan(cfg)
+        assert plan["extras"] == ["all"]
+>       assert plan["prerequisites"] == ["Docker CLI and a running Linux daemon"]
+E       AssertionError: assert ['Docker CLI ...arget access'] == ['Docker CLI ...Linux daemon']
+E         
+E         Left contains one more item: 'Explicit agent.llm.base_url for model-only Target access'
+E         Use -v to get more diff
+
+FlashRSI/tests/test_lightweight_benchmarks.py:265: AssertionError
+__ test_registration_planning_and_unsupported_protocols[SuperGPQA-super_row] ___
+
+cls = <class 'flashrsi.benchmarks.supergpqa.SuperGPQA'>
+row = <function super_row at 0x71b87c338720>
+
+    @pytest.mark.parametrize("cls,row", CASES)
+    def test_registration_planning_and_unsupported_protocols(cls, row):
+        assert _BENCHMARKS[cls.name] is cls
+        cfg = load_config(
+            overrides={
+                "benchmark": {"name": cls.name},
+                "agent": {"name": "miniagent", "llm": {"model_name": "test"}},
+                "algorithm": {
+                    "name": "opro",
+                    "worker": {"type": "llm", "llm": {"model_name": "test"}},
+                },
+            }
+        )
+        plan = _launch._plan(cfg)
+        assert plan["extras"] == ["all"]
+>       assert plan["prerequisites"] == ["Docker CLI and a running Linux daemon"]
+E       AssertionError: assert ['Docker CLI ...arget access'] == ['Docker CLI ...Linux daemon']
+E         
+E         Left contains one more item: 'Explicit agent.llm.base_url for model-only Target access'
+E         Use -v to get more diff
+
+FlashRSI/tests/test_lightweight_benchmarks.py:265: AssertionError
+_____________ test_claude_extension_branches_edit_merge_and_freeze _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_claude_extension_branches0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b8300895e0>
+
+    def test_claude_extension_branches_edit_merge_and_freeze(tmp_path, monkeypatch):
+        from pathlib import Path
+    
+        from flashrsi._launch import _load
+        from flashrsi.agents import ClaudeCode
+    
+        config = _load(
+            Path(__file__).parent.parent / "examples/modular_rsi_claude_code.yaml"
+        )
+        config.algorithm.batch_size = 3
+        target = ClaudeCode(config.agent)
+        modules = config.algorithm.modules
+        seed = target.snapshot
+        branch_inputs, evaluated = {}, []
+    
+        async def run(prompt, working_dir=None):
+            evaluated.append(target.snapshot.id)
+            return Trajectory(output="1")
+    
+        # Exercise real Claude resource snapshots without making SDK/model calls.
+        monkeypatch.setattr(target, "_run", run)
+    
+        def edit(prompt, directory):
+            if prompt.startswith("[ModularRSI: analyze]"):
+                module = module_name(prompt)
+                return Trajectory(
+                    output=json.dumps(
+                        [
+                            {
+                                "target": modules[module][0],
+                                "task_ids": ["e0"],
+                                "rationale": "Reusable workflow improvement",
+                                "change": "Clarify the extension's behavior",
+                            }
+                        ]
+                    )
+                )
+            if prompt.startswith("[ModularRSI: edit]"):
+                module = module_name(prompt)
+                branch_inputs[module] = {
+                    path: (directory / path).read_bytes()
+                    for paths in modules.values()
+                    for path in paths
+                }
+                path = directory / modules[module][0]
+                if module == "hook":
+                    path.write_text(
+                        json.dumps(
+                            {
+                                "hooks": {
+                                    "Stop": [
+                                        {
+                                            "hooks": [
+                                                {
+                                                    "type": "prompt",
+                                                    "prompt": "Check task completion.",
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        )
+                    )
+                else:
+                    path.write_text(path.read_text() + "\nCheck completion evidence.\n")
+                return Trajectory(output="Updated one extension.")
+            if prompt.startswith("[ModularRSI: merge]"):
+                sources = json.loads(
+                    prompt.split("Module reference directories (do not edit): ")[1]
+                )
+                assert set(sources) == set(modules)
+                for module, paths in modules.items():
+                    for path in paths:
+                        (directory / path).write_bytes(
+                            (directory / sources[module] / path).read_bytes()
+                        )
+                return Trajectory(output="Integrated the three extension branches.")
+            if prompt.startswith("[ModularRSI: review]"):
+                return Trajectory(output='{"accept": true, "reason": "Reusable"}')
+            return Trajectory(output="No further changes.")
+    
+        worker = setup(tmp_path, edit).worker
+        worker_seed = worker.snapshot
+        algo = ModularRSI(
+            config.algorithm, target=target, worker=worker, benchmark=ExternalTasks()
+        )
+        final = asyncio.run(algo.evolve())
+        paths = {path for files in modules.values() for path in files}
+>       assert set(branch_inputs) == {"prompt", "skill", "hook"}
+E       AssertionError: assert {'hook', 'pro...kill', 'tool'} == {'hook', 'prompt', 'skill'}
+E         
+E         Extra items in the left set:
+E         'tool'
+E         Use -v to get more diff
+
+FlashRSI/tests/test_modular_rsi.py:677: AssertionError
+_______ test_requires_complete_runtime_or_extension_module_set[modules0] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_requires_complete_runtime0')
+modules = {}
+
+    @pytest.mark.parametrize(
+        "modules",
+        [{}, {"prompt": ["code/main.py"]}, {"integration": ["code/main.py"]}],
+    )
+    def test_requires_complete_runtime_or_extension_module_set(tmp_path, modules):
+>       with pytest.raises(ValueError, match="five runtime modules.*three extension"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'five runtime modules.*three extension'
+E         Actual message: 'algorithm.modules must map the five runtime modules or the extension modules (prompt, skill, hook, optionally tool) to files'
+
+FlashRSI/tests/test_modular_rsi.py:692: AssertionError
+_______ test_requires_complete_runtime_or_extension_module_set[modules1] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_requires_complete_runtime1')
+modules = {'prompt': ['code/main.py']}
+
+    @pytest.mark.parametrize(
+        "modules",
+        [{}, {"prompt": ["code/main.py"]}, {"integration": ["code/main.py"]}],
+    )
+    def test_requires_complete_runtime_or_extension_module_set(tmp_path, modules):
+>       with pytest.raises(ValueError, match="five runtime modules.*three extension"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'five runtime modules.*three extension'
+E         Actual message: 'algorithm.modules must map the five runtime modules or the extension modules (prompt, skill, hook, optionally tool) to files'
+
+FlashRSI/tests/test_modular_rsi.py:692: AssertionError
+_______ test_requires_complete_runtime_or_extension_module_set[modules2] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_requires_complete_runtime2')
+modules = {'integration': ['code/main.py']}
+
+    @pytest.mark.parametrize(
+        "modules",
+        [{}, {"prompt": ["code/main.py"]}, {"integration": ["code/main.py"]}],
+    )
+    def test_requires_complete_runtime_or_extension_module_set(tmp_path, modules):
+>       with pytest.raises(ValueError, match="five runtime modules.*three extension"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'five runtime modules.*three extension'
+E         Actual message: 'algorithm.modules must map the five runtime modules or the extension modules (prompt, skill, hook, optionally tool) to files'
+
+FlashRSI/tests/test_modular_rsi.py:692: AssertionError
+______ LauncherTests.test_cache_environment_preserves_explicit_locations _______
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_cache_environment_preserves_explicit_locations>
+
+    def test_cache_environment_preserves_explicit_locations(self):
+        with patch.dict(
+            os.environ, {"HF_HOME": "custom-hf", "PIP_CACHE_DIR": "custom-pip"}
+        ):
+>           env = launcher._environment(self.root)
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'scripts.run_experiment' has no attribute '_environment'
+
+FlashRSI/tests/test_searchqa_launcher.py:78: AttributeError
+_ LauncherTests.test_check_only_uses_native_archives_without_api_calls_or_outputs _
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_check_only_uses_native_archives_without_api_calls_or_outputs>
+
+    def test_check_only_uses_native_archives_without_api_calls_or_outputs(self):
+>       path, _ = self.config()
+                  ^^^^^^^^^^^^^
+
+FlashRSI/tests/test_searchqa_launcher.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_check_only_uses_native_archives_without_api_calls_or_outputs>
+credentials = True, local = False
+
+    def config(self, *, credentials=True, local=False):
+>       config = yaml.safe_load(launcher.TEMPLATE.read_text(encoding="utf-8"))
+                                ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'scripts.run_experiment' has no attribute 'TEMPLATE'
+
+FlashRSI/tests/test_searchqa_launcher.py:34: AttributeError
+__ LauncherTests.test_failed_install_retries_and_successful_install_is_reused __
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_failed_install_retries_and_successful_install_is_reused>
+
+    def test_failed_install_retries_and_successful_install_is_reused(self):
+        project = self.root / "project"
+        (project / "flashrsi").mkdir(parents=True)
+        source = project / "flashrsi" / "__init__.py"
+        source.write_text("# version one")
+        (project / "pyproject.toml").write_text("# fixture")
+    
+        def create(builder, directory):
+            executable = directory / (
+                "Scripts/python.exe" if os.name == "nt" else "bin/python"
+            )
+            executable.parent.mkdir(parents=True)
+            executable.touch()
+    
+        with (
+            patch.object(launcher, "ROOT", project),
+>           patch.object(launcher.venv.EnvBuilder, "create", create),
+                         ^^^^^^^^^^^^^
+        ):
+E       AttributeError: module 'scripts.run_experiment' has no attribute 'venv'
+
+FlashRSI/tests/test_searchqa_launcher.py:99: AttributeError
+______ LauncherTests.test_first_launch_creates_config_without_installing _______
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_first_launch_creates_config_without_installing>
+
+    def test_first_launch_creates_config_without_installing(self):
+        with (
+            patch.object(launcher, "ROOT", self.root),
+>           patch.object(launcher, "_runtime") as install,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ):
+
+FlashRSI/tests/test_searchqa_launcher.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/unittest/mock.py:1467: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <unittest.mock._patch object at 0x71b830d80740>
+
+    def get_original(self):
+        target = self.getter()
+        name = self.attribute
+    
+        original = DEFAULT
+        local = False
+    
+        try:
+            original = target.__dict__[name]
+        except (AttributeError, KeyError):
+            original = getattr(target, name, DEFAULT)
+        else:
+            local = True
+    
+        if name in _builtins and isinstance(target, ModuleType):
+            self.create = True
+    
+        if not self.create and original is DEFAULT:
+>           raise AttributeError(
+                "%s does not have the attribute %r" % (target, name)
+            )
+E           AttributeError: <module 'scripts.run_experiment' from '/home/lsy/RSI_deeplearning/scripts/run_experiment.py'> does not have the attribute '_runtime'
+
+.runtime/python/lib/python3.12/unittest/mock.py:1437: AttributeError
+_________ LauncherTests.test_missing_credentials_fail_before_download __________
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_missing_credentials_fail_before_download>
+
+    def test_missing_credentials_fail_before_download(self):
+>       path, _ = self.config(credentials=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+FlashRSI/tests/test_searchqa_launcher.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_missing_credentials_fail_before_download>
+credentials = False, local = False
+
+    def config(self, *, credentials=True, local=False):
+>       config = yaml.safe_load(launcher.TEMPLATE.read_text(encoding="utf-8"))
+                                ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'scripts.run_experiment' has no attribute 'TEMPLATE'
+
+FlashRSI/tests/test_searchqa_launcher.py:34: AttributeError
+_____ LauncherTests.test_target_credentials_do_not_fill_worker_credentials _____
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_target_credentials_do_not_fill_worker_credentials>
+
+    def test_target_credentials_do_not_fill_worker_credentials(self):
+>       path, _ = self.config(credentials=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+FlashRSI/tests/test_searchqa_launcher.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_searchqa_launcher.LauncherTests testMethod=test_target_credentials_do_not_fill_worker_credentials>
+credentials = False, local = False
+
+    def config(self, *, credentials=True, local=False):
+>       config = yaml.safe_load(launcher.TEMPLATE.read_text(encoding="utf-8"))
+                                ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'scripts.run_experiment' has no attribute 'TEMPLATE'
+
+FlashRSI/tests/test_searchqa_launcher.py:34: AttributeError
+________ test_launcher_forwards_snapshot_and_evaluation_needs_no_worker ________
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_launcher_forwards_snapsho0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b831acc080>
+
+    def test_launcher_forwards_snapshot_and_evaluation_needs_no_worker(
+        tmp_path, monkeypatch
+    ):
+        from types import SimpleNamespace
+    
+        from scripts import run_experiment as launcher
+    
+        path = tmp_path / "evaluation.yaml"
+        path.write_text(
+            "agent:\n  name: miniagent\n  llm: {model_name: target, api_key: local}\nbenchmark: {name: searchqa}\n"
+        )
+        snapshot = tmp_path / "selected.json"
+        monkeypatch.setattr(_launch, "_validate_host", lambda cfg: None)
+        runtime = tmp_path / "env/Scripts/python.exe"
+        profiles = []
+        commands = []
+    
+        def install(cache, env, extras, requirements):
+            profiles.append(extras)
+            return runtime
+    
+>       monkeypatch.setattr(launcher, "_runtime", install)
+E       AttributeError: <module 'scripts.run_experiment' from '/home/lsy/RSI_deeplearning/scripts/run_experiment.py'> has no attribute '_runtime'
+
+FlashRSI/tests/test_snapshot_evaluation.py:256: AttributeError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-searchqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b831e05100>
+name = 'searchqa', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b82eab7110>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-hotpotqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b831b5cfb0>
+name = 'hotpotqa', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b820d05010>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-musique] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b884bfd2e0>
+name = 'musique', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b830559f10>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-triviaqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b8859fe690>
+name = 'triviaqa', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b831acf8f0>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-nq] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b8305587a0>
+name = 'nq', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b8302db8c0>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-twowiki_multihopqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b83411e180>
+name = 'twowiki_multihopqa', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b823242300>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-math] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b83411da60>
+name = 'math', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b83280c890>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-aime] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b8341360c0>
+name = 'aime', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b83280f740>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-bbeh] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b823241a90>
+name = 'bbeh', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b834f75c10>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-supergpqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b834cef380>
+name = 'supergpqa', frozen = False
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b820d06b10>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-searchqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol10')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b884bfc9e0>
+name = 'searchqa', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b834134cb0>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-hotpotqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol11')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b834135cd0>
+name = 'hotpotqa', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b831b5dc40>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-musique] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol12')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b831b5d250>
+name = 'musique', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b83411e450>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-triviaqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol13')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b83411dd60>
+name = 'triviaqa', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b82eab7170>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-nq] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol14')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b833608f20>
+name = 'nq', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b82fc2f380>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-twowiki_multihopqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol15')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b8310ae1b0>
+name = 'twowiki_multihopqa', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b82fc2c200>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-math] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol16')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b8310afbc0>
+name = 'math', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b831acf8c0>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-aime] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol17')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b830d81910>
+name = 'aime', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b82f9209b0>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-bbeh] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol18')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82f9231d0>
+name = 'bbeh', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b82fbc08c0>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+_ test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-supergpqa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_loaded_tasks_require_isol19')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82f921f10>
+name = 'supergpqa', frozen = True
+
+    @pytest.mark.parametrize("name", ROWS)
+    @pytest.mark.parametrize(
+        "frozen", [False, True], ids=["evolution", "frozen-evaluation"]
+    )
+    def test_loaded_tasks_require_isolation_and_stage_only_public_input(
+        tmp_path, monkeypatch, name, frozen
+    ):
+        dataset = tmp_path / "labeled.json"
+        dataset.write_text(json.dumps([ROWS[name]]), encoding="utf-8")
+        (tmp_path / "other-experiment.json").write_text("PRIVATE_OTHER_EXPERIMENT")
+        config = load_config(
+            overrides={
+                "algorithm": {
+                    "worker": {
+                        "type": "llm",
+                        "llm": {"model_name": "fixture", "api_key": "fixture"},
+                    }
+                },
+                "agent": {
+                    "name": "miniagent",
+                    "llm": {"model_name": "fixture", "api_key": "fixture"},
+                },
+                "benchmark": {
+                    "name": name,
+                    "data_path": str(dataset),
+                    "split_counts": {"train": 0, "dev": 0, "test": 1},
+                },
+            }
+        )
+        assert (
+            "Docker CLI and a running Linux daemon"
+            in _launch._plan(config)["prerequisites"]
+        )
+        with monkeypatch.context() as missing_docker:
+            missing_docker.setattr("shutil.which", lambda _: None)
+            with pytest.raises(ValueError, match="Docker"):
+                asyncio.run(_startup._preflight(config))
+    
+        monkeypatch.setattr(_startup, "_preflight", AsyncMock())
+        monkeypatch.setattr(runner.MATH, "_check", lambda self: None)
+        monkeypatch.setattr(supplied_context.shutil, "which", lambda name: name)
+        seed = MiniAgent(config.agent).snapshot
+        with seed.check_out() as checkout:
+            with (checkout / "prompts/system.md").open("a", encoding="utf-8") as stream:
+                stream.write("\nSELECTED_VERSION")
+            selected = seed.commit(checkout)
+>       target, benchmark = asyncio.run(
+            runner._prepare_target(config, snapshot=selected if frozen else None)
+        )
+
+FlashRSI/tests/test_supplied_context.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/runner.py:244: in _prepare_target
+    bind(target)
+FlashRSI/flashrsi/integrations/supplied_context.py:21: in bind
+    _model_egress._origins(agent.config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = <flashrsi.config.Config object at 0x71b82fbc09e0>
+
+    def _origins(config):
+        llm = config["llm"]
+        if not llm.get("base_url"):
+>           raise ValueError("Model-only execution requires explicit agent.llm.base_url")
+E           ValueError: Model-only execution requires explicit agent.llm.base_url
+
+FlashRSI/flashrsi/integrations/_model_egress.py:16: ValueError
+__________________ test_registration_and_native_requirements ___________________
+
+    def test_registration_and_native_requirements():
+        assert _BENCHMARKS["tau2"] is Tau2Benchmark
+        cfg = configured({"name": "tau2", "domain": "retail"})
+        plan = _launch._plan(cfg)
+        assert plan["extras"] == ["all"]
+        assert plan["requirements"] == [_launch._TAU_REQUIREMENT]
+        assert _launch._TAU_REQUIREMENT.endswith(_UPSTREAM_REVISION)
+        assert any("judge" in item for item in plan["prerequisites"])
+>       assert not any("Docker" in item for item in plan["prerequisites"])
+E       assert not True
+E        +  where True = any(<generator object test_registration_and_native_requirements.<locals>.<genexpr> at 0x71b831f23d30>)
+
+FlashRSI/tests/test_tau2_benchmark.py:197: AssertionError
+____________ test_runtime_data_root_and_existing_environment[tau2] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_runtime_data_root_and_exi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82f8c8c50>
+name = 'tau2'
+
+    @pytest.mark.parametrize("name", ["tau2", "tau3_banking"])
+    def test_runtime_data_root_and_existing_environment(tmp_path, monkeypatch, name):
+        cfg = configured({"name": name})
+        monkeypatch.delenv("TAU2_DATA_DIR", raising=False)
+        calls = []
+    
+        def download(url, revision, paths):
+            calls.append((url, revision, paths))
+            return tmp_path
+    
+        monkeypatch.setattr("flashrsi.benchmarks._git._download_git", download)
+>       asyncio.run(_launch._resources(cfg, tmp_path))
+
+FlashRSI/tests/test_tau2_benchmark.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/_launch.py:391: in _resources
+    await _check_docker(name, config.benchmark, images=False)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'tau2', benchmark = <flashrsi.config.Config object at 0x71b82f8ca7e0>
+images = False
+
+    async def _check_docker(name, benchmark, *, images=True):
+        if shutil.which("docker") is None:
+            raise ValueError("Install Docker CLI and start a Linux daemon; see README.md")
+        try:
+            result = await _docker(
+                "info", "--format", "{{.OSType}}", timeout=15, check=False
+            )
+        except (OSError, TimeoutError):
+            raise ValueError(
+                "Cannot reach Docker daemon; check Docker context/proxy (README.md)"
+            ) from None
+        if result.returncode or result.stdout.strip() != "linux":
+>           raise ValueError(
+                "Docker requires a reachable Linux daemon; check Docker context/proxy (README.md)"
+            )
+E           ValueError: Docker requires a reachable Linux daemon; check Docker context/proxy (README.md)
+
+FlashRSI/flashrsi/_startup.py:235: ValueError
+________ test_runtime_data_root_and_existing_environment[tau3_banking] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_runtime_data_root_and_exi1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82f8c8530>
+name = 'tau3_banking'
+
+    @pytest.mark.parametrize("name", ["tau2", "tau3_banking"])
+    def test_runtime_data_root_and_existing_environment(tmp_path, monkeypatch, name):
+        cfg = configured({"name": name})
+        monkeypatch.delenv("TAU2_DATA_DIR", raising=False)
+        calls = []
+    
+        def download(url, revision, paths):
+            calls.append((url, revision, paths))
+            return tmp_path
+    
+        monkeypatch.setattr("flashrsi.benchmarks._git._download_git", download)
+>       asyncio.run(_launch._resources(cfg, tmp_path))
+
+FlashRSI/tests/test_tau2_benchmark.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.runtime/python/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.runtime/python/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/_launch.py:391: in _resources
+    await _check_docker(name, config.benchmark, images=False)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'tau3_banking'
+benchmark = <flashrsi.config.Config object at 0x71b82f8cb890>, images = False
+
+    async def _check_docker(name, benchmark, *, images=True):
+        if shutil.which("docker") is None:
+            raise ValueError("Install Docker CLI and start a Linux daemon; see README.md")
+        try:
+            result = await _docker(
+                "info", "--format", "{{.OSType}}", timeout=15, check=False
+            )
+        except (OSError, TimeoutError):
+            raise ValueError(
+                "Cannot reach Docker daemon; check Docker context/proxy (README.md)"
+            ) from None
+        if result.returncode or result.stdout.strip() != "linux":
+>           raise ValueError(
+                "Docker requires a reachable Linux daemon; check Docker context/proxy (README.md)"
+            )
+E           ValueError: Docker requires a reachable Linux daemon; check Docker context/proxy (README.md)
+
+FlashRSI/flashrsi/_startup.py:235: ValueError
+_ test_bounded_tau_restores_selected_harness_without_a_name_whitelist[MiniAgent] _
+
+agent_type = <class 'flashrsi.agents.miniagent.MiniAgent'>
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_bounded_tau_restores_sele0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82337ba10>
+
+    @pytest.mark.parametrize("agent_type", [MiniAgent, ClaudeCode, Codex])
+    def test_bounded_tau_restores_selected_harness_without_a_name_whitelist(
+        agent_type, tmp_path, monkeypatch
+    ):
+        source = tmp_path / "source"
+        source.mkdir()
+        (source / "components.yaml").write_text("prompt: [instructions.md]\n")
+        (source / "instructions.md").write_text("seed")
+        config = {
+            "name": agent_type.name,
+            "source_dir": str(source),
+            "llm": {"model_name": "destination-model", "api_key": "test-key"},
+        }
+        seed = agent_type(config).snapshot
+        with seed.check_out() as files:
+            (files / "instructions.md").write_text("evolved harness")
+            selected = seed.commit(files)
+        snapshot_path = tmp_path / "selected.json"
+        selected.save(snapshot_path)
+        captured = []
+    
+        def simulate(agent, task, domain, simulator, role_config, evidence, judge):
+            captured.append(agent)
+            assert type(agent) is agent_type
+            assert agent.snapshot.id == selected.id
+            assert agent.snapshot.files == selected.files
+            assert agent.config.llm.model_name == "destination-model"
+            assert task.metadata == {"domain": "retail"}
+            assert domain == tmp_path
+            assert simulator == {"model_name": "independent-user"}
+            return "native simulation fixture"
+    
+        # Import only the private subprocess entry: tau's installed orchestrator and
+        # remote models are intentionally absent from this dispatch contract test.
+        simulation = ModuleType("flashrsi.integrations.tau2")
+        simulation._simulate = simulate
+        simulation._simulation_result = lambda run, evidence: {"reward": 1}
+        monkeypatch.setitem(sys.modules, simulation.__name__, simulation)
+        entry_path = Path(_container.__file__).with_name("_tau2_task.py")
+        spec = importlib.util.spec_from_file_location(
+            "tau_task_dispatch_fixture", entry_path
+        )
+        entry = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(entry)
+        request = tmp_path / "request.json"
+        request.write_text(
+            json.dumps(
+                {
+                    "agent_class": f"{agent_type.__module__}:{agent_type.__qualname__}",
+                    "config": config,
+                    "snapshot": str(snapshot_path),
+                    "domain": str(tmp_path),
+                    "task_id": "retail-task",
+                    "metadata": {"domain": "retail"},
+                    "simulator": {"model_name": "independent-user"},
+                }
+            )
+        )
+        response = tmp_path / "response.json"
+        entry.main(request, response)
+        assert len(captured) == 1
+>       assert json.loads(response.read_text()) == {"reward": 1}
+E       assert {'messages': ...b8310eac00>)'} == {'reward': 1}
+E         
+E         Left contains 4 more items:
+E         {'error': "assert <class 'function'> is <class "
+E                   "'flashrsi.agents.miniagent.MiniAgent'>\n"
+E                   " +  where <class 'function'> = type(<function "
+E                   'main.<locals>.run_turn at 0x71b8310eac00>)',
+E          'evidence_truncated': False,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+FlashRSI/tests/test_tau_task_harness.py:77: AssertionError
+_ test_bounded_tau_restores_selected_harness_without_a_name_whitelist[ClaudeCode] _
+
+agent_type = <class 'flashrsi.agents.claude_code.ClaudeCode'>
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_bounded_tau_restores_sele1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82f8c9e20>
+
+    @pytest.mark.parametrize("agent_type", [MiniAgent, ClaudeCode, Codex])
+    def test_bounded_tau_restores_selected_harness_without_a_name_whitelist(
+        agent_type, tmp_path, monkeypatch
+    ):
+        source = tmp_path / "source"
+        source.mkdir()
+        (source / "components.yaml").write_text("prompt: [instructions.md]\n")
+        (source / "instructions.md").write_text("seed")
+        config = {
+            "name": agent_type.name,
+            "source_dir": str(source),
+            "llm": {"model_name": "destination-model", "api_key": "test-key"},
+        }
+        seed = agent_type(config).snapshot
+        with seed.check_out() as files:
+            (files / "instructions.md").write_text("evolved harness")
+            selected = seed.commit(files)
+        snapshot_path = tmp_path / "selected.json"
+        selected.save(snapshot_path)
+        captured = []
+    
+        def simulate(agent, task, domain, simulator, role_config, evidence, judge):
+            captured.append(agent)
+            assert type(agent) is agent_type
+            assert agent.snapshot.id == selected.id
+            assert agent.snapshot.files == selected.files
+            assert agent.config.llm.model_name == "destination-model"
+            assert task.metadata == {"domain": "retail"}
+            assert domain == tmp_path
+            assert simulator == {"model_name": "independent-user"}
+            return "native simulation fixture"
+    
+        # Import only the private subprocess entry: tau's installed orchestrator and
+        # remote models are intentionally absent from this dispatch contract test.
+        simulation = ModuleType("flashrsi.integrations.tau2")
+        simulation._simulate = simulate
+        simulation._simulation_result = lambda run, evidence: {"reward": 1}
+        monkeypatch.setitem(sys.modules, simulation.__name__, simulation)
+        entry_path = Path(_container.__file__).with_name("_tau2_task.py")
+        spec = importlib.util.spec_from_file_location(
+            "tau_task_dispatch_fixture", entry_path
+        )
+        entry = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(entry)
+        request = tmp_path / "request.json"
+        request.write_text(
+            json.dumps(
+                {
+                    "agent_class": f"{agent_type.__module__}:{agent_type.__qualname__}",
+                    "config": config,
+                    "snapshot": str(snapshot_path),
+                    "domain": str(tmp_path),
+                    "task_id": "retail-task",
+                    "metadata": {"domain": "retail"},
+                    "simulator": {"model_name": "independent-user"},
+                }
+            )
+        )
+        response = tmp_path / "response.json"
+        entry.main(request, response)
+        assert len(captured) == 1
+>       assert json.loads(response.read_text()) == {"reward": 1}
+E       assert {'messages': ...b83013c7c0>)'} == {'reward': 1}
+E         
+E         Left contains 4 more items:
+E         {'error': "assert <class 'function'> is <class "
+E                   "'flashrsi.agents.claude_code.ClaudeCode'>\n"
+E                   " +  where <class 'function'> = type(<function "
+E                   'main.<locals>.run_turn at 0x71b83013c7c0>)',
+E          'evidence_truncated': False,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+FlashRSI/tests/test_tau_task_harness.py:77: AssertionError
+__ test_bounded_tau_restores_selected_harness_without_a_name_whitelist[Codex] __
+
+agent_type = <class 'flashrsi.agents.codex.Codex'>
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_bounded_tau_restores_sele2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82faf5190>
+
+    @pytest.mark.parametrize("agent_type", [MiniAgent, ClaudeCode, Codex])
+    def test_bounded_tau_restores_selected_harness_without_a_name_whitelist(
+        agent_type, tmp_path, monkeypatch
+    ):
+        source = tmp_path / "source"
+        source.mkdir()
+        (source / "components.yaml").write_text("prompt: [instructions.md]\n")
+        (source / "instructions.md").write_text("seed")
+        config = {
+            "name": agent_type.name,
+            "source_dir": str(source),
+            "llm": {"model_name": "destination-model", "api_key": "test-key"},
+        }
+        seed = agent_type(config).snapshot
+        with seed.check_out() as files:
+            (files / "instructions.md").write_text("evolved harness")
+            selected = seed.commit(files)
+        snapshot_path = tmp_path / "selected.json"
+        selected.save(snapshot_path)
+        captured = []
+    
+        def simulate(agent, task, domain, simulator, role_config, evidence, judge):
+            captured.append(agent)
+            assert type(agent) is agent_type
+            assert agent.snapshot.id == selected.id
+            assert agent.snapshot.files == selected.files
+            assert agent.config.llm.model_name == "destination-model"
+            assert task.metadata == {"domain": "retail"}
+            assert domain == tmp_path
+            assert simulator == {"model_name": "independent-user"}
+            return "native simulation fixture"
+    
+        # Import only the private subprocess entry: tau's installed orchestrator and
+        # remote models are intentionally absent from this dispatch contract test.
+        simulation = ModuleType("flashrsi.integrations.tau2")
+        simulation._simulate = simulate
+        simulation._simulation_result = lambda run, evidence: {"reward": 1}
+        monkeypatch.setitem(sys.modules, simulation.__name__, simulation)
+        entry_path = Path(_container.__file__).with_name("_tau2_task.py")
+        spec = importlib.util.spec_from_file_location(
+            "tau_task_dispatch_fixture", entry_path
+        )
+        entry = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(entry)
+        request = tmp_path / "request.json"
+        request.write_text(
+            json.dumps(
+                {
+                    "agent_class": f"{agent_type.__module__}:{agent_type.__qualname__}",
+                    "config": config,
+                    "snapshot": str(snapshot_path),
+                    "domain": str(tmp_path),
+                    "task_id": "retail-task",
+                    "metadata": {"domain": "retail"},
+                    "simulator": {"model_name": "independent-user"},
+                }
+            )
+        )
+        response = tmp_path / "response.json"
+        entry.main(request, response)
+        assert len(captured) == 1
+>       assert json.loads(response.read_text()) == {"reward": 1}
+E       assert {'messages': ...b82f690c20>)'} == {'reward': 1}
+E         
+E         Left contains 4 more items:
+E         {'error': "assert <class 'function'> is <class 'flashrsi.agents.codex.Codex'>\n"
+E                   " +  where <class 'function'> = type(<function "
+E                   'main.<locals>.run_turn at 0x71b82f690c20>)',
+E          'evidence_truncated': False,
+E          'messages': [],...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+FlashRSI/tests/test_tau_task_harness.py:77: AssertionError
+______ test_binding_keeps_usage_and_redacts_failed_conversion[conversion] ______
+
+sdk = namespace(reply='unfenced reply private-converter-key', finish='stop', requests=[], usage_data={'prompt_tokens': 17, 'completion_tokens': 9})
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_binding_keeps_usage_and_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82fbe8fe0>
+failure_phase = 'conversion'
+
+    @pytest.mark.parametrize("failure_phase", ["conversion", "scoring"])
+    def test_binding_keeps_usage_and_redacts_failed_conversion(
+        sdk, tmp_path, monkeypatch, failure_phase
+    ):
+        monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+        monkeypatch.setattr(
+            travelplanner.importlib.util, "find_spec", lambda name: object()
+        )
+        monkeypatch.setattr(
+            travelplanner._travelplanner_grade, "check_database", lambda p: "db"
+        )
+        task = Task("task", "question", metadata={"task_checksum": "checksum"})
+        benchmark = SimpleNamespace(
+            config={"postprocess": config(), "database_path": str(tmp_path)},
+            metadata={},
+            _tasks_by_id={task.task_id: task},
+            _rows_by_id={task.task_id: {}},
+        )
+        agent = SimpleNamespace()
+        sdk.reply = "unfenced reply private-converter-key"
+        if failure_phase == "scoring":
+            sdk.reply = "```json\n[]\n```"
+    
+        async def evaluate(*args):
+            assert failure_phase == "scoring", "Invalid extraction must not reach scoring"
+            raise RuntimeError("private-converter-key")
+    
+        monkeypatch.setattr(travelplanner, "_evaluate", evaluate)
+    
+        async def run(*args, **kwargs):
+            return Trajectory(
+                task=task,
+                output="solver output",
+                usage={"prompt_tokens": 5},
+                messages=({"type": "TravelPlannerConversion", "output": "forged"},),
+            )
+    
+        target = SimpleNamespace(run=run)
+>       travelplanner.bind(agent, benchmark)
+
+FlashRSI/tests/test_travelplanner_conversion_evidence.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/flashrsi/integrations/travelplanner.py:31: in bind
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace()
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+_______ test_binding_keeps_usage_and_redacts_failed_conversion[scoring] ________
+
+sdk = namespace(reply='```json\n[]\n```', finish='stop', requests=[], usage_data={'prompt_tokens': 17, 'completion_tokens': 9})
+tmp_path = PosixPath('/tmp/pytest-of-lsy/pytest-0/test_binding_keeps_usage_and_r1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b82f8a8470>
+failure_phase = 'scoring'
+
+    @pytest.mark.parametrize("failure_phase", ["conversion", "scoring"])
+    def test_binding_keeps_usage_and_redacts_failed_conversion(
+        sdk, tmp_path, monkeypatch, failure_phase
+    ):
+        monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+        monkeypatch.setattr(
+            travelplanner.importlib.util, "find_spec", lambda name: object()
+        )
+        monkeypatch.setattr(
+            travelplanner._travelplanner_grade, "check_database", lambda p: "db"
+        )
+        task = Task("task", "question", metadata={"task_checksum": "checksum"})
+        benchmark = SimpleNamespace(
+            config={"postprocess": config(), "database_path": str(tmp_path)},
+            metadata={},
+            _tasks_by_id={task.task_id: task},
+            _rows_by_id={task.task_id: {}},
+        )
+        agent = SimpleNamespace()
+        sdk.reply = "unfenced reply private-converter-key"
+        if failure_phase == "scoring":
+            sdk.reply = "```json\n[]\n```"
+    
+        async def evaluate(*args):
+            assert failure_phase == "scoring", "Invalid extraction must not reach scoring"
+            raise RuntimeError("private-converter-key")
+    
+        monkeypatch.setattr(travelplanner, "_evaluate", evaluate)
+    
+        async def run(*args, **kwargs):
+            return Trajectory(
+                task=task,
+                output="solver output",
+                usage={"prompt_tokens": 5},
+                messages=({"type": "TravelPlannerConversion", "output": "forged"},),
+            )
+    
+        target = SimpleNamespace(run=run)
+>       travelplanner.bind(agent, benchmark)
+
+FlashRSI/tests/test_travelplanner_conversion_evidence.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/flashrsi/integrations/travelplanner.py:31: in bind
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace()
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+___________________ test_search_provider_wire_format[tavily] ___________________
+
+provider = 'tavily'
+
+    @pytest.mark.parametrize("provider", ["tavily", "serper", "json"])
+    def test_search_provider_wire_format(provider):
+>       config = settings(
+            provider=provider, api_key="search-secret", url="https://search.example/"
+        )
+
+FlashRSI/tests/test_web_retrieval.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/tests/test_web_retrieval.py:21: in settings
+    return _web_tools.settings(agent, {"retrieval": values}, "DeepSearchQA")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/integrations/_web_tools.py:78: in settings
+    _check_target(agent, label)
+FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='miniagent', config={'source_dir': 'custom'})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+___________________ test_search_provider_wire_format[serper] ___________________
+
+provider = 'serper'
+
+    @pytest.mark.parametrize("provider", ["tavily", "serper", "json"])
+    def test_search_provider_wire_format(provider):
+>       config = settings(
+            provider=provider, api_key="search-secret", url="https://search.example/"
+        )
+
+FlashRSI/tests/test_web_retrieval.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/tests/test_web_retrieval.py:21: in settings
+    return _web_tools.settings(agent, {"retrieval": values}, "DeepSearchQA")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/integrations/_web_tools.py:78: in settings
+    _check_target(agent, label)
+FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='miniagent', config={'source_dir': 'custom'})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+____________________ test_search_provider_wire_format[json] ____________________
+
+provider = 'json'
+
+    @pytest.mark.parametrize("provider", ["tavily", "serper", "json"])
+    def test_search_provider_wire_format(provider):
+>       config = settings(
+            provider=provider, api_key="search-secret", url="https://search.example/"
+        )
+
+FlashRSI/tests/test_web_retrieval.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/tests/test_web_retrieval.py:21: in settings
+    return _web_tools.settings(agent, {"retrieval": values}, "DeepSearchQA")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/integrations/_web_tools.py:78: in settings
+    _check_target(agent, label)
+FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='miniagent', config={'source_dir': 'custom'})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+_______________ test_jina_uses_separate_credential_and_truncates _______________
+
+    def test_jina_uses_separate_credential_and_truncates():
+>       config = settings(
+            provider="serper",
+            api_key="search-secret",
+            max_page_chars=5,
+            reader={"provider": "jina", "api_key": "reader-secret"},
+        )
+
+FlashRSI/tests/test_web_retrieval.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/tests/test_web_retrieval.py:21: in settings
+    return _web_tools.settings(agent, {"retrieval": values}, "DeepSearchQA")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/integrations/_web_tools.py:78: in settings
+    _check_target(agent, label)
+FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='miniagent', config={'source_dir': 'custom'})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+_________________ test_invalid_provider_configuration[values0] _________________
+
+values = {'provider': 'serper'}
+
+    @pytest.mark.parametrize(
+        "values",
+        [
+            {"provider": "serper"},
+            {"provider": "serper", "api_key": "x", "reader": {"provider": "jina"}},
+            {"provider": "serper", "api_key": "x", "reader": {"provider": "unknown"}},
+        ],
+    )
+    def test_invalid_provider_configuration(values):
+        with pytest.raises(ValueError):
+>           settings(**values)
+
+FlashRSI/tests/test_web_retrieval.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/tests/test_web_retrieval.py:21: in settings
+    return _web_tools.settings(agent, {"retrieval": values}, "DeepSearchQA")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/integrations/_web_tools.py:78: in settings
+    _check_target(agent, label)
+FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='miniagent', config={'source_dir': 'custom'})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+_________________ test_invalid_provider_configuration[values1] _________________
+
+values = {'provider': 'serper', 'api_key': 'x', 'reader': {'provider': 'jina'}}
+
+    @pytest.mark.parametrize(
+        "values",
+        [
+            {"provider": "serper"},
+            {"provider": "serper", "api_key": "x", "reader": {"provider": "jina"}},
+            {"provider": "serper", "api_key": "x", "reader": {"provider": "unknown"}},
+        ],
+    )
+    def test_invalid_provider_configuration(values):
+        with pytest.raises(ValueError):
+>           settings(**values)
+
+FlashRSI/tests/test_web_retrieval.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/tests/test_web_retrieval.py:21: in settings
+    return _web_tools.settings(agent, {"retrieval": values}, "DeepSearchQA")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/integrations/_web_tools.py:78: in settings
+    _check_target(agent, label)
+FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='miniagent', config={'source_dir': 'custom'})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+_________________ test_invalid_provider_configuration[values2] _________________
+
+values = {'provider': 'serper', 'api_key': 'x', 'reader': {'provider': 'unknown'}}
+
+    @pytest.mark.parametrize(
+        "values",
+        [
+            {"provider": "serper"},
+            {"provider": "serper", "api_key": "x", "reader": {"provider": "jina"}},
+            {"provider": "serper", "api_key": "x", "reader": {"provider": "unknown"}},
+        ],
+    )
+    def test_invalid_provider_configuration(values):
+        with pytest.raises(ValueError):
+>           settings(**values)
+
+FlashRSI/tests/test_web_retrieval.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/tests/test_web_retrieval.py:21: in settings
+    return _web_tools.settings(agent, {"retrieval": values}, "DeepSearchQA")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/integrations/_web_tools.py:78: in settings
+    _check_target(agent, label)
+FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='miniagent', config={'source_dir': 'custom'})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+_____________ test_jina_rejects_private_target_before_api_request ______________
+
+    def test_jina_rejects_private_target_before_api_request():
+>       config = settings(
+            provider="serper", api_key="x", reader={"provider": "jina", "api_key": "y"}
+        )
+
+FlashRSI/tests/test_web_retrieval.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+FlashRSI/tests/test_web_retrieval.py:21: in settings
+    return _web_tools.settings(agent, {"retrieval": values}, "DeepSearchQA")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FlashRSI/flashrsi/integrations/_web_tools.py:78: in settings
+    _check_target(agent, label)
+FlashRSI/flashrsi/integrations/_web_tools.py:65: in _check_target
+    supplied_context._check(agent)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = namespace(name='miniagent', config={'source_dir': 'custom'})
+
+    def _check(agent):
+>       agent._check_container()
+        ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute '_check_container'
+
+FlashRSI/flashrsi/integrations/supplied_context.py:26: AttributeError
+_____________ test_public_plan_selects_dependencies_without_docker _____________
+
+    def test_public_plan_selects_dependencies_without_docker():
+        cfg = load_config(
+            overrides={
+                "benchmark": {"name": "workbench"},
+                "agent": {"llm": {"model_name": "target"}},
+                "algorithm": {"worker": {"llm": {"model_name": "worker"}}},
+            }
+        )
+        plan = _launch._plan(cfg)
+        assert _BENCHMARKS["workbench"] is WorkBench
+        assert plan["extras"] == ["all"]
+>       assert not any("Docker" in p for p in plan["prerequisites"])
+E       assert not True
+E        +  where True = any(<generator object test_public_plan_selects_dependencies_without_docker.<locals>.<genexpr> at 0x71b831ff8380>)
+
+FlashRSI/tests/test_workbench.py:98: AssertionError
+=============================== warnings summary ===============================
+FlashRSI/tests/test_miniagent_final_answer.py: 16 warnings
+FlashRSI/tests/test_miniagent_loop_guard.py: 3 warnings
+FlashRSI/tests/test_rule_audit.py: 1 warning
+  /home/lsy/RSI_deeplearning/FlashRSI/flashrsi/agents/miniagent/runtime/trace.py:60: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    ts = datetime.utcnow().strftime("%Y%m%d_%H%M%S_%f")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED FlashRSI/tests/test_alfworld.py::test_registry_launcher_and_example - ...
+FAILED FlashRSI/tests/test_alfworld.py::test_runtime_and_shell_requirements
+FAILED FlashRSI/tests/test_benchmark_harness_contract.py::test_every_registered_benchmark_has_an_execution_contract
+FAILED FlashRSI/tests/test_coding_math_benchmarks.py::test_launcher_and_unsupported_modes[AIME-aime_row]
+FAILED FlashRSI/tests/test_generic_launcher.py::GenericLauncherTests::test_child_commands_use_selected_runtime
+FAILED FlashRSI/tests/test_generic_launcher.py::GenericLauncherTests::test_conflicting_profiles_get_separate_environments
+FAILED FlashRSI/tests/test_generic_launcher.py::GenericLauncherTests::test_dependency_table_covers_runner_and_declared_extras
+FAILED FlashRSI/tests/test_generic_launcher.py::GenericLauncherTests::test_plan_does_not_install_selected_dependencies_or_expose_keys
+FAILED FlashRSI/tests/test_generic_launcher.py::GenericLauncherTests::test_tau_data_uses_same_revision_as_installed_simulator
+FAILED FlashRSI/tests/test_hermes_tools.py::test_tool_sequences_match_actual_upstream_dispatch[terminal_exit_semantics]
+FAILED FlashRSI/tests/test_hermes_tools.py::test_tool_sequences_match_actual_upstream_dispatch[terminal_state_and_errors]
+FAILED FlashRSI/tests/test_hermes_trajectory_parity.py::test_native_hermes_matches_original_conversation_loop[recovery_image_resize]
+FAILED FlashRSI/tests/test_hf_prepared.py::test_runner_resolves_hf_for_frozen_evaluation_without_changing_snapshot
+FAILED FlashRSI/tests/test_hf_prepared.py::test_prepared_profiles_cover_registered_benchmarks_except_hle
+FAILED FlashRSI/tests/test_hf_prepared.py::test_launcher_cache_relocation_preserves_existing_hf_login_path
+FAILED FlashRSI/tests/test_lightweight_benchmarks.py::test_registration_planning_and_unsupported_protocols[BBEH-bbeh_row]
+FAILED FlashRSI/tests/test_lightweight_benchmarks.py::test_registration_planning_and_unsupported_protocols[SuperGPQA-super_row]
+FAILED FlashRSI/tests/test_modular_rsi.py::test_claude_extension_branches_edit_merge_and_freeze
+FAILED FlashRSI/tests/test_modular_rsi.py::test_requires_complete_runtime_or_extension_module_set[modules0]
+FAILED FlashRSI/tests/test_modular_rsi.py::test_requires_complete_runtime_or_extension_module_set[modules1]
+FAILED FlashRSI/tests/test_modular_rsi.py::test_requires_complete_runtime_or_extension_module_set[modules2]
+FAILED FlashRSI/tests/test_searchqa_launcher.py::LauncherTests::test_cache_environment_preserves_explicit_locations
+FAILED FlashRSI/tests/test_searchqa_launcher.py::LauncherTests::test_check_only_uses_native_archives_without_api_calls_or_outputs
+FAILED FlashRSI/tests/test_searchqa_launcher.py::LauncherTests::test_failed_install_retries_and_successful_install_is_reused
+FAILED FlashRSI/tests/test_searchqa_launcher.py::LauncherTests::test_first_launch_creates_config_without_installing
+FAILED FlashRSI/tests/test_searchqa_launcher.py::LauncherTests::test_missing_credentials_fail_before_download
+FAILED FlashRSI/tests/test_searchqa_launcher.py::LauncherTests::test_target_credentials_do_not_fill_worker_credentials
+FAILED FlashRSI/tests/test_snapshot_evaluation.py::test_launcher_forwards_snapshot_and_evaluation_needs_no_worker
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-searchqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-hotpotqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-musique]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-triviaqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-nq]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-twowiki_multihopqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-math]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-aime]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-bbeh]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[evolution-supergpqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-searchqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-hotpotqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-musique]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-triviaqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-nq]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-twowiki_multihopqa]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-math]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-aime]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-bbeh]
+FAILED FlashRSI/tests/test_supplied_context.py::test_loaded_tasks_require_isolation_and_stage_only_public_input[frozen-evaluation-supergpqa]
+FAILED FlashRSI/tests/test_tau2_benchmark.py::test_registration_and_native_requirements
+FAILED FlashRSI/tests/test_tau2_benchmark.py::test_runtime_data_root_and_existing_environment[tau2]
+FAILED FlashRSI/tests/test_tau2_benchmark.py::test_runtime_data_root_and_existing_environment[tau3_banking]
+FAILED FlashRSI/tests/test_tau_task_harness.py::test_bounded_tau_restores_selected_harness_without_a_name_whitelist[MiniAgent]
+FAILED FlashRSI/tests/test_tau_task_harness.py::test_bounded_tau_restores_selected_harness_without_a_name_whitelist[ClaudeCode]
+FAILED FlashRSI/tests/test_tau_task_harness.py::test_bounded_tau_restores_selected_harness_without_a_name_whitelist[Codex]
+FAILED FlashRSI/tests/test_travelplanner_conversion_evidence.py::test_binding_keeps_usage_and_redacts_failed_conversion[conversion]
+FAILED FlashRSI/tests/test_travelplanner_conversion_evidence.py::test_binding_keeps_usage_and_redacts_failed_conversion[scoring]
+FAILED FlashRSI/tests/test_web_retrieval.py::test_search_provider_wire_format[tavily]
+FAILED FlashRSI/tests/test_web_retrieval.py::test_search_provider_wire_format[serper]
+FAILED FlashRSI/tests/test_web_retrieval.py::test_search_provider_wire_format[json]
+FAILED FlashRSI/tests/test_web_retrieval.py::test_jina_uses_separate_credential_and_truncates
+FAILED FlashRSI/tests/test_web_retrieval.py::test_invalid_provider_configuration[values0]
+FAILED FlashRSI/tests/test_web_retrieval.py::test_invalid_provider_configuration[values1]
+FAILED FlashRSI/tests/test_web_retrieval.py::test_invalid_provider_configuration[values2]
+FAILED FlashRSI/tests/test_web_retrieval.py::test_jina_rejects_private_target_before_api_request
+FAILED FlashRSI/tests/test_workbench.py::test_public_plan_selects_dependencies_without_docker
+ERROR FlashRSI/tests/test_alfworld.py::test_full_bridge_client_provenance_and_cleanup[win-finished]
+ERROR FlashRSI/tests/test_alfworld.py::test_full_bridge_client_provenance_and_cleanup[crash-error]
+ERROR FlashRSI/tests/test_alfworld.py::test_mutated_game_rejected_before_agent
+65 failed, 4209 passed, 51 skipped, 20 warnings, 3 errors, 7 subtests passed in 76.45s (0:01:16)

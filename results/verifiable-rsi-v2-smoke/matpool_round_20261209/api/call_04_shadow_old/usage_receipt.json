@@ -1,0 +1,15 @@
+{
+  "call_id": 4,
+  "purpose": "shadow_old",
+  "requested_model": "DeepSeek-V4-Flash",
+  "response_model": "deepseek-v4-1-flash-260910",
+  "prompt_tokens": 7625,
+  "completion_tokens": 1427,
+  "cached_tokens": 0,
+  "status": "valid_json",
+  "request_attempted": true,
+  "response_id": "021796748761977a633002a7421b089fd65550b3782d5517c9777",
+  "finish_reason": "stop",
+  "content_sha256": "5cf8dbfc33976210a916642122c4e7fd6f6ba958f0a5835dadc46ef5ce6ad117",
+  "api_latency_sec": 9.286020922008902
+}

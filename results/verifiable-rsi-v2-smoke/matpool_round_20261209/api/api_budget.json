@@ -1,0 +1,30 @@
+{
+  "attempts": [
+    {
+      "call_id": 1,
+      "purpose": "round1_proposal",
+      "reserved_unix": 1796748703.375147
+    },
+    {
+      "call_id": 2,
+      "purpose": "round1_repair",
+      "reserved_unix": 1796748728.3305497
+    },
+    {
+      "call_id": 3,
+      "purpose": "meta_self_update",
+      "reserved_unix": 1796748747.3144805
+    },
+    {
+      "call_id": 4,
+      "purpose": "shadow_old",
+      "reserved_unix": 1796748761.8304105
+    },
+    {
+      "call_id": 5,
+      "purpose": "shadow_new",
+      "reserved_unix": 1796748787.4796784
+    }
+  ],
+  "max_api_calls": 6
+}

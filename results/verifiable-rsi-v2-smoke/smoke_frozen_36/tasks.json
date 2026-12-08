@@ -1,0 +1,587 @@
+{
+  "train_task": [
+    {
+      "task_id": "hotpotqa:train:5a82171f5542990a1d231f4a",
+      "domain": "hotpotqa",
+      "subtask": "bridge",
+      "question": " What nationality was James Henry Miller's wife?",
+      "context": "[Moloch: or, This Gentile World] Moloch: or, This Gentile World is a semi-autobiographical novel written by Henry Miller in 1927-28, initially under the guise of a novel written by his wife, June. The book went unpublished until 1992, 65 years after it was written and 12 years after Miller’s death. It is widely considered to be of interest more as a study of Miller’s artistic growth than as a worthy piece of fiction.\n[Launceston by-election, 1874] The Launceston by-election of 1874 was fought on 3 July 1874. The byelection was fought due to the void Election of the incumbent Conservative MP, James Henry Deakin (senior). It was won by the Conservative candidate James Henry Deakin (junior).\n[Incest: From a Journal of Love] Incest: From a Journal of Love: The Unexpurgated Diary of Anaïs Nin (1932–1934) is a 1992 non-fiction book by Anaïs Nin. It is a continuation of the diary entries first published in \"Henry and June: From the Unexpurgated Diary of Anaïs Nin\". It features Nin's relationships with writer Henry Miller, his wife June Miller, the psychoanalyst Otto Rank, her father Joaquín Nin, and her husband Hugh Parker Guiler. She also copied some of her correspondence with these people into her diary. Much of this book was written in English, although those of her letters which were originally written in French and Spanish were translated. Most of this diary takes place in France, particularly Clichy, Paris and Louveciennes.\n[James Henry Deakin (junior)] James Henry Deakin (1851 – 8 November 1881) was a British Conservative politician, the son of Col. James Henry Deakin, a Manchester merchant.\n[Ewan MacColl] James Henry Miller (25 January 1915 – 22 October 1989), better known by his stage name Ewan MacColl, was an English folk singer, songwriter, communist, labour activist, actor, poet, playwright and record producer.\n[Peggy Seeger] Margaret \"Peggy\" Seeger (born June 17, 1935) is an American folksinger. She is also well known in Britain, where she has lived for more than 30 years, and was married to the singer and songwriter Ewan MacColl until his death in 1989.\n[Henry Miller Memorial Library] The Henry Miller Memorial Library is a nonprofit arts center, bookstore, and performance venue, championing the late writer, artist, and Big Sur resident Henry Miller, as well as many other, both living and dead, creative individuals living in or near Big Sur, California",
+      "gold_answer": "American",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 3,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "hotpotqa:train:5ae78ec5554299540e5a5605",
+      "domain": "hotpotqa",
+      "subtask": "bridge",
+      "question": "Guitars for Wounded Warriors is an album that was recorded in the village in which New York county?",
+      "context": "[Michael Breed] Michael S. Breed (born May 14, 1962, in Greenwich, Connecticut) is a professional golf instructor and television host. In 2003, he was selected as a Top 100 Instructor in America by \"Golf Magazine\", in 2011, he was voted one of the Top 50 Instructors in America by Golf Digest (now 13th on this list, and #1 in the state of New York.) , in 2012, Breed was chosen as the PGA's National Teacher of the Year. Prior to his time as a television host, Breed was the Head Golf Professional at Sunningdale Country Club for 12 years from 2001–2012, and the Head Golf Professional at Birchwood Country Club, as well as the Assistant Professional at Deepdale Golf Club and Augusta National Golf Club. He has served on different boards for the Metropolitan PGA for over 10 years and has represented the PGA of America at the National Golf Day in Washington D.C. since 2012. He is involved in charities such as The First Tee, Folds of Honor, Hope for the Warriors, Wounded Warriors Foundation and Salute Military Golf Association.\n[Timeline of town creation in the Hudson Valley] The towns and cities of the Hudson Valley were created by the U.S. state of New York as municipalities, in order to perform the services of local government. In 1683, prior to the creation of modern towns, the Province of New York was divided into twelve counties for administrative purposes by the Colonial Governor of New York. In the Hudson Valley, these divisions included Dutchess, Orange, and Ulster counties. Dutchess and Orange remained unorganized until 1713, with Dutchess administered from Ulster; Orange would be administered from New York County. Future counties would be formed and towns exchanged over time, with Rockland County split from Orange in 1799, at which time the southern towns of Ulster were transferred to Orange as compensation for the loss; and Putnam County from Dutchess in 1812, these county's towns can trace their origins to towns and precincts that were formed in their parent counties. Another change that occurred was the transfer of Dutchess County's northern section, the Livingston Manor, to Columbia County. Greene County was formed in 1800 by the combination of the southernmost towns of Albany County with the northernmost towns of Ulster. The history of the towns of Greene and Columbia counties can be found at the Timeline of town creation in New York's Capital District",
+      "gold_answer": "Ulster County",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 43,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "hotpotqa:train:5a72a00d5542991f9a20c53c",
+      "domain": "hotpotqa",
+      "subtask": "bridge",
+      "question": "Who developed the prototype pacemaker used by the 34th President of the USA?",
+      "context": "[Dwight D. Eisenhower] Dwight David \"Ike\" Eisenhower ( ; October 14, 1890 – March 28, 1969) was an American politician and Army general who served as the 34th President of the United States from 1953 until 1961. During World War II, he was a five-star general in the United States Army and served as Supreme Commander of the Allied Expeditionary Forces in Europe. He was responsible for planning and supervising the invasion of North Africa in Operation Torch in 1942–43 and the successful invasion of France and Germany in 1944–45 from the Western Front.\n[34th Battalion (Australia)] The 34th Battalion was an infantry unit of 1st Australian Imperial Force (AIF), which was established in World War I for overseas service. Formed in Australia in 1916, the battalion fought on the Western Front before being disbanded in 1919. It was later re-raised as a part-time infantry battalion in the Illawarra region of New South Wales during the inter-war years. During World War II, the 34th was amalgamated with the 20th Battalion and undertook defensive duties in Australia before being disbanded in 1944. Post war, the 34th was re-formed in the early 1950s before being subsumed into the Royal New South Wales Regiment in 1960.\n[2013 America's Cup] The 34th America's Cup was a series of boat races held on San Francisco Bay between the defender Oracle Team USA representing the Golden Gate Yacht Club, and the challenger Emirates Team New Zealand representing the Royal New Zealand Yacht Squadron. Oracle Team USA defended the America's Cup by a score of 9 to 8. Oracle had to win the last eight races to come from behind and once again win the oldest trophy in international sport. Team New Zealand won the right to challenge for the cup by winning the 2013 Louis Vuitton Cup. The 34th America's Cup was the longest ever cup by both number of days and races, and the first since the 25th America's Cup to feature a winner-take-all final race.\n[34th Armoured Brigade (United Kingdom)] The 34th Armoured Brigade was an armoured brigade of the British Army that saw active service in the Second World War. It was formed in 1941 as the 34th Army Tank Brigade and subsequently redesignated as the 34th Tank Brigade in February 1945 and became part of the 79th Armoured Division. It was equipped with Churchill tanks and provided close support for assaults by the infantry. During the fighting in North-west ",
+      "gold_answer": "R Adams Cowley",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 77,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "hotpotqa:train:5a8a35625542992d82986efd",
+      "domain": "hotpotqa",
+      "subtask": "bridge",
+      "question": "Which English actor of stage, film and television from the 1978 BBC drama \"Pennies From Heaven\" appeared in the 2006 BBC Four television play \"Kenneth Williams: Fantabulosa!?\"",
+      "context": "[Follow the Yellow Brick Road] Follow the Yellow Brick Road is a television play by Dennis Potter, first broadcast in 1972 as part of BBC Two's \"The Sextet\" series of eight plays featuring the same six actors. The play's central theme is of popular culture becoming the inheritor of religious scripture, which anticipated Potter's later serial \"Pennies from Heaven\" (1978). The play's title is taken from the song used in \"The Wizard of Oz\", another version of which features in the incidental music.\n[List of Life on Mars (UK TV series) episodes] \"Life on Mars\" is a British television drama series, produced by Kudos Film & Television for the BBC in 2006 and 2007. The transmission dates given below refer to the original UK showings on the BBC — for the first series in 2006 all episodes premiered on BBC One, but for the second series in 2007 two of the episodes had their first showing on the digital television channel BBC Four. For these episodes, both the BBC Four and BBC One premiere dates are given.\n[Round the Horne] Round the Horne is a BBC Radio comedy programme that was transmitted in four series of weekly episodes from 1965 until 1968. The series was created by Barry Took and Marty Feldman, with others contributing to later series after Feldman returned to performing, and starred Kenneth Horne, with Kenneth Williams, Hugh Paddick, Betty Marsden and Bill Pertwee. The show's announcer was Douglas Smith and from time to time he took part in the sketches. It had musical interludes by close harmony singing group the Fraser Hayes Four, and accompaniment by the big band of Edwin Braden (\"the great, 'airy fool\" according to Kenneth Williams), known as Edwin Braden and the Hornblowers. The band was actually the BBC Radio Orchestra but was never billed as such. In the fourth series, all the musical duties were performed by the smaller Max Harris Group. Took and the cast had worked on the predecessor series \"Beyond Our Ken\". The name is a pun on the nautical phrase for sailing around Cape Horn.\n[Pennies from Heaven (TV series)] Pennies From Heaven is a 1978 BBC musical drama serial written by Dennis Potter. The title is taken from the song \"Pennies from Heaven\" written by Johnny Burke and Arthur Johnston. It was one of several Potter serials (another being \"The Singing Detective\") to mix the reality of the drama with a dark fantasy content, and the earliest of his work",
+      "gold_answer": "Cheryl Campbell",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 109,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:633f80660bdd11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "What is the date of birth of Mina Gerhardsen's father?",
+      "context": "[Pamela Jain] Pamela Jain is an Indian playback singer. Date of Birth:16th March.\n[Terence Robinson] Terence D. Robinson( date of birth and death unknown) was a male wrestler who competed for England.\n[Mina Gerhardsen] Mina Gerhardsen (born 14 September 1975) is a Norwegian politician for the Labour Party. She is the daughter of Rune Gerhardsen and Tove Strand, and granddaughter of Einar Gerhardsen. She is married to Eirik Øwre Thorshaug. She led the Oslo branch of Natur og Ungdom from 1993 to 1995, and was deputy leader of the Workers' Youth League in Oslo in 1997. She took the cand.mag. degree at the University of Oslo in 1998, and also has master's degrees in pedagogy from 2000 and human geography from 2003. From 1999 to 2002 she worked part-time as a journalist in \"Dagsavisen\" and \"Dagbladet\". She then worked in the Norwegian Red Cross from 2002 to 2004, except for a period from 2003 to 2004 as a journalist in \"Mandag Morgen\". She was hired as a political advisor in the Norwegian Office of the Prime Minister in 2005, when Stoltenberg's Second Cabinet assumed office. In 2009 she was promoted to State Secretary. In 2011 she changed to the Ministry of Culture.\n[Moffat Sinkala] Moffat Sinkala( date of birth unknown, died June 2004) was a Zambian footballer. He competed in the men's tournament at the 1980 Summer Olympics.\n[Theodred II (Bishop of Elmham)] Theodred II was a medieval Bishop of Elmham. The date of Theodred's consecration unknown, but the date of his death was sometime between 995 and 997.\n[Mark Kenneth Woods] Mark Kenneth Woods( date of birth unknown) is a Canadian comedy writer, actor, producer, director and TV host.\n[Etan Boritzer] Etan Boritzer( born 1950) is an American writer of children ’s literature who is best known for his book\" What is God?\" first published in 1989. His best selling\" What is?\" illustrated children's book series on character education and difficult subjects for children is a popular teaching guide for parents, teachers and child- life professionals. Boritzer gained national critical acclaim after\" What is God?\" was published in 1989 although the book has caused controversy from religious fundamentalists for its universalist views. The other current books in the\" What is?\" series include What is Love?, What is Death?, What is Beautiful?, What is Funny?, What is Right?, What is Peace?, What is Money?, What is Dreaming?, Wh",
+      "gold_answer": "13 June 1946",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 3,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:f8162f93089911ebbd77ac1f6bf848b6",
+      "domain": "twowiki",
+      "subtask": "bridge_comparison",
+      "question": "Are the directors of films Fire Down Below (1957 film) and Playing the Game both from the same country?",
+      "context": "[The Living Idol] The Living Idol is a 1957 film.\n[Fire Down Below] Fire Down Below may refer to:\n[Robert Parrish] Robert R. Parrish( January 4, 1916 December 4, 1995) was an American film director, editor, writer, and child actor. He received an Academy Award for Film Editing for his contribution to\" Body and Soul\"( 1947).\n[Fire Down Below (1957 film)] Fire Down Below is a 1957 Anglo- American adventure drama film with a screenplay written by novelist Irwin Shaw, starring Rita Hayworth, Robert Mitchum and Jack Lemmon, and directed by Robert Parrish. Based on Max Catto's 1954 novel with the same title, the picture was made by Warwick Films on location in Trinidad and Tobago, in Technicolor and CinemaScope, and released by Columbia Pictures.\n[Ted Curson Plays Fire Down Below] Ted Curson Plays Fire Down Below is an album by American trumpeter Ted Curson which was recorded in 1962 and released on the Prestige label.\n[Limbo (dance)] Limbo is a popular dance contest, based on traditions that originated on the island of Trinidad. The aim is to pass forwards under a low bar without falling or dislodging the bar. The dance originated as an event that took place at wakes in Trinidad. It was popularized in the 1950s by dance pioneer Julia Edwards( known as the First Lady of Limbo) and her company which appeared in several films, in particular\" Fire Down Below\"( 1957), and toured widely in the Caribbean, Europe, North America, South America, Asia, and Africa in the 1960s and later.\n[The Living Idol] The Living Idol is a 1957 film.\n[Playing the Game] Playing the Game is a 1918 American silent comedy drama film directed by Victor Schertzinger and written by Julien Josephson and R. Cecil Smith. The film stars Charles Ray, Doris May, Harry L. Rattenberry, Robert McKim, William Elmer, and Leota Lorraine. The film was released on May 5, 1918, by Paramount Pictures. It is not known whether the film currently survives, and it may be a lost film.\n[Down Below] Down Below may refer to:\n[Victor Schertzinger] Victor L. Schertzinger( April 8, 1888- October 26, 1941) was an American composer, film director, film producer, and screenwriter. His films include\" Paramount on Parade\"( co-director, 1930),\" Something to Sing About\"( 1937) with James Cagney, and the first two\" Road\" pictures\" Road to Singapore\"( 1940) and\" Road to Zanzibar\"( 1941). His two best- known songs are\" I Remember Y",
+      "gold_answer": "yes",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 43,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:5cfee9c2089e11ebbd78ac1f6bf848b6",
+      "domain": "twowiki",
+      "subtask": "bridge_comparison",
+      "question": "Which film has the director born earlier, Ek Paheli or When Father Was Away On Business?",
+      "context": "[Vilko Filač] Vilko Filač( 14 February 1950 – 25 November 2008) was a Slovenian cinematographer. A graduate of the Film and TV School of the Academy of Performing Arts in Prague, he is best known for his work with Emir Kusturica, including\" When Father Was Away on BusinessUnderground\" and\" Time of the Gypsies\".\n[Mira Furlan] Mira Furlan( born 7 September 1955) is a Croatian actress and singer. Internationally, she is best known for her roles as the Minbari Ambassador Delenn on all five seasons of the science fiction television series\" Babylon 5\"( 1993 – 98), and as Danielle Rousseau on\" Lost\". Also, she appeared in the multiple award- winning films such as\" When Father Was Away on Business\" and\" The Abandoned\".\n[Emir Hadžihafizbegović] Emir Hadžihafizbegović( born 20 August 1961) is a Bosnian theater, film and television actor and part- time politician. He has appeared in over 50 films such as\" When Father Was Away on Business\"( 1985),\" Remake\"( 2003),\" Fuse\"( 2003),\" Days and Hours\"( 2004),\" The Border Post\"( 2006),\" Grbavica\"( 2006),\" Armin\"( 2007),\" Death of a Man in the Balkans\"( 2012) and\" These Are the Rules\"( 2014). He is a member of Bosniak nationalist Party of Democratic Action( SDA). Hadžihafizbegović lives and works in Sarajevo, Bosnia and Herzegovina. He also spent almost the entirety of the Bosnian War in besieged Sarajevo as part of the Army of the Republic of Bosnia and Herzegovina( ARBiH) and Croatian Defence Council( HVO). He served as minister of culture and sports of Sarajevo Canton from 2006 to 2011, and since 5 October 2019, has been part of the Presidency of SDA.\n[Naresh Kumar (tennis)] Naresh Kumar is a former Indian tennis player who was born on 22 December 1928 in Lahore, Punjab, British India. He played on the India Davis Cup team for eight years beginning in 1952. He later served as team captain. He won the singles title at the Irish Championships in 1952 and 1953. In 1955 he reached the fourth round in singles at Wimbledon which he lost in straight sets to the No. 1 seed and eventual champion Tony Trabert. Naresh is married to an artist and author.\n[Ek Paheli] Ek Paheli is a 1971 Bollywood thriller drama film directed by Naresh Kumar. The film stars Sanjeev Kumar, Tanuja, Feroz Khan, Madan Puri and Aruna Irani.\n[When Father Was Away on Business] When Father Was Away on Business( Отац на службеном путу) is a 1985 Yugoslav film by d",
+      "gold_answer": "Ek Paheli",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 77,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:084ccc420bdb11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "Where did the director of film Evelyn'S Love Adventures die?",
+      "context": "[Brian Kennedy (gallery director)] Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States. He is currently the director of the Peabody Essex Museum. He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019. He was the director of the Hood Museum of Art from 2005 to 2010, and the National Gallery of Australia( Canberra) from 1997- 2004.\n[Dana Blankstein] Dana Blankstein- Cohen( born March 3, 1981) is the director of the Israeli Academy of Film and Television. She is a film director, and an Israeli culture entrepreneur.\n[Sophie Vavasseur] Sophie Vavasseur( born 10 May 1992) is an Irish actress best known for her award- nominated role as Evelyn Doyle in the Irish film\" Evelyn\".\n[Jesse E. Hobson] Jesse Edward Hobson( May 2, 1911 – November 5, 1970) was the director of SRI International from 1947 to 1955. Prior to SRI, he was the director of the Armour Research Foundation.\n[S. N. Mathur] S.N. Mathur was the Director of the Indian Intelligence Bureau between September 1975 and February 1980. He was also the Director General of Police in Punjab.\n[Evelyn's Love Adventures] Evelyn's Love Adventures (German: Die Liebesabenteuer der schönen Evelyne) is a 1921 German silent thriller film directed by Richard Eichberg and starring Lee Parry, Max Wogritsch and Aruth Wartan . The film's sets were designed by the art director Jacek Rotmil.\n[Peter Levin] Peter Levin is an American director of film, television and theatre.\n[Ian Barry (director)] Ian Barry is an Australian director of film and TV.\n[Richard Eichberg] Richard Eichberg (27 October 1888 – 8 May 1953) was a German film director and producer. He directed 87 films between 1915 and 1949. He also produced 77 films between 1915 and 1950. He was born in Berlin, Germany and died in Munich, Germany.\n[Olav Aaraas] Olav Aaraas( born 10 July 1950) is a Norwegian historian and museum director. He was born in Fredrikstad. From 1982 to 1993 he was the director of Sogn Folk Museum, from 1993 to 2010 he was the director of Maihaugen and from 2001 he has been the director of the Norwegian Museum of Cultural History. In 2010 he was decorated with the Royal Norwegian Order of St. Olav.",
+      "gold_answer": "Munich",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 109,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:3",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Julie is reading a 120-page book. Yesterday, she was able to read 12 pages and today, she read twice as many pages as yesterday. If she wants to read half of the remaining pages tomorrow, how many pages should she read?",
+      "context": "",
+      "gold_answer": "Maila read 12 x 2 = <<12*2=24>>24 pages today.\nSo she was able to read a total of 12 + 24 = <<12+24=36>>36 pages since yesterday.\nThere are 120 - 36 = <<120-36=84>>84 pages left to be read.\nSince she wants to read half of the remaining pages tomorrow, then she should read 84/2 = <<84/2=42>>42 pages.\n#### 42",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 3,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:43",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "An earthquake caused four buildings to collapse. Experts predicted that each following earthquake would have double the number of collapsing buildings as the previous one, since each one would make the foundations less stable. After three more earthquakes, how many buildings had collapsed including those from the first earthquake?",
+      "context": "",
+      "gold_answer": "The second earthquake caused 2 * 4 = <<2*4=8>>8 buildings to collapse.\nThe third earthquake caused 2 * 8 = <<2*8=16>>16 buildings to collapse.\nThe fourth earthquake caused 16 * 2 = <<16*2=32>>32 buildings to collapse.\nIncluding the first earthquake, the earthquakes caused 4 + 8 + 16 + 32 = <<4+8+16+32=60>>60 buildings to collapse.\n#### 60",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 43,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:77",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "A boxer weighs 97 kg at 4 months from a fight. He is on a diet that allows him to lose 3 kg per month until the day of the fight. How much will he weigh on the day of the fight?",
+      "context": "",
+      "gold_answer": "In 4 months, he will lose 3 x 4 = <<3*4=12>>12 kilograms.\nSo his weight will be 97 – 12 = <<97-12=85>>85 kilograms.\n#### 85",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 77,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:109",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Alyssa, Keely, and Kendall ordered 100 chicken nuggets from a fast-food restaurant. Keely and Kendall each ate twice as many as Alyssa. How many did Alyssa eat?",
+      "context": "",
+      "gold_answer": "To figure out this problem we need to turn it into an equation. Let’s make A the number of nuggets Alyssa ate. We know all three girls ate 100 nuggets total, so 100 nuggets = A (how many Alyssa ate) + 2A (how many Keely ate) + 3A (how many Kendall ate) or 100 = A + 2A + 3A which is 100 = 5A\nThen we will divide each side by 5 to figure out how many nuggets Alyssa ate, 100/5 = 5A/5 or 20 = A.\n#### 20",
+      "split": "train_task",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 109,
+        "context_max_chars": 2400
+      }
+    }
+  ],
+  "train_meta_probe": [
+    {
+      "task_id": "hotpotqa:train:5ab9121555429919ba4e238a",
+      "domain": "hotpotqa",
+      "subtask": "bridge",
+      "question": "Still Da Baddest is the fourth studio album by American rapper Trina, following the poor chart performance, \"I Got a Thang for You\" featuring which American singer/songwriter, record producer, business woman, and television personality, and was born in Oakland, California?",
+      "context": "[I Got a Thang for You] \"I Got a Thang for You\" is the second single from Miami-based rapper Trina's fourth album \"Still da Baddest\". The song features American R&B singer Keyshia Cole. It was chosen after much speculation and talk about the second single. The song was produced by Kane da Kameleon, while the chorus was written by Midus, both of Slick Salt Entertainment.\n[Revolver (T-Pain album)] Revolver (stylized as rEVOLVEr), is the fourth studio album by American rapper T-Pain, released through Konvict Muzik, RCA Records and his own label Nappy Boy Entertainment on December 6, 2011. It is his first album released after the dissolution of his previous label, Jive Records. Recording sessions for the album have taken place from 2009 to 2011. T-Pain stated that the two R's in the word, \"RevolveЯ\" have been capitalized so that in the middle, it says \"evolve\", indicating that T-Pain has evolved as an artist, and as a person in the period from \"Thr33 Ringz\" up till \"RevolveЯ\". He later stated that the R's were put to show how people can be deceived, and precept incorrectly without looking at the inside of things, and he then said that this will be the scheme of the album. T-Pain announced that the album would be released on December 6 in the United States in an interview with Lady Jade on the F.A.M.E. tour bus, coincidentally this is the same release date of his first album, \"Rappa Ternt Sanga\" back in 2005. At the end of 2009, and throughout the early part of 2010, several singles were released from the album; however, the poor chart performance of these songs caused them to re-dubbed as promotional singles.\n[Still da Baddest] Still Da Baddest is the fourth studio album by American rapper Trina. It was released on April 1, 2008, by Slip-n-Slide, EMI and DP Entertainment. The album was preceded by the lead single, \"Single Again\" on November 6, 2007. Following the poor chart performance, \"I Got a Thang for You\" featuring Keyshia Cole, was released as the album's second single. The album's third and final single \"Look Back at Me\" featuring Killer Mike, which it was produced by Hard Hat Productions, became a regional hit club record and accompanied by a music video.\n[B R Right] \"B R Right\" is a song recorded by American rapper Trina for her second studio album, \"Diamond Princess\" (2002). It features American rapper Ludacris. The song was released as the third singl",
+      "gold_answer": "Keyshia Cole",
+      "split": "train_meta_probe",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 70,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "hotpotqa:train:5a7a02235542996c55b2dcd3",
+      "domain": "hotpotqa",
+      "subtask": "comparison",
+      "question": "Who was born first, Pablo Trapero or Aleksander Ford?",
+      "context": "[Lion's Den (2008 film)] Lion's Den (Spanish: \"Leonera\" ) is a 2008 Argentine drama film directed, co-written, co-produced and co-edited by Pablo Trapero. Addressing motherhood within the prison system, it stars Martina Gusmán, Elli Medeiros and Rodrigo Santoro. The film competed in the Competition at the 2008 Cannes Film Festival.\n[White Elephant (2012 film)] White Elephant (Spanish: Elefante blanco ) is a 2012 Argentine drama film directed by Pablo Trapero. The film competed in the \"Un Certain Regard\" section at the 2012 Cannes Film Festival.\n[Pablo Trapero] Pablo Trapero (Born 4 October 1971) is an Argentine film producer, editor and director.\n[El Bonaerense] El bonaerense is a 2000 Argentine, Chilean, French, and Dutch drama film. It was directed and produced by Pablo Trapero. The screenplay was a joint effort of Nicolas Gueilburt, Ricardo Ragendorfer, Dodi Shoeuer, Pablo Trapero, and actor Daniel Valenzuela, and partly funded by INCAA. It features Jorge Román, Mimí Ardú, among others.\n[Crane World] Crane World (Spanish: Mundo grúa ) is an 1999 Argentine film, written and directed by Pablo Trapero. The film was produced by Lita Stantic and Pablo Trapero. It features Luis Margani, Adriana Aizemberg, Daniel Valenzuela, among others.\n[Carancho] Carancho is a 2010 Argentine crime film directed by Pablo Trapero and starring Ricardo Darín and Martina Gusmán. It was entered into the Un Certain Regard section of the 2010 Cannes Film Festival. The film was selected as the Argentine entry for the Best Foreign Language Film at the 83rd Academy Awards, but it did not make the final shortlist.\n[Familia rodante] Familia rodante (English: \"Rolling Family\") is a 2004 comedy drama film, written and directed by Pablo Trapero, and produced by various countries, including Argentina. The film's executive producers were Hugo Castro Fau and Martina Gusman, and it was produced by Pablo Trapero, Robert Bevan, and Donald Ranvaud.\n[The Clan (film)] The Clan (Spanish: El Clan ) is a 2015 Argentine biographical crime film directed by Pablo Trapero. It was selected to be screened in the main competition section of the 72nd Venice International Film Festival, where director Pablo Trapero won the Silver Lion. The film was selected as the Argentine entry for the Best Foreign Language Film at the 88th Academy Awards but was not nominated.\n[Aleksander Ford] Aleksander Ford (born Mosze Lif",
+      "gold_answer": "Aleksander Ford",
+      "split": "train_meta_probe",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 31,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "When is the director of film Eclipse Of Reason 's birthday?",
+      "context": "[Nick Gillespie] Nicholas John Gillespie( born August 7, 1963) is an American libertarian journalist who was editor- in- chief of\" Reason\" magazine from 2000 to 2008 and editor- in- chief of Reason.com and Reason TV from 2008 to 2017. Gillespie originally joined Reason's staff in 1993 as an assistant editor and ascended to the top slot in 2000. He is currently an editor- at- large at\" Reason\". Gillespie has edited one anthology,\" Choice: The Best of Reason\".\n[Ian Barry (director)] Ian Barry is an Australian director of film and TV.\n[Brian Saunders (weightlifter)] Brian Saunders( date of birth and death unknown) was a male weightlifter who competed for England.\n[Terence Robinson] Terence D. Robinson( date of birth and death unknown) was a male wrestler who competed for England.\n[Eclipse of Reason] Eclipse of Reason is a 1987 anti-abortion documentary video directed, filmed, and narrated by Bernard Nathanson, with an introduction by Charlton Heston. \" Eclipse of Reason\" is a follow up to Nathanson’s first film \"The Silent Scream\". The film is perhaps most known for its controversial depiction of a dilation and evacuation (D&E) abortion. The subject matter of this film focuses more on the moral implications of abortion. It served as Nathanson’s call to the women of the world to end the practice of abortion. This film, as well as \"The Silent Scream\", was instrumental in the Right to Life Committee's garnering the attention of the United States public regarding the issue of abortion. \"Eclipse of Reason\" represented the argument that the fetus is human, and therefore abortion is murder. The film also serves to combat critics to \"The Silent Scream\" who argue that, although Nathanson claimed the film relied only on imagery and not pejorative speech, the film was heavily reliant on upon the language of the narrator. Therefore, \"Eclipse of Reason\" delivers the same message that abortion is murder, with similar imagery as its predecessor \"The Silent Scream\"; however, to avoid the previous appropriation of language over imagery \"Eclipse of Reason\" asks it viewers to consider reason rather than using emotionally charged narration.\n[Etan Boritzer] Etan Boritzer( born 1950) is an American writer of children ’s literature who is best known for his book\" What is God?\" first published in 1989. His best selling\" What is?\" illustrated children's book series on character educati",
+      "gold_answer": "July 31, 1926",
+      "split": "train_meta_probe",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 70,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "What is the place of birth of the director of film Prince Of The Plains?",
+      "context": "[S. N. Mathur] S.N. Mathur was the Director of the Indian Intelligence Bureau between September 1975 and February 1980. He was also the Director General of Police in Punjab.\n[Prince of the Plains] Prince of the Plains is a 1949 American Western film directed by Philip Ford and written by Louise Rousseau and Albert DeMond. The film stars Monte Hale, Paul Hurst, Shirley Davis, Roy Barcroft, Rory Mallinson and Harry Lauter. The film was released on April 8, 1949, by Republic Pictures.\n[Philip Ford (film director)] Philip Ford (October 16, 1900 – January 12, 1976) was an American film director and actor. He directed 43 films between 1945 and 1964. He also appeared 16 in films between 1916 and 1926. He was the son of actor/director Francis Ford and the nephew of director John Ford. He was born with the family name Feeney in Portland, Maine, and only later took on the family name of \"Ford\" after his father and uncle had. He died in Los Angeles, California.\n[Ian Barry (director)] Ian Barry is an Australian director of film and TV.\n[Olav Aaraas] Olav Aaraas( born 10 July 1950) is a Norwegian historian and museum director. He was born in Fredrikstad. From 1982 to 1993 he was the director of Sogn Folk Museum, from 1993 to 2010 he was the director of Maihaugen and from 2001 he has been the director of the Norwegian Museum of Cultural History. In 2010 he was decorated with the Royal Norwegian Order of St. Olav.\n[Peter Levin] Peter Levin is an American director of film, television and theatre.\n[Eleanor Ruggles] Eleanor Ruggles( 1916-2008) was an American biographer and book reviewer. The 1955 film\" Prince of Players\", starring Richard Burton as the 19th century American actor Edwin Booth was based on her book. She also wrote for Encyclopædia Britannica, including the page for Edwin Booth.\n[Jesse E. Hobson] Jesse Edward Hobson( May 2, 1911 – November 5, 1970) was the director of SRI International from 1947 to 1955. Prior to SRI, he was the director of the Armour Research Foundation.\n[Brian Kennedy (gallery director)] Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States. He is currently the director of the Peabody Essex Museum. He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019. He was the director of the Hood Museum of Art from 2005 to",
+      "gold_answer": "Portland, Maine",
+      "split": "train_meta_probe",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 31,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:70",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Tim has 30 less apples than Martha, and Harry has half as many apples as Tim. If Martha has 68 apples, how many apples does Harry have?",
+      "context": "",
+      "gold_answer": "Tim has 68-30 = <<68-30=38>>38 apples.\nHarry has 38/2 = <<38/2=19>>19 apples.\n#### 19",
+      "split": "train_meta_probe",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 70,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:31",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Noah is a painter. He paints pictures and sells them at the park. He charges $60 for a large painting and $30 for a small painting. Last month he sold eight large paintings and four small paintings. If he sold twice as much this month, how much is his sales for this month?",
+      "context": "",
+      "gold_answer": "Noah earned $60/large painting x 8 large paintings = $<<60*8=480>>480 for the large paintings.\nHe also earned $30/small painting x 4 small paintings = $<<30*4=120>>120 for the small paintings.\nHis total sales last month were $480 + $120 = $<<480+120=600>>600.\nSo, his sales this month are $600 x 2 = $<<600*2=1200>>1200.\n#### 1200",
+      "split": "train_meta_probe",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 31,
+        "context_max_chars": 2400
+      }
+    }
+  ],
+  "dev_task": [
+    {
+      "task_id": "hotpotqa:train:5ae3345f55429928c4239682",
+      "domain": "hotpotqa",
+      "subtask": "comparison",
+      "question": "Are both Tim McIlrath and Spike Slawson American punk rock musicians?",
+      "context": "[Give It All] \"Give It All\" is a song by American rock band Rise Against. It was originally recorded for the 2004 compilation album \"Rock Against Bush, Vol. 1\", while a slightly altered version appeared on the band's third studio album \"Siren Song of the Counter Culture\" later that year. It is a hardcore punk song, with lyrics that are about \"being a punk rocker in today's world,\" according to lead vocalist Tim McIlrath. It was released as \"Siren Song of the Counter Culture\"'s first single in October 2004.\n[Tim McIlrath] Timothy James \"Tim\" McIlrath (born November 3, 1978) is an American punk rock musician. He is the lead singer, rhythm guitarist, songwriter and co-founder of the American punk rock band Rise Against. McIlrath is known to support animal rights and actively promotes PETA with his band. He is also straight edge.\n[The Dwarves Must Die] The Dwarves Must Die is the 2004 release by the American punk band Dwarves. It is the band's first release on the \"Sympathy for the Record Industry\" label. There are several cameos, including Dexter Holland from The Offspring, Nash Kato from Urge Overkill, desert rock icon Nick Oliveri, Josh Freese from The Vandals, Spike Slawson from Me First and the Gimme Gimmes, gangster rapper San Quinn, DJ Marz, and even the original Space Ghost himself, Gary Owens. The rather freeform departure from the standard thrash/punk/noise sound is obvious in this release, slightly more so than in previous Dwarves productions, perhaps because they have been producing music for almost 20 years; however the original sound of the Dwarves shows clearly in several tracks.\n[Tragedy + Time] \"Tragedy + Time\" is a song by American punk rock band Rise Against. The song was released as the second single from their seventh album, titled \"The Black Market\". The song impacted radio on October 21, 2014. According to lead singer Tim McIlrath, the title of the song comes from the phrase \"tragedy plus time equals comedy\". The song is a playable track in Guitar Hero Live.\n[Spike Slawson] Spike Slawson is an American punk rock musician, a member of Me First and the Gimme Gimmes, Swingin' Utters, Filthy Thievin' Bastards, Re-Volts, and Uke-Hunt.\n[The Violence] \"The Violence\" is a song by American punk rock band Rise Against. The song was released on April 20, 2017 as the lead single from their eighth studio album, \"Wolves\". Inspired by the 2016 United Sta",
+      "gold_answer": "yes",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 67,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "hotpotqa:train:5a736bfa5542991f29ee2e03",
+      "domain": "hotpotqa",
+      "subtask": "comparison",
+      "question": "Who is older Glenn Hughes or Ross Lynch?",
+      "context": "[Babette Hughes] Babette Hughes (1906–1982) was an American playwright of one-act plays and mystery novelist. She was born in Seattle, Washington and while an English student at the University of Washington she met the American playwright Glenn Hughes who she married in 1924 for around 20 years. Hughes wrote comedic one-act plays, mysteries, and non-fiction works.\n[Dark Side (R5 song)] \"Dark Side\" is a song by American pop rock band R5. It was released on February 1, 2016 as the fifth single from \"Sometime Last Night\". It was written by Ross Lynch, Riker Lynch, Rocky Lynch and Ellington Ratliff, and produced by Rocky and Matt Wallace.\n[Ross Lynch] Ross Shor Lynch (born December 29, 1995) is an American singer, songwriter, and actor. He is one of the founding members of the pop rock band R5. As an actor, he is known for his debut role as Austin Moon on the Disney Channel original series \"Austin & Ally\", and for his role as Brady in the \"Teen Beach Movie\" series. Lynch is also starring in a new horror/thriller movie called \"My Friend Dahmer,\" where he plays the role of Jeffrey Dahmer in his teenage years. The movie is set to debut in the fall of 2017.\n[Live in Tokyo (HTP album)] Live In Tokyo is a live album by Hughes Turner Project, a collaboration between Glenn Hughes (Deep Purple/ Black Sabbath/ Trapeze) and Joe Lynn Turner (Deep Purple/ Rainbow/ Yngwie Malmsteen); it was released in 2002 on MTM Music and Pony Canyon Records.\n[Glenn Hughes] Glenn Hughes (born 21 August 1951) is an English rock bassist and vocalist, best known for playing bass and performing vocals for funk rock pioneers Trapeze, the Mk. III and IV line-ups of Deep Purple, as well as briefly fronting Black Sabbath in the mid-1980s.\n[Trapeze (band)] Trapeze were an English rock band from Cannock, Staffordshire. Formed in 1969, the band originally featured former The Montanas members John Jones (trumpet, vocals) and Terry Rowley (keyboards), and former Finders Keepers members Glenn Hughes (bass, vocals, piano), Mel Galley (guitar, vocals) and Dave Holland (drums). Jones and Rowley left the band following the release of their self-titled debut album in 1970, with the lineup of Hughes, Galley and Holland continuing as a trio. After the release of \"Medusa\" later in 1970 and \"You Are the Music... We're Just the Band\" in 1972, Hughes left Trapeze in 1973 to join Deep Purple.\n[Black Country Communio",
+      "gold_answer": "Glenn Hughes",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 50,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "hotpotqa:train:5a760f6855429976ec32bcf9",
+      "domain": "hotpotqa",
+      "subtask": "bridge",
+      "question": "What retailer is the second-largest in the United States and has a commercial featuring the American artist who was 1st runner-up in the 2005 USA Weekend Magazine's songwriting competition?",
+      "context": "[Jean Carper] Jean Carper (born January 3, 1932) is a New York Times best-selling author, an American medical journalist, contributing editor to USA Weekend Magazine, and author of 24 books including 100 Simple Things You Can Do to Prevent Alzheimer's, Your Miracle Brain, Miracle Cures, the award-winning Stop Aging Now! , and The Food Pharmacy.\n[Amell Santana] Amell Santa de Jesus (born July 30, 1987, in Sabana de la Mar) is a Dominican beauty pageant contestant. She competed in Miss Dominican Republic Universe 2005, representing the province of Hato Mayor, and ended as 1st runner-up. Santana then competed in Miss Dominican Republic 2005 and also placed as 1st runner-up. Receiving most of the judge votes, she was crowned as Miss Tierra República Dominicana 2005. A few months later, she represented the Dominican Republic in the 2005 Miss Earth pageant, placing as 1st runner-up.\n[Deanna Loveland] Deanna Marie Loveland (born April 5, 1989) is an American recording artist, harpist, pianist and fashion designer. She began her career performing the harp at private functions, weddings and celebrity events for Jerry Bruckheimer and his wife, Linda. Consequently, she began songwriting and in 2005 her original song, \"Shine\" was 1st Runner-Up out of 12,000 entries in USA Weekend Magazine's national songwriting competition judged by Simon Cowell and Fantasia Barrino. In March 2007 Loveland released her solo harp album, \"Moments\". A month later she signed with a talent agency, appearing in music videos and commercials for companies including Toyota and Target and films including \"A Pure Country Gift II\" and \"Country Strong\".\n[Gloria Almonte] Almonte won the Miss New York Teen USA 2001 title in late 2000, after placing 2nd Runner-Up in the same competition the year prior. She represented New York at the Miss Teen USA 2001 pageant held in South Padre Island, Texas on August 22, 2001 where placed 1st Runner-Up to Marissa Whitley of Missouri. This was New York's first placement since 1996 and their highest since 1988, when Jessica Collins also placed 1st Runner-Up.\n[Miss New York USA] The Miss New York USA competition is the pageant that selects the representative for the state of New York in the Miss USA pageant. New York is one of the most successful states at Miss USA, and is ranked third in terms of number and value of placement across all years of competition . New York",
+      "gold_answer": "Target Corporation",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 108,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "hotpotqa:train:5add3b665542997545bbbcd2",
+      "domain": "hotpotqa",
+      "subtask": "bridge",
+      "question": "The Boren-McCurdy proposals were partially brought about by which Oklahoma politician in 1992?",
+      "context": "[Manifesto Records (UK)] Manifesto Records was a UK based dance music record sub label of Mercury Records which focused on dance music across all genres. The label began operations in 1995 with the first release being a remix of Donna Summer's \"I Feel Love\" (in which they got Summer to re-record vocals as the original masters had been lost in a fire). The label had 13 Top 10 hits before being wound down in 2002 (a move partially brought about to \"bottle the labels unique period because of its unprecedented success\"). The label was briefly resurrected by Mercury between 2004 - 2006. The label was set up and headed by Eddie Gordon and Luke Neville who recruited Judge Jules as A&R. Jules would recruit Luke Neville. Ben Cherrill (who would later move to Positiva Records in 2001) also had an active role at the label, joining in 1998. Notable acts on the label included Todd Terry, Josh Wink, Byron Stingley, The Space Brothers, Yomanda and York. In 2000 the label set up a short lived subsidiary M-->Bargo.\n[David L. Boren] David Lyle Boren (born April 21, 1941) is an American university administrator and politician from the state of Oklahoma. A member of the Democratic Party, he served as the 21st governor of Oklahoma from 1975 to 1979 and in the United States Senate from 1979 to 1994. He is currently the 13th president of the University of Oklahoma. He was the longest serving chairman of the Senate Select Committee on Intelligence. David Boren officially announced his retirement as president of the University of Oklahoma, effective June 30, 2018.\n[Allen Williamson] Allen Williamson (fl. c. 1970) is a former Oklahoma politician who served in the Oklahoma House of Representatives from 1966 to 1974. He is related to James Allen Williamson, an Oklahoma State Senator elected in 1996.\n[H. E. Bailey] Harry E. Bailey (died October 26, 1976) was an Oklahoma politician who was instrumental in the growth of the Oklahoma turnpike system.\n[Boren-McCurdy proposals] The Boren-McCurdy intelligence reform proposals are two legislative proposals from Senator David Boren and Representative David McCurdy in 1992 (102nd Congress). Both pieces of legislation propose the creation of a National Intelligence Director. Neither bill passed into law.\n[Cripps' mission] The Cripps mission was an attempt in late March 1942 by the British government to secure full Indian cooperation and support f",
+      "gold_answer": "David Lyle Boren",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 97,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:31772f960bda11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "Which country the director of film Death And Diamonds (Film) is from?",
+      "context": "[Peter Levin] Peter Levin is an American director of film, television and theatre.\n[Ashes and Diamonds (film)] Ashes and Diamonds( Polish: Popiół i diament) is a 1958 Polish drama film directed by Andrzej Wajda, based on the 1948 novel by Polish writer Jerzy Andrzejewski. Starring Zbigniew Cybulski and Ewa Krzyżewska, it completed Wajda's war films trilogy, following\" A Generation\"( 1954) and\" Kanal\"( 1956). The action of\" Ashes and Diamonds\" takes place in 1945, shortly after World War II. The main protagonist of the film, former Home Army soldier Maciek Chełmicki, is acting in the anti-Communist underground. Maciek receives an order to kill Szczuka, the local secretary of the Polish Workers' Party. Over time, Chełmicki increasingly doubts if his task is worth doing. \" Ashes and Diamonds\", although based on the novel which directly supported the postwar Communist system in Poland, was subtly modified in comparison with the source material. Wajda sympathized with the soldiers of the Polish independence underground; thus, he devoted most of the attention to Chełmicki. During the three- month development of\" Ashes and Diamonds\", the director made drastic changes to the baseline scenario, thanks to his assistant director Janusz Morgenstern, as well as Cybulski, who played the leading role. The film received permission from the authorities to be distributed only through Andrzejewski's intercession. The film did not receive permission to be screened at the main competition at the Cannes Film Festival. However,\" Ashes and Diamonds\" appeared at the Venice Film Festival, where it won the FIPRESCI award. At first,\" Ashes and Diamonds\" met positive critical reception, both in Poland and worldwide. However, after the Revolutions of 1989, it was criticized for falsifying the collective memory of Polish partisans. Nevertheless, the film maintained the reputation of one of the most famous Polish motion pictures in history.\n[Michael Govan] Michael Govan( born 1963) is the director of the Los Angeles County Museum of Art since 2006. Prior to this, Govan worked as the director of the Dia Art Foundation in New York City.\n[Harald Reinl] Harald Reinl (8 July 1908 in Bad Ischl, Austria – 9 October 1986 in Santa Cruz de Tenerife, Spain) was an Austrian film director. He is known for the films he made based on Edgar Wallace and Karl May books (see Karl May movies and Edgar Wallace",
+      "gold_answer": "Austria",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 67,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:7fe0d88b08ec11ebbda7ac1f6bf848b6",
+      "domain": "twowiki",
+      "subtask": "comparison",
+      "question": "Are Sam Earle and Felix Luckeneder from the same country?",
+      "context": "[Felix Luckeneder] Felix Luckeneder( born 21 March 1994) is an Austrian footballer who plays for TSV Hartberg on loan from LASK Linz.\n[Ron Wallace (poet)] Ron Wallace is an American poet, and Felix Pollak Professor of Poetry& Halls- Bascom Professor of English at the University of Wisconsin- Madison.\n[Ronald Wallace (poet)] Ronald Wallace is an American poet, and Felix Pollak Professor of Poetry& Halls- Bascom Professor of English at the University of Wisconsin – Madison.\n[John B. Earle] John Baylis Earle (October 23, 1766 – February 3, 1836) was a U.S. Representative from South Carolina, nephew of Elias Earle and cousin of Samuel Earle.\n[Sam Earle] Sam Earle is a Canadian actor, best known for his role as K.C. Guthrie, an ensemble character on. He is the son of actor and playwright Chris Earle and actor and theatre director Shari Hollett.\n[Godwin Davy] Godwin Davy( born 15 December 1979) is an Anguillan international footballer who plays as a goalkeeper. He made his international debut in a World Cup qualifying match against El Salvador, resulting in a lopsided match, losing 12- 0 in February 2008, and also played in the 4 – 0 loss to the same country in the return match in March 2008.\n[Kass Morgan] Kass Morgan( born July 21, 1984) is an American author and editor, best known as the author of\" The 100\" book series. She attended Brown University, studying English and History, and later earned a Master's at Oxford in 19th century literature. She now lives in New York City. Her parents are Sam Henry Kass and Marcia Bloom.\n[Noah Feldman] Noah R. Feldman( born May 22, 1970) is an American author and Felix Frankfurter Professor of Law at Harvard Law School. Much of his work is devoted to analysis of law and religion.\n[Chris Earle] Christopher( Chris) Earle is a Canadian actor, playwright and theatre director. He is best known for his 1999 play\" Radio :30\", which won the Floyd S. Chalmers Canadian Play Award in 2001. His other plays have included\" Russell HillRunnymede The Proceedings Democrats Abroad\" and\" Big Head Goes to Bed\". He is married to actress and theatre director Shari Hollett. The two first met as members of The Second City's Toronto stage company, for which Earle has also directed. Their son Sam Earle is also an actor, who appeared on and in a 2013 revival of\" Radio :30\".\n[Justin Townes Earle] Justin Townes Earle( born January 4, 1982) is an American",
+      "gold_answer": "no",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 50,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:fc2ec7a60bdc11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "Which country the director of film On The Riviera is from?",
+      "context": "[Michael Govan] Michael Govan( born 1963) is the director of the Los Angeles County Museum of Art since 2006. Prior to this, Govan worked as the director of the Dia Art Foundation in New York City.\n[Dana Blankstein] Dana Blankstein- Cohen( born March 3, 1981) is the director of the Israeli Academy of Film and Television. She is a film director, and an Israeli culture entrepreneur.\n[John Donatich] John Donatich is the Director of Yale University Press.\n[Ian Barry (director)] Ian Barry is an Australian director of film and TV.\n[John Farrell (businessman)] John Farrell is the director of YouTube in Latin America.\n[Brian Kennedy (gallery director)] Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States. He is currently the director of the Peabody Essex Museum. He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019. He was the director of the Hood Museum of Art from 2005 to 2010, and the National Gallery of Australia( Canberra) from 1997- 2004.\n[Olav Aaraas] Olav Aaraas( born 10 July 1950) is a Norwegian historian and museum director. He was born in Fredrikstad. From 1982 to 1993 he was the director of Sogn Folk Museum, from 1993 to 2010 he was the director of Maihaugen and from 2001 he has been the director of the Norwegian Museum of Cultural History. In 2010 he was decorated with the Royal Norwegian Order of St. Olav.\n[Walter Lang] Walter Lang (August 10, 1896 – February 7, 1972) was an American film director.\n[On the Riviera] On the Riviera is a 1951 musical comedy film made by 20th Century Fox. It was directed by Walter Lang, produced by Sol C. Siegel from a screenplay by Valentine Davies and Phoebe and Henry Ephron, based on the play \"The Red Cat\" by Rudolph Lothar and Hans Adler. This version stars Danny Kaye, Gene Tierney and Corinne Calvet with Marcel Dalio, Henri Letondal and Sig Ruman, and with uncredited featured dancer Gwen Verdon in dance sequences choreographed and staged by Jack Cole. Having extensive production value, this is a \"backstage\" musical, where all songs occur as stage performances and many of the characters are stage performers. The film served as a vehicle for multi-talented Broadway veteran Danny Kaye. This was the third film version of the same story. The original was entitled \"Folies Bergère\" (1935) an",
+      "gold_answer": "American",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 108,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:3be730820bdc11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "Where was the composer of film Marikkunnilla Njan born?",
+      "context": "[Henri Verdun] Henri Verdun( 1895–1977) was a French composer of film scores.\n[Raveendran] Madhavan Raveendran , (born Kulathupuzha, Kollam, 9 November 1943 – died Chennai, Tamil Nadu, 3 March 2005), fondly known as \"Raveendran Master\", was a popular South Indian music composer and playback singer from Kerala. He was referred to as the aristocratic music director of Malayalam who had a distinctive style of his own. He composed more than 150 films primarily for the Malayalam and Tamil film industries. He also composed a few albums, including \"Vasantha GeethangalPonnonatharangini\" and \"Rithugeethangal\". Raveendran successfully composed melodies based on Hindustani Ragas also. He is also noted for his beautiful orchestration.\n[Abe Meyer] Abe Meyer( 1901 – 1969) was an American composer of film scores.\n[Walter Ulfig] Walter Ulfig was a German composer of film scores.\n[Bert Grund] Bert Grund( 1920–1992) was a German composer of film scores.\n[Marikkunnilla Njan] Marikkunnilla Njan is a 1988 Indian Malayalam film, directed by P. K. Radhakrishnan. The film stars Kaviyoor Ponnamma, Nedumudi Venu, Balachandran Chullikkad and Jagannatha Varma in the lead roles. The film has musical score by Raveendran.\n[Thomas Morse] Thomas Morse( born June 30, 1968) is an American composer of film and concert music.\n[Alonso Mudarra] Alonso Mudarra( c. 1510 – April 1, 1580) was a Spanish composer of the Renaissance, and also played the vihuela, a guitar- shaped string instrument. He was an innovative composer of instrumental music as well as songs, and was the composer of the earliest surviving music for the guitar.\n[Tarcisio Fusco] Tarcisio Fusco was an Italian composer of film scores. He was the brother of the composer Giovanni Fusco and the uncle of operatic soprano Cecilia Fusco.\n[Amedeo Escobar] Amedeo Escobar( 1888–1973) was an Italian composer of film scores.",
+      "gold_answer": "Kulathupuzha",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 97,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:67",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Jesse and Mia are competing in a week long race. They have one week to run 30 miles. On the first three days Jesse averages (2/3) of a mile. On day four she runs 10 miles. Mia averages 3 miles a day over the first 4 days. What is the average of their average that they have to run over the final three days?",
+      "context": "",
+      "gold_answer": "Jesse runs 2 miles in the first three days because 3 x (2/3) = <<3*(2/3)=2>>2\nJesse has 18 miles left to run because 30 - 10 - 2 = <<30-10-2=18>>18\nJesse has to run an average of 6 miles a day because 18 / 3 = <<18/3=6>>6\nMia runs 12 miles over the first four days because 4 x 3 = <<4*3=12>>12\nShe has 18 miles left to run because 30 - 12 = <<30-12=18>>18\nShe has to run six miles a day because 18 / 3 = <<18/3=6>>6\nThe total they both have to run is <<12=12>>12 miles a day\nThe average they have to run per day on average is 6 miles because 12 / 2 = <<12/2=6>>6\n#### 6",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 67,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:50",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Gerald spends $100 a month on baseball supplies. His season is 4 months long. He wants to use the months he's not playing baseball to save up by raking, shoveling, and mowing lawns. He charges $10 for each. How many chores does he need to average a month to save up for his supplies?",
+      "context": "",
+      "gold_answer": "He needs to save up $400 because 4 x 100 = <<4*100=400>>400\nHe has 8 months to earn this money because 12 - 4 = <<12-4=8>>8\nHe needs to earn $50 a month because 400 / 8 = <<400/8=50>>50\nHe needs to do 5 tasks a month because 50 / 10 = <<50/10=5>>5\n#### 5",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 50,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:108",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Henry took 9 pills a day for 14 days. Of these 9 pills, 4 pills cost $1.50 each, and the other pills each cost $5.50 more. How much did he spend in total on the pills?",
+      "context": "",
+      "gold_answer": "There were 9-4 = <<9-4=5>>5 other pills\nEach of the other pills cost 1.50+5.50 = <<1.50+5.50=7>>7 dollars each.\nThe 5 pills cost a total of 7*5 = <<7*5=35>>35 dollars.\nThe first 4 pills cost 1.50*4 = <<1.50*4=6>>6 dollars in total.\nHenry spent a total of 35+6 = <<35+6=41>>41 dollars.\n#### 41",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 108,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:97",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Nancy, the librarian, is shelving books from the cart. She shelved 12 history books, 8 romance books, and 4 poetry books from the top section of the cart. Half the books on the bottom section of the cart were mystery books, which she quickly put back into place. Then, she shelved the remaining books from the bottom of the cart, including 5 Western novels and 6 biographies. How many books did she have on the book cart when she started?",
+      "context": "",
+      "gold_answer": "Half of the books on the bottom section of the cart are mystery books, which means they are the same as the number of Western novels and biographies put together. So there are 5 + 6 = <<5+6=11>>11 mystery novels.\nAdd them all together, and there are 12 history + 8 romance + 4 poetry + 11 mystery + 5 Western + 6 biographies = <<12+8+4+11+5+6=46>>46 books total\n#### 46",
+      "split": "dev_task",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 97,
+        "context_max_chars": 2400
+      }
+    }
+  ],
+  "dev_meta_probe": [
+    {
+      "task_id": "hotpotqa:train:5ac061ab554299294b218fac",
+      "domain": "hotpotqa",
+      "subtask": "comparison",
+      "question": "Are Jane and First for Women both women's magazines?",
+      "context": "[List of magazines in Malaysia] The first women's magazine was published in Malaysia in 1932. In the 2000s there were nearly fifty local titles addressing women in the country. These magazines also include those having an Islamic perspective. Some international women's magazines are also published in Malaysia. One of them is \"Elle Malaysia\", which was first published in March 2014. Another one, \"Women’s Health\", was started in April 2015. Comic magazines and film magazines are also common in Malaysia.\n[First for Women] First for Women is a woman's magazine published by Bauer Media Group in the USA. The magazine was started in 1989. It is based in Englewood Cliffs, New Jersey. In 2011 the circulation of the magazine was 1,310,696 copies.\n[Jane (magazine)] Jane was an American magazine created to appeal to the women who grew up reading \"Sassy Magazine\"; Jane Pratt was the founding editor of each. Its original target audience (pitched to advertisers) was aged 18–34, and was designed to appeal to women who did not like the typical women's magazine format. Pratt originally intended the magazine to be named \"Betty\", but she was voted down by everyone else involved in the making of the magazine.\n[Rabotnitsa] Rabotnitsa (Russian: Работница ; English: The Woman Worker ) is a women's journal, published in the Soviet Union and Russia and one of the oldest Russian magazines for women and families. Founded in 1914, and first published on Women's Day, it is the first socialist women's journal, and the most politically left of the women's periodicals. While the journal's beginnings are attributed to Lenin and several women who were close to him, he did not contribute to the first seven issues.\n[Jane Addams] Jane Addams (September 6, 1860May 21, 1935), known as the \"mother\" of social work, was a pioneer American settlement activist/reformer, social worker, public philosopher, sociologist, author, and leader in women's suffrage and world peace. She co-founded, with Ellen Gates Starr, an early settlement house in the United States, Chicago's Hull House that would later become known as one of the most famous settlement houses in America. In an era when presidents such as Theodore Roosevelt and Woodrow Wilson identified themselves as reformers and social activists, Addams was one of the most prominent reformers of the Progressive Era. She helped America address and focus on iss",
+      "gold_answer": "yes",
+      "split": "dev_meta_probe",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 32,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "hotpotqa:train:5a74f2ff5542993748c89748",
+      "domain": "hotpotqa",
+      "subtask": "comparison",
+      "question": "What city are George Washington University Hospital and MedStar Washington Hospital Center located in?",
+      "context": "[Southend University Hospital NHS Foundation Trust] Southend University Hospital NHS Foundation Trust (also known as Southend University Hospital and commonly referred to as Southend Hospital) is an NHS hospital located in Westcliff-on-Sea, Southend-on-Sea, Essex, England. Southend University Hospital has 157 consultants providing various services, and serves a catchment area with a population of about 350,000. It has officially been designated cancer centre status, and has also gained NHS Foundation Trust status under the name Southend University Hospital NHS Foundation Trust. More importantly Southend University Hospital is home to Funky Towers, broadcasting across Southend and surrounding areas, 103.7 on your dial, keep it real, keep it funky.\n[Square 54 Redevelopment] Square 54 Redevelopment is a complex of high-rise buildings located on the main campus of The George Washington University (GW) in Washington, D.C., United States. The new GW complex is mixed-use, with residential and office buildings and ground-level retail space along Eye Street to serve the campus and neighborhood. The complex will be completed with three buildings, \"Square 54 Residential I\", \"Square 54 Residential II\", and \"Square 54 Office\". Square 54 Residential I is expected to rise 48 m , featuring 14 floors. Square 54 Residential II is expected to rise 44 m , featuring 12 floors. Finally, \"Square 54 Office\", is expected to rise 45 m , featuring 11 floors. Construction of every building will be completed in 2011. Each building will be designed by the architect, Pelli Clarke Pelli Architects and Hickok Cole Architects. The complex will replace the former George Washington University Hospital building, which was razed to make way for the construction of the Square 54 Complex.\n[MedStar Georgetown University Hospital] MedStar Georgetown University Hospital is one of the national capital area's oldest academic teaching hospitals. It is a not-for-profit, acute care teaching and research facility located in the Georgetown neighborhood of the Northwest Quadrant of Washington, D.C. MedStar Georgetown is co-located with the Georgetown University Medical Center and is affiliated with the Georgetown University School of Medicine. Its clinical services represent one of the largest, most geographically diverse, and fully integrated healthcare and delivery networks in the area. MedStar Georgetown ",
+      "gold_answer": "Washington, D.C.",
+      "split": "dev_meta_probe",
+      "metadata": {
+        "dataset": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "source_split": "train",
+        "source_index": 74,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "What is the date of birth of the director of film Just Like Heaven (Film)?",
+      "context": "[Peter Levin] Peter Levin is an American director of film, television and theatre.\n[Peter O'Connell] Peter O'Connell is a feature film compositor. His works include Mr. Magorium's Wonder Emporium, Across the Universe, Stranger than Fiction, Just Like Heaven and Transporter 2.\n[Etan Boritzer] Etan Boritzer( born 1950) is an American writer of children ’s literature who is best known for his book\" What is God?\" first published in 1989. His best selling\" What is?\" illustrated children's book series on character education and difficult subjects for children is a popular teaching guide for parents, teachers and child- life professionals. Boritzer gained national critical acclaim after\" What is God?\" was published in 1989 although the book has caused controversy from religious fundamentalists for its universalist views. The other current books in the\" What is?\" series include What is Love?, What is Death?, What is Beautiful?, What is Funny?, What is Right?, What is Peace?, What is Money?, What is Dreaming?, What is a Friend?, What is True?, What is a Family?, What is a Feeling?\" The series is now also translated into 15 languages. Boritzer was first published in 1963 at the age of 13 when he wrote an essay in his English class at Wade Junior High School in the Bronx, New York on the assassination of John F. Kennedy. His essay was included in a special anthology by New York City public school children compiled and published by the New York City Department of Education. Boritzer now lives in Venice, California and maintains his publishing office there also. He has helped numerous other authors to get published through\" How to Get Your Book Published!\" programs. Boritzer is also a yoga teacher who teaches regular classes locally and guest- teaches nationally. He is also recognized nationally as an erudite speaker on\" The Teachings of the Buddha.\"\n[Les Richards] Les Richards( date of birth unknown) was an Australian rules footballer who played with North Melbourne in the Victorian Football League( VFL).\n[Just like Heaven (film)] Just Like Heaven is a 2005 American romantic comedy fantasy film directed by Mark Waters, starring Reese Witherspoon, Mark Ruffalo, and Jon Heder. It is based on the French novel \" If Only It Were TrueEt si c'était vrai...\") written by Marc Levy. Steven Spielberg obtained the rights to produce the film from the book. The film was released in t",
+      "gold_answer": "June 30, 1964",
+      "split": "dev_meta_probe",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 32,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+      "domain": "twowiki",
+      "subtask": "compositional",
+      "question": "Which country the composer of song Every Day I Have To Cry (Song) is from?",
+      "context": "[A Shoulder to Cry On (Tommy Page song)] \" A Shoulder to Cry On\" is a ballad performed by American singer- songwriter Tommy Page. Released in 1988, the song became one of Page's early hits, peaking at number 29 on the\" Billboard\" Hot 100. Lyrically, the song is about a man who will be\" a shoulder to cry on\" for his friend( possibly his lover).\n[Alonso Mudarra] Alonso Mudarra( c. 1510 – April 1, 1580) was a Spanish composer of the Renaissance, and also played the vihuela, a guitar- shaped string instrument. He was an innovative composer of instrumental music as well as songs, and was the composer of the earliest surviving music for the guitar.\n[Arthur Alexander] Arthur Alexander (May 10, 1940 – June 9, 1993) was an American country songwriter and soul singer. Jason Ankeny, music critic for AllMusic, said Alexander was a \"country-soul pioneer\" and that, though largely unknown, \"his music is the stuff of genius, a poignant and deeply intimate body of work on par with the best of his contemporaries. \" Alexander's songs were covered by such stars as the Beatles, the Rolling Stones, Bob Dylan, Gerry and the Pacemakers, Otis Redding, Tina Turner and Jerry Lee Lewis.\n[You Wouldn't Know (Bee Gees song)] \" You Would n't Know\" is a song written by Barry Gibb which was recorded by the Bee Gees and released as the B-side of their version of\" Every Day I Have to Cry\" and later included on the album\" The Bee Gees Sing and Play 14 Barry Gibb Songs\"( 1965). The album of the same name was released in Europe by Tring Records and features the Bee Gees songs from 1963- 1966.\n[Walter Robinson (composer)] Walter Robinson is an African American composer of the late 20th century. He is most notable for his 1977 song\" Harriet Tubman\", which has been recorded by folk musicians such as Holly Near, John McCutcheon, and others. He is also the composer of several operas.\n[Every Day I Have to Cry (song)] \"Every Day I Have to Cry\", also known as \"Every Day I Have to Cry Some\", is a song written by Arthur Alexander and first recorded by Steve Alaimo in 1962. Although the song has been recorded by many musicians over the years, Alexander did not record his own version until 1975. His version went to #46 on the US \"Billboard\" Hot 100 chart (and #45 \"Cash Box\"). None of the other versions made it into the Top 40 on the US chart. It became Alaimo's greatest hit, his second of nine charting singl",
+      "gold_answer": "American",
+      "split": "dev_meta_probe",
+      "metadata": {
+        "dataset": "framolfese/2WikiMultihopQA",
+        "config": "default",
+        "source_split": "train",
+        "source_index": 74,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:32",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "A car is driving through a tunnel with many turns. After a while, the car must travel through a ring that requires a total of 4 right-hand turns. After the 1st turn, it travels 5 meters. After the 2nd turn, it travels 8 meters. After the 3rd turn, it travels a little further and at the 4th turn, it immediately exits the tunnel. If the car has driven a total of 23 meters around the ring, how far did it have to travel after the 3rd turn?",
+      "context": "",
+      "gold_answer": "From the details given, the car has traveled 5 meters at the 1st turn + 8 meters after the 2nd turn + 0 meters after the 4th turn = <<5+8+0=13>>13 meters around the ring.\nIt must therefore have driven 23 total meters – 13 calculated meters = 10 meters after the 3rd turn.\n#### 10",
+      "split": "dev_meta_probe",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 32,
+        "context_max_chars": 2400
+      }
+    },
+    {
+      "task_id": "gsm8k:train:74",
+      "domain": "gsm8k",
+      "subtask": "arithmetic",
+      "question": "Four people lost a total of 103 kilograms of weight. The first person lost 27 kilograms. The second person lost 7 kilograms less than the first person. The two remaining people lost the same amount. How many kilograms did each of the last two people lose?",
+      "context": "",
+      "gold_answer": "Second person = 27 - 7 = <<27-7=20>>20 kg\n103 - 27 - 20 = <<103-27-20=56>>56 kg\n56/2 = <<56/2=28>>28 kg\nThe last two people each lost 28 kilograms of weight.\n#### 28",
+      "split": "dev_meta_probe",
+      "metadata": {
+        "dataset": "openai/gsm8k",
+        "config": "main",
+        "source_split": "train",
+        "source_index": 74,
+        "context_max_chars": 2400
+      }
+    }
+  ],
+  "final": []
+}

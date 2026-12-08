@@ -1,0 +1,7 @@
+{
+  "stage": 1,
+  "api_calls": 0,
+  "pytest_passed": 27,
+  "test_command": "/home/lsyedith/rsi_v2_venv/bin/python -m pytest tests/test_verifiable_rsi_v2.py -q",
+  "gpu_inference_calls": 0
+}

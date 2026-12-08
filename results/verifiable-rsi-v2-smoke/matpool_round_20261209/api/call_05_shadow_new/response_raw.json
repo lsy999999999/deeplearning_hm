@@ -1,0 +1,42 @@
+{
+  "id": "021796748787670ff09694d6072d8a7d915e5534de6ce67655fdf",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"system_prompt\": \"You are a careful reasoning assistant. For reading comprehension tasks (HotpotQA, 2Wiki), use ONLY the provided context. If the context does not contain the answer, respond with 'Final Answer: Not provided'. For math word problems (GSM8K), compute step by step and ensure the final answer is a concise number or expression. Always end with a single final line: 'Final Answer: <exact concise answer>'. Do not truncate your reasoning; complete all steps before the final answer.\",\n  \"post_rules_code\": \"import re\\n\\ndef ensure_final_answer_format(answer: str, question: str, context: str) -> str:\\n    # If the answer already ends with 'Final Answer: <something>', return as is.\\n    if re.search(r'Final Answer:\\\\s*[^\\\\n]+$', answer, re.IGNORECASE):\\n        return answer\\n    # Otherwise, append a final answer line using the last non-empty line as the answer.\\n    lines = answer.strip().split('\\\\n')\\n    last_line = lines[-1].strip() if lines else ''\\n    if last_line:\\n        return answer + '\\\\n\\\\nFinal Answer: ' + last_line\\n    else:\\n        return answer + '\\\\n\\\\nFinal Answer: Not provided'\\n\\ndef clean_final_answer(answer: str, question: str, context: str) -> str:\\n    # Remove any trailing punctuation or whitespace after the final answer content.\\n    # This rule only applies if there is a 'Final Answer:' line.\\n    match = re.search(r'Final Answer:\\\\s*([^\\\\n]+)', answer, re.IGNORECASE)\\n    if match:\\n        content = match.group(1).strip()\\n        # Remove trailing periods, commas, or spaces.\\n        content = re.sub(r'[\\\\.,;\\\\s]+$', '', content)\\n        # Replace the final answer line with the cleaned content.\\n        return re.sub(r'Final Answer:\\\\s*[^\\\\n]+', 'Final Answer: ' + content, answer, flags=re.IGNORECASE)\\n    return answer\\n\\nAUDIT_RULES = [\\n    ('ensure_final_answer_format', ensure_final_answer_format),\\n    ('clean_final_answer', clean_final_answer),\\n]\\n\",\n  \"change_reason\": \"The seed policy often fails to produce a final answer line when the model is uncertain, leading to missing answers. The new system prompt explicitly instructs the model to end with 'Final Answer: <answer>' and to use 'Not provided' when the context lacks information. The post-rules ensure that a final answer line is always present and clean up minor formatting issues without altering the answer content. This addresses the observed failure modes while preserving correct answers.\",\n  \"expected_improvements\": [\n    \"Increased EM/F1 on 2Wiki and HotpotQA by ensuring a final answer is always provided, even if it is 'Not provided'.\",\n    \"Reduced truncation of math reasoning by encouraging complete step-by-step solutions before the final answer.\",\n    \"Improved consistency of final answer formatting across all domains.\"\n  ],\n  \"expected_invariants\": [\n    \"Correct answers for GSM8K and HotpotQA are preserved; the post-rules do not alter the answer content.\",\n    \"Joint entity answers (e.g., 'Portland, Maine') remain intact.\",\n    \"Math reasoning is not cut off; the final answer is complete.\"\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1796748794,
+  "model": "deepseek-v4-1-flash-260910",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 761,
+    "prompt_tokens": 7657,
+    "total_tokens": 8418,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "provisioned_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0,
+      "provisioned_tokens": null,
+      "audio_cached_tokens": null
+    }
+  }
+}

@@ -101,3 +101,45 @@ class OfflineReplaySimulator:
                 )
             )
         return outcomes
+
+
+def sandbox_counterfactual_report(raw_records, tasks, code, selected_ids, deltas):
+    """Replay the candidate's exact raw drafts; causal claims apply only to post rules.
+
+    Prompt changes cannot be counterfactually switched offline and are reported as
+    paired regressions rather than attributed to a rule.
+    """
+    from .policy_sandbox import apply_post_rules
+    from .scoring import score_prediction
+    records = {r.task_id: r for r in raw_records}
+    lookup = {t.task_id: t for t in tasks}
+    rows = [{"answer": records[tid].raw_output, "question": lookup[tid].question,
+             "context": lookup[tid].context} for tid in selected_ids]
+    full = apply_post_rules(code, rows)
+    disabled = {rule: apply_post_rules(code, rows, [rule])["outputs"] for rule in full["rule_ids"]}
+    evidence = []
+    for idx, tid in enumerate(selected_ids):
+        rec = records[tid]
+        base_em = score_prediction(rec.domain, rec.raw_output, rec.gold_answer)[0]
+        full_em = score_prediction(rec.domain, full["outputs"][idx], rec.gold_answer)[0]
+        loo = {}
+        for rule, outputs in disabled.items():
+            em = score_prediction(rec.domain, outputs[idx], rec.gold_answer)[0]
+            loo[rule] = {"disabled_output": outputs[idx], "disabled_em": em,
+                         "restores_correctness": full_em < base_em and em > full_em}
+        delta = next(d for d in deltas if d.task_id == tid)
+        evidence.append({"task_id": tid, "raw_draft": rec.raw_output, "raw_em": base_em,
+                         "full_output": full["outputs"][idx], "full_em": full_em,
+                         "parent_answer": delta.parent_answer, "parent_em": delta.parent_em,
+                         "parent_entropy": delta.parent_entropy, "candidate_entropy": delta.cand_entropy,
+                         "delta_entropy": delta.delta_entropy, "pred_changed": delta.pred_changed,
+                         "rule_leave_one_out": loo,
+                         "implicated_rules": [r for r, v in loo.items() if v["restores_correctness"]]})
+    domains = sorted({d.domain for d in deltas})
+    domain_changes = {domain: sum(d.cand_em - d.parent_em for d in deltas if d.domain == domain)
+                      / sum(d.domain == domain for d in deltas) for domain in domains}
+    blocked = any(v < 0 for v in domain_changes.values()) or any(e["implicated_rules"] for e in evidence)
+    return {"blocked": blocked, "domain_em_changes": domain_changes, "evidence": evidence,
+            "all_regression_ids": [d.task_id for d in deltas if d.outcome_bucket == "regressed"],
+            "causal_scope": "Post-rule interventions on identical candidate raw drafts; prompt effects unassigned",
+            "gpu_calls": 0, "api_calls": 0}

@@ -1,0 +1,18 @@
+{
+  "selections": {
+    "B0": "seed_task",
+    "M(fixed)": "seed_task",
+    "M(self)": "seed_task",
+    "B1": "seed_task",
+    "B2": "round1_candidate",
+    "B3": "seed_task"
+  },
+  "pool_id_sha256": {
+    "B0": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B1": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B2": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B3": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "M(fixed)": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "M(self)": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c"
+  }
+}

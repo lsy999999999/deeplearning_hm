@@ -1,0 +1,29 @@
+{
+  "manifest_dir": "results/verifiable-rsi-v2-smoke/smoke_frozen_36",
+  "output": "results/verifiable-rsi-v2-smoke/matpool_round_20261209",
+  "max_api_calls": 6,
+  "budget_k": 4,
+  "seed": 43,
+  "meta_self_update": true,
+  "pool_id_sha256": {
+    "B0": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B1": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B2": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B3": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "M(fixed)": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "M(self)": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c"
+  },
+  "all_groups_equal": true,
+  "final_exposure_overlap": 0,
+  "pool_sizes": {
+    "train_task": 12,
+    "train_meta_probe": 6,
+    "dev_task": 12,
+    "dev_meta_probe": 6,
+    "final": 0
+  },
+  "final_gold_read": false,
+  "B3_rule": "minimum upper-tail CVaR(delta H), ties retain parent",
+  "M_rule": "strict zero per-item regressions + positive net gain + no causal veto",
+  "scope": "one-round engineering smoke; not a full fixed vs self experiment"
+}

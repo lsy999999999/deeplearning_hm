@@ -1,0 +1,16 @@
+{
+  "api_calls": 5,
+  "api_cap": 6,
+  "usage_attempts_agree": true,
+  "all_group_pool_hashes_equal": true,
+  "source_mismatches": [],
+  "candidate_response_mismatches": [],
+  "meta_candidate_source_exact": true,
+  "active_meta_source_exact": true,
+  "secret_scan_files": 79,
+  "secret_hits": [],
+  "historical_protected_files": 0,
+  "historical_mismatches": [],
+  "final_gold_read": false,
+  "passed": true
+}

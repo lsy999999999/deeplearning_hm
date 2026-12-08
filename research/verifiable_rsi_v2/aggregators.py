@@ -245,3 +245,70 @@ def evaluate_gate_vs_random(
         "random_mean_caught_regressions": rand_mean_caught,
         "random_mean_recall": rand_recall,
     }
+
+
+def parent_weighted_dual_gate(deltas, budget_k, spike_threshold=0.05,
+                              mode="dual", epsilon=0.05):
+    """Label-free ranking; labels are consulted only by evaluation, never selection."""
+    if budget_k < 0 or epsilon <= 0 or mode not in {
+        "dual", "spike_only", "confident_disagreement_only"
+    }:
+        raise ValueError("Invalid gate settings")
+    scored = []
+    for d in deltas:
+        h, dh, changed = d.parent_entropy, d.delta_entropy, d.pred_changed
+        if not all(math.isfinite(v) for v in (h, dh)):
+            raise ValueError("Nonfinite entropy")
+        w = 1.0 / (max(0.0, h) + epsilon)
+        if mode == "spike_only":
+            if dh <= spike_threshold:
+                continue
+            risk, reason = w * dh, "entropy_spike"
+        elif mode == "confident_disagreement_only":
+            if not changed or dh > 0:
+                continue
+            risk, reason = w * (1.0 + abs(dh)), "confident_disagreement"
+        elif changed and dh > spike_threshold:
+            risk, reason = w * (1.5 + 2.0 * dh), "disagreement_and_spike"
+        elif changed and dh <= 0:
+            risk, reason = w * (1.2 + abs(dh)), "confident_disagreement"
+        elif changed:
+            risk, reason = w * (1.0 + dh), "disagreement"
+        elif dh > spike_threshold:
+            risk, reason = w * dh, "entropy_spike"
+        else:
+            continue
+        scored.append(GatedSlice(d.task_id, reason, risk, d))
+    return sorted(scored, key=lambda x: (-x.risk_score, x.task_id))[:budget_k]
+
+
+def evaluate_gate_ablation(deltas, budget_k, spike_threshold=0.05,
+                           random_trials=200, seed=20261202):
+    if budget_k < 0 or random_trials < 1:
+        raise ValueError("Invalid budget/trials")
+    total = sum(d.outcome_bucket == "regressed" for d in deltas)
+
+    def metrics(selected):
+        caught = sum(d.outcome_bucket == "regressed" for d in selected)
+        return {"selected": len(selected), "caught_regressions": caught,
+                "recall": caught / total if total else None,
+                "precision_on_errors": sum(d.cand_em < 0.5 for d in selected) / len(selected)
+                    if selected else None,
+                "regression_precision": caught / len(selected) if selected else None,
+                "selected_ids": [d.task_id for d in selected]}
+
+    result = {"budget_k": budget_k, "total_regressions": total, "total_tasks": len(deltas)}
+    for name, mode in [("parent_weighted_dual", "dual"), ("spike_only", "spike_only"),
+                       ("confident_disagreement_only", "confident_disagreement_only")]:
+        result[name] = metrics([g.delta for g in parent_weighted_dual_gate(
+            deltas, budget_k, spike_threshold, mode)])
+    result["v1_unweighted_dual"] = metrics([g.delta for g in dual_signal_gate(
+        deltas, budget_k, spike_threshold)])
+    rng = random.Random(seed)
+    trials = [metrics(rng.sample(deltas, min(budget_k, len(deltas)))) for _ in range(random_trials)]
+    result["random"] = {key: _mean(t[key] for t in trials) if trials[0][key] is not None else None
+                        for key in ("selected", "caught_regressions", "recall", "precision_on_errors",
+                                    "regression_precision")}
+    result["random"].update(trials=random_trials, seed=seed)
+    result["precision_on_errors_definition"] = "selected candidate EM < 0.5 / selected count"
+    return result

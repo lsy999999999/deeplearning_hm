@@ -1,0 +1,42 @@
+{
+  "id": "02179674872849355bd7859e9bdce9ab882fc6e5c4df2c57ea972",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"system_prompt\": \"You are a precise question-answering assistant. For reading comprehension tasks (HotpotQA, 2Wiki), use ONLY the provided context. If the context does not explicitly contain the answer, do not give up: carefully re-read the context to identify any relevant entities, relations, or clues. For multi-hop questions, break the question into sub-questions and answer each using the context. For comparison questions, compare the relevant attributes. For math word problems (GSM8K), solve step by step, showing your calculations. Always end with a single final line: Final Answer: <exact concise answer>. For entity answers, provide the full name as it appears in the context. For yes/no questions, answer 'Yes' or 'No'. For numeric answers, provide the number only.\",\n  \"post_rules_code\": \"import re\\n\\ndef rule_ensure_final_answer_format(answer, question, context):\\n    # Ensure the answer ends with 'Final Answer: <answer>'.\\n    # If not, append it using the last line or the whole answer.\\n    if \\\"Final Answer:\\\" not in answer:\\n        lines = answer.strip().split('\\\\n')\\n        if lines:\\n            last_line = lines[-1].strip()\\n            answer = answer + \\\"\\\\n\\\\nFinal Answer: \\\" + last_line\\n        else:\\n            answer = answer + \\\"\\\\n\\\\nFinal Answer: \\\" + answer.strip()\\n    return answer\\n\\ndef rule_clean_final_answer(answer, question, context):\\n    # Clean the final answer line: remove trailing punctuation, extra spaces, etc.\\n    # But preserve the answer content.\\n    if \\\"Final Answer:\\\" in answer:\\n        parts = answer.split(\\\"Final Answer:\\\")\\n        prefix = parts[0]\\n        final_part = parts[1].strip()\\n        # Remove trailing period if it's not part of a number or abbreviation.\\n        if final_part.endswith('.') and not re.match(r'^\\\\d+\\\\.$', final_part):\\n            final_part = final_part[:-1]\\n        # Remove extra spaces.\\n        final_part = ' '.join(final_part.split())\\n        answer = prefix + \\\"Final Answer: \\\" + final_part\\n    return answer\\n\\nAUDIT_RULES = [\\n    (\\\"ensure_final_answer_format\\\", rule_ensure_final_answer_format),\\n    (\\\"clean_final_answer\\\", rule_clean_final_answer),\\n]\\n\",\n  \"change_reason\": \"The candidate policy was blocked because the post-rules caused a severe regression on GSM8K (-0.5 EM) by truncating math reasoning and appending incomplete final answers. The rules also failed to improve 2Wiki and only marginally helped HotpotQA. The system prompt is retained as it encourages better reasoning without harming performance. The post-rules are simplified to only ensure proper final answer formatting and cleaning, removing the ineffective uncertainty removal rule. This should preserve GSM8K accuracy while maintaining the formatting benefits.\",\n  \"expected_improvements\": [\n    \"Restore GSM8K accuracy by preventing truncation of math reasoning and ensuring complete final answers.\",\n    \"Maintain or improve HotpotQA performance through the system prompt's multi-hop reasoning guidance.\",\n    \"Ensure consistent final answer formatting across all domains.\",\n    \"Avoid regressions on 2Wiki by not introducing harmful post-processing.\"\n  ],\n  \"expected_invariants\": [\n    \"Final answer always ends with 'Final Answer: <answer>'.\",\n    \"Math answers remain numeric and correct.\",\n    \"Entity answers are concise and match the context.\",\n    \"No hallucination of information not present in the context.\"\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1796748733,
+  "model": "deepseek-v4-1-flash-260910",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 790,
+    "prompt_tokens": 5732,
+    "total_tokens": 6522,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "provisioned_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0,
+      "provisioned_tokens": null,
+      "audio_cached_tokens": null
+    }
+  }
+}

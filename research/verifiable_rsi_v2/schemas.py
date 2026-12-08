@@ -83,3 +83,18 @@ class PairedTaskDelta:
         d["outcome_bucket"] = self.outcome_bucket
         d["is_confident_wrongness"] = self.is_confident_wrongness
         return d
+
+
+@dataclass
+class TaskPolicy:
+    policy_id: str
+    parent_id: str | None
+    system_prompt: str
+    post_rules_code: str
+    meta_snapshot_id: str
+    change_reason: str
+    expected_improvements: list[str]
+    expected_invariants: list[str]
+
+    def to_dict(self):
+        return asdict(self)

@@ -1,0 +1,62 @@
+{
+  "initial_task_id": "seed_task",
+  "opportunities_per_meta": 1,
+  "train_meta_probe_ids": [
+    "hotpotqa:train:5ab9121555429919ba4e238a",
+    "hotpotqa:train:5a7a02235542996c55b2dcd3",
+    "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+    "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+    "gsm8k:train:70",
+    "gsm8k:train:31"
+  ],
+  "dev_meta_probe_ids": [
+    "hotpotqa:train:5ac061ab554299294b218fac",
+    "hotpotqa:train:5a74f2ff5542993748c89748",
+    "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+    "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+    "gsm8k:train:32",
+    "gsm8k:train:74"
+  ],
+  "paired_task_candidates_valid": true,
+  "dev_net_correct_gain_new_minus_old": 0.0,
+  "no_new_regressions": true,
+  "promoted": false,
+  "branches": {
+    "old": {
+      "policy_id": "shadow_old",
+      "status": "shadow_evaluated",
+      "effective_em": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "new": {
+      "policy_id": "shadow_new",
+      "status": "shadow_evaluated",
+      "effective_em": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

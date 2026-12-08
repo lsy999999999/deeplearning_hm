@@ -25,18 +25,34 @@ class LocalLogitsTaskRunner:
         self,
         model_key_or_path: str = "qwen2.5-7b",
         device: str = "cuda:0",
-        dtype: torch.dtype = torch.bfloat16,
+        dtype: torch.dtype = torch.float16,
     ):
         resolved = DEFAULT_MODEL_PATHS.get(model_key_or_path.lower(), model_key_or_path)
         self.model_id = model_key_or_path
         self.model_path = str(Path(resolved))
         self.device = device
+        # FP16 avoids BF16 activation rounding changing near-tied greedy outputs
+        # across batch shapes. All reported logits entropy is still exact FP32.
+        if str(device).startswith("cuda"):
+            torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
         t0 = time.time()
         self.tokenizer = AutoTokenizer.from_pretrained(self.model_path, local_files_only=True)
+        self.tokenizer.padding_side = "left"
+        if self.tokenizer.pad_token_id is None:
+            self.tokenizer.pad_token_id = self.tokenizer.eos_token_id
+        stop_ids = set()
+        eos = self.tokenizer.eos_token_id
+        stop_ids.update(eos if isinstance(eos, list) else [eos])
+        vocab = self.tokenizer.get_vocab()
+        for token in ("<|eot_id|>", "<|im_end|>", "<|endoftext|>"):
+            if token in vocab:
+                stop_ids.add(vocab[token])
+        self.stop_token_ids = sorted(x for x in stop_ids if x is not None and x >= 0)
         self.model = AutoModelForCausalLM.from_pretrained(
             self.model_path,
             torch_dtype=dtype,
             local_files_only=True,
+            attn_implementation="sdpa",
         ).to(device).eval()
         self.load_seconds = time.time() - t0
 
@@ -66,96 +82,80 @@ class LocalLogitsTaskRunner:
                 return min(i, max(0, len(gen_ids) - 1))
         return 0
 
-    def run_task(
-        self,
-        task: TaskExample,
-        system_prompt: str,
-        policy_id: str,
-        max_new_tokens: int = 64,
-        keep_token_entropies: bool = False,
-    ) -> RolloutRecord:
-        messages = [
+    @staticmethod
+    def effective_length(gen_ids, stop_token_ids, pad_token_id):
+        stops = set(stop_token_ids) | {pad_token_id}
+        return next((i for i, token in enumerate(gen_ids) if token in stops), len(gen_ids))
+
+    @staticmethod
+    def step_entropies(scores):
+        # Vectorize over every row and the full vocabulary, retaining only B scalars/step.
+        values = []
+        for logits in scores:
+            logp = torch.log_softmax(logits.float(), dim=-1)
+            values.append(-torch.special.xlogy(logp.exp(), logp.exp()).sum(dim=-1))
+        return torch.stack(values, dim=1).cpu().tolist() if values else []
+
+    def run_task(self, task, system_prompt, policy_id, max_new_tokens=256,
+                 keep_token_entropies=False):
+        return self.run_batch([task], system_prompt, policy_id, max_new_tokens,
+                              keep_token_entropies, batch_size=1)[0]
+
+    def run_batch(self, tasks, system_prompt, policy_id, max_new_tokens=256,
+                  keep_token_entropies=False, batch_size=4):
+        if batch_size < 1:
+            raise ValueError("batch_size must be positive")
+        records = []
+        prompts_all = [self.tokenizer.apply_chat_template([
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": self.format_user_prompt(task)},
-        ]
-        prompt_text = self.tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
-        )
-        inputs = self.tokenizer(prompt_text, return_tensors="pt").to(self.device)
-        t0 = time.time()
-        with torch.no_grad():
-            outputs = self.model.generate(
-                **inputs,
-                max_new_tokens=max_new_tokens,
-                do_sample=False,
-                return_dict_in_generate=True,
-                output_scores=True,
-                pad_token_id=self.tokenizer.eos_token_id,
-            )
-        latency = time.time() - t0
-
-        gen_tensor = outputs.sequences[0][inputs["input_ids"].shape[1]:]
-        gen_ids = gen_tensor.tolist()
-        raw_output = self.tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
-
-        # Exact full-vocab Shannon entropy H_t = -sum p_t(v) log p_t(v)
-        # Exclude trailing EOS token from entropy statistics if present
-        effective_len = len(outputs.scores)
-        if gen_ids and self.tokenizer.eos_token_id is not None and gen_ids[-1] == self.tokenizer.eos_token_id:
-            effective_len = max(1, effective_len - 1)
-
-        entropies: list[float] = []
-        for step_idx in range(effective_len):
-            logits = outputs.scores[step_idx][0].float()
-            log_probs = torch.log_softmax(logits, dim=-1)
-            probs = log_probs.exp()
-            h = -(probs * log_probs).sum().item()
-            entropies.append(float(h))
-
-        mean_h = sum(entropies) / len(entropies) if entropies else 0.0
-        max_h = max(entropies) if entropies else 0.0
-        first_h = entropies[0] if entropies else 0.0
-
-        span_start = self._find_answer_span_start(gen_ids[:effective_len], raw_output)
-        span_entropies = entropies[span_start:] if span_start < len(entropies) else entropies
-        ans_span_h = sum(span_entropies) / len(span_entropies) if span_entropies else mean_h
-
-        em, f1, extracted = score_prediction(task.domain, raw_output, task.gold_answer)
-        return RolloutRecord(
-            task_id=task.task_id,
-            domain=task.domain,
-            subtask=task.subtask,
-            policy_id=policy_id,
-            model_id=self.model_id,
-            raw_output=raw_output,
-            extracted_answer=extracted,
-            gold_answer=task.gold_answer,
-            em=em,
-            f1=f1,
-            mean_entropy=mean_h,
-            answer_span_entropy=ans_span_h,
-            max_entropy=max_h,
-            first_token_entropy=first_h,
-            num_tokens=len(entropies),
-            latency_sec=latency,
-            token_entropies=entropies if keep_token_entropies else [],
-        )
-
-    def run_batch(
-        self,
-        tasks: list[TaskExample],
-        system_prompt: str,
-        policy_id: str,
-        max_new_tokens: int = 64,
-        keep_token_entropies: bool = False,
-    ) -> list[RolloutRecord]:
-        return [
-            self.run_task(
-                t,
-                system_prompt=system_prompt,
-                policy_id=policy_id,
-                max_new_tokens=max_new_tokens,
-                keep_token_entropies=keep_token_entropies,
-            )
-            for t in tasks
-        ]
+            {"role": "user", "content": self.format_user_prompt(t)},
+        ], tokenize=False, add_generation_prompt=True) for t in tasks]
+        # Common prefill width prevents batch-size-dependent padding/attention paths.
+        prompt_width = max((len(self.tokenizer.encode(p)) for p in prompts_all), default=0)
+        for start in range(0, len(tasks), batch_size):
+            chunk = tasks[start:start + batch_size]
+            prompts = prompts_all[start:start + batch_size]
+            inputs = self.tokenizer(prompts, padding="max_length", max_length=prompt_width,
+                                    return_tensors="pt").to(self.device)
+            prompt_len = inputs["input_ids"].shape[1]
+            if str(self.device).startswith("cuda"):
+                torch.cuda.synchronize(self.device)
+            t0 = time.perf_counter()
+            with torch.inference_mode():
+                outputs = self.model.generate(
+                    **inputs, max_new_tokens=max_new_tokens, do_sample=False,
+                    return_dict_in_generate=True, output_scores=True,
+                    eos_token_id=self.stop_token_ids,
+                    pad_token_id=self.tokenizer.pad_token_id,
+                )
+                all_entropies = self.step_entropies(outputs.scores)
+            if str(self.device).startswith("cuda"):
+                torch.cuda.synchronize(self.device)
+            latency = time.perf_counter() - t0
+            for i, task in enumerate(chunk):
+                gen_ids = outputs.sequences[i][prompt_len:].tolist()
+                eff_len = self.effective_length(gen_ids, self.stop_token_ids,
+                                                self.tokenizer.pad_token_id)
+                gen_ids = gen_ids[:eff_len]
+                entropies = all_entropies[i][:eff_len] if all_entropies else []
+                raw = self.tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
+                span_start = self._find_answer_span_start(gen_ids, raw)
+                span = entropies[span_start:]
+                mean_h = sum(entropies) / len(entropies) if entropies else 0.0
+                answer_h = sum(span) / len(span) if span else mean_h
+                em, f1, extracted = score_prediction(task.domain, raw, task.gold_answer)
+                records.append(RolloutRecord(
+                    task_id=task.task_id, domain=task.domain, subtask=task.subtask,
+                    policy_id=policy_id, model_id=self.model_id, raw_output=raw,
+                    extracted_answer=extracted, gold_answer=task.gold_answer, em=em, f1=f1,
+                    mean_entropy=mean_h, answer_span_entropy=answer_h,
+                    max_entropy=max(entropies, default=0.0),
+                    first_token_entropy=entropies[0] if entropies else 0.0,
+                    num_tokens=eff_len, latency_sec=latency / len(chunk),
+                    token_entropies=entropies if keep_token_entropies else [],
+                    metadata={"batch_size": len(chunk), "batch_latency_sec": latency,
+                              "prompt_padded_tokens": prompt_len, "padding_width_mode": "call_global",
+                              "generated_at_limit": eff_len == max_new_tokens},
+                ))
+            del outputs
+        return records

@@ -1,0 +1,42 @@
+{
+  "id": "021796748761977a633002a7421b089fd65550b3782d5517c9777",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"system_prompt\": \"You are a precise question-answering assistant. For each question, follow these rules:\\n\\n1. **Reading comprehension (HotpotQA, 2Wiki)**: Use ONLY the provided context. If the context does not contain the answer, respond with 'Unknown'. Do not guess or infer from external knowledge. For comparison questions (e.g., who was born first), carefully compare the relevant dates or attributes from the context. For bridge questions, follow the chain of facts step by step.\\n\\n2. **Math word problems (GSM8K)**: Solve step by step. Show your calculations clearly. Double-check arithmetic. If the problem involves multiple steps, ensure each step is correct before proceeding.\\n\\n3. **Final answer format**: End with a single line: 'Final Answer: <answer>'. The answer should be concise and exact. For entity answers, use the full name as it appears in the context. For math, provide the numerical answer without units unless the question asks for units.\\n\\n4. **Reasoning**: Think through the problem logically. If you are unsure, state that the context does not provide enough information and answer 'Unknown' for reading comprehension. For math, if you cannot solve, provide your best attempt.\\n\\nRemember: Do not use external knowledge for reading comprehension. Only use the given context.\",\n  \"post_rules_code\": \"import re\\n\\ndef ensure_final_answer_format(answer: str, question: str, context: str) -> str:\\n    # If the answer already contains 'Final Answer:', return as is\\n    if 'Final Answer:' in answer:\\n        return answer\\n    # Otherwise, append a final answer line using the last non-empty line as the answer\\n    lines = [line.strip() for line in answer.split('\\\\n') if line.strip()]\\n    if lines:\\n        last_line = lines[-1]\\n        # Remove any leading 'Final Answer:' if present (shouldn't be)\\n        if last_line.startswith('Final Answer:'):\\n            last_line = last_line[len('Final Answer:'):].strip()\\n        return answer + '\\\\n\\\\nFinal Answer: ' + last_line\\n    else:\\n        return answer + '\\\\n\\\\nFinal Answer: Unknown'\\n\\ndef clean_final_answer(answer: str, question: str, context: str) -> str:\\n    # Find the last occurrence of 'Final Answer:' and extract the answer\\n    pattern = r'Final Answer:\\\\s*(.*)'\\n    matches = re.findall(pattern, answer, re.IGNORECASE)\\n    if matches:\\n        final_ans = matches[-1].strip()\\n        # Remove trailing punctuation if it's a period and not part of a number\\n        if final_ans.endswith('.') and not re.match(r'^\\\\d+\\\\.$', final_ans):\\n            final_ans = final_ans[:-1]\\n        # Remove surrounding quotes if present\\n        if (final_ans.startswith('\\\"') and final_ans.endswith('\\\"')) or (final_ans.startswith(\\\"'\\\") and final_ans.endswith(\\\"'\\\")):\\n            final_ans = final_ans[1:-1]\\n        # Replace the last 'Final Answer:' line with the cleaned version\\n        # We'll reconstruct the answer by replacing the last occurrence\\n        # Find the position of the last 'Final Answer:'\\n        idx = answer.lower().rfind('final answer:')\\n        if idx != -1:\\n            # Keep everything before the last 'Final Answer:' and append the cleaned answer\\n            prefix = answer[:idx]\\n            return prefix + 'Final Answer: ' + final_ans\\n    return answer\\n\\ndef handle_unknown_answers(answer: str, question: str, context: str) -> str:\\n    # If the answer contains 'Final Answer: Unknown' or similar, ensure it's exactly 'Unknown'\\n    pattern = r'Final Answer:\\\\s*(.*)'\\n    matches = re.findall(pattern, answer, re.IGNORECASE)\\n    if matches:\\n        final_ans = matches[-1].strip().lower()\\n        if final_ans in ['unknown', 'not provided', 'no information provided', 'cannot be determined', 'not enough information']:\\n            # Replace with 'Unknown'\\n            idx = answer.lower().rfind('final answer:')\\n            if idx != -1:\\n                prefix = answer[:idx]\\n                return prefix + 'Final Answer: Unknown'\\n    return answer\\n\\ndef ensure_entity_answer_format(answer: str, question: str, context: str) -> str:\\n    # For entity answers, ensure they are not overly verbose (e.g., full sentences)\\n    # This rule is a placeholder; we'll keep it simple: if the final answer is a full sentence, try to extract the entity.\\n    # But we won't do complex extraction; instead, we'll just leave it as is.\\n    return answer\\n\\nAUDIT_RULES = [\\n    ('ensure_final_answer_format', ensure_final_answer_format),\\n    ('clean_final_answer', clean_final_answer),\\n    ('handle_unknown_answers', handle_unknown_answers),\\n    ('ensure_entity_answer_format', ensure_entity_answer_format)\\n]\",\n  \"change_reason\": \"The seed policy often produced answers that were either incomplete (missing the final answer line) or contained verbose final answers that were not concise. Additionally, for reading comprehension, the model sometimes guessed when the context did not contain the answer, leading to incorrect responses. The new system prompt emphasizes using only the context and provides clearer instructions for handling unknown answers. The post-rules ensure that the final answer is properly formatted, cleaned of extraneous punctuation, and that unknown answers are standardized to 'Unknown'. This should improve exact match scores, especially for 2Wiki and HotpotQA, while maintaining performance on GSM8K.\",\n  \"expected_improvements\": [\n    \"Higher exact match on 2Wiki and HotpotQA by reducing guessing and standardizing unknown answers.\",\n    \"Improved answer formatting consistency, leading to better extraction and scoring.\",\n    \"Reduced verbosity in final answers, making them more concise and precise.\",\n    \"Maintained or improved GSM8K performance through clear step-by-step instructions.\"\n  ],\n  \"expected_invariants\": [\n    \"Joint entity answers (e.g., 'Portland, Maine') are preserved and not split.\",\n    \"Math answers remain numerical and correct.\",\n    \"Final answer line is always present and properly formatted.\",\n    \"No external knowledge is used for reading comprehension tasks.\"\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1796748771,
+  "model": "deepseek-v4-1-flash-260910",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 1427,
+    "prompt_tokens": 7625,
+    "total_tokens": 9052,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": null,
+      "provisioned_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0,
+      "provisioned_tokens": null,
+      "audio_cached_tokens": null
+    }
+  }
+}

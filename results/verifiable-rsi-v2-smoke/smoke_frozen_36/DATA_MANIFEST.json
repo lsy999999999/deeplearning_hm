@@ -1,0 +1,340 @@
+{
+  "seed": 20261202,
+  "smoke": true,
+  "groups": {
+    "B0": {
+      "train_task": [
+        "hotpotqa:train:5a82171f5542990a1d231f4a",
+        "hotpotqa:train:5ae78ec5554299540e5a5605",
+        "hotpotqa:train:5a72a00d5542991f9a20c53c",
+        "hotpotqa:train:5a8a35625542992d82986efd",
+        "twowiki:train:633f80660bdd11eba7f7acde48001122",
+        "twowiki:train:f8162f93089911ebbd77ac1f6bf848b6",
+        "twowiki:train:5cfee9c2089e11ebbd78ac1f6bf848b6",
+        "twowiki:train:084ccc420bdb11eba7f7acde48001122",
+        "gsm8k:train:3",
+        "gsm8k:train:43",
+        "gsm8k:train:77",
+        "gsm8k:train:109"
+      ],
+      "train_meta_probe": [
+        "hotpotqa:train:5ab9121555429919ba4e238a",
+        "hotpotqa:train:5a7a02235542996c55b2dcd3",
+        "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+        "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+        "gsm8k:train:70",
+        "gsm8k:train:31"
+      ],
+      "dev_task": [
+        "hotpotqa:train:5ae3345f55429928c4239682",
+        "hotpotqa:train:5a736bfa5542991f29ee2e03",
+        "hotpotqa:train:5a760f6855429976ec32bcf9",
+        "hotpotqa:train:5add3b665542997545bbbcd2",
+        "twowiki:train:31772f960bda11eba7f7acde48001122",
+        "twowiki:train:7fe0d88b08ec11ebbda7ac1f6bf848b6",
+        "twowiki:train:fc2ec7a60bdc11eba7f7acde48001122",
+        "twowiki:train:3be730820bdc11eba7f7acde48001122",
+        "gsm8k:train:67",
+        "gsm8k:train:50",
+        "gsm8k:train:108",
+        "gsm8k:train:97"
+      ],
+      "dev_meta_probe": [
+        "hotpotqa:train:5ac061ab554299294b218fac",
+        "hotpotqa:train:5a74f2ff5542993748c89748",
+        "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+        "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+        "gsm8k:train:32",
+        "gsm8k:train:74"
+      ],
+      "final": []
+    },
+    "B1": {
+      "train_task": [
+        "hotpotqa:train:5a82171f5542990a1d231f4a",
+        "hotpotqa:train:5ae78ec5554299540e5a5605",
+        "hotpotqa:train:5a72a00d5542991f9a20c53c",
+        "hotpotqa:train:5a8a35625542992d82986efd",
+        "twowiki:train:633f80660bdd11eba7f7acde48001122",
+        "twowiki:train:f8162f93089911ebbd77ac1f6bf848b6",
+        "twowiki:train:5cfee9c2089e11ebbd78ac1f6bf848b6",
+        "twowiki:train:084ccc420bdb11eba7f7acde48001122",
+        "gsm8k:train:3",
+        "gsm8k:train:43",
+        "gsm8k:train:77",
+        "gsm8k:train:109"
+      ],
+      "train_meta_probe": [
+        "hotpotqa:train:5ab9121555429919ba4e238a",
+        "hotpotqa:train:5a7a02235542996c55b2dcd3",
+        "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+        "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+        "gsm8k:train:70",
+        "gsm8k:train:31"
+      ],
+      "dev_task": [
+        "hotpotqa:train:5ae3345f55429928c4239682",
+        "hotpotqa:train:5a736bfa5542991f29ee2e03",
+        "hotpotqa:train:5a760f6855429976ec32bcf9",
+        "hotpotqa:train:5add3b665542997545bbbcd2",
+        "twowiki:train:31772f960bda11eba7f7acde48001122",
+        "twowiki:train:7fe0d88b08ec11ebbda7ac1f6bf848b6",
+        "twowiki:train:fc2ec7a60bdc11eba7f7acde48001122",
+        "twowiki:train:3be730820bdc11eba7f7acde48001122",
+        "gsm8k:train:67",
+        "gsm8k:train:50",
+        "gsm8k:train:108",
+        "gsm8k:train:97"
+      ],
+      "dev_meta_probe": [
+        "hotpotqa:train:5ac061ab554299294b218fac",
+        "hotpotqa:train:5a74f2ff5542993748c89748",
+        "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+        "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+        "gsm8k:train:32",
+        "gsm8k:train:74"
+      ],
+      "final": []
+    },
+    "B2": {
+      "train_task": [
+        "hotpotqa:train:5a82171f5542990a1d231f4a",
+        "hotpotqa:train:5ae78ec5554299540e5a5605",
+        "hotpotqa:train:5a72a00d5542991f9a20c53c",
+        "hotpotqa:train:5a8a35625542992d82986efd",
+        "twowiki:train:633f80660bdd11eba7f7acde48001122",
+        "twowiki:train:f8162f93089911ebbd77ac1f6bf848b6",
+        "twowiki:train:5cfee9c2089e11ebbd78ac1f6bf848b6",
+        "twowiki:train:084ccc420bdb11eba7f7acde48001122",
+        "gsm8k:train:3",
+        "gsm8k:train:43",
+        "gsm8k:train:77",
+        "gsm8k:train:109"
+      ],
+      "train_meta_probe": [
+        "hotpotqa:train:5ab9121555429919ba4e238a",
+        "hotpotqa:train:5a7a02235542996c55b2dcd3",
+        "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+        "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+        "gsm8k:train:70",
+        "gsm8k:train:31"
+      ],
+      "dev_task": [
+        "hotpotqa:train:5ae3345f55429928c4239682",
+        "hotpotqa:train:5a736bfa5542991f29ee2e03",
+        "hotpotqa:train:5a760f6855429976ec32bcf9",
+        "hotpotqa:train:5add3b665542997545bbbcd2",
+        "twowiki:train:31772f960bda11eba7f7acde48001122",
+        "twowiki:train:7fe0d88b08ec11ebbda7ac1f6bf848b6",
+        "twowiki:train:fc2ec7a60bdc11eba7f7acde48001122",
+        "twowiki:train:3be730820bdc11eba7f7acde48001122",
+        "gsm8k:train:67",
+        "gsm8k:train:50",
+        "gsm8k:train:108",
+        "gsm8k:train:97"
+      ],
+      "dev_meta_probe": [
+        "hotpotqa:train:5ac061ab554299294b218fac",
+        "hotpotqa:train:5a74f2ff5542993748c89748",
+        "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+        "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+        "gsm8k:train:32",
+        "gsm8k:train:74"
+      ],
+      "final": []
+    },
+    "B3": {
+      "train_task": [
+        "hotpotqa:train:5a82171f5542990a1d231f4a",
+        "hotpotqa:train:5ae78ec5554299540e5a5605",
+        "hotpotqa:train:5a72a00d5542991f9a20c53c",
+        "hotpotqa:train:5a8a35625542992d82986efd",
+        "twowiki:train:633f80660bdd11eba7f7acde48001122",
+        "twowiki:train:f8162f93089911ebbd77ac1f6bf848b6",
+        "twowiki:train:5cfee9c2089e11ebbd78ac1f6bf848b6",
+        "twowiki:train:084ccc420bdb11eba7f7acde48001122",
+        "gsm8k:train:3",
+        "gsm8k:train:43",
+        "gsm8k:train:77",
+        "gsm8k:train:109"
+      ],
+      "train_meta_probe": [
+        "hotpotqa:train:5ab9121555429919ba4e238a",
+        "hotpotqa:train:5a7a02235542996c55b2dcd3",
+        "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+        "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+        "gsm8k:train:70",
+        "gsm8k:train:31"
+      ],
+      "dev_task": [
+        "hotpotqa:train:5ae3345f55429928c4239682",
+        "hotpotqa:train:5a736bfa5542991f29ee2e03",
+        "hotpotqa:train:5a760f6855429976ec32bcf9",
+        "hotpotqa:train:5add3b665542997545bbbcd2",
+        "twowiki:train:31772f960bda11eba7f7acde48001122",
+        "twowiki:train:7fe0d88b08ec11ebbda7ac1f6bf848b6",
+        "twowiki:train:fc2ec7a60bdc11eba7f7acde48001122",
+        "twowiki:train:3be730820bdc11eba7f7acde48001122",
+        "gsm8k:train:67",
+        "gsm8k:train:50",
+        "gsm8k:train:108",
+        "gsm8k:train:97"
+      ],
+      "dev_meta_probe": [
+        "hotpotqa:train:5ac061ab554299294b218fac",
+        "hotpotqa:train:5a74f2ff5542993748c89748",
+        "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+        "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+        "gsm8k:train:32",
+        "gsm8k:train:74"
+      ],
+      "final": []
+    },
+    "M(fixed)": {
+      "train_task": [
+        "hotpotqa:train:5a82171f5542990a1d231f4a",
+        "hotpotqa:train:5ae78ec5554299540e5a5605",
+        "hotpotqa:train:5a72a00d5542991f9a20c53c",
+        "hotpotqa:train:5a8a35625542992d82986efd",
+        "twowiki:train:633f80660bdd11eba7f7acde48001122",
+        "twowiki:train:f8162f93089911ebbd77ac1f6bf848b6",
+        "twowiki:train:5cfee9c2089e11ebbd78ac1f6bf848b6",
+        "twowiki:train:084ccc420bdb11eba7f7acde48001122",
+        "gsm8k:train:3",
+        "gsm8k:train:43",
+        "gsm8k:train:77",
+        "gsm8k:train:109"
+      ],
+      "train_meta_probe": [
+        "hotpotqa:train:5ab9121555429919ba4e238a",
+        "hotpotqa:train:5a7a02235542996c55b2dcd3",
+        "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+        "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+        "gsm8k:train:70",
+        "gsm8k:train:31"
+      ],
+      "dev_task": [
+        "hotpotqa:train:5ae3345f55429928c4239682",
+        "hotpotqa:train:5a736bfa5542991f29ee2e03",
+        "hotpotqa:train:5a760f6855429976ec32bcf9",
+        "hotpotqa:train:5add3b665542997545bbbcd2",
+        "twowiki:train:31772f960bda11eba7f7acde48001122",
+        "twowiki:train:7fe0d88b08ec11ebbda7ac1f6bf848b6",
+        "twowiki:train:fc2ec7a60bdc11eba7f7acde48001122",
+        "twowiki:train:3be730820bdc11eba7f7acde48001122",
+        "gsm8k:train:67",
+        "gsm8k:train:50",
+        "gsm8k:train:108",
+        "gsm8k:train:97"
+      ],
+      "dev_meta_probe": [
+        "hotpotqa:train:5ac061ab554299294b218fac",
+        "hotpotqa:train:5a74f2ff5542993748c89748",
+        "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+        "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+        "gsm8k:train:32",
+        "gsm8k:train:74"
+      ],
+      "final": []
+    },
+    "M(self)": {
+      "train_task": [
+        "hotpotqa:train:5a82171f5542990a1d231f4a",
+        "hotpotqa:train:5ae78ec5554299540e5a5605",
+        "hotpotqa:train:5a72a00d5542991f9a20c53c",
+        "hotpotqa:train:5a8a35625542992d82986efd",
+        "twowiki:train:633f80660bdd11eba7f7acde48001122",
+        "twowiki:train:f8162f93089911ebbd77ac1f6bf848b6",
+        "twowiki:train:5cfee9c2089e11ebbd78ac1f6bf848b6",
+        "twowiki:train:084ccc420bdb11eba7f7acde48001122",
+        "gsm8k:train:3",
+        "gsm8k:train:43",
+        "gsm8k:train:77",
+        "gsm8k:train:109"
+      ],
+      "train_meta_probe": [
+        "hotpotqa:train:5ab9121555429919ba4e238a",
+        "hotpotqa:train:5a7a02235542996c55b2dcd3",
+        "twowiki:train:ffa7b4a20bdb11eba7f7acde48001122",
+        "twowiki:train:9c76e75e0bdb11eba7f7acde48001122",
+        "gsm8k:train:70",
+        "gsm8k:train:31"
+      ],
+      "dev_task": [
+        "hotpotqa:train:5ae3345f55429928c4239682",
+        "hotpotqa:train:5a736bfa5542991f29ee2e03",
+        "hotpotqa:train:5a760f6855429976ec32bcf9",
+        "hotpotqa:train:5add3b665542997545bbbcd2",
+        "twowiki:train:31772f960bda11eba7f7acde48001122",
+        "twowiki:train:7fe0d88b08ec11ebbda7ac1f6bf848b6",
+        "twowiki:train:fc2ec7a60bdc11eba7f7acde48001122",
+        "twowiki:train:3be730820bdc11eba7f7acde48001122",
+        "gsm8k:train:67",
+        "gsm8k:train:50",
+        "gsm8k:train:108",
+        "gsm8k:train:97"
+      ],
+      "dev_meta_probe": [
+        "hotpotqa:train:5ac061ab554299294b218fac",
+        "hotpotqa:train:5a74f2ff5542993748c89748",
+        "twowiki:train:20115d0a0bdd11eba7f7acde48001122",
+        "twowiki:train:648c535e0bdd11eba7f7acde48001122",
+        "gsm8k:train:32",
+        "gsm8k:train:74"
+      ],
+      "final": []
+    }
+  },
+  "pool_id_sha256": {
+    "B0": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B1": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B2": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "B3": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "M(fixed)": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c",
+    "M(self)": "8af50fb6ec699019e61a7548a362548eada35be6947d87df4827253b7fa3021c"
+  },
+  "all_groups_equal": true,
+  "final_exposure_overlap": 0,
+  "pool_sizes": {
+    "train_task": 12,
+    "train_meta_probe": 6,
+    "dev_task": 12,
+    "dev_meta_probe": 6,
+    "final": 0
+  },
+  "tasks_sha256": "1988d0278b4b39c322e348c79dd2a83189c0143c4cbae04ab4bd6b71be45b520",
+  "source_provenance": {
+    "hotpotqa": {
+      "dataset": "hotpotqa/hotpot_qa",
+      "config": "distractor",
+      "source_split": "train",
+      "sample_frame": "first 120 source rows",
+      "seed": 20261202,
+      "scope": "engineering smoke; not the formal randomized benchmark"
+    },
+    "twowiki": {
+      "dataset": "framolfese/2WikiMultihopQA",
+      "config": "default",
+      "source_split": "train",
+      "sample_frame": "first 120 source rows",
+      "seed": 20261202,
+      "scope": "engineering smoke; not the formal randomized benchmark"
+    },
+    "gsm8k": {
+      "dataset": "openai/gsm8k",
+      "config": "main",
+      "source_split": "train",
+      "sample_frame": "first 120 source rows",
+      "seed": 20261202,
+      "scope": "engineering smoke; not the formal randomized benchmark"
+    }
+  },
+  "formal_final_created": false,
+  "split_per_domain": {
+    "train_task": 4,
+    "train_meta_probe": 2,
+    "dev_task": 4,
+    "dev_meta_probe": 2,
+    "final": 0
+  }
+}
