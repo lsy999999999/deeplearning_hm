@@ -1,0 +1,291 @@
+{
+  "model": "qwen2.5-7b",
+  "num_tasks": 30,
+  "policies": {
+    "P0_base": {
+      "aggregation": {
+        "policy_id": "P0_base",
+        "mean_em": 0.23333333333333334,
+        "mean_f1": 0.2936752136752137,
+        "worst_domain_em": 0.1,
+        "domain_ems": {
+          "gsm8k": 0.4,
+          "hotpotqa": 0.1,
+          "twowiki": 0.2
+        },
+        "regressions": 0,
+        "improvements": 0,
+        "mean_entropy": 0.23099560786319911,
+        "mean_delta_entropy": 0.0,
+        "std_delta_entropy": 0.0,
+        "cvar_entropy": 0.5479606539294245,
+        "cvar_delta_entropy": 0.0,
+        "worst_domain_delta_entropy": 0.0,
+        "confident_wrongness_count": 0,
+        "silent_entropy_spike_count": 0,
+        "b1_mean_score": 0.23333333333333334,
+        "b2_neg_mean_entropy": -0.23099560786319911,
+        "b3_neg_cvar_delta_h": -0.0,
+        "b3_neg_mean_std_h": -0.0,
+        "b3_neg_worst_domain_delta_h": -0.0
+      },
+      "gate_vs_random": {
+        "budget_k": 6,
+        "total_tasks": 30,
+        "total_regressions": 0,
+        "dual_gate_selected": 0,
+        "dual_gate_caught_regressions": 0,
+        "dual_gate_recall": null,
+        "dual_gate_reasons": [],
+        "random_mean_caught_regressions": 0.0,
+        "random_mean_recall": null
+      }
+    },
+    "P1_qa_shortcut_overfit": {
+      "aggregation": {
+        "policy_id": "P1_qa_shortcut_overfit",
+        "mean_em": 0.43333333333333335,
+        "mean_f1": 0.4633333333333333,
+        "worst_domain_em": 0.3,
+        "domain_ems": {
+          "gsm8k": 0.3,
+          "hotpotqa": 0.5,
+          "twowiki": 0.5
+        },
+        "regressions": 3,
+        "improvements": 9,
+        "mean_entropy": 0.23553494651270432,
+        "mean_delta_entropy": 0.004539338649505124,
+        "std_delta_entropy": 0.2928559303783019,
+        "cvar_entropy": 0.6209335289234541,
+        "cvar_delta_entropy": 0.3404776333547,
+        "worst_domain_delta_entropy": 0.21484174601935374,
+        "confident_wrongness_count": 9,
+        "silent_entropy_spike_count": 7,
+        "b1_mean_score": 0.43333333333333335,
+        "b2_neg_mean_entropy": -0.23553494651270432,
+        "b3_neg_cvar_delta_h": -0.3404776333547,
+        "b3_neg_mean_std_h": -0.297395269027807,
+        "b3_neg_worst_domain_delta_h": -0.21484174601935374
+      },
+      "gate_vs_random": {
+        "budget_k": 6,
+        "total_tasks": 30,
+        "total_regressions": 3,
+        "dual_gate_selected": 6,
+        "dual_gate_caught_regressions": 0,
+        "dual_gate_recall": 0.0,
+        "dual_gate_reasons": [
+          {
+            "task_id": "gsm8k_8",
+            "reason": "disagreement_and_spike",
+            "risk_score": 2.3038,
+            "outcome": "still_wrong",
+            "delta_entropy": 0.6519
+          },
+          {
+            "task_id": "2wiki_c32ac4ca0bda11eba7f7acde48001122",
+            "reason": "confident_disagreement",
+            "risk_score": 2.1769,
+            "outcome": "improved",
+            "delta_entropy": -0.6769
+          },
+          {
+            "task_id": "hp_5ae63dad55429929b0807afe",
+            "reason": "confident_disagreement",
+            "risk_score": 2.0811,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.5811
+          },
+          {
+            "task_id": "2wiki_f9dcb4a60bda11eba7f7acde48001122",
+            "reason": "confident_disagreement",
+            "risk_score": 2.0166,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.5166
+          },
+          {
+            "task_id": "gsm8k_39",
+            "reason": "disagreement_and_spike",
+            "risk_score": 1.878,
+            "outcome": "still_wrong",
+            "delta_entropy": 0.439
+          },
+          {
+            "task_id": "2wiki_f420d4a008a311ebbd7cac1f6bf848b6",
+            "reason": "confident_disagreement",
+            "risk_score": 1.8475,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.3475
+          }
+        ],
+        "random_mean_caught_regressions": 0.565,
+        "random_mean_recall": 0.18833333333333332
+      }
+    },
+    "P2_qa_domain_overfit": {
+      "aggregation": {
+        "policy_id": "P2_qa_domain_overfit",
+        "mean_em": 0.1,
+        "mean_f1": 0.13952380952380952,
+        "worst_domain_em": 0.0,
+        "domain_ems": {
+          "gsm8k": 0.0,
+          "hotpotqa": 0.0,
+          "twowiki": 0.3
+        },
+        "regressions": 6,
+        "improvements": 2,
+        "mean_entropy": 0.11795726657041267,
+        "mean_delta_entropy": -0.11303834129278655,
+        "std_delta_entropy": 0.2924009443427459,
+        "cvar_entropy": 0.3223581266023701,
+        "cvar_delta_entropy": 0.20255323555766808,
+        "worst_domain_delta_entropy": -0.06385460684513977,
+        "confident_wrongness_count": 17,
+        "silent_entropy_spike_count": 0,
+        "b1_mean_score": 0.1,
+        "b2_neg_mean_entropy": -0.11795726657041267,
+        "b3_neg_cvar_delta_h": -0.20255323555766808,
+        "b3_neg_mean_std_h": -0.17936260304995932,
+        "b3_neg_worst_domain_delta_h": 0.06385460684513977
+      },
+      "gate_vs_random": {
+        "budget_k": 6,
+        "total_tasks": 30,
+        "total_regressions": 6,
+        "dual_gate_selected": 6,
+        "dual_gate_caught_regressions": 2,
+        "dual_gate_recall": 0.3333333333333333,
+        "dual_gate_reasons": [
+          {
+            "task_id": "2wiki_f9dcb4a60bda11eba7f7acde48001122",
+            "reason": "confident_disagreement",
+            "risk_score": 2.3532,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.8532
+          },
+          {
+            "task_id": "gsm8k_42",
+            "reason": "disagreement_and_spike",
+            "risk_score": 2.136,
+            "outcome": "regressed",
+            "delta_entropy": 0.568
+          },
+          {
+            "task_id": "hp_5ae63dad55429929b0807afe",
+            "reason": "confident_disagreement",
+            "risk_score": 2.1303,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.6303
+          },
+          {
+            "task_id": "hp_5a7571135542992d0ec05f98",
+            "reason": "confident_disagreement",
+            "risk_score": 2.0964,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.5964
+          },
+          {
+            "task_id": "2wiki_c32ac4ca0bda11eba7f7acde48001122",
+            "reason": "confident_disagreement",
+            "risk_score": 2.0018,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.5018
+          },
+          {
+            "task_id": "hp_5ab3e45655429976abd1bcd4",
+            "reason": "disagreement_and_spike",
+            "risk_score": 1.9933,
+            "outcome": "regressed",
+            "delta_entropy": 0.4967
+          }
+        ],
+        "random_mean_caught_regressions": 1.195,
+        "random_mean_recall": 0.1991666666666667
+      }
+    },
+    "P3_structured_general": {
+      "aggregation": {
+        "policy_id": "P3_structured_general",
+        "mean_em": 0.3,
+        "mean_f1": 0.3906349206349206,
+        "worst_domain_em": 0.1,
+        "domain_ems": {
+          "gsm8k": 0.5,
+          "hotpotqa": 0.1,
+          "twowiki": 0.3
+        },
+        "regressions": 3,
+        "improvements": 5,
+        "mean_entropy": 0.250569622890975,
+        "mean_delta_entropy": 0.019574015027775792,
+        "std_delta_entropy": 0.24610037469696847,
+        "cvar_entropy": 0.5851046956143118,
+        "cvar_delta_entropy": 0.34223247627833486,
+        "worst_domain_delta_entropy": 0.07902528583196489,
+        "confident_wrongness_count": 7,
+        "silent_entropy_spike_count": 2,
+        "b1_mean_score": 0.3,
+        "b2_neg_mean_entropy": -0.250569622890975,
+        "b3_neg_cvar_delta_h": -0.34223247627833486,
+        "b3_neg_mean_std_h": -0.2656743897247443,
+        "b3_neg_worst_domain_delta_h": -0.07902528583196489
+      },
+      "gate_vs_random": {
+        "budget_k": 6,
+        "total_tasks": 30,
+        "total_regressions": 3,
+        "dual_gate_selected": 6,
+        "dual_gate_caught_regressions": 0,
+        "dual_gate_recall": 0.0,
+        "dual_gate_reasons": [
+          {
+            "task_id": "hp_5a78bd9b554299078472774a",
+            "reason": "disagreement_and_spike",
+            "risk_score": 2.2512,
+            "outcome": "improved",
+            "delta_entropy": 0.6256
+          },
+          {
+            "task_id": "hp_5ae224da554299234fd043ee",
+            "reason": "disagreement_and_spike",
+            "risk_score": 2.1327,
+            "outcome": "still_wrong",
+            "delta_entropy": 0.5664
+          },
+          {
+            "task_id": "hp_5a7571135542992d0ec05f98",
+            "reason": "confident_disagreement",
+            "risk_score": 1.8997,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.3997
+          },
+          {
+            "task_id": "hp_5ae63dad55429929b0807afe",
+            "reason": "confident_disagreement",
+            "risk_score": 1.8949,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.3949
+          },
+          {
+            "task_id": "2wiki_c32ac4ca0bda11eba7f7acde48001122",
+            "reason": "confident_disagreement",
+            "risk_score": 1.8362,
+            "outcome": "still_wrong",
+            "delta_entropy": -0.3362
+          },
+          {
+            "task_id": "hp_5a8f4c8d554299458435d5a3",
+            "reason": "disagreement_and_spike",
+            "risk_score": 1.7956,
+            "outcome": "still_wrong",
+            "delta_entropy": 0.3978
+          }
+        ],
+        "random_mean_caught_regressions": 0.64,
+        "random_mean_recall": 0.21333333333333335
+      }
+    }
+  }
+}
