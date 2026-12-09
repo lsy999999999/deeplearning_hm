@@ -124,11 +124,16 @@ class LocalLogitsTaskRunner:
             with torch.inference_mode():
                 outputs = self.model.generate(
                     **inputs, max_new_tokens=max_new_tokens, do_sample=False,
-                    return_dict_in_generate=True, output_scores=True,
+                    return_dict_in_generate=True, output_scores=False, output_logits=True,
                     eos_token_id=self.stop_token_ids,
                     pad_token_id=self.tokenizer.pad_token_id,
                 )
-                all_entropies = self.step_entropies(outputs.scores)
+                # Raw logits precede repetition penalties and other generation processors.
+                # The scores fallback supports the lightweight unit-test model only.
+                entropy_logits = getattr(outputs, 'logits', None)
+                if entropy_logits is None:
+                    entropy_logits = outputs.scores
+                all_entropies = self.step_entropies(entropy_logits)
             if str(self.device).startswith("cuda"):
                 torch.cuda.synchronize(self.device)
             latency = time.perf_counter() - t0
@@ -155,6 +160,7 @@ class LocalLogitsTaskRunner:
                     token_entropies=entropies if keep_token_entropies else [],
                     metadata={"batch_size": len(chunk), "batch_latency_sec": latency,
                               "prompt_padded_tokens": prompt_len, "padding_width_mode": "call_global",
+                              "entropy_definition": "raw_last_layer_logits_v1",
                               "generated_at_limit": eff_len == max_new_tokens},
                 ))
             del outputs

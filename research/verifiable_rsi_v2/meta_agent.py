@@ -46,15 +46,17 @@ def strict_object(text):
 
 class MatpoolMetaClient:
     base_url = "https://token.matpool.com/v1"
-    model = "DeepSeek-V4-Flash"
+    model = "DeepSeek-V4.1-Flash"
 
-    def __init__(self, output_dir, max_api_calls=6, transport=None):
-        if not isinstance(max_api_calls, int) or not 0 <= max_api_calls <= 6:
-            raise ValueError("Smoke API cap must be between 0 and 6")
+    def __init__(self, output_dir, max_api_calls=6, transport=None, *, main_study=False,
+                 max_tokens=3000):
+        if not isinstance(max_api_calls, int) or not 0 <= max_api_calls <= (45 if main_study else 6):
+            raise ValueError("API cap exceeds the declared smoke/main study budget")
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.max_api_calls = max_api_calls
         self.transport = transport  # Dependency injection for zero-API tests only.
+        self.max_tokens = max_tokens
         self.lock = threading.Lock()
         self.secret = os.environ.get("MATPOOL_API_KEY", "")
         if transport is None:
@@ -96,7 +98,7 @@ class MatpoolMetaClient:
         if len(json.dumps(messages, ensure_ascii=False)) > 60000:
             raise MetaResponseError("Input exceeds 60000 characters; no request sent")
         request = {"model": self.model, "messages": messages, "temperature": 0,
-                   "max_tokens": 3000, "extra_body": {"thinking": {"type": "disabled"}}}
+                   "max_tokens": self.max_tokens, "extra_body": {"thinking": {"type": "disabled"}}}
         idx = self.reserve(purpose)
         folder = self.output_dir / f"call_{idx:02d}_{purpose}"
         write_json(folder / "request_sanitized.json", self.sanitize({

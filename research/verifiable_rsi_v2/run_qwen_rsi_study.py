@@ -40,7 +40,8 @@ def parse_task_candidate(obj, policy_id, parent_id, meta_id):
                       obj["change_reason"], obj["expected_improvements"], obj["expected_invariants"])
 
 
-def evaluate_policy(runner, tasks, policy, batch_size=4):
+def evaluate_policy(runner, tasks, policy, batch_size=None):
+    batch_size = batch_size or getattr(runner, 'batch_size', 4)
     raw = runner.run_batch(tasks, policy.system_prompt, policy.policy_id,
                            max_new_tokens=256, batch_size=batch_size)
     rows = [{"answer": r.raw_output, "question": t.question, "context": t.context}
@@ -61,6 +62,8 @@ def inspect_candidate(parent, raw, final, tasks, policy, budget_k):
     gate = parent_weighted_dual_gate(deltas, budget_k)
     replay = sandbox_counterfactual_report(raw, tasks, policy.post_rules_code,
                                           [g.task_id for g in gate], deltas)
+    # Directed repair also applies to per-item regressions hidden by a flat domain mean.
+    replay['blocked'] = replay['blocked'] or any(d.outcome_bucket == 'regressed' for d in deltas)
     return {"aggregation": aggregate_candidate(policy.policy_id, deltas).to_dict(),
             "gate": [{"task_id": g.task_id, "risk_score": g.risk_score, "reason": g.reason}
                      for g in gate], "counterfactual": replay}

@@ -1,5 +1,7 @@
 # CA-RSI：自我改进中的错误定位与修复
 
+[2026-12-09 分工与实验安排](docs/verifiable-rsi-v2/COURSE_TEAM_PLAN_20261209.md)：A/B 交付、五项同步格式、主实验、消融及论文图表要求。
+
 **研究问题：智能体修改自己以后，能否发现有害修改、验证原因并修复，同时保留有效改进？**
 
 **11 月 29 日继续：[Meta角色自修与固定Meta同机会对照已完成](results/meta-role-repair-20261129/REPORT_CN.md)。** Meta自行修改证据排序和修复策略，实际生成新Task补丁；固定组修共同导演和简单否定，自改组只修共同导演。相同Task起点与一次修复机会下，学习27/41→固定29、自改28；新人工检查14/32→20、16，两组均新增2条名词角色退步。自改Meta未被提升，错误路径和全部失败已记录。3次调用36,638tokens。[机器修改与理由](results/meta-role-repair-20261129/RSI_ITERATIONS.md) · [零调用复核](docs/meta-role-repair.zh-CN.md)。

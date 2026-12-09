@@ -21,3 +21,8 @@ datasets/
 
 # Local standalone Python runtime used on the development server.
 .runtime/
+
+# Server-only environments and generated frozen study inputs.
+.venv-*/
+configs/study_v2/
+.DS_Store
