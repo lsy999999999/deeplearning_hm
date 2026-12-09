@@ -1,0 +1,30 @@
+{
+  "actual_api_calls": 1,
+  "max_api_calls": 1,
+  "receipts": [
+    {
+      "call_id": 1,
+      "purpose": "server_connectivity",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 18,
+      "completion_tokens": 6,
+      "cached_tokens": 0,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "c473707d97603f19d11cdf32fdacc7b5",
+      "finish_reason": "stop",
+      "content_sha256": "4fa60e3205a3bb9370b69043710ad1f089fb8185cd3fdd0cf9513d03a7bd6f89",
+      "api_latency_sec": 2.28496433699911
+    }
+  ],
+  "missing_receipts": 0,
+  "prompt_tokens": 18,
+  "prompt_tokens_unknown_calls": 0,
+  "completion_tokens": 6,
+  "completion_tokens_unknown_calls": 0,
+  "cached_tokens": 0,
+  "cached_tokens_unknown_calls": 0,
+  "api_latency_sec": 2.28496433699911,
+  "api_latency_sec_unknown_calls": 0
+}

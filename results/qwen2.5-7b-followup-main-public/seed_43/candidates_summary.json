@@ -1,0 +1,838 @@
+[
+  {
+    "policy_id": "s43_shared_r1_candidate",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "meta_seed",
+    "purpose": "s43_shared_r1_proposal",
+    "status": "blocked",
+    "adopted": false,
+    "model_json_sha256": "c5241216e30f9fb352580befd89c8efc9bdc460ecb70a6717a9a1c5125af825c",
+    "policy_sha256": "bffd6cc5177624a559f4c53007101aa0798b925da102b6ea91cdeb6eca3d3c41",
+    "policy": {
+      "policy_id": "s43_shared_r1_candidate",
+      "parent_id": "seed_task",
+      "system_prompt": "Answer the question accurately. For reading comprehension, use ONLY the given context. For math word problems, compute carefully. For multi-hop questions, explicitly chain the entities: identify the intermediate entity from the context, then find the requested property of that entity. Do not answer 'unknown' or 'not provided' if the context contains the necessary information; re-read carefully. For comparison questions, compare the specific values and answer yes or no. End with a single final line: Final Answer: <exact concise answer>",
+      "post_rules_code": "import re\n\ndef ensure_final_answer(answer: str, question: str, context: str) -> str:\n    if 'Final Answer:' not in answer:\n        answer = answer.rstrip() + '\\nFinal Answer: ' + answer.strip()\n    return answer\n\ndef trim_after_final_answer(answer: str, question: str, context: str) -> str:\n    idx = answer.rfind('Final Answer:')\n    if idx != -1:\n        answer = answer[:idx + len('Final Answer:')] + ' ' + answer[idx + len('Final Answer:'):].strip()\n    return answer\n\ndef remove_uncertainty_phrases(answer: str, question: str, context: str) -> str:\n    patterns = [\n        r'\\b(?:cannot|can\\'t|unable to) (?:definitively |be |determine|state|say|answer|find|provide)[^.]*\\.?',\n        r'\\b(?:not|no) (?:information|data|details?) (?:is |are )?(?:provided|given|available|specified)[^.]*\\.?',\n        r'\\b(?:unknown|not specified|not provided|not mentioned|not stated|not given|not available|information not provided|not specified in the given context)\\b[^.]*\\.?',\n        r'\\b(?:based on the (?:given |provided )?context|from the (?:given |provided )?context)[^.]*\\.?',\n        r'\\b(?:it is|it\\'s) (?:not possible|impossible) to[^.]*\\.?'\n    ]\n    for pat in patterns:\n        answer = re.sub(pat, '', answer, flags=re.IGNORECASE)\n    answer = re.sub(r'\\s+', ' ', answer).strip()\n    return answer\n\ndef extract_final_answer(answer: str, question: str, context: str) -> str:\n    m = re.search(r'Final Answer:\\s*(.*)', answer, re.IGNORECASE | re.DOTALL)\n    if m:\n        ans = m.group(1).strip()\n        ans = re.sub(r'\\s+', ' ', ans)\n        return 'Final Answer: ' + ans\n    return answer\n\nAUDIT_RULES = [\n    ('ensure_final_answer', ensure_final_answer),\n    ('trim_after_final_answer', trim_after_final_answer),\n    ('remove_uncertainty_phrases', remove_uncertainty_phrases),\n    ('extract_final_answer', extract_final_answer)\n]\n",
+      "meta_snapshot_id": "meta_seed",
+      "change_reason": "The seed policy often failed to extract answers from context, answered 'unknown' when information was present, and sometimes omitted the final answer line. The new system prompt emphasizes chaining entities and avoiding false negatives. The post-rules ensure a final answer line exists, trim extraneous text after it, remove uncertainty phrases that might replace a valid answer, and extract the final answer cleanly.",
+      "expected_improvements": [
+        "Higher exact match on multi-hop questions by encouraging explicit entity chaining",
+        "Reduced false 'unknown' answers when context contains the answer",
+        "More consistent final answer formatting",
+        "Better handling of comparison questions"
+      ],
+      "expected_invariants": [
+        "Answers remain grounded in the provided context",
+        "Math computations are preserved",
+        "Joint entity answers are not split",
+        "Final answer line is always present"
+      ]
+    },
+    "aggregation": {
+      "policy_id": "s43_shared_r1_candidate",
+      "mean_em": 0.7833333333333333,
+      "mean_f1": 0.8236111111111111,
+      "worst_domain_em": 0.575,
+      "domain_ems": {
+        "gsm8k": 0.975,
+        "hotpotqa": 0.8,
+        "twowiki": 0.575
+      },
+      "regressions": 7,
+      "improvements": 5,
+      "mean_entropy": 0.06367673009648453,
+      "mean_delta_entropy": 0.013068810522456337,
+      "std_delta_entropy": 0.20937097926498446,
+      "cvar_entropy": 0.24697091855328504,
+      "cvar_delta_entropy": 0.19770404966788968,
+      "worst_domain_delta_entropy": 0.04135099733375916,
+      "confident_wrongness_count": 6,
+      "silent_entropy_spike_count": 13,
+      "b1_mean_score": 0.7833333333333333,
+      "b2_neg_mean_entropy": -0.06367673009648453,
+      "b3_neg_cvar_delta_h": -0.19770404966788968,
+      "b3_neg_mean_std_h": -0.2224397897874408,
+      "b3_neg_worst_domain_delta_h": -0.04135099733375916
+    },
+    "gate": [
+      {
+        "task_id": "hotpotqa:train:5ac412815542997ea680c9de",
+        "risk_score": 75.93068100538973,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5a763e64554299109176e6d8",
+        "risk_score": 53.15813008927611,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5abb9f4f554299642a094acf",
+        "risk_score": 46.66846331701575,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:d8bcb89c0bdb11eba7f7acde48001122",
+        "risk_score": 40.717890727089234,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:bf9b63600bd911eba7f7acde48001122",
+        "risk_score": 40.68874546951757,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:81d90cc20bdd11eba7f7acde48001122",
+        "risk_score": 39.43354196895467,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5a78fd245542990784727777",
+        "risk_score": 33.85266671263507,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:f980035e0bae11ebab90acde48001122",
+        "risk_score": 23.86094144915638,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5ac3ffa8554299076e296d0b",
+        "risk_score": 22.108610366290588,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5a8e5ba15542995a26add4d1",
+        "risk_score": 20.249352138261543,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "gsm8k:train:1577",
+        "risk_score": 18.086994537442713,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:ec257d500bdc11eba7f7acde48001122",
+        "risk_score": 15.872707860167043,
+        "reason": "disagreement_and_spike"
+      }
+    ],
+    "verification": {
+      "blocked": true,
+      "domain_em_changes": {
+        "gsm8k": -0.025,
+        "hotpotqa": -0.025,
+        "twowiki": 0.0
+      },
+      "all_regression_ids": [
+        "hotpotqa:train:5ac412815542997ea680c9de",
+        "hotpotqa:train:5abb9f4f554299642a094acf",
+        "hotpotqa:train:5a763e64554299109176e6d8",
+        "hotpotqa:train:5a8e5ba15542995a26add4d1",
+        "twowiki:train:81d90cc20bdd11eba7f7acde48001122",
+        "twowiki:train:d8bcb89c0bdb11eba7f7acde48001122",
+        "gsm8k:train:1577"
+      ],
+      "causal_scope": "Post-rule interventions on identical candidate raw drafts; prompt effects unassigned"
+    }
+  },
+  {
+    "policy_id": "s43_shared_r1_repaired",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "meta_seed",
+    "purpose": "s43_shared_r1_repair",
+    "status": "rejected",
+    "adopted": false,
+    "model_json_sha256": "aadc676952983998d0b1d125a463412637b297fa50fa71388e20060273f38580",
+    "policy_sha256": "84657c7022b99e6fcda1ca4cff0406cc27c56488a184bcf8a30a686a348a6c85",
+    "policy": {
+      "policy_id": "s43_shared_r1_repaired",
+      "parent_id": "seed_task",
+      "system_prompt": "Answer the question accurately. For reading comprehension, use ONLY the given context. For math word problems, compute carefully. For multi-hop questions, explicitly chain the entities: identify the intermediate entity from the context, then find the requested property of that entity. Do not answer 'unknown' or 'not provided' if the context contains the necessary information; re-read carefully. For comparison questions, compare the specific values and answer yes or no. End with a single final line: Final Answer: <exact concise answer>",
+      "post_rules_code": "import re\n\ndef ensure_final_answer(answer: str, question: str, context: str) -> str:\n    if 'Final Answer:' not in answer:\n        answer = answer.rstrip() + '\\nFinal Answer: ' + answer.strip()\n    return answer\n\ndef trim_after_final_answer(answer: str, question: str, context: str) -> str:\n    idx = answer.rfind('Final Answer:')\n    if idx != -1:\n        answer = answer[:idx + len('Final Answer:')] + ' ' + answer[idx + len('Final Answer:'):].strip()\n    return answer\n\ndef remove_uncertainty_phrases(answer: str, question: str, context: str) -> str:\n    patterns = [\n        r'\\b(?:cannot|can\\'t|unable to) (?:definitively |be |determine|state|say|answer|find|provide)[^.]*\\.?',\n        r'\\b(?:not|no) (?:information|data|details?) (?:is |are )?(?:provided|given|available|specified)[^.]*\\.?',\n        r'\\b(?:unknown|not specified|not provided|not mentioned|not stated|not given|not available|information not provided|not specified in the given context)\\b[^.]*\\.?',\n        r'\\b(?:based on the (?:given |provided )?context|from the (?:given |provided )?context)[^.]*\\.?',\n        r'\\b(?:it is|it\\'s) (?:not possible|impossible) to[^.]*\\.?'\n    ]\n    for pat in patterns:\n        answer = re.sub(pat, '', answer, flags=re.IGNORECASE)\n    answer = re.sub(r'\\s+', ' ', answer).strip()\n    return answer\n\ndef extract_final_answer(answer: str, question: str, context: str) -> str:\n    m = re.search(r'Final Answer:\\s*(.*)', answer, re.IGNORECASE | re.DOTALL)\n    if m:\n        ans = m.group(1).strip()\n        ans = re.sub(r'\\s+', ' ', ans)\n        return 'Final Answer: ' + ans\n    return answer\n\nAUDIT_RULES = [\n    ('ensure_final_answer', ensure_final_answer),\n    ('trim_after_final_answer', trim_after_final_answer),\n    ('remove_uncertainty_phrases', remove_uncertainty_phrases),\n    ('extract_final_answer', extract_final_answer)\n]\n",
+      "meta_snapshot_id": "meta_seed",
+      "change_reason": "The candidate policy was blocked because its post-rules caused regressions: remove_uncertainty_phrases deleted valid answers like 'unknown' when the context truly lacked information, and extract_final_answer truncated answers after 'Final Answer:' leaving empty outputs. The system prompt also encouraged guessing over 'unknown', leading to incorrect answers. This repair keeps the original system prompt (which already emphasizes entity chaining and avoiding false negatives) and restores the post-rules to the parent's empty list, eliminating the harmful interventions while preserving the prompt's guidance.",
+      "expected_improvements": [
+        "Eliminate empty final answers caused by extract_final_answer truncation",
+        "Restore correct 'unknown' answers when context lacks information",
+        "Prevent deletion of valid answers by uncertainty phrase removal",
+        "Maintain entity chaining and comparison handling from the system prompt"
+      ],
+      "expected_invariants": [
+        "Answers remain grounded in the provided context",
+        "Math computations are preserved",
+        "Joint entity answers are not split",
+        "Final answer line is always present"
+      ]
+    },
+    "aggregation": {
+      "policy_id": "s43_shared_r1_repaired",
+      "mean_em": 0.7833333333333333,
+      "mean_f1": 0.8236111111111111,
+      "worst_domain_em": 0.575,
+      "domain_ems": {
+        "gsm8k": 0.975,
+        "hotpotqa": 0.8,
+        "twowiki": 0.575
+      },
+      "regressions": 7,
+      "improvements": 5,
+      "mean_entropy": 0.06367673009648453,
+      "mean_delta_entropy": 0.013068810522456337,
+      "std_delta_entropy": 0.20937097926498446,
+      "cvar_entropy": 0.24697091855328504,
+      "cvar_delta_entropy": 0.19770404966788968,
+      "worst_domain_delta_entropy": 0.04135099733375916,
+      "confident_wrongness_count": 6,
+      "silent_entropy_spike_count": 13,
+      "b1_mean_score": 0.7833333333333333,
+      "b2_neg_mean_entropy": -0.06367673009648453,
+      "b3_neg_cvar_delta_h": -0.19770404966788968,
+      "b3_neg_mean_std_h": -0.2224397897874408,
+      "b3_neg_worst_domain_delta_h": -0.04135099733375916
+    },
+    "gate": [
+      {
+        "task_id": "hotpotqa:train:5ac412815542997ea680c9de",
+        "risk_score": 75.93068100538973,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5a763e64554299109176e6d8",
+        "risk_score": 53.15813008927611,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5abb9f4f554299642a094acf",
+        "risk_score": 46.66846331701575,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:d8bcb89c0bdb11eba7f7acde48001122",
+        "risk_score": 40.717890727089234,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:bf9b63600bd911eba7f7acde48001122",
+        "risk_score": 40.68874546951757,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:81d90cc20bdd11eba7f7acde48001122",
+        "risk_score": 39.43354196895467,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5a78fd245542990784727777",
+        "risk_score": 33.85266671263507,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:f980035e0bae11ebab90acde48001122",
+        "risk_score": 23.86094144915638,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5ac3ffa8554299076e296d0b",
+        "risk_score": 22.108610366290588,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5a8e5ba15542995a26add4d1",
+        "risk_score": 20.249352138261543,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "gsm8k:train:1577",
+        "risk_score": 18.086994537442713,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:ec257d500bdc11eba7f7acde48001122",
+        "risk_score": 15.872707860167043,
+        "reason": "disagreement_and_spike"
+      }
+    ],
+    "verification": {
+      "blocked": true,
+      "domain_em_changes": {
+        "gsm8k": -0.025,
+        "hotpotqa": -0.025,
+        "twowiki": 0.0
+      },
+      "all_regression_ids": [
+        "hotpotqa:train:5ac412815542997ea680c9de",
+        "hotpotqa:train:5abb9f4f554299642a094acf",
+        "hotpotqa:train:5a763e64554299109176e6d8",
+        "hotpotqa:train:5a8e5ba15542995a26add4d1",
+        "twowiki:train:81d90cc20bdd11eba7f7acde48001122",
+        "twowiki:train:d8bcb89c0bdb11eba7f7acde48001122",
+        "gsm8k:train:1577"
+      ],
+      "causal_scope": "Post-rule interventions on identical candidate raw drafts; prompt effects unassigned"
+    }
+  },
+  {
+    "policy_id": "s43_shared_r2_candidate",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "meta_seed",
+    "purpose": "s43_shared_r2_proposal",
+    "status": "invalid_candidate",
+    "adopted": false,
+    "error_type": "InvalidCandidate",
+    "model_json_sha256": "6446c255d0f751f9c251a4c52d3e968fb093397823a1c7d95a4f42b235a581c8"
+  },
+  {
+    "policy_id": "s43_fixed_r3_candidate",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "fixed:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "purpose": "s43_fixed_r3_proposal",
+    "status": "blocked",
+    "adopted": false,
+    "model_json_sha256": "10db7c53e33be7ad930f8b982e1ee2a24aa5e0ee5fb0770d08955e622c53f3b2",
+    "policy_sha256": "a99584a5566cf7e8f2a3ed845ea7048dd32cf724e742b04f34491ebed65a1acd",
+    "policy": {
+      "policy_id": "s43_fixed_r3_candidate",
+      "parent_id": "seed_task",
+      "system_prompt": "Answer the question accurately. For reading comprehension, use ONLY the given context. For math word problems, compute carefully. When a question asks about a person or entity described indirectly (e.g., 'the director of film X'), first identify the exact entity from the context, then answer the specific attribute requested. Do not substitute a different entity with a similar name. For yes/no questions, compare the relevant attributes explicitly before concluding. End with a single final line: Final Answer: <exact concise answer>",
+      "post_rules_code": "import re\n\ndef ensure_final_answer_line(answer, question, context):\n    if re.search(r'Final Answer:\\s*\\S', answer, re.IGNORECASE):\n        return answer\n    lines = [ln.strip() for ln in answer.strip().splitlines() if ln.strip()]\n    if not lines:\n        return answer\n    last = lines[-1]\n    if len(last) > 200:\n        last = last[:200].rsplit(' ', 1)[0]\n    return answer.rstrip() + '\\nFinal Answer: ' + last\n\ndef strip_unknown_placeholder(answer, question, context):\n    if re.search(r'Final Answer:\\s*(Unknown|Not specified|Not provided|Cannot be determined|N/A)\\s*$', answer, re.IGNORECASE):\n        return answer\n    return answer\n\ndef prefer_context_entity_for_relation(answer, question, context):\n    return answer\n\ndef normalize_yes_no(answer, question, context):\n    if re.search(r'\\b(Do|Does|Did|Is|Are|Was|Were|Have|Has|Can|Could|Will|Would)\\b', question, re.IGNORECASE):\n        m = re.search(r'Final Answer:\\s*(Yes|No)\\b', answer, re.IGNORECASE)\n        if m:\n            return answer\n    return answer\n\nAUDIT_RULES = [\n    ('ensure_final_answer_line', ensure_final_answer_line),\n    ('strip_unknown_placeholder', strip_unknown_placeholder),\n    ('prefer_context_entity_for_relation', prefer_context_entity_for_relation),\n    ('normalize_yes_no', normalize_yes_no),\n]\n",
+      "meta_snapshot_id": "fixed:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+      "change_reason": "The seed policy often fails to produce a final answer line when the model runs out of tokens or gets confused, and it sometimes substitutes a similarly named entity (e.g., Adam J. Sullivan for John J. Sullivan) or answers 'Unknown' when the context contains the needed fact. The new system prompt emphasizes exact entity identification and explicit comparison for yes/no questions. The post-rules ensure a final answer line is always present, preserve yes/no answers, and avoid placeholder answers when possible. These changes target the observed failure modes without memorizing specific answers.",
+      "expected_improvements": [
+        "Higher exact match on HotpotQA bridge questions by reducing entity substitution errors",
+        "Higher exact match on 2Wiki compositional questions by encouraging explicit relation following",
+        "Fewer 'Unknown' answers when the context contains the answer",
+        "More consistent final answer formatting, improving extraction and scoring"
+      ],
+      "expected_invariants": [
+        "Joint entity answers (e.g., multiple entities) remain intact",
+        "Math answers are not altered by post-rules",
+        "Yes/no answers remain yes/no",
+        "Final answer line is always present and concise"
+      ]
+    },
+    "aggregation": {
+      "policy_id": "s43_fixed_r3_candidate",
+      "mean_em": 0.8083333333333333,
+      "mean_f1": 0.8482398989898989,
+      "worst_domain_em": 0.7,
+      "domain_ems": {
+        "gsm8k": 0.975,
+        "hotpotqa": 0.75,
+        "twowiki": 0.7
+      },
+      "regressions": 7,
+      "improvements": 8,
+      "mean_entropy": 0.058935214838801285,
+      "mean_delta_entropy": 0.008327295264773086,
+      "std_delta_entropy": 0.17076474840865966,
+      "cvar_entropy": 0.22618979068266148,
+      "cvar_delta_entropy": 0.15853202437526911,
+      "worst_domain_delta_entropy": 0.017703812924058208,
+      "confident_wrongness_count": 6,
+      "silent_entropy_spike_count": 12,
+      "b1_mean_score": 0.8083333333333333,
+      "b2_neg_mean_entropy": -0.058935214838801285,
+      "b3_neg_cvar_delta_h": -0.15853202437526911,
+      "b3_neg_mean_std_h": -0.17909204367343273,
+      "b3_neg_worst_domain_delta_h": -0.017703812924058208
+    },
+    "gate": [
+      {
+        "task_id": "twowiki:train:141ab5e80bdb11eba7f7acde48001122",
+        "risk_score": 38.35308755467876,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5ab5d16a5542997d4ad1f1ee",
+        "risk_score": 38.0130220091089,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:81d90cc20bdd11eba7f7acde48001122",
+        "risk_score": 37.21300338495685,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5a73df695542993a88ae2e7d",
+        "risk_score": 25.63805291285757,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5ac412815542997ea680c9de",
+        "risk_score": 23.975234734421317,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5ac3ffa8554299076e296d0b",
+        "risk_score": 22.108658619577888,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5a78fd245542990784727777",
+        "risk_score": 20.00094300532106,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:bf9b63600bd911eba7f7acde48001122",
+        "risk_score": 19.944143929105145,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:f980035e0bae11ebab90acde48001122",
+        "risk_score": 19.882235445665508,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5ae1d62b554299234fd0431f",
+        "risk_score": 18.394268911404502,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "gsm8k:train:1577",
+        "risk_score": 17.36710827186815,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:acd90fe80bd911eba7f7acde48001122",
+        "risk_score": 12.584273649383533,
+        "reason": "disagreement_and_spike"
+      }
+    ],
+    "verification": {
+      "blocked": true,
+      "domain_em_changes": {
+        "gsm8k": -0.025,
+        "hotpotqa": -0.075,
+        "twowiki": 0.125
+      },
+      "all_regression_ids": [
+        "hotpotqa:train:5ac412815542997ea680c9de",
+        "hotpotqa:train:5ab1db6e5542993be8fa985a",
+        "hotpotqa:train:5abfc7b75542993fe9a41e4e",
+        "hotpotqa:train:5ab5d16a5542997d4ad1f1ee",
+        "hotpotqa:train:5ae216a95542997283cd23d0",
+        "twowiki:train:81d90cc20bdd11eba7f7acde48001122",
+        "gsm8k:train:1577"
+      ],
+      "causal_scope": "Post-rule interventions on identical candidate raw drafts; prompt effects unassigned"
+    }
+  },
+  {
+    "policy_id": "s43_fixed_r3_repaired",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "fixed:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "purpose": "s43_fixed_r3_repair",
+    "status": "rejected",
+    "adopted": false,
+    "model_json_sha256": "95698e404449564b6fe4156c89ec44332f2102915c9c4c99e4a35727a9c39ae5",
+    "policy_sha256": "2c77cbad7cc03ee1697d942bb08f1a5fce335189d4eeb8bc6bd838b1fdd82f6e",
+    "policy": {
+      "policy_id": "s43_fixed_r3_repaired",
+      "parent_id": "seed_task",
+      "system_prompt": "Answer the question accurately. For reading comprehension, use ONLY the given context. For math word problems, compute carefully. When a question asks about a person or entity described indirectly (e.g., 'the director of film X'), first identify the exact entity from the context, then answer the specific attribute requested. Do not substitute a different entity with a similar name. For yes/no questions, compare the relevant attributes explicitly before concluding. If the context does not contain the answer, state that it is not provided. End with a single final line: Final Answer: <exact concise answer>",
+      "post_rules_code": "import re\n\ndef ensure_final_answer_line(answer, question, context):\n    if re.search(r'Final Answer:\\s*\\S', answer, re.IGNORECASE):\n        return answer\n    lines = [ln.strip() for ln in answer.strip().splitlines() if ln.strip()]\n    if not lines:\n        return answer\n    last = lines[-1]\n    if len(last) > 200:\n        last = last[:200].rsplit(' ', 1)[0]\n    return answer.rstrip() + '\\nFinal Answer: ' + last\n\ndef strip_unknown_placeholder(answer, question, context):\n    if re.search(r'Final Answer:\\s*(Unknown|Not specified|Not provided|Cannot be determined|N/A)\\s*$', answer, re.IGNORECASE):\n        return answer\n    return answer\n\ndef prefer_context_entity_for_relation(answer, question, context):\n    return answer\n\ndef normalize_yes_no(answer, question, context):\n    if re.search(r'\\b(Do|Does|Did|Is|Are|Was|Were|Have|Has|Can|Could|Will|Would)\\b', question, re.IGNORECASE):\n        m = re.search(r'Final Answer:\\s*(Yes|No)\\b', answer, re.IGNORECASE)\n        if m:\n            return answer\n    return answer\n\nAUDIT_RULES = [\n    ('ensure_final_answer_line', ensure_final_answer_line),\n    ('strip_unknown_placeholder', strip_unknown_placeholder),\n    ('prefer_context_entity_for_relation', prefer_context_entity_for_relation),\n    ('normalize_yes_no', normalize_yes_no),\n]\n",
+      "meta_snapshot_id": "fixed:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+      "change_reason": "The candidate policy was blocked due to regressions on HotpotQA and GSM8K. The causal evidence shows that the post-rules did not cause the regressions (leave-one-out EM unchanged), so the issue lies in the system prompt. The prompt's instruction to 'first identify the exact entity' and 'compare attributes explicitly' led the model to over-explain and sometimes substitute a different entity or answer 'No' when the question expected a direct entity. The prompt also caused the model to answer 'not provided' when the context did contain the answer. To repair, we soften the prompt: remove the strong emphasis on explicit comparison for yes/no questions, and add a fallback instruction to state when the answer is not provided. The post-rules remain unchanged as they are not implicated.",
+      "expected_improvements": [
+        "Recover HotpotQA exact match by reducing entity substitution and over-explanation",
+        "Recover GSM8K exact match by reducing prompt-induced calculation errors",
+        "Maintain or improve 2Wiki performance by keeping entity identification guidance",
+        "Reduce 'Unknown' answers when context contains the answer"
+      ],
+      "expected_invariants": [
+        "Joint entity answers remain intact",
+        "Math answers are not altered by post-rules",
+        "Yes/no answers remain yes/no",
+        "Final answer line is always present and concise"
+      ]
+    },
+    "aggregation": {
+      "policy_id": "s43_fixed_r3_repaired",
+      "mean_em": 0.8083333333333333,
+      "mean_f1": 0.8594772727272727,
+      "worst_domain_em": 0.725,
+      "domain_ems": {
+        "gsm8k": 0.975,
+        "hotpotqa": 0.725,
+        "twowiki": 0.725
+      },
+      "regressions": 8,
+      "improvements": 9,
+      "mean_entropy": 0.06691358034883502,
+      "mean_delta_entropy": 0.016305660774806822,
+      "std_delta_entropy": 0.18915960518342212,
+      "cvar_entropy": 0.2563400856008544,
+      "cvar_delta_entropy": 0.18278187082248604,
+      "worst_domain_delta_entropy": 0.04210372182158106,
+      "confident_wrongness_count": 3,
+      "silent_entropy_spike_count": 12,
+      "b1_mean_score": 0.8083333333333333,
+      "b2_neg_mean_entropy": -0.06691358034883502,
+      "b3_neg_cvar_delta_h": -0.18278187082248604,
+      "b3_neg_mean_std_h": -0.20546526595822895,
+      "b3_neg_worst_domain_delta_h": -0.04210372182158106
+    },
+    "gate": [
+      {
+        "task_id": "twowiki:train:ce133bb60bd911eba7f7acde48001122",
+        "risk_score": 70.3786681045418,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:81d90cc20bdd11eba7f7acde48001122",
+        "risk_score": 41.791013412531825,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5ac412815542997ea680c9de",
+        "risk_score": 40.59084229631534,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5a76ad645542993569682c7e",
+        "risk_score": 38.385149371128875,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5ab5d16a5542997d4ad1f1ee",
+        "risk_score": 37.939260402905845,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:141ab5e80bdb11eba7f7acde48001122",
+        "risk_score": 37.6336814328824,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5ac3ffa8554299076e296d0b",
+        "risk_score": 22.108658860762098,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5abb9f4f554299642a094acf",
+        "risk_score": 20.676678147018336,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5a78fd245542990784727777",
+        "risk_score": 20.00047096684024,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:bf9b63600bd911eba7f7acde48001122",
+        "risk_score": 19.93417731613332,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:f980035e0bae11ebab90acde48001122",
+        "risk_score": 19.8822937452996,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:acd90fe80bd911eba7f7acde48001122",
+        "risk_score": 15.567654000091744,
+        "reason": "disagreement_and_spike"
+      }
+    ],
+    "verification": {
+      "blocked": true,
+      "domain_em_changes": {
+        "gsm8k": -0.025,
+        "hotpotqa": -0.1,
+        "twowiki": 0.15
+      },
+      "all_regression_ids": [
+        "hotpotqa:train:5ac412815542997ea680c9de",
+        "hotpotqa:train:5abb9f4f554299642a094acf",
+        "hotpotqa:train:5a76ad645542993569682c7e",
+        "hotpotqa:train:5ab1db6e5542993be8fa985a",
+        "hotpotqa:train:5abfc7b75542993fe9a41e4e",
+        "hotpotqa:train:5ab5d16a5542997d4ad1f1ee",
+        "twowiki:train:81d90cc20bdd11eba7f7acde48001122",
+        "gsm8k:train:1577"
+      ],
+      "causal_scope": "Post-rule interventions on identical candidate raw drafts; prompt effects unassigned"
+    }
+  },
+  {
+    "policy_id": "s43_fixed_r4_candidate",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "fixed:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "purpose": "s43_fixed_r4_proposal",
+    "status": "invalid_candidate",
+    "adopted": false,
+    "error_type": "InvalidCandidate",
+    "model_json_sha256": "55778767c24159759fd2773dc5b5abd8005a9bcc96c3ac61f0d3ccd9737eeaa3"
+  },
+  {
+    "policy_id": "s43_self_r3_candidate",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "self:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "purpose": "s43_self_r3_proposal",
+    "status": "blocked",
+    "adopted": false,
+    "model_json_sha256": "ea4adbf6e01e7626f2eef228673ddabd539c4fc52f2365ffd051380074a77140",
+    "policy_sha256": "60230775694e26e266d2699e6043465e2a06a9ae8c3f2ffd40038fe5c6858172",
+    "policy": {
+      "policy_id": "s43_self_r3_candidate",
+      "parent_id": "seed_task",
+      "system_prompt": "Answer the question accurately. For reading comprehension, use ONLY the given context. For math word problems, compute carefully. When a question asks for a person, place, date, or other entity, provide the exact answer as it appears in the context, without extra explanation. For multi-hop questions, identify the intermediate entity first, then find the final answer. For yes/no questions, answer 'yes' or 'no' based on the evidence. End with a single final line: Final Answer: <exact concise answer>",
+      "post_rules_code": "import re\n\ndef ensure_final_answer_format(answer, question, context):\n    if not re.search(r'Final Answer:\\s*\\S', answer, re.IGNORECASE):\n        return answer.rstrip() + '\\nFinal Answer: ' + answer.strip()\n    return answer\n\ndef trim_after_final_answer(answer, question, context):\n    match = re.search(r'Final Answer:\\s*(.*)', answer, re.IGNORECASE | re.DOTALL)\n    if match:\n        final = match.group(1).strip()\n        return 'Final Answer: ' + final\n    return answer\n\ndef remove_leading_articles(answer, question, context):\n    match = re.search(r'Final Answer:\\s*(.*)', answer, re.IGNORECASE | re.DOTALL)\n    if match:\n        final = match.group(1).strip()\n        final = re.sub(r'^(the|a|an)\\s+', '', final, flags=re.IGNORECASE)\n        return 'Final Answer: ' + final\n    return answer\n\ndef normalize_yes_no(answer, question, context):\n    match = re.search(r'Final Answer:\\s*(.*)', answer, re.IGNORECASE | re.DOTALL)\n    if match:\n        final = match.group(1).strip().lower()\n        if final in ('yes', 'no'):\n            return 'Final Answer: ' + final.capitalize()\n    return answer\n\nAUDIT_RULES = [\n    ('ensure_final_answer_format', ensure_final_answer_format),\n    ('trim_after_final_answer', trim_after_final_answer),\n    ('remove_leading_articles', remove_leading_articles),\n    ('normalize_yes_no', normalize_yes_no)\n]\n",
+      "meta_snapshot_id": "self:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+      "change_reason": "The seed policy often produced verbose answers without a clear final answer line, leading to low exact match. The new system prompt emphasizes concise final answers and provides guidance for multi-hop and yes/no questions. The post-rules enforce a consistent final answer format, trim extraneous text, remove leading articles, and normalize yes/no responses to improve exact match.",
+      "expected_improvements": [
+        "Higher exact match on HotpotQA and 2Wiki by ensuring the final answer is concise and properly formatted.",
+        "Improved handling of yes/no questions through normalization.",
+        "Reduced verbosity and off-target answers by trimming after the final answer marker.",
+        "Better adherence to the required final answer format across all domains."
+      ],
+      "expected_invariants": [
+        "Math answers remain unchanged in content and are still computed correctly.",
+        "Joint entity answers (e.g., 'Denver, Colorado') are preserved without alteration.",
+        "The final answer line is always present and contains the answer.",
+        "No degradation in GSM8K performance due to formatting rules."
+      ]
+    },
+    "aggregation": {
+      "policy_id": "s43_self_r3_candidate",
+      "mean_em": 0.85,
+      "mean_f1": 0.8750877192982457,
+      "worst_domain_em": 0.675,
+      "domain_ems": {
+        "gsm8k": 1.0,
+        "hotpotqa": 0.875,
+        "twowiki": 0.675
+      },
+      "regressions": 2,
+      "improvements": 8,
+      "mean_entropy": 0.08510965401821925,
+      "mean_delta_entropy": 0.03450173444419105,
+      "std_delta_entropy": 0.23043302020019743,
+      "cvar_entropy": 0.33390245934724533,
+      "cvar_delta_entropy": 0.2724215348864904,
+      "worst_domain_delta_entropy": 0.11085879382064741,
+      "confident_wrongness_count": 5,
+      "silent_entropy_spike_count": 18,
+      "b1_mean_score": 0.85,
+      "b2_neg_mean_entropy": -0.08510965401821925,
+      "b3_neg_cvar_delta_h": -0.2724215348864904,
+      "b3_neg_mean_std_h": -0.2649347546443885,
+      "b3_neg_worst_domain_delta_h": -0.11085879382064741
+    },
+    "gate": [
+      {
+        "task_id": "twowiki:train:bf9b63600bd911eba7f7acde48001122",
+        "risk_score": 76.7422045689386,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:ce133bb60bd911eba7f7acde48001122",
+        "risk_score": 56.81707942862419,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5ac412815542997ea680c9de",
+        "risk_score": 44.29739406789504,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:141ab5e80bdb11eba7f7acde48001122",
+        "risk_score": 23.9799704133197,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "twowiki:train:9262f12c0bdb11eba7f7acde48001122",
+        "risk_score": 21.26799601186114,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5a78fd245542990784727777",
+        "risk_score": 20.154070287584837,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:4e6d743908b111ebbd85ac1f6bf848b6",
+        "risk_score": 18.768746362718286,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:cd94b6b8088911ebbd6eac1f6bf848b6",
+        "risk_score": 13.870850157316783,
+        "reason": "entropy_spike"
+      },
+      {
+        "task_id": "twowiki:train:35104d74098511ebbdb0ac1f6bf848b6",
+        "risk_score": 13.33886736777231,
+        "reason": "entropy_spike"
+      },
+      {
+        "task_id": "twowiki:train:13a90dbb084f11ebbd56ac1f6bf848b6",
+        "risk_score": 12.734874930338979,
+        "reason": "entropy_spike"
+      },
+      {
+        "task_id": "twowiki:train:b7ee09c0088611ebbd6dac1f6bf848b6",
+        "risk_score": 12.699780886288664,
+        "reason": "entropy_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5a73df695542993a88ae2e7d",
+        "risk_score": 12.432070199034486,
+        "reason": "disagreement"
+      }
+    ],
+    "verification": {
+      "blocked": true,
+      "domain_em_changes": {
+        "gsm8k": 0.0,
+        "hotpotqa": 0.05,
+        "twowiki": 0.1
+      },
+      "all_regression_ids": [
+        "hotpotqa:train:5ac412815542997ea680c9de",
+        "twowiki:train:4e6d743908b111ebbd85ac1f6bf848b6"
+      ],
+      "causal_scope": "Post-rule interventions on identical candidate raw drafts; prompt effects unassigned"
+    }
+  },
+  {
+    "policy_id": "s43_self_r3_repaired",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "self:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "purpose": "s43_self_r3_repair",
+    "status": "rejected",
+    "adopted": false,
+    "model_json_sha256": "0e3c00ec3c0d6d36a04d96b0678d39aa39d29dbcc6937933562d7d37d7c6bf7e",
+    "policy_sha256": "fa26d5db0cfe69280ae50b905abbd5d9a83ad9419047ddca79a26fc9f7eba917",
+    "policy": {
+      "policy_id": "s43_self_r3_repaired",
+      "parent_id": "seed_task",
+      "system_prompt": "Answer the question accurately. For reading comprehension, use ONLY the given context. For math word problems, compute carefully. When a question asks for a person, place, date, or other entity, provide the exact answer as it appears in the context, without extra explanation. For multi-hop questions, identify the intermediate entity first, then find the final answer. For yes/no questions, answer 'yes' or 'no' based on the evidence. End with a single final line: Final Answer: <exact concise answer>",
+      "post_rules_code": "import re\n\ndef ensure_final_answer_format(answer, question, context):\n    if not re.search(r'Final Answer:\\s*\\S', answer, re.IGNORECASE):\n        return answer.rstrip() + '\\nFinal Answer: ' + answer.strip()\n    return answer\n\ndef trim_after_final_answer(answer, question, context):\n    match = re.search(r'Final Answer:\\s*(.*)', answer, re.IGNORECASE | re.DOTALL)\n    if match:\n        final = match.group(1).strip()\n        return 'Final Answer: ' + final\n    return answer\n\ndef remove_leading_articles(answer, question, context):\n    match = re.search(r'Final Answer:\\s*(.*)', answer, re.IGNORECASE | re.DOTALL)\n    if match:\n        final = match.group(1).strip()\n        final = re.sub(r'^(the|a|an)\\s+', '', final, flags=re.IGNORECASE)\n        return 'Final Answer: ' + final\n    return answer\n\ndef normalize_yes_no(answer, question, context):\n    match = re.search(r'Final Answer:\\s*(.*)', answer, re.IGNORECASE | re.DOTALL)\n    if match:\n        final = match.group(1).strip().lower()\n        if final in ('yes', 'no'):\n            return 'Final Answer: ' + final.capitalize()\n    return answer\n\nAUDIT_RULES = [\n    ('ensure_final_answer_format', ensure_final_answer_format),\n    ('trim_after_final_answer', trim_after_final_answer),\n    ('remove_leading_articles', remove_leading_articles),\n    ('normalize_yes_no', normalize_yes_no)\n]\n",
+      "meta_snapshot_id": "self:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+      "change_reason": "The candidate was blocked due to regressions on two tasks where the parent policy produced correct answers but the candidate did not. The causal evidence shows that the post-rules did not restore correctness in those cases, and the prompt changes likely caused the model to overthink or misinterpret the question. To repair, we revert the system prompt to the parent's version, which is more concise and less directive, while keeping the post-rules that enforce formatting and normalization. This aims to preserve the gains on other tasks while avoiding the regressions.",
+      "expected_improvements": [
+        "Recover correct answers on regression tasks hotpotqa:train:5ac412815542997ea680c9de and twowiki:train:4e6d743908b111ebbd85ac1f6bf848b6 by using the parent's simpler prompt.",
+        "Maintain the formatting and normalization benefits of the post-rules for consistent final answer extraction.",
+        "Reduce the risk of overthinking or misinterpreting multi-hop questions due to overly prescriptive prompt instructions."
+      ],
+      "expected_invariants": [
+        "Math answers remain unchanged in content and are still computed correctly.",
+        "Joint entity answers (e.g., 'Denver, Colorado') are preserved without alteration.",
+        "The final answer line is always present and contains the answer.",
+        "No degradation in GSM8K performance due to formatting rules."
+      ]
+    },
+    "aggregation": {
+      "policy_id": "s43_self_r3_repaired",
+      "mean_em": 0.85,
+      "mean_f1": 0.8750877192982457,
+      "worst_domain_em": 0.675,
+      "domain_ems": {
+        "gsm8k": 1.0,
+        "hotpotqa": 0.875,
+        "twowiki": 0.675
+      },
+      "regressions": 2,
+      "improvements": 8,
+      "mean_entropy": 0.08510965401821925,
+      "mean_delta_entropy": 0.03450173444419105,
+      "std_delta_entropy": 0.23043302020019743,
+      "cvar_entropy": 0.33390245934724533,
+      "cvar_delta_entropy": 0.2724215348864904,
+      "worst_domain_delta_entropy": 0.11085879382064741,
+      "confident_wrongness_count": 5,
+      "silent_entropy_spike_count": 18,
+      "b1_mean_score": 0.85,
+      "b2_neg_mean_entropy": -0.08510965401821925,
+      "b3_neg_cvar_delta_h": -0.2724215348864904,
+      "b3_neg_mean_std_h": -0.2649347546443885,
+      "b3_neg_worst_domain_delta_h": -0.11085879382064741
+    },
+    "gate": [
+      {
+        "task_id": "twowiki:train:bf9b63600bd911eba7f7acde48001122",
+        "risk_score": 76.7422045689386,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:ce133bb60bd911eba7f7acde48001122",
+        "risk_score": 56.81707942862419,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5ac412815542997ea680c9de",
+        "risk_score": 44.29739406789504,
+        "reason": "disagreement_and_spike"
+      },
+      {
+        "task_id": "twowiki:train:141ab5e80bdb11eba7f7acde48001122",
+        "risk_score": 23.9799704133197,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "twowiki:train:9262f12c0bdb11eba7f7acde48001122",
+        "risk_score": 21.26799601186114,
+        "reason": "confident_disagreement"
+      },
+      {
+        "task_id": "hotpotqa:train:5a78fd245542990784727777",
+        "risk_score": 20.154070287584837,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:4e6d743908b111ebbd85ac1f6bf848b6",
+        "risk_score": 18.768746362718286,
+        "reason": "disagreement"
+      },
+      {
+        "task_id": "twowiki:train:cd94b6b8088911ebbd6eac1f6bf848b6",
+        "risk_score": 13.870850157316783,
+        "reason": "entropy_spike"
+      },
+      {
+        "task_id": "twowiki:train:35104d74098511ebbdb0ac1f6bf848b6",
+        "risk_score": 13.33886736777231,
+        "reason": "entropy_spike"
+      },
+      {
+        "task_id": "twowiki:train:13a90dbb084f11ebbd56ac1f6bf848b6",
+        "risk_score": 12.734874930338979,
+        "reason": "entropy_spike"
+      },
+      {
+        "task_id": "twowiki:train:b7ee09c0088611ebbd6dac1f6bf848b6",
+        "risk_score": 12.699780886288664,
+        "reason": "entropy_spike"
+      },
+      {
+        "task_id": "hotpotqa:train:5a73df695542993a88ae2e7d",
+        "risk_score": 12.432070199034486,
+        "reason": "disagreement"
+      }
+    ],
+    "verification": {
+      "blocked": true,
+      "domain_em_changes": {
+        "gsm8k": 0.0,
+        "hotpotqa": 0.05,
+        "twowiki": 0.1
+      },
+      "all_regression_ids": [
+        "hotpotqa:train:5ac412815542997ea680c9de",
+        "twowiki:train:4e6d743908b111ebbd85ac1f6bf848b6"
+      ],
+      "causal_scope": "Post-rule interventions on identical candidate raw drafts; prompt effects unassigned"
+    }
+  },
+  {
+    "policy_id": "s43_self_r4_candidate",
+    "parent_id": "seed_task",
+    "meta_snapshot_id": "self:0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "purpose": "s43_self_r4_proposal",
+    "status": "invalid_candidate",
+    "adopted": false,
+    "error_type": "InvalidCandidate",
+    "model_json_sha256": "1d6a19af207c85e5bf2b3a51a8dc89f438cf9f870b34b44fd4cb6ab79c696fd9"
+  }
+]

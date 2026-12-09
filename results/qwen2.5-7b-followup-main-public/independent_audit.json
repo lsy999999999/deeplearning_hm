@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "score_errors": [],
+  "source_mismatches": [],
+  "secret_files": [],
+  "historical_protected_files": 228,
+  "historical_mismatches": [],
+  "final_tasks": 600,
+  "snapshots": [
+    {
+      "snapshot": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+      "n": 600,
+      "correct": 375.0,
+      "empty_outputs": 0
+    },
+    {
+      "snapshot": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+      "n": 600,
+      "correct": 400.0,
+      "empty_outputs": 0
+    },
+    {
+      "snapshot": "b196bdac996766c536a209ccfcd12941ff3026d1f4a319426c1276bc5a30c0ea",
+      "n": 600,
+      "correct": 381.0,
+      "empty_outputs": 0
+    },
+    {
+      "snapshot": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+      "n": 600,
+      "correct": 406.0,
+      "empty_outputs": 0
+    },
+    {
+      "snapshot": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+      "n": 600,
+      "correct": 408.0,
+      "empty_outputs": 0
+    }
+  ],
+  "formal_api_attempts": 36,
+  "weight_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "source_files": 54,
+  "model_authored_task_sources_checked": 23,
+  "model_authored_meta_sources_checked": 3
+}

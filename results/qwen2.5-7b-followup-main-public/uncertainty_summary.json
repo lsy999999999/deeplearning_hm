@@ -1,0 +1,71 @@
+{
+  "43": {
+    "B0": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "B1": {
+      "nonincreasing_entropy_regressions": 7
+    },
+    "B2": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "B3": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "Full-selector": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "M(fixed)": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "M(self)": {
+      "nonincreasing_entropy_regressions": 0
+    }
+  },
+  "44": {
+    "B0": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "B1": {
+      "nonincreasing_entropy_regressions": 5
+    },
+    "B2": {
+      "nonincreasing_entropy_regressions": 10
+    },
+    "B3": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "Full-selector": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "M(fixed)": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "M(self)": {
+      "nonincreasing_entropy_regressions": 0
+    }
+  },
+  "45": {
+    "B0": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "B1": {
+      "nonincreasing_entropy_regressions": 9
+    },
+    "B2": {
+      "nonincreasing_entropy_regressions": 9
+    },
+    "B3": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "Full-selector": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "M(fixed)": {
+      "nonincreasing_entropy_regressions": 0
+    },
+    "M(self)": {
+      "nonincreasing_entropy_regressions": 0
+    }
+  }
+}

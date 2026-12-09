@@ -1,0 +1,27 @@
+{
+  "hotpotqa": {
+    "dataset": "hotpotqa/hotpot_qa",
+    "config": "distractor",
+    "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "card_license": [
+      "cc-by-sa-4.0"
+    ],
+    "source_url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa"
+  },
+  "twowiki": {
+    "dataset": "framolfese/2WikiMultihopQA",
+    "config": "default",
+    "revision": "fe713bfbd1afbca1a65246741a75890405d56a3a",
+    "card_license": null,
+    "source_url": "https://huggingface.co/datasets/framolfese/2WikiMultihopQA"
+  },
+  "gsm8k": {
+    "dataset": "openai/gsm8k",
+    "config": "main",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "card_license": [
+      "mit"
+    ],
+    "source_url": "https://huggingface.co/datasets/openai/gsm8k"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "pool_id_sha256": {
+    "B0": "14e95d0142752e13d8353c4975e586ad60e799d76b4e4d479a47aa159d204bd0",
+    "B1": "14e95d0142752e13d8353c4975e586ad60e799d76b4e4d479a47aa159d204bd0",
+    "B2": "14e95d0142752e13d8353c4975e586ad60e799d76b4e4d479a47aa159d204bd0",
+    "B3": "14e95d0142752e13d8353c4975e586ad60e799d76b4e4d479a47aa159d204bd0",
+    "M(fixed)": "14e95d0142752e13d8353c4975e586ad60e799d76b4e4d479a47aa159d204bd0",
+    "M(self)": "14e95d0142752e13d8353c4975e586ad60e799d76b4e4d479a47aa159d204bd0"
+  },
+  "all_groups_equal": true,
+  "final_exposure_overlap": 0,
+  "pool_sizes": {
+    "train_task": 150,
+    "train_meta_probe": 90,
+    "dev_task": 120,
+    "dev_meta_probe": 120,
+    "final": 600
+  },
+  "historical_question_overlap": 0,
+  "exclusions": {
+    "hotpotqa/train": {
+      "seen": 162,
+      "accepted": 160,
+      "historical_excluded": 2
+    },
+    "hotpotqa/validation": {
+      "seen": 206,
+      "accepted": 200,
+      "historical_excluded": 6
+    },
+    "twowiki/train": {
+      "seen": 160,
+      "accepted": 160
+    },
+    "twowiki/validation": {
+      "seen": 202,
+      "accepted": 200,
+      "historical_excluded": 2
+    },
+    "gsm8k/train": {
+      "seen": 160,
+      "accepted": 160
+    },
+    "gsm8k/test": {
+      "seen": 201,
+      "accepted": 200,
+      "historical_excluded": 1
+    }
+  }
+}

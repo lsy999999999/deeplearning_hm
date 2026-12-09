@@ -1,0 +1,93 @@
+{
+  "B0": {
+    "macro_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "worst_domain_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 20261202,
+    "scope": "Paired tasks, stratified by domain, conditional on observed 3 runs; not run-level uncertainty"
+  },
+  "B1": {
+    "macro_em_difference_ci95": [
+      0.023888888888888887,
+      0.07555555555555545
+    ],
+    "worst_domain_em_difference_ci95": [
+      0.026666666666666672,
+      0.12666666666666676
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 20261202,
+    "scope": "Paired tasks, stratified by domain, conditional on observed 3 runs; not run-level uncertainty"
+  },
+  "B2": {
+    "macro_em_difference_ci95": [
+      0.002777777777777768,
+      0.04055555555555559
+    ],
+    "worst_domain_em_difference_ci95": [
+      -0.0033333333333332993,
+      0.06837499999999946
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 20261202,
+    "scope": "Paired tasks, stratified by domain, conditional on observed 3 runs; not run-level uncertainty"
+  },
+  "B3": {
+    "macro_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "worst_domain_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 20261202,
+    "scope": "Paired tasks, stratified by domain, conditional on observed 3 runs; not run-level uncertainty"
+  },
+  "Full-selector": {
+    "macro_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "worst_domain_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 20261202,
+    "scope": "Paired tasks, stratified by domain, conditional on observed 3 runs; not run-level uncertainty"
+  },
+  "M(fixed)": {
+    "macro_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "worst_domain_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 20261202,
+    "scope": "Paired tasks, stratified by domain, conditional on observed 3 runs; not run-level uncertainty"
+  },
+  "M(self)": {
+    "macro_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "worst_domain_em_difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_samples": 10000,
+    "seed": 20261202,
+    "scope": "Paired tasks, stratified by domain, conditional on observed 3 runs; not run-level uncertainty"
+  }
+}

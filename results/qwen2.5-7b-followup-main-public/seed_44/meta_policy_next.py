@@ -1,0 +1,32 @@
+"""Initial executable Meta strategy. All subsequent versions are model-authored."""
+
+
+def select_learning_cases(train_records, max_cases=12):
+    ordered = sorted(train_records, key=lambda r: (r["em"], -r["answer_span_entropy"], r["task_id"]))
+    return ordered[:max_cases]
+
+
+def build_proposal_messages(parent_policy, selected_cases, feedback_history):
+    instruction = (
+        "Improve the Task policy for HotpotQA, 2Wiki and GSM8K. Return ONLY one JSON object "
+        "with exactly system_prompt (string), post_rules_code (Python string), change_reason (string), "
+        "expected_improvements (list of strings), expected_invariants (list of strings). "
+        "post_rules_code must export AUDIT_RULES as a list of up to 4 (name, function) tuples. "
+        "Each named function takes (answer: str, question: str, context: str) and returns str. "
+        "Only pure string operations and re/string/math imports are supported. No reflection, "
+        "file/network/process operations. No decorators, lambdas or classes. Empty AUDIT_RULES is allowed. "
+        "Preserve joint entity answers and math; finish with Final Answer: <answer>. "
+        "Use learning feedback to improve reasoning rather than memorizing answers."
+    )
+    return [{"role": "system", "content": instruction},
+            {"role": "user", "content": str({"parent_policy": parent_policy,
+                                              "learning_cases": selected_cases,
+                                              "feedback_history": feedback_history})}]
+
+
+def build_repair_messages(parent_policy, candidate_policy, counterfactual_report):
+    messages = build_proposal_messages(parent_policy, [], [])
+    messages.append({"role": "user", "content": str({
+        "instruction": "Repair this blocked candidate once, using the supplied causal evidence. Return the complete strict JSON object.",
+        "candidate_policy": candidate_policy, "counterfactual_report": counterfactual_report})})
+    return messages

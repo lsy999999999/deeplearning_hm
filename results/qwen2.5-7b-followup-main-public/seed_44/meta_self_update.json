@@ -1,0 +1,16 @@
+{
+  "attempted": true,
+  "promoted": false,
+  "dev_gain": 0.0,
+  "no_new_regressions": true,
+  "branches": {
+    "old": {
+      "valid": true,
+      "dev_em": 0.7333333333333333
+    },
+    "new": {
+      "valid": true,
+      "dev_em": 0.7333333333333333
+    }
+  }
+}

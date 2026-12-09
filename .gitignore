@@ -26,3 +26,8 @@ datasets/
 .venv-*/
 configs/study_v2/
 .DS_Store
+
+# Complete per-item follow-up traces are retained locally; publish aggregate evidence separately.
+results/qwen2.5-7b-followup-main/
+results/qwen2.5-7b-followup-preflight/
+results/qwen2.5-7b-followup-raw-cache/

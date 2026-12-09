@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "source_files": 54,
+  "frozen_inputs_included": false,
+  "raw_model_requests_included": false,
+  "weights_included": false,
+  "credentials_included": false,
+  "local_only_policy_sources": []
+}

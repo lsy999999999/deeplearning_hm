@@ -1,0 +1,7 @@
+REBUILT hotpotqa train
+REBUILT hotpotqa validation
+REBUILT twowiki train
+REBUILT twowiki validation
+REBUILT gsm8k test
+REBUILT gsm8k train
+REBUILD_HASHES_MATCH 215c05a0b4f9cee52bcbb03142746f2e8ccb682edb85e0d012d1f00ea8621217 1a0a01aa99f69465275fdf835df2cd0a78d0fcb6655f5737c465a810475d46b9

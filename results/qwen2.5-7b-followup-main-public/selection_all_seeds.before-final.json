@@ -1,0 +1,50 @@
+{
+  "43": {
+    "seed": 43,
+    "selected": {
+      "B0": "seed_task",
+      "B1": "s43_self_r3_candidate",
+      "B2": "seed_task",
+      "B3": "seed_task",
+      "Full-selector": "seed_task",
+      "M(fixed)": "seed_task",
+      "M(self)": "seed_task"
+    },
+    "meta_promoted": false,
+    "candidate_attempts": 9,
+    "valid_candidates": 6,
+    "final_read": false
+  },
+  "44": {
+    "seed": 44,
+    "selected": {
+      "B0": "seed_task",
+      "B1": "s44_shared_r2_candidate",
+      "B2": "s44_self_r3_candidate",
+      "B3": "seed_task",
+      "Full-selector": "seed_task",
+      "M(fixed)": "seed_task",
+      "M(self)": "seed_task"
+    },
+    "meta_promoted": false,
+    "candidate_attempts": 9,
+    "valid_candidates": 5,
+    "final_read": false
+  },
+  "45": {
+    "seed": 45,
+    "selected": {
+      "B0": "seed_task",
+      "B1": "s45_fixed_r3_candidate",
+      "B2": "s45_fixed_r3_candidate",
+      "B3": "seed_task",
+      "Full-selector": "seed_task",
+      "M(fixed)": "seed_task",
+      "M(self)": "seed_task"
+    },
+    "meta_promoted": false,
+    "candidate_attempts": 10,
+    "valid_candidates": 7,
+    "final_read": false
+  }
+}

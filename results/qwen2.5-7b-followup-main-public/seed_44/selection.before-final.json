@@ -1,0 +1,16 @@
+{
+  "seed": 44,
+  "selected": {
+    "B0": "seed_task",
+    "B1": "s44_shared_r2_candidate",
+    "B2": "s44_self_r3_candidate",
+    "B3": "seed_task",
+    "Full-selector": "seed_task",
+    "M(fixed)": "seed_task",
+    "M(self)": "seed_task"
+  },
+  "meta_promoted": false,
+  "candidate_attempts": 9,
+  "valid_candidates": 5,
+  "final_read": false
+}

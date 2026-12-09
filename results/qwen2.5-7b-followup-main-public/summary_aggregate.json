@@ -1,0 +1,44 @@
+{
+  "B0": {
+    "macro_em_mean": 0.625,
+    "macro_em_sd": 0.0,
+    "worst_domain_mean": 0.455,
+    "regressions_mean": 0
+  },
+  "B1": {
+    "macro_em_mean": 0.6744444444444444,
+    "macro_em_sd": 0.0069388866648871445,
+    "worst_domain_mean": 0.5316666666666667,
+    "regressions_mean": 27.666666666666668
+  },
+  "B2": {
+    "macro_em_mean": 0.6466666666666667,
+    "macro_em_sd": 0.029297326385411604,
+    "worst_domain_mean": 0.4866666666666667,
+    "regressions_mean": 25.666666666666668
+  },
+  "B3": {
+    "macro_em_mean": 0.625,
+    "macro_em_sd": 0.0,
+    "worst_domain_mean": 0.455,
+    "regressions_mean": 0
+  },
+  "Full-selector": {
+    "macro_em_mean": 0.625,
+    "macro_em_sd": 0.0,
+    "worst_domain_mean": 0.455,
+    "regressions_mean": 0
+  },
+  "M(fixed)": {
+    "macro_em_mean": 0.625,
+    "macro_em_sd": 0.0,
+    "worst_domain_mean": 0.455,
+    "regressions_mean": 0
+  },
+  "M(self)": {
+    "macro_em_mean": 0.625,
+    "macro_em_sd": 0.0,
+    "worst_domain_mean": 0.455,
+    "regressions_mean": 0
+  }
+}

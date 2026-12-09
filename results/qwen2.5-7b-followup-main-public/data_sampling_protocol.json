@@ -1,0 +1,12 @@
+{
+  "seed": 20261202,
+  "streaming_shuffle_buffer": 2048,
+  "method": "Shuffle streaming source with fixed buffer, then accept clean rows sequentially into pools; not globally uniform sampling",
+  "per_domain_pool_sizes": {
+    "train_task": 50,
+    "train_meta_probe": 30,
+    "dev_task": 40,
+    "dev_meta_probe": 40,
+    "final": 200
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "checked_historical_files": 493,
+  "final_questions": 600,
+  "overlaps": {},
+  "method": "Decoded nested JSON/Python-literal messages plus normalized full-question substring matching; no final answers opened"
+}
