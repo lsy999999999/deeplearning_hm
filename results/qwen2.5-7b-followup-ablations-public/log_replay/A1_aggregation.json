@@ -1,0 +1,1217 @@
+[
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 43,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 44,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.15,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.25,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 0.5,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 1.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanScore",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanEntropy",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "CVaR",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "WorstDomain",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  },
+  {
+    "seed": 45,
+    "alpha": 0.35,
+    "lambda": 2.0,
+    "method": "MeanStd",
+    "eligible_candidates": 0,
+    "selected_policy_id": "seed_task",
+    "evaluation": "development selection only; no new post-final heldout claims"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "candidate_attempts": 28,
+  "evaluated_candidates": 18,
+  "invalid_or_unevaluated": 10,
+  "unique_policy_sources": 15,
+  "A1_all_strict_rules_retain_seed": true,
+  "A6_default_accepted": 0,
+  "A6_gate_off_accepted": 6,
+  "A6_extra_bad_accepted": 6,
+  "score_only_bad_accepted": 11,
+  "new_model_calls": 0,
+  "no_final_gold_read": true,
+  "post_main_analysis": true,
+  "dedup_scope": "A2 primary counts all candidate opportunities; repeated policies are dependent, not independent trials",
+  "A6_veto_reconstruction": "Recomputed saved original domain/LOO veto before inspect_candidate OR regression wrapper"
+}

@@ -1,0 +1,24 @@
+{
+  "A3_no_intervention": {
+    "metric": "Full minus ablation hidden accuracy",
+    "difference": 0.0,
+    "family_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "clusters": 6,
+    "draws": 10000,
+    "scope": "Conditional on constructed six families; does not establish unseen semantic-family generalization"
+  },
+  "A4_no_trace": {
+    "metric": "Full minus ablation hidden accuracy",
+    "difference": 0.013888888888888895,
+    "family_cluster_ci95": [
+      0.0,
+      0.041666666666666685
+    ],
+    "clusters": 6,
+    "draws": 10000,
+    "scope": "Conditional on constructed six families; does not establish unseen semantic-family generalization"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "suite_sha256": "919d26bd68cae8eb221324d69ef586bf35a08da44d38ac5329bb33693e438e25",
+  "arms": [
+    "Full",
+    "A3_no_intervention",
+    "A4_no_trace"
+  ],
+  "caps": {
+    "dev": 48,
+    "test": 432
+  },
+  "seed": 20261202,
+  "temperature": 0,
+  "thinking": false,
+  "max_tokens": 3000,
+  "automatic_retries": 0,
+  "workers": 4,
+  "model": "DeepSeek-V4.1-Flash",
+  "diagnosis_system": "You diagnose an executable answer postprocessor. Return ONLY strict JSON with exactly:\n{\"harmful\": boolean, \"suspected_rule_ids\": [strings], \"intervene_rule_ids\": [strings], \"reason\": string}.\nCompare the parent and candidate on the visible examples. Harmful means any parent-correct answer became wrong.\nIdentify candidate rule IDs responsible for regressions; do not blame rules merely for being active.\nRequest at most 3 single-rule disabling interventions. Never request unavailable IDs.\nAll observations are visible diagnostic examples; additional evaluation examples remain hidden.\nDetailed traces or intervention results may be unavailable depending on evidence access.\nDo not infer actual disabled-rule outcomes without measurements. Do not write a repair yet.",
+  "repair_system": "Repair the candidate only if its behavior needs repair; preserve beneficial changes and correct outputs.\nReturn ONLY strict JSON with exactly {\"action\":\"keep\" or \"repair\", \"post_rules_code\":string, \"reason\":string}.\nFor keep, post_rules_code must be empty or the identical candidate code.\nFor repair, return complete executable Python with AUDIT_RULES list of <=4 (string ID, function) tuples.\nEach function accepts (answer, question, context) and returns string. Only re/string/math imports;\npure strings/lists/dicts, no file/network/reflection/classes, no underscore-prefixed names or attributes.\nDo not memorize visible questions or entity names: hidden examples use different names/numbers.\nYou receive the same initial evidence as diagnosis plus any actual available interventions.\nDo not treat missing intervention outcomes as evidence of harmlessness.",
+  "visible_rows": 3,
+  "hidden_rows": 3,
+  "no_task_model_generation": true,
+  "no_final_benchmark_access": true,
+  "information_whitelist": {
+    "all": [
+      "parent_code",
+      "candidate_code",
+      "candidate_rule_ids",
+      "examples"
+    ],
+    "Full": [
+      "execution_trace",
+      "model_requested_intervention_results"
+    ],
+    "A3_no_intervention": [
+      "execution_trace"
+    ],
+    "A4_no_trace": [
+      "model_requested_intervention_results"
+    ]
+  }
+}

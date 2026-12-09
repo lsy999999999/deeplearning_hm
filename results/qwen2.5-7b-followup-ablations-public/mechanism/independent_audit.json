@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "unit_runs_recomputed": 240,
+  "requests_checked": 480,
+  "hidden_context_leaks": 0,
+  "removed_evidence_leaks": 0,
+  "modified_model_repairs": 0,
+  "phase_budget_caps_verified": true,
+  "protocol_sha256": "f3ebcf6656a2a8fdf4b59a8389689979107c978de04073fc0488322bd686337b"
+}

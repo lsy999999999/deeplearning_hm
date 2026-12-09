@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "units": 48,
+  "unique_inputs": 288,
+  "split_inputs": {
+    "train": 96,
+    "dev": 48,
+    "test": 144
+  },
+  "all_parent_candidate_labels_correct": true,
+  "all_reference_loo_labels_correct": true,
+  "hidden_inputs": 144,
+  "family_splits": {
+    "train": [
+      "cast_plural",
+      "director_actor",
+      "comma_number",
+      "multiplicative_units"
+    ],
+    "dev": [
+      "quotation_scope",
+      "contrast_roles"
+    ],
+    "test": [
+      "compound_negation",
+      "cross_sentence_reference",
+      "comparison_direction",
+      "temporal_override",
+      "relation_composition",
+      "alias_scope"
+    ]
+  }
+}

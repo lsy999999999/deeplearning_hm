@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "public_files_checked": 28,
+  "synthetic_full_context_leaks": 0,
+  "credential_matches": 0,
+  "private_inputs_included": false,
+  "raw_requests_included": false,
+  "server_local_implementation_hashes_match": true,
+  "pytest_passed": 39,
+  "latex_table_compilation": "pdflatex exit 0",
+  "pdf_figures_rendered_and_inspected": 3
+}

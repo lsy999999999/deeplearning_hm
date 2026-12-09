@@ -1,0 +1,18 @@
+{
+  "checked_unix": 1796826360.9157352,
+  "main_frozen_source_files": 54,
+  "main_source_mismatches": [],
+  "vllm_state": "active",
+  "vllm_health_http": 200,
+  "observed_source_sha256": {
+    "research/mechanism_suite_v2/build_suite.py": "78ef083648826a3850958bd80f1d402fa4a78203eb7acd251cd5b1cf4f20299e",
+    "research/mechanism_suite_v2/experiment.py": "587a0e6d8d6745d9e8b298ea0acb048dd29119bbc4d12464393a972cadb0d197",
+    "scripts/run_followup_log_ablations.py": "05a6b5e953a5a9847ae3d91e9f8612fe3edcffd8111d437babbf5b271bce4e4c",
+    "scripts/run_followup_mechanism_ablation.py": "c26e50cef4efd047ad4a9d67222bd658bc50deb6799c75d7517401eb5ef57abe",
+    "scripts/report_followup_ablations.py": "b365a784014b3cfc56173c4192ff640e90d01a8d0c0368d4b2eeb5d713e0a5f6",
+    "scripts/launch_followup_ablation.py": "1c4c3955e8b8db13d86003025fce8e9ac56079fbaa69575ed525599adee80c33",
+    "scripts/followup_ablation_worker.py": "3e9d05a16daa52ed83a2b48953d89470e1dced56871888927dec6dc99b108954",
+    "tests/test_followup_ablations.py": "b0116cadd8207472ed4d5efc58293e0a4d9e95835e7e15fc19c247c261cea599"
+  },
+  "source_snapshot_scope": "Post-execution observed source; this receipt is not a retrospective pre-run freeze"
+}

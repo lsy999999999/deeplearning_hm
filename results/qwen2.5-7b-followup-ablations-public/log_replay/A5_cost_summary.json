@@ -1,0 +1,6 @@
+{
+  "checkpoint_api_calls": 9,
+  "input_tokens": 61140,
+  "output_tokens": 12128,
+  "scope": "Self proposal + old/new shadow API; additional Task GPU cost is not allocated by these receipts"
+}
