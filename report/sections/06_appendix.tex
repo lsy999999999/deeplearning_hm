@@ -83,6 +83,9 @@ python scripts/audit_course_study.py --json
 python -m research.verifiable_rsi_v2.validate_upgrade --gate-only
 \end{verbatim}
 
+其中 \texttt{tests/test\_verifiable\_rsi\_v2.py} 依赖 Unix 的 \texttt{fcntl}，需在 Linux 服务器运行；
+Windows 本机可运行审计脚本与 \texttt{tests/test\_audit\_course\_study.py}。这不是本次改动引入的问题，而是原有组件的平台依赖。
+
 需要 GPU/API 的正式实验命令不在本附录默认执行；其入口与预算约束见 \longcode{docs/verifiable-rsi-v2/}。
 \longcode{audit\_course\_study.py} 默认只做静态检查与本地文件校验，不启动付费请求。
 
