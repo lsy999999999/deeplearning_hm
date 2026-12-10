@@ -1,0 +1,88 @@
+% !TEX program = xelatex
+% 中文 LaTeX 主文件。编译：make 或 build.bat（XeLaTeX 连续两遍）。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{seqsplit}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds,calc}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+
+\captionsetup{font=small,labelsep=quad}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+% 未完成内容统一标红，防止把计划当成结果。
+\newcommand{\pending}[1]{\textcolor{red}{【待补：#1】}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\longcode}[1]{\texttt{\small\seqsplit{#1}}}
+
+\lstdefinestyle{pydiff}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!2},
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\title{\bfseries 面向可验证 RSI 的风险敏感不确定性聚合\\与离线反事实重放}
+\author{成员 A\quad 成员 B\quad 成员 C\\[2pt]
+\small（姓名与分工以 \texttt{TEAM\_CONTRIBUTIONS.md} 及 Git 提交记录为准）}
+\date{2026 年 12 月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+递归自改进（Recursive Self-Improvement, RSI）让智能体在部署前反复修改自身的提示、控制流与可执行代码。
+现有流程通常用有限开发题上的平均分选择候选，但平均分会掩盖少数题或单个领域的严重退步；
+用平均熵替代平均分又会奖励“极低熵但答错”的自信捷径。
+本文把 RSI 的采纳问题改写为\emph{采纳前验证}问题：对每个候选修改，用任务智能体末层 logits 的 token 熵构造逐题配对的不确定性变化 $\Delta H$，
+以尾部风险聚合（Top-$k$ CVaR$(\Delta H)$、最差域、$\mathrm{Mean}+\lambda\,\mathrm{Std}$）替代平均分与平均熵；
+用无标签双信号门控（低父熵任务上的相对熵暴涨、低熵答案变脸）在固定预算下筛出高风险切片；
+再在冻结的历史草稿上做规则级离线反事实重放，只有当关闭某条规则能恢复正确答案时，才把退步归因到该规则，
+并以“逐题零退步”作为采纳门槛。
+我们在真实 FlashRSI 上游修改、固定/自改 Meta 对照和 12 个受控机制单元上复核了该流程。
+在 30 题烟雾日志的零 API 重放中（$k=6$），双信号门控的退步召回率为 1.00/0.83/1.00，随机抽查为 0.19/0.20/0.21；
+在真实上游案例中，关闭 \code{first\_name} 规则使 EM 由 0 恢复到 1；
+但受控修复在换用新问法后 6/6 失效，说明“能定位”不等于“理解了语义”。
+本文的结论是：RSI 的采纳决策必须区分“平均变好”与“没有改坏”，并把不确定性信号与可执行的反事实证据结合，
+而不是让任何单一分数或单一熵值代替验证。
+\end{abstract}
+
+\noindent\textbf{关键词：}递归自改进；智能体自修改；不确定性估计；尾部风险；反事实重放；可复现性
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_conclusion}
+
+\appendix
+\input{sections/06_appendix}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

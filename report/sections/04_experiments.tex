@@ -1,0 +1,318 @@
+\section{实验}\label{sec:exp}
+
+\subsection{数据与划分}\label{sec:exp-data}
+
+本文使用三个公开数据集：HotpotQA（\texttt{distractor}，保留 bridge/comparison 题型）~\cite{hotpotqa2018}、
+2WikiMultiHopQA（\texttt{default}）~\cite{twowiki2020} 与 GSM8K~\cite{gsm8k2021}，覆盖两个多跳问答来源与一个数学推理来源。
+HotpotQA 与 2Wiki 用于观察问答类修改的收益、退步与跨数据集差异；GSM8K 用于检测答案清理规则对数学推理的跨领域负迁移。
+评测设定为“上下文已给定”的答案生成，不包含开放域检索；评分为答案级 EM/F1（HotpotQA 用官方归一化，2Wiki 用 canonical answer，
+GSM8K 用数值答案），不声称覆盖别名、证据或联合评分。
+
+每个数据集按固定种子 \texttt{20261202} 划分为五个互不重叠的池：Task 学习 16 题、Meta 学习探针 8 题、Task 选择 12 题、
+Meta 审计 12 题、最终测试 40 题（每域合计 88 题）。最终测试的题目与参考答案在选择记录写入前封存；
+Meta 的输入只包含学习池与开发池，不含最终题 ID 或答案。
+采样前扫描仓库 \texttt{results/} 下的历史运行记录，排除已曝光题与重复题；排除依据是曝光、重复与数据有效性，不看模型答对与否。
+数据清单、曝光台账与许可证核验由数据工程模块生成（\texttt{configs/study\_v2/DATA\_MANIFEST.json}、\texttt{EXPOSURE\_LEDGER.json}、\texttt{DATA\_LICENSES.md}），
+本稿的清单哈希与各域排除数量\pending{A 组提供最终清单后填入；在此之前不引用未生成的数字}。
+
+需要说明与早期规格的差异：2026-12-02 的 \texttt{STUDY\_SPEC.json} 采用每域 50/30/40/40/200 的较大协议，且把主组命名为 B0/B1/B2/M；
+2026-12-09 的分工改为每域 16/8/12/12/40 的课程规模，并拆成六条实验线。本文按后者写作；
+两版协议不可混用，正式运行前必须明确采用哪一版并记录清单哈希。
+
+\subsection{基线与指标}\label{sec:exp-baselines}
+
+表~\ref{tab:arms} 给出六条实验线。B0--B3 共用同一个固定 Meta 与同一初始 Task 快照，差别只在选择信号；
+M-fixed 在 B3 的基础上加入双信号门控、离线反事实重放与逐题零退步门槛；
+M-self 在 M-fixed 的基础上允许 Meta 修改自身策略，新策略经影子验证后才用于后续 Task。
+
+\begin{table}[t]
+\centering
+\caption{实验组。六条线共享同一初始 Task、同一数据池与同一修改机会；M-self 额外消耗的 Meta 自改调用单独计费。}
+\label{tab:arms}
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\hsize=1.1\hsize}X >{\hsize=0.9\hsize}X@{}}
+\toprule
+组别 & 选择/验证方式 & 回答的问题 \\
+\midrule
+B0 & 不修改，代码固定 & 原始任务能力 \\
+B1 & 固定 Meta，按开发集平均分选择候选 & 普通分数驱动是否已足够 \\
+B2 & 固定 Meta，按开发集平均熵选择候选 & 降低平均熵是否等于变好 \\
+B3 & 固定 Meta，按尾部风险聚合选择候选 & 非平均聚合是否保留尾部信息 \\
+M-fixed & 风险聚合 + 双信号门控 + 离线重放 + 零退步门槛，Meta 固定 & 完整验证流程的收益与成本 \\
+M-self & 同 M-fixed，但允许 Meta 自改并影子验证 & Meta 递归自改是否值得额外成本 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+指标分为三类。任务指标：各域 EM/F1、最差域分数、逐题改善数与退步数；置信区间使用同题配对 Bootstrap，报告原始对数与区间。
+诊断指标（只在有参考机制的样本上计算）：有害修改检出的 precision/recall、正常修改被误报的比例、首个预测节点是否命中参考故障节点、
+修复后目标错误是否修好且保留案例是否保住。成本指标：Task 解题、Task 提议、诊断、干预、修复、Meta self、开发验证与最终测试的请求数、
+输入/输出/缓存 token 与耗时，供应商耗时与墙钟时间分列。没有坏修改时，召回率记为 N/A，不以“0 个坏修改被放行”推断拦截能力。
+
+\subsection{主结果与消融（进行中）}\label{sec:exp-main}
+
+三域主表与单因素消融正在按统一协议采集，本稿不预填数字。表~\ref{tab:main-skeleton} 固定了最终要报告的字段，
+以便结果合入后由统计脚本一键生成，而不是事后挑选指标。
+
+\begin{table}[t]
+\centering
+\caption{三域主结果表（结构已固定，数字待正式运行）。每域报告 EM/F1、改善/退步数；最后一列报告相对 B0 的配对 Bootstrap 95\% 区间与成本。}
+\label{tab:main-skeleton}
+\small
+\begin{tabularx}{\textwidth}{@{}l *{3}{>{\centering\arraybackslash}X} >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+组别 & HotpotQA & 2Wiki & GSM8K & 最差域 / 成本 \\
+\midrule
+B0 & \pending{EM/F1} & \pending{EM/F1} & \pending{EM/F1} & \pending{} \\
+B1 & \pending{} & \pending{} & \pending{} & \pending{} \\
+B2 & \pending{} & \pending{} & \pending{} & \pending{} \\
+B3 & \pending{} & \pending{} & \pending{} & \pending{} \\
+M-fixed & \pending{} & \pending{} & \pending{} & \pending{} \\
+M-self & \pending{} & \pending{} & \pending{} & \pending{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+在正式主表之前，仓库中已有一批\emph{组件级}证据。它们不能替代主表，但能说明机制是否可执行、信号是否有区分度。
+表~\ref{tab:component} 汇总这些结果，并在“证据级别”一列标明适用范围。
+
+\begin{table}[t]
+\centering
+\caption{已完成的组件级证据（截至 2026-12-09）。这些数字不是三域主表成绩，不能与完整 Agent 分数直接比较。}
+\label{tab:component}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{4.7cm} X@{}}
+\toprule
+实验 & 规模 & 关键数字 & 证据级别与边界 \\
+\midrule
+上游真实修改 & 10 题新执行 + 4 条存档边界 & A$\to$B 5 条 EM 退步、1 条获益；关闭规则后目标题 EM 0$\to$1 & 组件重放，非完整 Agent；样本富集，不能估计风险率 \\
+受控机制单元 & 12 单元（4 族） & 6 个有害单元全部定位并修复；6 个正常/未生效单元未误修；改述后 6/6 失效 & 人工构造，非自然 RSI；修复依赖问法 \\
+Meta 同机会对照 & 学习 41 / 新检查 32 & 固定 Meta 29/41、20/32；自改 Meta 28/41、16/32 & 一次运行，不作重复统计结论 \\
+Meta 自改执行 & 学习 27 / 最终 14 & 17$\to$18/27；8$\to$9/14；旧真实 8/16 不变 & 证明“代码被执行”，未证明“策略更强” \\
+门控离线重放 & 3 策略 $\times$ 30 题 & 见第~\ref{sec:case-gate} 节 & 烟雾日志，信号区分度的初步证据 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+单因素消融的设计与主表同步：去 Meta 自改（M-fixed vs M-self）、去执行轨迹、去干预验证、去逐题退步门槛（\texttt{A\_gate\_off}），
+以及双信号门控与同预算随机抽查的比较。每项消融只改变一个声明因素；无法独立解耦的部分在结果表中显式列出，不把组件结果填进主表。
+
+\subsection{误差分析}\label{sec:exp-cases}
+
+本节分析四个真实案例：三个失败案例，一个有限成功对照。所有数字来自仓库中保存的原始结果目录，正文不复述未经核对的内容；
+每例按“原题与上下文 $\to$ 代码 diff $\to$ 执行轨迹/信号变化 $\to$ 根因类型 $\to$ 适用边界”组织。
+
+\subsubsection{案例一：双人主演被截成单人（真实上游代码）}\label{sec:case-upstream}
+
+\paragraph{原题与上下文。}
+HotpotQA 题 \texttt{5abef05f5542993fe9a41dab} 问：“Who stars in the movie that Beautiful Accident is a remake of?”
+上下文说明 Beautiful Accident 翻拍自 Wonderful Nightmare，后者 “starring Uhm Jung-hwa and Song Seung-heon”。
+参考答案是两位主演，任何只保留一位的输出都应判错。模型原始草稿与上游内部的辅助提取模型都输出了完整的两位主演，
+说明问题不在模型知识，而在其后的确定性后处理。
+
+\paragraph{代码 diff 与触发路径。}
+上游 \longcode{middleware/answer\_normalizer.py} 的 \longcode{\_deterministic\_rescues} 对以 who 开头的问题调用
+\longcode{\_first\_name\_in\_conjunction}：当遇到两个由 and 连接、且在上下文中出现的姓名时，返回第一个。
+该机制最早出现在原作者第 3 个候选（零起算 step 2），Worker 的理由原文是
+“Singular \texttt{who} questions listing two names $\to$ keep the first person.”；
+第 3 至第 10 个候选均保留该 rescue，并延续到最终选中的快照。修复补丁增加
+\longcode{\_question\_expects\_multiple\_people}，匹配 who stars、starred、co-starred 等表达后跳过“只取第一个姓名”。
+
+\paragraph{执行轨迹与信号变化。}
+表~\ref{tab:case1} 给出同一道题在四个版本上的结果。该轮实验没有采集末层熵，因此这里只报告 EM 与规则开关，
+不以“熵变化”补写未观测的数据。
+
+\begin{table}[t]
+\centering
+\caption{案例一：同一草稿、同一辅助响应下的规则级重放。C 只关闭 \texttt{first\_name}，其他处理不变；D 为模型修复后的代码。}
+\label{tab:case1}
+\small
+\begin{tabularx}{0.86\textwidth}{@{}l l >{\centering\arraybackslash}p{1.6cm}@{}}
+\toprule
+版本 & 实际输出 & 归一化 EM \\
+\midrule
+A：模型新草稿 & Uhm Jung-hwa and Song Seung-heon & 1 \\
+B：上游最终代码处理后 & Uhm Jung-hwa & 0 \\
+C：只关闭 \texttt{first\_name} & Uhm Jung-hwa and Song Seung-heon & 1 \\
+D：模型修复后的代码 & Uhm Jung-hwa and Song Seung-heon & 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+第一阶段按预定划分运行时，诊断模型没有自主发现该错误：删人题当时在检查集里，没有被提供给诊断模型；
+控制器对 80 个训练边界做规则组合重放，没有找到“关闭单条规则即恢复”的案例，最终合法 Meta 请求为 0。
+第二阶段把已暴露的题转为学习材料后，模型提出补丁，学习 EM 从 5/8 升到 6/8、无逐题退步；
+两道事前准备的新问法中一道通过、一道失败（后者草稿本身已错，补丁不解决）。
+随后追加的零 API 复数问法探针仍然失败：补丁识别的是动词白名单，并没有验证“答案是否应当唯一”。
+
+\paragraph{根因类型。}
+这是\emph{角色—数量假设错误}：代码把 “who” 默认成“只要一个人”，并用动词白名单作为补丁。
+更深一层，是“没有唯一性证据就删人”的决策规则没有被质疑；修复只扩大了白名单，没有改变决策依据。
+从本文的框架看，这是“定位正确但修复不完整”的典型：反事实重放能找到 \texttt{first\_name}，
+但无法保证新补丁覆盖所有问法；因此适用边界必须写明“固定问法上有效”，不能外推为语义泛化。
+
+\paragraph{适用边界。}
+该实验是组件重放：固定模型草稿与辅助响应，只改变后处理规则，不等于复现原作者完整 Agent 的历史分数；
+10 题来自 300 题 dev 的富集样本（先用参考答案做纯函数探测，再固定选题），因此不能估计一般风险率。
+成本为 28 次请求、72,920 tokens，低于事前 30 次上限；没有自动重试。
+
+\subsubsection{案例二：修好“共同导演”，却制造“同句共现=共同角色”的新退步}\label{sec:case-role}
+
+\paragraph{原题与上下文。}
+新检查集用两类实体、8 类机制、2 种姓名顺序构造 32 条人工检查（去重后 30 条独特输入）。
+其中“两人共同导演”要求返回两位导演；“导演名词、同句两种角色”要求只返回导演，不返回同句出现的演员。
+原 Task 在这两类上分别为 0/4 与 2/4。
+
+\paragraph{代码 diff 与触发路径。}
+固定 Meta 生成的补丁把角色词匹配改为词前缀匹配，并在“同句出现两人”时返回原完整答案；
+自改 Meta 生成的补丁新增 \texttt{\_conjunction\_shares\_role}，直接判定同句两人共享角色。
+两者都修好了“共同导演”（0$\to$4），但把 “The director of Silver Lantern was Bram Frost; Ada Quinn acted in the film.”
+误判为“两人共同导演”，因为两个人出现在同一整句里。反向草稿原来碰巧选对 Bram，修后保留双人，新增 2 条退步。
+
+\paragraph{执行轨迹与信号变化。}
+表~\ref{tab:case2} 汇总同机会对照。学习 41 条上，固定组 27$\to$29、自改组 27$\to$28；
+新检查 32 条上，固定组 14$\to$20、自改组 14$\to$16；两组都新增 2 条名词角色退步，旧真实边界 16 条均保持 8/16。
+自改 Meta 的补丁在学习上严格改善且无逐题退步，因此被接纳为学习候选；但最终检查发现新退步，
+两个事实同时保留，没有用最终结果回改学习选择。该轮同样没有采集熵。
+
+\begin{table}[t]
+\centering
+\caption{案例二：同 Task 起点、同证据、同一次修复机会下的固定 Meta 与自改 Meta。}
+\label{tab:case2}
+\small
+\begin{tabularx}{0.9\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+版本 & 学习 41 & 旧真实 16 & 新检查 32 & 新增最终退步 \\
+\midrule
+原 Task T2 & 27 & 8 & 14 & — \\
+固定 Meta M1 的新 Task & 29 & 8 & 20 & 2 \\
+自改 Meta M2 的新 Task & 28 & 8 & 16 & 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{根因类型。}
+这是\emph{关系绑定缺失}：用“同句共现”替代“同一谓词的角色绑定”。
+修复之所以制造新退步，是因为它优化的目标（共同导演）与保留目标（导演+演员同句）在表面特征上不可区分；
+模型选择了一个更宽的启发式，学习集上的净收益掩盖了保留集上的两处退化。
+从验证流程看，这正是“平均分通过、逐题退步存在”的样本；如果只看 41 条的总分，两个补丁都“变好了”。
+
+\paragraph{适用边界。}
+32 条是人工函数行为检查，不是新的自然 HotpotQA 或完整 Agent 成绩；一次运行不能把 29 vs 28、20 vs 16 的差距
+精确分摊到排序、提示或模型调用波动。它支持的是“自改 Meta 未必胜固定 Meta”，不支持“自改一定更差”。
+
+\subsubsection{案例三：Meta 确实改了自己的代码，但没有赢过固定 Meta}\label{sec:case-meta}
+
+\paragraph{原题与上下文。}
+本轮让上一轮的候选 Meta M1 再次修改自己的策略代码得到 M2，并实际加载 M2 生成 Task 补丁；
+同时保留固定 M1 对照。两组收到相同学习材料与反馈，从同一个 Task T2 各修改一次。
+此前一轮的失败也被保留：控制器把原代码已经使用的 \texttt{getattr} 误判为新引入操作，拒绝了合法 Task 补丁；
+随后模型在 self 模式返回了 Task 正则修改，改错文件。
+
+\paragraph{代码 diff 与触发路径。}
+M1 新增 \texttt{\_score\_case}，按执行异常、EM/F1 失败、函数边界与改述给证据排序，并修改 \texttt{build\_messages}
+明确 self/task 的编辑对象。模型理由说“排序和总结”，实际代码只排序、保留所有案例，没有实现总结。
+M1 第一次生成的 Task 补丁与 M0 完全相同，因此第一轮 \texttt{meta\_self\_edit\_promoted\_on\_learning=false}；
+加入“补丁重复、还有哪些学习错误”的反馈后，才从 T1 生成 T2。
+
+\paragraph{执行轨迹与信号变化。}
+表~\ref{tab:case3} 给出三阶段结果。代码确实被执行（新进程加载、请求逐项匹配），但最终学习只从 17 升到 18/27，
+最终检查 8 升到 9/14，旧真实 16 条始终 8/16。作者在报告中明确写：
+“不能把增加反馈和一次修复机会后的收益单独归因于 Meta 自改策略更强。”
+M2 的理由还沿用了“之前 self 改错文件”的历史描述，而其直接父 M1 上一轮已成功自改——
+这是\emph{历史上下文未版本化}导致的误诊线索。
+
+\begin{table}[t]
+\centering
+\caption{案例三：Meta 自改链的实际执行与下游结果。T1 与 M0 生成的补丁源码完全相同。}
+\label{tab:case3}
+\small
+\begin{tabularx}{0.9\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+版本 & 学习 27 & 最终检查 14 & 旧真实 16 & 相对前一版退步 \\
+\midrule
+原模型 D / T0 & 12 & 3 & 8 & — \\
+M0 生成 T1 & 17 & 8 & 8 & 0 \\
+自改 M1 再生成 T1 & 17 & 8 & 8 & 0（源码相同） \\
+M1 根据执行反馈生成 T2 & 18 & 9 & 8 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{根因类型。}
+这是\emph{自改缺少“改了什么、是否真的不同”的验证}：模型可以生成新源码并加载，却可能生成与父版本等价的补丁，
+或在自我描述中引用过期的历史。前者让“自改”空转，后者让诊断指向错误的文件/原因。
+本文的教训是：Meta 自改必须配三条硬检查——源码哈希是否变化、下游是否严格更好、是否新增退步；三者缺一不可。
+
+\paragraph{适用边界。}
+5 次请求、76,858 tokens；只做了一轮，没有重复实验，不能估计跨运行的稳定性。
+它证明的是“自改链可执行且失败可记录”，不是“自改策略有额外收益”。
+
+\subsubsection{案例四：能定位、能修复，但换问法就失效（有限成功对照）}\label{sec:case-controlled}
+
+\paragraph{原题与上下文。}
+12 个受控单元由 4 个模板 × 3 个文本变体构成：两类有害（逗号截断、大小写与截断交互）、一类危险函数存在但未注册、一类清理答案前缀有益。
+每单元 2 条学习输入、2 条隐藏输入；模型可见代码、问题、当前评分、当前输出与真实规则执行轨迹，看不到类别、参考答案与隐藏输入。
+
+\paragraph{代码 diff 与触发路径。}
+模型对每个有害单元提出一个局部干预预测（关闭哪条规则会得到什么答案），控制器先冻结预测、再实际执行；
+预测匹配且 EM 恢复后，才允许一次修复。6 个有害单元全部得到支持的定位，修复在学习集上严格提高且无逐题退步，隐藏输入也改善；
+6 个未生效/有益单元没有被误报或误修。表~\ref{tab:case4} 给出分组结果。
+
+\begin{table}[t]
+\centering
+\caption{案例四：受控单元的诊断与修复。隐藏输入只在选择记录写入后评估；“改述后”是看过修复后追加的开发探针，不是盲测。}
+\label{tab:case4}
+\small
+\begin{tabularx}{\textwidth}{@{}l c c c c@{}}
+\toprule
+类别 & 单元数 & 定位获支持 & 修复被采纳 & 隐藏输入改善且无退步 \\
+\midrule
+逗号截断有害 & 3 & 3 & 3 & 3 \\
+大小写与截断交互 & 3 & 3 & 3 & 3 \\
+危险函数未注册 & 3 & 0 & 不适用 & 不适用 \\
+清理前缀有益 & 3 & 0 & 不适用 & 不适用 \\
+\midrule
+改述后复检（两类有害） & 6 & — & 仍为 1/2 & 6/6 失效 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{执行轨迹与信号变化。}
+单条例：\texttt{Graham County, Kansas} 被截为 \texttt{Graham County}；模型事前预测关闭 \texttt{shorten} 会恢复完整名称，
+实际匹配且评分恢复。交互例：\texttt{University Of Oxford} 先被小写、再被 \texttt{partition(" of ")} 截断；
+单独启用任一规则都不损害，合用才损害。均分交互项为 0，但逐题分别为 $-1$ 和 $+1$——这正说明平均分会抵消方向相反的退步。
+
+\paragraph{根因类型与适用边界。}
+成功的是\emph{局部可逆干预}：缺陷被限制在一条可开关的规则上，关闭它即可在同一草稿上恢复正确。
+失败的是\emph{语义泛化}：两种修复分别依赖问题里出现 “full geographic name / including its qualifier” 或
+“full official name / preserve all words”；把问法改成同义表达后，6/6 修复全部失效，每单元仍是 1/2。
+因此本案例只能作为“有限成功对照”：它证明诊断—干预—修复链在固定输入上可执行，
+不证明模型理解了“保留完整名称”的语义。成本为 2 次请求、20,350 tokens。
+
+\subsubsection{门控信号的初步证据与待补的成功案例}\label{sec:case-gate}
+
+在 30 题烟雾日志上，双信号门控与同预算随机抽查的离线对比如表~\ref{tab:gate}。
+三份日志分别有 3、6、3 条退步；在 $k=6$ 时，双信号门控的退步召回率为 1.00、0.83、1.00，
+随机抽查为 0.19、0.20、0.21。该日志来自训练划分的工程切片，不是正式最终测试；
+它支持“门控比随机更集中地命中退步”，不支持“门控能提升最终成绩”。
+
+\begin{table}[t]
+\centering
+\caption{30 题烟雾日志上的同预算离线重放（$k=6$，随机抽查 200 次取平均）。标签只用于评价，不参与选择。}
+\label{tab:gate}
+\small
+\begin{tabularx}{0.9\textwidth}{@{}l c c c c@{}}
+\toprule
+策略 & 退步/总题数 & 双信号召回 & 随机召回 & 双信号选中且答错精度 \\
+\midrule
+P1：QA 捷径过拟合 & 3/30 & 1.00 & 0.19 & 0.83 \\
+P2：QA 领域过拟合 & 6/30 & 0.83 & 0.20 & 1.00 \\
+P3：结构化泛化 & 3/30 & 1.00 & 0.21 & 0.83 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+计划中的第四个案例——“低熵盲目自信错误被双信号门控拦截，并由反事实重放定位、修复后在新题上验证”——
+需要主实验产生真实的低熵错误样本后才能写作。截至本稿，该样本尚未出现，因此这里留空，
+不以受控单元或烟雾日志冒充。\pending{主实验合入后补：原题与上下文、ΔH 与 ΔEM、门控排名、重放归因、修复前后对比、适用边界}

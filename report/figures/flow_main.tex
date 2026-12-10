@@ -1,0 +1,55 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, fill=blue!4, draw=blue!45!black, line width=0.5pt},
+  core/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, fill=orange!8, draw=orange!55!black, line width=0.7pt},
+  gate/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, fill=green!6, draw=green!45!black, line width=0.6pt},
+  dec/.style={draw, diamond, aspect=2.2, align=center, fill=yellow!10, draw=black!60, inner sep=1pt},
+  flow/.style={->, line width=0.6pt},
+  dflow/.style={->, dashed, line width=0.6pt},
+  lbl/.style={font=\scriptsize, inner sep=1pt}
+]
+
+% 双层循环
+\node[box, text width=3.2cm] (task) at (2.4,0) {\textbf{任务智能体} $\mathcal{A}$\\按 $P$ 解题\\答案 + 答案片段熵 $H$};
+\node[box, text width=3.2cm] (cand) at (8.8,0) {\textbf{候选策略} $P'$\\提示 / 可执行规则};
+\node[box, text width=3.2cm] (meta) at (8.8,2.4) {\textbf{元智能体} $\mathcal{M}$\\读反馈，提出 $P'$};
+
+\draw[flow] (meta) -- node[lbl,right]{提议} (cand);
+\draw[flow] (cand) -- node[lbl,above]{同一开发集} (task);
+\draw[dflow] (task.north) -- ++(0,3.1) -| node[lbl,pos=0.5,above]{执行反馈} (meta.north);
+
+% 配对日志
+\node[box, text width=9.0cm] (log) at (5.4,-2.0) {\textbf{配对日志（逐题）}\\$\mathrm{EM}^{P},\mathrm{EM}^{P'},H^{P},H^{P'},\Delta H$；答案是否变化 $c$};
+\draw[flow] (task.south) -- (task.south |- log.north);
+\draw[flow] (cand.south) -- (cand.south |- log.north);
+
+% 风险聚合与门控
+\node[core, text width=3.8cm] (agg) at (2.2,-4.5) {\textbf{风险敏感聚合}\\B1 平均分 / B2 平均熵\\B3 CVaR、最差域\\Mean$+\lambda$Std};
+\node[gate, text width=4.0cm] (gate) at (8.8,-4.5) {\textbf{无标签双信号门控}\\低父熵 + 熵暴涨\\低熵 + 答案变脸\\同预算取 Top-$k$};
+
+\draw[flow] (log.south) -- ++(0,-0.6) -| (agg.north);
+\draw[flow] (log.south) -- ++(0,-0.6) -| (gate.north);
+
+% 离线重放
+\node[core, text width=4.4cm] (replay) at (8.8,-7.2) {\textbf{离线反事实重放}\\冻结父草稿\\逐条关闭候选规则\\仅当恢复正确才归因};
+\draw[flow] (gate.south) -- (replay.north);
+
+% 决策
+\node[dec, text width=2.2cm] (decision) at (5.3,-9.1) {正收益\\零退步\\无归因？};
+\draw[flow] (replay.south) -- ++(0,-0.5) -| (decision.east);
+\draw[flow] (agg.south) -- ++(0,-0.7) -| (decision.west);
+
+% 结果
+\node[box, text width=2.6cm, fill=green!10, draw=green!45!black] (adopt) at (1.4,-11.2) {\textbf{采用}$P'$\\写入 selection};
+\node[box, text width=3.0cm, fill=red!6, draw=red!45!black] (reject) at (6.6,-11.2) {\textbf{拒绝，保留}$P$\\报告候选成绩};
+\node[box, text width=3.2cm, fill=orange!8, draw=orange!55!black] (repair) at (14.4,-7.2) {\textbf{至多一次修复}\\证据包回传 $\mathcal{M}$};
+
+\draw[flow] (decision.south) -- ++(0,-0.5) -| (adopt.north);
+\node[lbl] at (3.1,-9.95) {是};
+\draw[flow] (decision.south) -- ++(0,-0.5) -| (reject.north);
+\node[lbl] at (7.9,-9.95) {否};
+\draw[flow] (replay.east) -- (repair.west);
+\draw[dflow] (repair.north) -- ++(0,1.5) -| (meta.east);
+
+\end{tikzpicture}
