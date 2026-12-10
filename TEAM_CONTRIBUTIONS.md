@@ -19,11 +19,16 @@
 - 成员 B：分支 `feat/paper-lit-audit`（本分支）
 - 成员 C：主实验分支（按实际运行记录）
 
-本分支的提交清单在最终提交后由 `git log --oneline main..feat/paper-lit-audit` 生成，粘贴到下方：
+本分支（`feat/paper-lit-audit`）的提交清单：
 
 ```
-（提交后更新：commit hash + 一句话说明）
+254759d docs: 增加 AI 使用说明与队员分工记录
+2132392 feat(audit): 增加零 API 课程复现审计与单元测试
+1ec7ffa docs(report): 建立中文课程论文工程、主流程图与真实案例误差分析
 ```
+
+对应 PR：`https://github.com/lsy999999999/deeplearning_hm/pull/1`（从 `SherryWang2005` fork 提交，因该账号对上游无写权限）。
+后续队员补充主表数字时，应在新提交中保留这三个提交作为 B 模块的独立贡献记录。
 
 ## 3. B 模块的交付清单
 
