@@ -59,3 +59,9 @@ report/
 
 TeX Live 2024（或 MiKTeX）+ ctex、tikz、booktabs、tabularx、algorithmicx、seqsplit、hyperref。
 本机验证环境：TeX Live 2024，Windows 11，xelatex 退出码 0。
+
+## Overleaf 单文件版
+
+`report/overleaf/rsi-overleaf.zip` 是自包含版本：所有章节、TikZ 图与参考文献都内联在一个 `main.tex` 中，
+不需要上传 `.bib`，也不需要 BibTeX。Overleaf → New Project → Upload Project → 选 zip；
+Menu → Compiler → **XeLaTeX**。本机已验证 21 页、0 未定义引用、0 overfull。
