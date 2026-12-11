@@ -1,0 +1,157 @@
+\section{方法}\label{sec:method}
+
+\subsection{问题设定与符号}
+
+设任务智能体 $\mathcal{A}$ 由冻结的模型 $M$（本文为 Qwen2.5-7B-Instruct）与一个可修改的 harness 策略 $P$ 组成。
+$P$ 包含两部分：一段提示，以及一组按顺序执行的后处理规则 $R=\{r_1,\dots,r_m\}$，每条规则是一个纯函数
+$r_j(\text{answer},\text{question},\text{context})\rightarrow\text{answer}$。
+元智能体 $\mathcal{M}$（DeepSeek-V4-Flash）读取开发集的执行反馈，提出候选策略 $P'$；$P'$ 可以是提示修改、规则修改，或二者兼有。
+本文只对\emph{规则修改}做因果归因，原因见第~\ref{sec:method-replay} 节。
+
+对开发集 $\mathcal{D}=\{1,\dots,n\}$ 中的每道题 $i$，父版本 $P$ 与候选 $P'$ 各执行一次，得到答案与逐 token 熵。
+记答案片段上的平均 token 熵为 $H_i(P)$，精确匹配为 $\mathrm{EM}_i(P)\in\{0,1\}$。逐题配对量为
+\begin{equation}
+  \Delta H_i = H_i(P')-H_i(P),\qquad
+  \Delta \mathrm{EM}_i = \mathrm{EM}_i(P')-\mathrm{EM}_i(P),
+\end{equation}
+\begin{equation}
+  c_i = \mathbb{1}\big[\mathrm{norm}(a_i(P'))\neq \mathrm{norm}(a_i(P))\big],
+\end{equation}
+其中 $c_i$ 表示答案在归一化后是否发生变化。
+采纳决策是一个二值函数 $\alpha(P,P')\in\{0,1\}$。与只最大化 $\frac{1}{n}\sum_i \mathrm{EM}_i(P')$ 的传统做法不同，
+本文要求候选同时满足“整体不差”和“没有把原本对的题改错”，并在拒绝时给出可执行的归因证据。
+
+\paragraph{熵的定义与边界。}
+对答案片段中的每个生成位置 $t$，取全词表 logits 经 FP32 后的 softmax 分布 $p_t$，计算 Shannon 熵 $-\sum_v p_{t,v}\log p_{t,v}$，
+再对答案片段内的有效 token 取平均。生成在首个停止符或 padding 处截断，停止符本身不计入统计。
+这一信号是\emph{token 级}而非语义级：它便宜、可与每条 rollout 一一对应，但不像语义熵那样对同义改写不变~\cite{kuhn2023,farquhar2024}。
+因此本文不把 $H_i$ 解释为校准概率，只在父子配对、同题同模型的条件下使用其变化量；其判别力由带标签的离线评价检验（第~\ref{sec:exp} 节）。
+
+\subsection{风险敏感聚合}\label{sec:method-agg}
+
+给定配对日志，本文比较四类聚合（表~\ref{tab:aggregators}）。B1 是传统的平均分基线；B2 是朴素平均熵基线；
+B3 是三种尾部风险聚合，分别刻画“最坏的少数题”“最差的领域”和“均值加波动惩罚”。
+所有指标都按“越高越好”统一方向，便于同一套选择规则使用。
+
+\begin{table}[t]
+\centering
+\caption{聚合指标定义。$n$ 为开发题数，$\mathcal{D}_d$ 为领域 $d$ 的题集，$\alpha$ 为尾部比例，$\lambda$ 为波动惩罚系数。}
+\label{tab:aggregators}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+编号 & 名称 & 定义与方向 \\
+\midrule
+B1 & 平均分 & $\mathrm{MeanScore}=\frac{1}{n}\sum_i \mathrm{EM}_i(P')$，越高越好 \\
+B2 & 平均熵 & $\mathrm{MeanEntropy}=\frac{1}{n}\sum_i H_i(P')$，越低越好（取负后参与排序） \\
+B3a & 尾部熵变 CVaR & $\mathrm{CVaR}_\alpha(\Delta H)=\frac{1}{k}\sum_{j=1}^{k}\Delta H_{(j)}$，$\Delta H_{(j)}$ 为降序第 $j$ 个，$k=\lceil \alpha n\rceil$，越低越好 \\
+B3b & 最差域 & $\mathrm{WorstDomain}=\max_{d}\ \frac{1}{|\mathcal{D}_d|}\sum_{i\in\mathcal{D}_d}\Delta H_i$，越低越好 \\
+B3c & 均值加波动 & $\mathrm{MeanStd}=\frac{1}{n}\sum_i\Delta H_i+\lambda\cdot \mathrm{Std}(\Delta H)$，越低越好 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+三种尾部聚合针对不同的失效模式。CVaR 只看熵变最大的 $k$ 道题，对“少数题严重退化”最敏感；
+最差域先按领域求均值再取最大，对“一个领域整体退化、其他领域提升”最敏感；
+均值加波动在惩罚整体熵上升的同时惩罚题间不一致，适合退化分散但每处都不极端的情况。
+三者都不读取 $\mathrm{EM}$ 标签，因此可以在无标签条件下对候选排序；它们的\emph{有效性}则用带标签的退步召回率评价。
+
+\subsection{无标签双信号门控}\label{sec:method-gate}
+
+在预算有限时，逐题检查所有题目并不现实。本文用父置信度加权的双信号门控挑选 Top-$k$ 高风险切片。
+对每题定义权重
+\begin{equation}
+  w_i=\frac{1}{\max(0,H_i(P))+\epsilon},\qquad \epsilon=0.05,
+\end{equation}
+即父版本越自信（$H_i(P)$ 越低），同一熵变在该题上的权重越大。风险分数按以下互斥分支计算（$\tau=0.05$）：
+\begin{align}
+  R_i &=
+  \begin{cases}
+    w_i\,(1.5+2.0\,\Delta H_i), & c_i=1\ \text{且}\ \Delta H_i>\tau \quad\text{(变脸且熵暴涨)}\\
+    w_i\,(1.2+|\Delta H_i|), & c_i=1\ \text{且}\ \Delta H_i\le 0 \quad\text{(低熵自信变脸)}\\
+    w_i\,(1.0+\Delta H_i), & c_i=1\ \text{且}\ 0<\Delta H_i\le\tau \quad\text{(普通变脸)}\\
+    w_i\,\Delta H_i, & c_i=0\ \text{且}\ \Delta H_i>\tau \quad\text{(静默熵暴涨)}\\
+    0, & \text{其他}
+  \end{cases}
+\end{align}
+按 $R_i$ 降序取前 $k$ 题。整个选择过程只使用 $H_i(P)$、$H_i(P')$ 与答案是否变化，不使用 $\mathrm{EM}$，因此可以在没有金标的情况下运行。
+两个信号分别对应两类错误：\emph{低父熵上的相对熵暴涨}刻画“原本很确定，改完变得不确定”，
+\emph{低熵答案变脸}刻画“改完仍然很确定，但答案换了”——后者正是平均熵会奖励的自信捷径。
+门控的消融包括：只保留熵暴涨（\texttt{spike\_only}）、只保留自信变脸（\texttt{confident\_disagreement\_only}）、
+去掉父熵加权的 V1 版本，以及与门控同预算的随机抽查（200 次带种子重复取平均）。
+离线评价使用带标签的退步召回率与“选中且答错”的精确率；标签只用于评价，不参与选择。
+
+\subsection{离线反事实重放}\label{sec:method-replay}
+
+门控只告诉我们“哪些题值得看”，不告诉我们“哪条规则有问题”。后者由离线反事实重放回答。
+我们冻结父版本在开发集上的真实草稿（模型原始输出、问题、上下文），把它们作为回放世界；
+对候选的规则序列 $R'$，先按顺序执行得到完整候选输出，再逐条关闭规则 $r_j$ 重放：
+\begin{equation}
+  \text{implicated}(r_j)=\mathbb{1}\Big[\mathrm{EM}\big(\text{full}\big)<\mathrm{EM}\big(\text{base}\big)\ \wedge\ \mathrm{EM}\big(\text{full}_{-r_j}\big)>\mathrm{EM}\big(\text{full}\big)\Big].
+\end{equation}
+也就是说，只有当“完整候选把这道题改错、而关掉这条规则又把它改对”同时成立时，才把这道题的退步归因到 $r_j$。
+这一判据是保守的：它要求同一份草稿上的可逆干预，不接受“模型说它可能有关”作为证据。
+它的适用边界也同样明确：
+\begin{itemize}
+  \item 只能归因\emph{后处理规则}。提示修改无法在固定草稿上开关，遇到提示导致的退步只报告配对差异，不声称因果；
+  \item 只能归因\emph{在父草稿上可复现}的退步。若候选改变了草稿本身（例如换了提示导致模型输出不同），需要重新执行而不能离线重放；
+  \item 规则之间可能存在交互。逐条关闭只能找到“单独关掉能恢复”的规则；对于“两条规则合起来才致错”的情况，
+        需要额外的组合干预，本文在受控单元中记录了这一限制。
+\end{itemize}
+归因成立的规则会与对应题号、父子答案、开关后答案一起打包，作为定向修复的输入。
+
+\subsection{采纳门槛、定向修复与 Meta 自改}\label{sec:method-adopt}
+
+采纳规则是显式的：候选必须在开发集上严格提高平均分，且逐题零退步、无领域均值下降，才允许替换父版本；
+否则保留父版本，并把候选成绩原样记录（不因为“没被采用”就不报告）。
+若门控切片上存在被反事实证据支持的坏规则，控制器阻断采用，并把证据包交回 Meta 做\emph{至多一次}定向修复；
+修复后的候选重新走同一套聚合、门控与重放，仍不通过则终止，不重抽直到成功。
+失败、重复补丁、越界修改都计入提议分母，语义错误不重试。
+
+Meta 自改走单独的影子验证：模型生成新的 Meta 策略源码后，在独立子进程中加载；
+新旧 Meta 拿到相同的初始 Task、相同的学习反馈与各自独立的 Meta 探针，各获得一次提议机会。
+只有当新 Meta 的下游开发结果严格更好、且没有新增训练/探针退步时，才晋级为下一轮使用的 Meta；否则保留旧版。
+这一设计把“Meta 改了代码”与“Meta 变得更好”分开记录：前者是执行事实，后者是需要配对证据支持的结论。
+第~\ref{sec:case-meta} 节会展示一个“代码确实执行了、但下游没有胜出”的案例。
+
+\begin{algorithm}[t]\footnotesize
+\caption{采纳前验证（单候选，单轮）}
+\label{alg:adopt}
+\begin{algorithmic}[1]
+\Require 父策略 $P$，候选 $P'$，开发集 $\mathcal{D}$，预算 $k$，尾部比例 $\alpha$
+\Ensure 采纳决定 $\alpha\in\{0,1\}$，高风险切片 $S$，归因规则集 $I$
+\State 在 $\mathcal{D}$ 上执行 $P$ 与 $P'$，保存答案、草稿与答案片段熵
+\State 计算 $\{\Delta H_i,\Delta\mathrm{EM}_i,c_i\}_{i=1}^{n}$ 与 B1--B3 聚合
+\State $S\gets$ 按第~\ref{sec:method-gate} 节风险分数取 Top-$k$
+\State $I\gets\varnothing$
+\For{$i\in S$ 且 $\mathrm{EM}_i(P')<\mathrm{EM}_i(P)$}
+  \State 在冻结草稿上重放 $P'$ 的规则序列，逐条关闭并比较 EM
+  \State 若存在 $r_j$ 使关闭后恢复正确，则 $I\gets I\cup\{(i,r_j)\}$
+\EndFor
+\If{$\mathrm{MeanScore}(P')>\mathrm{MeanScore}(P)$ 且无逐题退步 且无领域均值下降 且 $I=\varnothing$}
+  \State \Return $1,S,I$ \Comment{采用}
+\Else
+  \State \Return $0,S,I$ \Comment{拒绝；若 $I\neq\varnothing$，允许一次定向修复}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{数据隔离、成本与复现}\label{sec:method-data}
+
+数据分为五个池：Task 学习（\texttt{train\_task}）、Meta 学习探针（\texttt{train\_meta\_probe}）、
+Task 选择（\texttt{dev\_task}）、Meta 审计（\texttt{dev\_meta\_probe}）与最终测试（\texttt{final}）。
+最终测试的题目与参考答案在选择记录 \texttt{selection.before-final.json} 写入之前不可读；
+Meta 的可见输入只包含学习池与开发池，不包含最终题 ID、答案或专属实体。
+同一候选的最终成绩不回流到本轮选择；若研究者已经用某题指导过改法，该题即降级为开发材料，不再计作未知测试。
+
+成本按阶段记录请求数、输入/输出/缓存 token、工具执行数与耗时；Meta 自改的额外调用单列，不以“轮数相同”代替“成本相同”。
+所有随机种子、配置、依赖版本与父子源码哈希随结果保存；第~\ref{sec:appendix-run} 节给出复现命令，
+仓库中的 \texttt{scripts/audit\_course\_study.py} 对数据隔离、种子与依赖锁做自动检查。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/flow_main.tex}}
+\caption{系统主流程。左侧为 Task 与 Meta 的双层循环；右侧为本文新增的采纳前验证：配对熵与分数进入风险聚合与双信号门控，
+高风险切片进入离线反事实重放，重放证据与逐题零退步门槛共同决定采用、拒绝或定向修复。}
+\label{fig:flow}
+\end{figure}

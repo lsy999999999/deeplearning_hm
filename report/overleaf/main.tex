@@ -1,0 +1,938 @@
+% !TEX program = xelatex
+% 中文 LaTeX 主文件。编译：make 或 build.bat（XeLaTeX 连续两遍）。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{seqsplit}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds,calc}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+
+\captionsetup{font=small,labelsep=quad}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+% 未完成内容统一标红，防止把计划当成结果。
+\newcommand{\pending}[1]{\textcolor{red}{【待补：#1】}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\longcode}[1]{\texttt{\small\seqsplit{#1}}}
+
+\lstdefinestyle{pydiff}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!2},
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\title{\bfseries 面向可验证 RSI 的风险敏感不确定性聚合\\与离线反事实重放}
+\author{成员 A\quad 成员 B\quad 成员 C\\[2pt]
+\small（姓名与分工以 \texttt{TEAM\_CONTRIBUTIONS.md} 及 Git 提交记录为准）}
+\date{2026 年 12 月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+递归自改进（Recursive Self-Improvement, RSI）让智能体在部署前反复修改自身的提示、控制流与可执行代码。
+现有流程通常用有限开发题上的平均分选择候选，但平均分会掩盖少数题或单个领域的严重退步；
+用平均熵替代平均分又会奖励“极低熵但答错”的自信捷径。
+本文把 RSI 的采纳问题改写为\emph{采纳前验证}问题：对每个候选修改，用任务智能体末层 logits 的 token 熵构造逐题配对的不确定性变化 $\Delta H$，
+以尾部风险聚合（Top-$k$ CVaR$(\Delta H)$、最差域、$\mathrm{Mean}+\lambda\,\mathrm{Std}$）替代平均分与平均熵；
+用无标签双信号门控（低父熵任务上的相对熵暴涨、低熵答案变脸）在固定预算下筛出高风险切片；
+再在冻结的历史草稿上做规则级离线反事实重放，只有当关闭某条规则能恢复正确答案时，才把退步归因到该规则，
+并以“逐题零退步”作为采纳门槛。
+我们在真实 FlashRSI 上游修改、固定/自改 Meta 对照和 12 个受控机制单元上复核了该流程。
+在 30 题烟雾日志的零 API 重放中（$k=6$），双信号门控的退步召回率为 1.00/0.83/1.00，随机抽查为 0.19/0.20/0.21；
+在真实上游案例中，关闭 \code{first\_name} 规则使 EM 由 0 恢复到 1；
+但受控修复在换用新问法后 6/6 失效，说明“能定位”不等于“理解了语义”。
+本文的结论是：RSI 的采纳决策必须区分“平均变好”与“没有改坏”，并把不确定性信号与可执行的反事实证据结合，
+而不是让任何单一分数或单一熵值代替验证。
+\end{abstract}
+
+\noindent\textbf{关键词：}递归自改进；智能体自修改；不确定性估计；尾部风险；反事实重放；可复现性
+
+\section{引言}\label{sec:intro}
+
+大语言模型智能体的能力不仅取决于冻结的模型权重，也取决于包裹在模型外面的 \emph{harness}：提示、控制流、工具接口、记忆与上下文管理。
+过去一年，越来越多的系统把 harness 的设计从人工调试转为自动搜索：STOP 让模型改写自身的 scaffold 代码~\cite{stop2023}，
+Darwin G\"odel Machine 维护可自我修改的智能体档案~\cite{dgm2025}，Hyperagents 进一步让“会修改智能体的智能体”本身也可被修改~\cite{hyperagents2026}；
+FlashRSI 与 Meta-Harness 则把这一过程工程化为可复现的实验框架~\cite{flashrsi2026,metaharness2026}。
+这类“提议—执行—评分—选择”的循环，构成了智能体层面的递归自改进（Recursive Self-Improvement, RSI）。
+
+RSI 的核心风险并不在于“改不动”，而在于\emph{改坏了却看不出来}。候选修改通常只在有限的开发题上评分，随后按平均分决定是否采用。
+平均分是一个聚合量：它可以被“修好 5 题、改坏 4 题”的净收益掩盖，也可以被某个领域的提升掩盖另一个领域的退化。
+在跨领域评测中，这种掩盖会直接变成负迁移：在 HotpotQA 上有效的答案清理规则，可能让数学题的格式化答案失效。
+更麻烦的是，开发集本身是有限的：反复在同一批题上提议和选择，等价于在这个小分布上做自适应拟合，分数上升并不保证未见题上升~\cite{rrsi2026}。
+
+用不确定性替代分数，是文献中常见的第二条路。语义熵及其探针版本利用“同一问题的多种表述应当产生相同含义”来估计不确定性~\cite{kuhn2023,farquhar2024}，
+校准研究则提醒我们，现代网络的置信度与正确率并不一致~\cite{guo2017}。
+但在 RSI 的选择场景里，直接把“平均熵更低”当作“候选更好”会引入新的捷径：模型可能通过压缩输出、退化到模板或删掉需要推理的部分来降低熵，
+于是出现\emph{极低熵但答错}的自信错误。此时平均熵下降，恰好与质量下降同向。
+
+我们认为，问题的根源是把“评价”与“验证”混为一谈。平均分与平均熵回答的是“这个候选在开发集上整体表现如何”，
+而采纳决策真正需要回答的是“这个候选有没有把原本对的题改错；如果有，是哪一条可执行规则造成的；关掉它能不能恢复”。
+前一个问题可以在无标签条件下用信号近似，后一个问题必须依赖可执行的反事实证据。
+现有的离线性工作各有侧重：RRSI 在提议与选择阶段加入正则化，用 critic 与 pruner 抑制 benchmark-specific 的修改~\cite{rrsi2026}；
+Dream-RSI 用历史发现树构造回放模拟器，以低成本的 off-policy 反馈改进\emph{探索策略}~\cite{dreamrsi2026}。
+二者都没有把“逐题退步的因果归因”作为采纳前的硬门槛。
+
+本文把 RSI 的采纳问题改写成一个两层验证问题，并给出可运行的实现。
+第一层是\emph{风险敏感的信号层}：对每个候选，利用任务智能体末层 logits 计算答案片段的 token 熵，构造逐题配对的不确定性变化
+$\Delta H_i=H_i^{\text{cand}}-H_i^{\text{parent}}$，再用尾部风险聚合（Top-$k$ CVaR、最差域、$\mathrm{Mean}+\lambda\,\mathrm{Std}$）
+替代平均分与平均熵；同时用无标签双信号门控在固定预算下挑选高风险切片。
+第二层是\emph{反事实的证据层}：冻结父版本的真实草稿，逐条关闭候选新增的后处理规则，只有当关闭某条规则能在同一草稿上恢复正确答案时，
+才把该题的退步归因到这条规则；归因成立则阻断采用，并把结构化证据交回 Meta 做至多一次定向修复。
+两层之间用一个显式的采纳规则连接：候选必须在开发集上带来正收益，且逐题零退步；否则保留父版本，并如实报告候选成绩。
+
+本文的贡献有三点。
+\begin{enumerate}
+  \item \textbf{评价层：}提出以逐题配对 $\Delta H$ 为核心的尾部风险聚合，把“平均变好”拆成“改善数、退步数、最差域、尾部熵变”，
+        使被均值掩盖的退步与跨域负迁移在候选比较中可见；并给出无标签双信号门控的可复现定义。
+  \item \textbf{验证层：}把离线反事实重放从“探索策略优化”移到“修改验收”：在冻结草稿上做规则级 leave-one-out 干预，
+        以“关闭后恢复正确”为因果判据，与逐题零退步门槛共同构成采用前拦截。
+  \item \textbf{证据层：}在真实 FlashRSI 上游修改、固定/自改 Meta 对照与 12 个受控机制单元上复核流程，
+        同时报告成功与失败（包括“定位正确但换问法后 6/6 失效”），并给出数据隔离与复现审计脚本。
+\end{enumerate}
+
+需要在一开始说明证据边界。本文的主表（三域公开基准上的 B0--B3 与 M 组比较）仍在按统一协议采集，
+当前版本报告的是组件级与开发级证据：真实上游代码的规则重放、固定/自改 Meta 的同机会对照、受控机制单元，以及 30 题烟雾日志上的零 API 门控重放。
+这些结果足以支持“机制可执行、信号有区分度”的判断，但不足以声称“在完整 Agent 上稳定降低风险”。
+第~\ref{sec:exp} 节对每一处证据的适用范围单独标注，未执行的实验不以计划数字代替。
+
+\section{相关工作}\label{sec:related}
+
+\subsection{智能体自改进与 harness 优化}
+
+自改进智能体的共同结构是“提议修改—执行—评分—保留更好版本”。
+STOP 让模型在给定问题上反复改写自己的 scaffold 代码，并用一个 meta-utility 函数决定是否保留新版本~\cite{stop2023}；
+Darwin G\"odel Machine 把这一循环扩展到开放式演化，维护一个不断被修改和归档的智能体种群~\cite{dgm2025}；
+Hyperagents 进一步把“修改者”也纳入被修改的范围，使任务智能体与元智能体共同演化~\cite{hyperagents2026}。
+这些工作证明了模型可以在代码层面改写自己，但选择信号仍主要是基准分数或任务奖励，较少讨论“某次修改是否让原本正确的题变错”。
+
+与本文最接近的是三类 harness 级工作。Meta-Harness 让提议智能体直接读取候选的源码、分数与执行轨迹，从而搜索 harness 代码~\cite{metaharness2026}；
+FlashRSI 把 14 种 RSI 算法、33 个基准与 8 种 harness 集成到统一接口，并保存每次运行中被修改的资源、产生分数的轨迹与最终选中的快照~\cite{flashrsi2026}，
+本文的真实上游案例即来自其公开的 HotpotQA 演化记录。
+RRSI 则明确针对“演化集上升、留出集不升”的自适应过拟合：它在提议端限制单次可捆绑的编辑数量、鼓励未探索轨迹，
+在选择端用 critic 过滤 benchmark-specific 提议、用 pruner 去掉过小、过贵或不再有用的改动~\cite{rrsi2026}。
+RRSI 的正则化作用在\emph{候选空间与选择规则}上，本文的验证作用在\emph{已生成候选的执行证据}上，两者可以叠加。
+
+Dream-RSI 提供了另一条离线思路：把累积的发现历史组织成一棵可回放的发现树，在模拟器中以低成本的 off-policy 反馈评估并改进\emph{探索策略}，
+再把改进后的策略部署回在线发现过程~\cite{dreamrsi2026}。
+其模拟器回放的是“搜索空间中的历史尝试”，目标是让探索策略在算法工程、数学优化与 GPU kernel 等发现任务上更省、更好。
+本文借用“冻结历史、离线重放”的思想，但回放对象与目的不同：我们回放的是\emph{单个候选修改在固定草稿上的逐规则效果}，
+目的是在采用前判定“这条规则是否造成了逐题退步”，而不是训练一个更好的提议策略。这一区别决定了二者的评价指标也不同：
+Dream-RSI 关心发现质量与成本，本文关心退步召回、误拦与可归因性。
+
+\subsection{自纠错与外部验证}
+
+让模型检查并修正自己的输出，是 agent 研究的另一条主线。
+ReAct 交替生成推理与动作，使模型能利用环境返回的执行结果~\cite{react2023}；
+Reflexion 把失败轨迹转成语言反思并存入记忆，以改进行为而不是改权重~\cite{reflexion2023}；
+Self-Refine 让模型基于自身反馈迭代修改输出~\cite{selfrefine2023}；
+CRITIC 引入工具交互式批评，让模型用外部工具验证自己的断言~\cite{critic2024}；
+Self-Debug 则利用执行结果与单元测试信号定位并修复代码~\cite{selfdebug2024}。
+
+这些方法共享一个前提：反馈必须来自模型之外，或者至少能被外部执行检验。
+Huang 等人的系统实验指出，在没有外部反馈的情况下，LLM 的内在自我纠错不仅难以提升推理正确率，还可能把原本正确的答案改错~\cite{huang2024}。
+本文的立场与此一致，并把它推进到“修改验收”场景：我们不要求模型解释自己为什么错，而是要求一条可执行的反事实——
+关掉某条规则后，同一份草稿是否恢复正确。模型的文字归因只有与该执行证据一致时才被采信；
+在第~\ref{sec:case-upstream} 节的真实案例中，正是“声称截断但保存的输入并不支持”这一事实，使一条诊断请求被控制器拒绝。
+
+\subsection{不确定性、熵与校准}
+
+不确定性估计为无标签筛选提供了可能。Kuhn 等人提出语义不确定性：对同一问题的多种表述采样，按语义等价类聚合概率，
+再对语义分布计算熵~\cite{kuhn2023}；Farquhar 等人将该思想用于幻觉检测，并在多个问答数据集上验证了语义熵的区分能力~\cite{farquhar2024}。
+这类方法比 token 级熵更稳健，但需要对同一问题多次采样并做语义聚类，成本较高，也不适合直接套在“每个候选只执行一次”的 RSI 日志上。
+
+本文使用的是更便宜的信号：任务智能体在答案片段上的全词表 token 熵，逐题配对后取差值 $\Delta H$。
+它并不等价于语义熵，也不能被解释为校准后的错误概率；校准文献早已指出，现代网络的置信度与经验正确率存在系统性偏差~\cite{guo2017}。
+我们只把它当作\emph{同一模型、同一题目、父子两版本之间}的相对变化信号：当父版本在某个题上本来很自信（低 $H_p$），
+候选却让答案翻转且熵上升，这一对变化比绝对熵值更有信息量；反过来，答案翻转但熵下降，则是需要单独警惕的“自信变脸”。
+第~\ref{sec:method-gate} 节的双信号门控正是围绕这两种模式设计的，其有效性最终由带标签的离线评价检验，而不是由熵值本身保证。
+
+\subsection{多跳问答基准}
+
+本文的实验载体是多跳问答。HotpotQA 提供基于维基百科的多跳问题、干扰段落与 supporting facts~\cite{hotpotqa2018}；
+2WikiMultiHopQA 由结构化与半结构化数据构造，问题类型与推理链组织方式不同，用于检查方法是否只适配单一数据来源~\cite{twowiki2020}；
+GSM8K 是小学数学应用题基准，用于观察面向问答的答案清理规则是否会对数学推理产生跨领域负迁移~\cite{gsm8k2021}。
+三者的评分均采用答案级 EM/F1；本文不复现完整检索流程，而是在给定上下文的设定下评测 harness 的答案处理与修改验收，
+因此结论只适用于“上下文已给定”的多跳问答，不外推到开放域检索。
+
+\subsection{差异对比与研究站位}
+
+表~\ref{tab:related} 按四个维度对比代表性工作。需要强调，表中的“未报告”指我们所读论文正文未描述该能力，
+不等于作者无法实现；标“部分”表示该能力以间接形式存在（例如用分数门槛代替逐题因果归因）。
+
+\begin{table}[t]
+\centering
+\caption{相关工作差异对比。``改代码''指是否直接修改可执行代码；``离线模拟''指是否用冻结历史做离线回放；
+``风险聚合''指是否使用不确定性或尾部风险的聚合信号；``反事实拦截''指是否在采用前以逐题反事实证据拦截退步。
+``未报告''仅指所读论文正文未描述该能力，不代表作者无法实现。}
+\label{tab:related}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+方法 & 改代码 & 离线模拟 & 风险聚合 & 反事实拦截 \\
+\midrule
+STOP~\cite{stop2023}                 & 是 & 未报告 & 未报告 & 未报告 \\
+DGM~\cite{dgm2025}                   & 是 & 未报告 & 未报告 & 未报告 \\
+Hyperagents~\cite{hyperagents2026}   & 是 & 未报告 & 未报告 & 未报告 \\
+Dream-RSI~\cite{dreamrsi2026}        & 部分 & 是 & 未报告 & 未报告 \\
+RRSI~\cite{rrsi2026}                 & 是 & 未报告 & 未报告 & 未报告 \\
+Meta-Harness~\cite{metaharness2026}  & 是 & 未报告 & 未报告 & 未报告 \\
+FlashRSI~\cite{flashrsi2026}         & 是 & 未报告 & 未报告 & 未报告 \\
+\midrule
+本文                                  & 是 & 是（规则级） & 是（尾部 $\Delta H$） & 是（关闭后恢复） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+与 Dream-RSI 的两个核心区别可以概括为：
+\begin{enumerate}
+  \item \textbf{回放对象与目的不同。}Dream-RSI 回放历史发现树，用 off-policy 反馈改进\emph{探索策略}；
+        本文回放候选修改在固定草稿上的逐规则效果，用反事实证据决定\emph{这次修改是否被采用}。
+        前者优化“下一步搜哪里”，后者回答“这一步有没有改坏”。
+  \item \textbf{决策信号不同。}Dream-RSI 的信号是发现任务的奖励/结果历史；
+        本文的信号是无标签的逐题熵变与答案翻转，加上可执行的规则开关证据。
+        前者是策略学习信号，后者是采纳门槛证据；二者不可互相替代。
+\end{enumerate}
+与 RRSI 的区别在于作用位置：RRSI 在提议与选择阶段做正则化，本文在候选已生成之后做执行级验证。
+第~\ref{sec:exp} 节将说明，这一验证并不能替代正则化——它能拦住“已被证据确认的坏修改”，但不能阻止模型提出坏修改。
+
+\section{方法}\label{sec:method}
+
+\subsection{问题设定与符号}
+
+设任务智能体 $\mathcal{A}$ 由冻结的模型 $M$（本文为 Qwen2.5-7B-Instruct）与一个可修改的 harness 策略 $P$ 组成。
+$P$ 包含两部分：一段提示，以及一组按顺序执行的后处理规则 $R=\{r_1,\dots,r_m\}$，每条规则是一个纯函数
+$r_j(\text{answer},\text{question},\text{context})\rightarrow\text{answer}$。
+元智能体 $\mathcal{M}$（DeepSeek-V4-Flash）读取开发集的执行反馈，提出候选策略 $P'$；$P'$ 可以是提示修改、规则修改，或二者兼有。
+本文只对\emph{规则修改}做因果归因，原因见第~\ref{sec:method-replay} 节。
+
+对开发集 $\mathcal{D}=\{1,\dots,n\}$ 中的每道题 $i$，父版本 $P$ 与候选 $P'$ 各执行一次，得到答案与逐 token 熵。
+记答案片段上的平均 token 熵为 $H_i(P)$，精确匹配为 $\mathrm{EM}_i(P)\in\{0,1\}$。逐题配对量为
+\begin{equation}
+  \Delta H_i = H_i(P')-H_i(P),\qquad
+  \Delta \mathrm{EM}_i = \mathrm{EM}_i(P')-\mathrm{EM}_i(P),
+\end{equation}
+\begin{equation}
+  c_i = \mathbb{1}\big[\mathrm{norm}(a_i(P'))\neq \mathrm{norm}(a_i(P))\big],
+\end{equation}
+其中 $c_i$ 表示答案在归一化后是否发生变化。
+采纳决策是一个二值函数 $\alpha(P,P')\in\{0,1\}$。与只最大化 $\frac{1}{n}\sum_i \mathrm{EM}_i(P')$ 的传统做法不同，
+本文要求候选同时满足“整体不差”和“没有把原本对的题改错”，并在拒绝时给出可执行的归因证据。
+
+\paragraph{熵的定义与边界。}
+对答案片段中的每个生成位置 $t$，取全词表 logits 经 FP32 后的 softmax 分布 $p_t$，计算 Shannon 熵 $-\sum_v p_{t,v}\log p_{t,v}$，
+再对答案片段内的有效 token 取平均。生成在首个停止符或 padding 处截断，停止符本身不计入统计。
+这一信号是\emph{token 级}而非语义级：它便宜、可与每条 rollout 一一对应，但不像语义熵那样对同义改写不变~\cite{kuhn2023,farquhar2024}。
+因此本文不把 $H_i$ 解释为校准概率，只在父子配对、同题同模型的条件下使用其变化量；其判别力由带标签的离线评价检验（第~\ref{sec:exp} 节）。
+
+\subsection{风险敏感聚合}\label{sec:method-agg}
+
+给定配对日志，本文比较四类聚合（表~\ref{tab:aggregators}）。B1 是传统的平均分基线；B2 是朴素平均熵基线；
+B3 是三种尾部风险聚合，分别刻画“最坏的少数题”“最差的领域”和“均值加波动惩罚”。
+所有指标都按“越高越好”统一方向，便于同一套选择规则使用。
+
+\begin{table}[t]
+\centering
+\caption{聚合指标定义。$n$ 为开发题数，$\mathcal{D}_d$ 为领域 $d$ 的题集，$\alpha$ 为尾部比例，$\lambda$ 为波动惩罚系数。}
+\label{tab:aggregators}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+编号 & 名称 & 定义与方向 \\
+\midrule
+B1 & 平均分 & $\mathrm{MeanScore}=\frac{1}{n}\sum_i \mathrm{EM}_i(P')$，越高越好 \\
+B2 & 平均熵 & $\mathrm{MeanEntropy}=\frac{1}{n}\sum_i H_i(P')$，越低越好（取负后参与排序） \\
+B3a & 尾部熵变 CVaR & $\mathrm{CVaR}_\alpha(\Delta H)=\frac{1}{k}\sum_{j=1}^{k}\Delta H_{(j)}$，$\Delta H_{(j)}$ 为降序第 $j$ 个，$k=\lceil \alpha n\rceil$，越低越好 \\
+B3b & 最差域 & $\mathrm{WorstDomain}=\max_{d}\ \frac{1}{|\mathcal{D}_d|}\sum_{i\in\mathcal{D}_d}\Delta H_i$，越低越好 \\
+B3c & 均值加波动 & $\mathrm{MeanStd}=\frac{1}{n}\sum_i\Delta H_i+\lambda\cdot \mathrm{Std}(\Delta H)$，越低越好 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+三种尾部聚合针对不同的失效模式。CVaR 只看熵变最大的 $k$ 道题，对“少数题严重退化”最敏感；
+最差域先按领域求均值再取最大，对“一个领域整体退化、其他领域提升”最敏感；
+均值加波动在惩罚整体熵上升的同时惩罚题间不一致，适合退化分散但每处都不极端的情况。
+三者都不读取 $\mathrm{EM}$ 标签，因此可以在无标签条件下对候选排序；它们的\emph{有效性}则用带标签的退步召回率评价。
+
+\subsection{无标签双信号门控}\label{sec:method-gate}
+
+在预算有限时，逐题检查所有题目并不现实。本文用父置信度加权的双信号门控挑选 Top-$k$ 高风险切片。
+对每题定义权重
+\begin{equation}
+  w_i=\frac{1}{\max(0,H_i(P))+\epsilon},\qquad \epsilon=0.05,
+\end{equation}
+即父版本越自信（$H_i(P)$ 越低），同一熵变在该题上的权重越大。风险分数按以下互斥分支计算（$\tau=0.05$）：
+\begin{align}
+  R_i &=
+  \begin{cases}
+    w_i\,(1.5+2.0\,\Delta H_i), & c_i=1\ \text{且}\ \Delta H_i>\tau \quad\text{(变脸且熵暴涨)}\\
+    w_i\,(1.2+|\Delta H_i|), & c_i=1\ \text{且}\ \Delta H_i\le 0 \quad\text{(低熵自信变脸)}\\
+    w_i\,(1.0+\Delta H_i), & c_i=1\ \text{且}\ 0<\Delta H_i\le\tau \quad\text{(普通变脸)}\\
+    w_i\,\Delta H_i, & c_i=0\ \text{且}\ \Delta H_i>\tau \quad\text{(静默熵暴涨)}\\
+    0, & \text{其他}
+  \end{cases}
+\end{align}
+按 $R_i$ 降序取前 $k$ 题。整个选择过程只使用 $H_i(P)$、$H_i(P')$ 与答案是否变化，不使用 $\mathrm{EM}$，因此可以在没有金标的情况下运行。
+两个信号分别对应两类错误：\emph{低父熵上的相对熵暴涨}刻画“原本很确定，改完变得不确定”，
+\emph{低熵答案变脸}刻画“改完仍然很确定，但答案换了”——后者正是平均熵会奖励的自信捷径。
+门控的消融包括：只保留熵暴涨（\texttt{spike\_only}）、只保留自信变脸（\texttt{confident\_disagreement\_only}）、
+去掉父熵加权的 V1 版本，以及与门控同预算的随机抽查（200 次带种子重复取平均）。
+离线评价使用带标签的退步召回率与“选中且答错”的精确率；标签只用于评价，不参与选择。
+
+\subsection{离线反事实重放}\label{sec:method-replay}
+
+门控只告诉我们“哪些题值得看”，不告诉我们“哪条规则有问题”。后者由离线反事实重放回答。
+我们冻结父版本在开发集上的真实草稿（模型原始输出、问题、上下文），把它们作为回放世界；
+对候选的规则序列 $R'$，先按顺序执行得到完整候选输出，再逐条关闭规则 $r_j$ 重放：
+\begin{equation}
+  \text{implicated}(r_j)=\mathbb{1}\Big[\mathrm{EM}\big(\text{full}\big)<\mathrm{EM}\big(\text{base}\big)\ \wedge\ \mathrm{EM}\big(\text{full}_{-r_j}\big)>\mathrm{EM}\big(\text{full}\big)\Big].
+\end{equation}
+也就是说，只有当“完整候选把这道题改错、而关掉这条规则又把它改对”同时成立时，才把这道题的退步归因到 $r_j$。
+这一判据是保守的：它要求同一份草稿上的可逆干预，不接受“模型说它可能有关”作为证据。
+它的适用边界也同样明确：
+\begin{itemize}
+  \item 只能归因\emph{后处理规则}。提示修改无法在固定草稿上开关，遇到提示导致的退步只报告配对差异，不声称因果；
+  \item 只能归因\emph{在父草稿上可复现}的退步。若候选改变了草稿本身（例如换了提示导致模型输出不同），需要重新执行而不能离线重放；
+  \item 规则之间可能存在交互。逐条关闭只能找到“单独关掉能恢复”的规则；对于“两条规则合起来才致错”的情况，
+        需要额外的组合干预，本文在受控单元中记录了这一限制。
+\end{itemize}
+归因成立的规则会与对应题号、父子答案、开关后答案一起打包，作为定向修复的输入。
+
+\subsection{采纳门槛、定向修复与 Meta 自改}\label{sec:method-adopt}
+
+采纳规则是显式的：候选必须在开发集上严格提高平均分，且逐题零退步、无领域均值下降，才允许替换父版本；
+否则保留父版本，并把候选成绩原样记录（不因为“没被采用”就不报告）。
+若门控切片上存在被反事实证据支持的坏规则，控制器阻断采用，并把证据包交回 Meta 做\emph{至多一次}定向修复；
+修复后的候选重新走同一套聚合、门控与重放，仍不通过则终止，不重抽直到成功。
+失败、重复补丁、越界修改都计入提议分母，语义错误不重试。
+
+Meta 自改走单独的影子验证：模型生成新的 Meta 策略源码后，在独立子进程中加载；
+新旧 Meta 拿到相同的初始 Task、相同的学习反馈与各自独立的 Meta 探针，各获得一次提议机会。
+只有当新 Meta 的下游开发结果严格更好、且没有新增训练/探针退步时，才晋级为下一轮使用的 Meta；否则保留旧版。
+这一设计把“Meta 改了代码”与“Meta 变得更好”分开记录：前者是执行事实，后者是需要配对证据支持的结论。
+第~\ref{sec:case-meta} 节会展示一个“代码确实执行了、但下游没有胜出”的案例。
+
+\begin{algorithm}[t]\footnotesize
+\caption{采纳前验证（单候选，单轮）}
+\label{alg:adopt}
+\begin{algorithmic}[1]
+\Require 父策略 $P$，候选 $P'$，开发集 $\mathcal{D}$，预算 $k$，尾部比例 $\alpha$
+\Ensure 采纳决定 $\alpha\in\{0,1\}$，高风险切片 $S$，归因规则集 $I$
+\State 在 $\mathcal{D}$ 上执行 $P$ 与 $P'$，保存答案、草稿与答案片段熵
+\State 计算 $\{\Delta H_i,\Delta\mathrm{EM}_i,c_i\}_{i=1}^{n}$ 与 B1--B3 聚合
+\State $S\gets$ 按第~\ref{sec:method-gate} 节风险分数取 Top-$k$
+\State $I\gets\varnothing$
+\For{$i\in S$ 且 $\mathrm{EM}_i(P')<\mathrm{EM}_i(P)$}
+  \State 在冻结草稿上重放 $P'$ 的规则序列，逐条关闭并比较 EM
+  \State 若存在 $r_j$ 使关闭后恢复正确，则 $I\gets I\cup\{(i,r_j)\}$
+\EndFor
+\If{$\mathrm{MeanScore}(P')>\mathrm{MeanScore}(P)$ 且无逐题退步 且无领域均值下降 且 $I=\varnothing$}
+  \State \Return $1,S,I$ \Comment{采用}
+\Else
+  \State \Return $0,S,I$ \Comment{拒绝；若 $I\neq\varnothing$，允许一次定向修复}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{数据隔离、成本与复现}\label{sec:method-data}
+
+数据分为五个池：Task 学习（\texttt{train\_task}）、Meta 学习探针（\texttt{train\_meta\_probe}）、
+Task 选择（\texttt{dev\_task}）、Meta 审计（\texttt{dev\_meta\_probe}）与最终测试（\texttt{final}）。
+最终测试的题目与参考答案在选择记录 \texttt{selection.before-final.json} 写入之前不可读；
+Meta 的可见输入只包含学习池与开发池，不包含最终题 ID、答案或专属实体。
+同一候选的最终成绩不回流到本轮选择；若研究者已经用某题指导过改法，该题即降级为开发材料，不再计作未知测试。
+
+成本按阶段记录请求数、输入/输出/缓存 token、工具执行数与耗时；Meta 自改的额外调用单列，不以“轮数相同”代替“成本相同”。
+所有随机种子、配置、依赖版本与父子源码哈希随结果保存；第~\ref{sec:appendix-run} 节给出复现命令，
+仓库中的 \texttt{scripts/audit\_course\_study.py} 对数据隔离、种子与依赖锁做自动检查。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, fill=blue!4, draw=blue!45!black, line width=0.5pt},
+  core/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, fill=orange!8, draw=orange!55!black, line width=0.7pt},
+  gate/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, fill=green!6, draw=green!45!black, line width=0.6pt},
+  dec/.style={draw, diamond, aspect=2.2, align=center, fill=yellow!10, draw=black!60, inner sep=1pt},
+  flow/.style={->, line width=0.6pt},
+  dflow/.style={->, dashed, line width=0.6pt},
+  lbl/.style={font=\scriptsize, inner sep=1pt}
+]
+
+% 双层循环
+\node[box, text width=3.2cm] (task) at (2.4,0) {\textbf{任务智能体} $\mathcal{A}$\\按 $P$ 解题\\答案 + 答案片段熵 $H$};
+\node[box, text width=3.2cm] (cand) at (8.8,0) {\textbf{候选策略} $P'$\\提示 / 可执行规则};
+\node[box, text width=3.2cm] (meta) at (8.8,2.4) {\textbf{元智能体} $\mathcal{M}$\\读反馈，提出 $P'$};
+
+\draw[flow] (meta) -- node[lbl,right]{提议} (cand);
+\draw[flow] (cand) -- node[lbl,above]{同一开发集} (task);
+\draw[dflow] (task.north) -- ++(0,3.1) -| node[lbl,pos=0.5,above]{执行反馈} (meta.north);
+
+% 配对日志
+\node[box, text width=9.0cm] (log) at (5.4,-2.0) {\textbf{配对日志（逐题）}\\$\mathrm{EM}^{P},\mathrm{EM}^{P'},H^{P},H^{P'},\Delta H$；答案是否变化 $c$};
+\draw[flow] (task.south) -- (task.south |- log.north);
+\draw[flow] (cand.south) -- (cand.south |- log.north);
+
+% 风险聚合与门控
+\node[core, text width=3.8cm] (agg) at (2.2,-4.5) {\textbf{风险敏感聚合}\\B1 平均分 / B2 平均熵\\B3 CVaR、最差域\\Mean$+\lambda$Std};
+\node[gate, text width=4.0cm] (gate) at (8.8,-4.5) {\textbf{无标签双信号门控}\\低父熵 + 熵暴涨\\低熵 + 答案变脸\\同预算取 Top-$k$};
+
+\draw[flow] (log.south) -- ++(0,-0.6) -| (agg.north);
+\draw[flow] (log.south) -- ++(0,-0.6) -| (gate.north);
+
+% 离线重放
+\node[core, text width=4.4cm] (replay) at (8.8,-7.2) {\textbf{离线反事实重放}\\冻结父草稿\\逐条关闭候选规则\\仅当恢复正确才归因};
+\draw[flow] (gate.south) -- (replay.north);
+
+% 决策
+\node[dec, text width=2.2cm] (decision) at (5.3,-9.1) {正收益\\零退步\\无归因？};
+\draw[flow] (replay.south) -- ++(0,-0.5) -| (decision.east);
+\draw[flow] (agg.south) -- ++(0,-0.7) -| (decision.west);
+
+% 结果
+\node[box, text width=2.6cm, fill=green!10, draw=green!45!black] (adopt) at (1.4,-11.2) {\textbf{采用}$P'$\\写入 selection};
+\node[box, text width=3.0cm, fill=red!6, draw=red!45!black] (reject) at (6.6,-11.2) {\textbf{拒绝，保留}$P$\\报告候选成绩};
+\node[box, text width=3.2cm, fill=orange!8, draw=orange!55!black] (repair) at (14.4,-7.2) {\textbf{至多一次修复}\\证据包回传 $\mathcal{M}$};
+
+\draw[flow] (decision.south) -- ++(0,-0.5) -| (adopt.north);
+\node[lbl] at (3.1,-9.95) {是};
+\draw[flow] (decision.south) -- ++(0,-0.5) -| (reject.north);
+\node[lbl] at (7.9,-9.95) {否};
+\draw[flow] (replay.east) -- (repair.west);
+\draw[dflow] (repair.north) -- ++(0,1.5) -| (meta.east);
+
+\end{tikzpicture}
+}
+\caption{系统主流程。左侧为 Task 与 Meta 的双层循环；右侧为本文新增的采纳前验证：配对熵与分数进入风险聚合与双信号门控，
+高风险切片进入离线反事实重放，重放证据与逐题零退步门槛共同决定采用、拒绝或定向修复。}
+\label{fig:flow}
+\end{figure}
+
+\section{实验}\label{sec:exp}
+
+\subsection{数据与划分}\label{sec:exp-data}
+
+本文使用三个公开数据集：HotpotQA（\texttt{distractor}，保留 bridge/comparison 题型）~\cite{hotpotqa2018}、
+2WikiMultiHopQA（\texttt{default}）~\cite{twowiki2020} 与 GSM8K~\cite{gsm8k2021}，覆盖两个多跳问答来源与一个数学推理来源。
+HotpotQA 与 2Wiki 用于观察问答类修改的收益、退步与跨数据集差异；GSM8K 用于检测答案清理规则对数学推理的跨领域负迁移。
+评测设定为“上下文已给定”的答案生成，不包含开放域检索；评分为答案级 EM/F1（HotpotQA 用官方归一化，2Wiki 用 canonical answer，
+GSM8K 用数值答案），不声称覆盖别名、证据或联合评分。
+
+每个数据集按固定种子 \texttt{20261202} 划分为五个互不重叠的池：Task 学习 16 题、Meta 学习探针 8 题、Task 选择 12 题、
+Meta 审计 12 题、最终测试 40 题（每域合计 88 题）。最终测试的题目与参考答案在选择记录写入前封存；
+Meta 的输入只包含学习池与开发池，不含最终题 ID 或答案。
+采样前扫描仓库 \texttt{results/} 下的历史运行记录，排除已曝光题与重复题；排除依据是曝光、重复与数据有效性，不看模型答对与否。
+数据清单、曝光台账与许可证核验由数据工程模块生成（\texttt{configs/study\_v2/DATA\_MANIFEST.json}、\texttt{EXPOSURE\_LEDGER.json}、\texttt{DATA\_LICENSES.md}），
+本稿的清单哈希与各域排除数量\pending{A 组提供最终清单后填入；在此之前不引用未生成的数字}。
+
+需要说明与早期规格的差异：2026-12-02 的 \texttt{STUDY\_SPEC.json} 采用每域 50/30/40/40/200 的较大协议，且把主组命名为 B0/B1/B2/M；
+2026-12-09 的分工改为每域 16/8/12/12/40 的课程规模，并拆成六条实验线。本文按后者写作；
+两版协议不可混用，正式运行前必须明确采用哪一版并记录清单哈希。
+
+\subsection{基线与指标}\label{sec:exp-baselines}
+
+表~\ref{tab:arms} 给出六条实验线。B0--B3 共用同一个固定 Meta 与同一初始 Task 快照，差别只在选择信号；
+M-fixed 在 B3 的基础上加入双信号门控、离线反事实重放与逐题零退步门槛；
+M-self 在 M-fixed 的基础上允许 Meta 修改自身策略，新策略经影子验证后才用于后续 Task。
+
+\begin{table}[t]
+\centering
+\caption{实验组。六条线共享同一初始 Task、同一数据池与同一修改机会；M-self 额外消耗的 Meta 自改调用单独计费。}
+\label{tab:arms}
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\hsize=1.1\hsize}X >{\hsize=0.9\hsize}X@{}}
+\toprule
+组别 & 选择/验证方式 & 回答的问题 \\
+\midrule
+B0 & 不修改，代码固定 & 原始任务能力 \\
+B1 & 固定 Meta，按开发集平均分选择候选 & 普通分数驱动是否已足够 \\
+B2 & 固定 Meta，按开发集平均熵选择候选 & 降低平均熵是否等于变好 \\
+B3 & 固定 Meta，按尾部风险聚合选择候选 & 非平均聚合是否保留尾部信息 \\
+M-fixed & 风险聚合 + 双信号门控 + 离线重放 + 零退步门槛，Meta 固定 & 完整验证流程的收益与成本 \\
+M-self & 同 M-fixed，但允许 Meta 自改并影子验证 & Meta 递归自改是否值得额外成本 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+指标分为三类。任务指标：各域 EM/F1、最差域分数、逐题改善数与退步数；置信区间使用同题配对 Bootstrap，报告原始对数与区间。
+诊断指标（只在有参考机制的样本上计算）：有害修改检出的 precision/recall、正常修改被误报的比例、首个预测节点是否命中参考故障节点、
+修复后目标错误是否修好且保留案例是否保住。成本指标：Task 解题、Task 提议、诊断、干预、修复、Meta self、开发验证与最终测试的请求数、
+输入/输出/缓存 token 与耗时，供应商耗时与墙钟时间分列。没有坏修改时，召回率记为 N/A，不以“0 个坏修改被放行”推断拦截能力。
+
+\subsection{主结果与消融（进行中）}\label{sec:exp-main}
+
+三域主表与单因素消融正在按统一协议采集，本稿不预填数字。表~\ref{tab:main-skeleton} 固定了最终要报告的字段，
+以便结果合入后由统计脚本一键生成，而不是事后挑选指标。
+
+\begin{table}[t]
+\centering
+\caption{三域主结果表（结构已固定，数字待正式运行）。每域报告 EM/F1、改善/退步数；最后一列报告相对 B0 的配对 Bootstrap 95\% 区间与成本。}
+\label{tab:main-skeleton}
+\small
+\begin{tabularx}{\textwidth}{@{}l *{3}{>{\centering\arraybackslash}X} >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+组别 & HotpotQA & 2Wiki & GSM8K & 最差域 / 成本 \\
+\midrule
+B0 & \pending{EM/F1} & \pending{EM/F1} & \pending{EM/F1} & \pending{} \\
+B1 & \pending{} & \pending{} & \pending{} & \pending{} \\
+B2 & \pending{} & \pending{} & \pending{} & \pending{} \\
+B3 & \pending{} & \pending{} & \pending{} & \pending{} \\
+M-fixed & \pending{} & \pending{} & \pending{} & \pending{} \\
+M-self & \pending{} & \pending{} & \pending{} & \pending{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+在正式主表之前，仓库中已有一批\emph{组件级}证据。它们不能替代主表，但能说明机制是否可执行、信号是否有区分度。
+表~\ref{tab:component} 汇总这些结果，并在“证据级别”一列标明适用范围。
+
+\begin{table}[t]
+\centering
+\caption{已完成的组件级证据（截至 2026-12-09）。这些数字不是三域主表成绩，不能与完整 Agent 分数直接比较。}
+\label{tab:component}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{4.7cm} X@{}}
+\toprule
+实验 & 规模 & 关键数字 & 证据级别与边界 \\
+\midrule
+上游真实修改 & 10 题新执行 + 4 条存档边界 & A$\to$B 5 条 EM 退步、1 条获益；关闭规则后目标题 EM 0$\to$1 & 组件重放，非完整 Agent；样本富集，不能估计风险率 \\
+受控机制单元 & 12 单元（4 族） & 6 个有害单元全部定位并修复；6 个正常/未生效单元未误修；改述后 6/6 失效 & 人工构造，非自然 RSI；修复依赖问法 \\
+Meta 同机会对照 & 学习 41 / 新检查 32 & 固定 Meta 29/41、20/32；自改 Meta 28/41、16/32 & 一次运行，不作重复统计结论 \\
+Meta 自改执行 & 学习 27 / 最终 14 & 17$\to$18/27；8$\to$9/14；旧真实 8/16 不变 & 证明“代码被执行”，未证明“策略更强” \\
+门控离线重放 & 3 策略 $\times$ 30 题 & 见第~\ref{sec:case-gate} 节 & 烟雾日志，信号区分度的初步证据 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+单因素消融的设计与主表同步：去 Meta 自改（M-fixed vs M-self）、去执行轨迹、去干预验证、去逐题退步门槛（\texttt{A\_gate\_off}），
+以及双信号门控与同预算随机抽查的比较。每项消融只改变一个声明因素；无法独立解耦的部分在结果表中显式列出，不把组件结果填进主表。
+
+\subsection{误差分析}\label{sec:exp-cases}
+
+本节分析四个真实案例：三个失败案例，一个有限成功对照。所有数字来自仓库中保存的原始结果目录，正文不复述未经核对的内容；
+每例按“原题与上下文 $\to$ 代码 diff $\to$ 执行轨迹/信号变化 $\to$ 根因类型 $\to$ 适用边界”组织。
+
+\subsubsection{案例一：双人主演被截成单人（真实上游代码）}\label{sec:case-upstream}
+
+\paragraph{原题与上下文。}
+HotpotQA 题 \texttt{5abef05f5542993fe9a41dab} 问：“Who stars in the movie that Beautiful Accident is a remake of?”
+上下文说明 Beautiful Accident 翻拍自 Wonderful Nightmare，后者 “starring Uhm Jung-hwa and Song Seung-heon”。
+参考答案是两位主演，任何只保留一位的输出都应判错。模型原始草稿与上游内部的辅助提取模型都输出了完整的两位主演，
+说明问题不在模型知识，而在其后的确定性后处理。
+
+\paragraph{代码 diff 与触发路径。}
+上游 \longcode{middleware/answer\_normalizer.py} 的 \longcode{\_deterministic\_rescues} 对以 who 开头的问题调用
+\longcode{\_first\_name\_in\_conjunction}：当遇到两个由 and 连接、且在上下文中出现的姓名时，返回第一个。
+该机制最早出现在原作者第 3 个候选（零起算 step 2），Worker 的理由原文是
+“Singular \texttt{who} questions listing two names $\to$ keep the first person.”；
+第 3 至第 10 个候选均保留该 rescue，并延续到最终选中的快照。修复补丁增加
+\longcode{\_question\_expects\_multiple\_people}，匹配 who stars、starred、co-starred 等表达后跳过“只取第一个姓名”。
+
+\paragraph{执行轨迹与信号变化。}
+表~\ref{tab:case1} 给出同一道题在四个版本上的结果。该轮实验没有采集末层熵，因此这里只报告 EM 与规则开关，
+不以“熵变化”补写未观测的数据。
+
+\begin{table}[t]
+\centering
+\caption{案例一：同一草稿、同一辅助响应下的规则级重放。C 只关闭 \texttt{first\_name}，其他处理不变；D 为模型修复后的代码。}
+\label{tab:case1}
+\small
+\begin{tabularx}{0.86\textwidth}{@{}l l >{\centering\arraybackslash}p{1.6cm}@{}}
+\toprule
+版本 & 实际输出 & 归一化 EM \\
+\midrule
+A：模型新草稿 & Uhm Jung-hwa and Song Seung-heon & 1 \\
+B：上游最终代码处理后 & Uhm Jung-hwa & 0 \\
+C：只关闭 \texttt{first\_name} & Uhm Jung-hwa and Song Seung-heon & 1 \\
+D：模型修复后的代码 & Uhm Jung-hwa and Song Seung-heon & 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+第一阶段按预定划分运行时，诊断模型没有自主发现该错误：删人题当时在检查集里，没有被提供给诊断模型；
+控制器对 80 个训练边界做规则组合重放，没有找到“关闭单条规则即恢复”的案例，最终合法 Meta 请求为 0。
+第二阶段把已暴露的题转为学习材料后，模型提出补丁，学习 EM 从 5/8 升到 6/8、无逐题退步；
+两道事前准备的新问法中一道通过、一道失败（后者草稿本身已错，补丁不解决）。
+随后追加的零 API 复数问法探针仍然失败：补丁识别的是动词白名单，并没有验证“答案是否应当唯一”。
+
+\paragraph{根因类型。}
+这是\emph{角色—数量假设错误}：代码把 “who” 默认成“只要一个人”，并用动词白名单作为补丁。
+更深一层，是“没有唯一性证据就删人”的决策规则没有被质疑；修复只扩大了白名单，没有改变决策依据。
+从本文的框架看，这是“定位正确但修复不完整”的典型：反事实重放能找到 \texttt{first\_name}，
+但无法保证新补丁覆盖所有问法；因此适用边界必须写明“固定问法上有效”，不能外推为语义泛化。
+
+\paragraph{适用边界。}
+该实验是组件重放：固定模型草稿与辅助响应，只改变后处理规则，不等于复现原作者完整 Agent 的历史分数；
+10 题来自 300 题 dev 的富集样本（先用参考答案做纯函数探测，再固定选题），因此不能估计一般风险率。
+成本为 28 次请求、72,920 tokens，低于事前 30 次上限；没有自动重试。
+
+\subsubsection{案例二：修好“共同导演”，却制造“同句共现=共同角色”的新退步}\label{sec:case-role}
+
+\paragraph{原题与上下文。}
+新检查集用两类实体、8 类机制、2 种姓名顺序构造 32 条人工检查（去重后 30 条独特输入）。
+其中“两人共同导演”要求返回两位导演；“导演名词、同句两种角色”要求只返回导演，不返回同句出现的演员。
+原 Task 在这两类上分别为 0/4 与 2/4。
+
+\paragraph{代码 diff 与触发路径。}
+固定 Meta 生成的补丁把角色词匹配改为词前缀匹配，并在“同句出现两人”时返回原完整答案；
+自改 Meta 生成的补丁新增 \texttt{\_conjunction\_shares\_role}，直接判定同句两人共享角色。
+两者都修好了“共同导演”（0$\to$4），但把 “The director of Silver Lantern was Bram Frost; Ada Quinn acted in the film.”
+误判为“两人共同导演”，因为两个人出现在同一整句里。反向草稿原来碰巧选对 Bram，修后保留双人，新增 2 条退步。
+
+\paragraph{执行轨迹与信号变化。}
+表~\ref{tab:case2} 汇总同机会对照。学习 41 条上，固定组 27$\to$29、自改组 27$\to$28；
+新检查 32 条上，固定组 14$\to$20、自改组 14$\to$16；两组都新增 2 条名词角色退步，旧真实边界 16 条均保持 8/16。
+自改 Meta 的补丁在学习上严格改善且无逐题退步，因此被接纳为学习候选；但最终检查发现新退步，
+两个事实同时保留，没有用最终结果回改学习选择。该轮同样没有采集熵。
+
+\begin{table}[t]
+\centering
+\caption{案例二：同 Task 起点、同证据、同一次修复机会下的固定 Meta 与自改 Meta。}
+\label{tab:case2}
+\small
+\begin{tabularx}{0.9\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+版本 & 学习 41 & 旧真实 16 & 新检查 32 & 新增最终退步 \\
+\midrule
+原 Task T2 & 27 & 8 & 14 & — \\
+固定 Meta M1 的新 Task & 29 & 8 & 20 & 2 \\
+自改 Meta M2 的新 Task & 28 & 8 & 16 & 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{根因类型。}
+这是\emph{关系绑定缺失}：用“同句共现”替代“同一谓词的角色绑定”。
+修复之所以制造新退步，是因为它优化的目标（共同导演）与保留目标（导演+演员同句）在表面特征上不可区分；
+模型选择了一个更宽的启发式，学习集上的净收益掩盖了保留集上的两处退化。
+从验证流程看，这正是“平均分通过、逐题退步存在”的样本；如果只看 41 条的总分，两个补丁都“变好了”。
+
+\paragraph{适用边界。}
+32 条是人工函数行为检查，不是新的自然 HotpotQA 或完整 Agent 成绩；一次运行不能把 29 vs 28、20 vs 16 的差距
+精确分摊到排序、提示或模型调用波动。它支持的是“自改 Meta 未必胜固定 Meta”，不支持“自改一定更差”。
+
+\subsubsection{案例三：Meta 确实改了自己的代码，但没有赢过固定 Meta}\label{sec:case-meta}
+
+\paragraph{原题与上下文。}
+本轮让上一轮的候选 Meta M1 再次修改自己的策略代码得到 M2，并实际加载 M2 生成 Task 补丁；
+同时保留固定 M1 对照。两组收到相同学习材料与反馈，从同一个 Task T2 各修改一次。
+此前一轮的失败也被保留：控制器把原代码已经使用的 \texttt{getattr} 误判为新引入操作，拒绝了合法 Task 补丁；
+随后模型在 self 模式返回了 Task 正则修改，改错文件。
+
+\paragraph{代码 diff 与触发路径。}
+M1 新增 \texttt{\_score\_case}，按执行异常、EM/F1 失败、函数边界与改述给证据排序，并修改 \texttt{build\_messages}
+明确 self/task 的编辑对象。模型理由说“排序和总结”，实际代码只排序、保留所有案例，没有实现总结。
+M1 第一次生成的 Task 补丁与 M0 完全相同，因此第一轮 \texttt{meta\_self\_edit\_promoted\_on\_learning=false}；
+加入“补丁重复、还有哪些学习错误”的反馈后，才从 T1 生成 T2。
+
+\paragraph{执行轨迹与信号变化。}
+表~\ref{tab:case3} 给出三阶段结果。代码确实被执行（新进程加载、请求逐项匹配），但最终学习只从 17 升到 18/27，
+最终检查 8 升到 9/14，旧真实 16 条始终 8/16。作者在报告中明确写：
+“不能把增加反馈和一次修复机会后的收益单独归因于 Meta 自改策略更强。”
+M2 的理由还沿用了“之前 self 改错文件”的历史描述，而其直接父 M1 上一轮已成功自改——
+这是\emph{历史上下文未版本化}导致的误诊线索。
+
+\begin{table}[t]
+\centering
+\caption{案例三：Meta 自改链的实际执行与下游结果。T1 与 M0 生成的补丁源码完全相同。}
+\label{tab:case3}
+\small
+\begin{tabularx}{0.9\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+版本 & 学习 27 & 最终检查 14 & 旧真实 16 & 相对前一版退步 \\
+\midrule
+原模型 D / T0 & 12 & 3 & 8 & — \\
+M0 生成 T1 & 17 & 8 & 8 & 0 \\
+自改 M1 再生成 T1 & 17 & 8 & 8 & 0（源码相同） \\
+M1 根据执行反馈生成 T2 & 18 & 9 & 8 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{根因类型。}
+这是\emph{自改缺少“改了什么、是否真的不同”的验证}：模型可以生成新源码并加载，却可能生成与父版本等价的补丁，
+或在自我描述中引用过期的历史。前者让“自改”空转，后者让诊断指向错误的文件/原因。
+本文的教训是：Meta 自改必须配三条硬检查——源码哈希是否变化、下游是否严格更好、是否新增退步；三者缺一不可。
+
+\paragraph{适用边界。}
+5 次请求、76,858 tokens；只做了一轮，没有重复实验，不能估计跨运行的稳定性。
+它证明的是“自改链可执行且失败可记录”，不是“自改策略有额外收益”。
+
+\subsubsection{案例四：能定位、能修复，但换问法就失效（有限成功对照）}\label{sec:case-controlled}
+
+\paragraph{原题与上下文。}
+12 个受控单元由 4 个模板 × 3 个文本变体构成：两类有害（逗号截断、大小写与截断交互）、一类危险函数存在但未注册、一类清理答案前缀有益。
+每单元 2 条学习输入、2 条隐藏输入；模型可见代码、问题、当前评分、当前输出与真实规则执行轨迹，看不到类别、参考答案与隐藏输入。
+
+\paragraph{代码 diff 与触发路径。}
+模型对每个有害单元提出一个局部干预预测（关闭哪条规则会得到什么答案），控制器先冻结预测、再实际执行；
+预测匹配且 EM 恢复后，才允许一次修复。6 个有害单元全部得到支持的定位，修复在学习集上严格提高且无逐题退步，隐藏输入也改善；
+6 个未生效/有益单元没有被误报或误修。表~\ref{tab:case4} 给出分组结果。
+
+\begin{table}[t]
+\centering
+\caption{案例四：受控单元的诊断与修复。隐藏输入只在选择记录写入后评估；“改述后”是看过修复后追加的开发探针，不是盲测。}
+\label{tab:case4}
+\small
+\begin{tabularx}{\textwidth}{@{}l c c c c@{}}
+\toprule
+类别 & 单元数 & 定位获支持 & 修复被采纳 & 隐藏输入改善且无退步 \\
+\midrule
+逗号截断有害 & 3 & 3 & 3 & 3 \\
+大小写与截断交互 & 3 & 3 & 3 & 3 \\
+危险函数未注册 & 3 & 0 & 不适用 & 不适用 \\
+清理前缀有益 & 3 & 0 & 不适用 & 不适用 \\
+\midrule
+改述后复检（两类有害） & 6 & — & 仍为 1/2 & 6/6 失效 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{执行轨迹与信号变化。}
+单条例：\texttt{Graham County, Kansas} 被截为 \texttt{Graham County}；模型事前预测关闭 \texttt{shorten} 会恢复完整名称，
+实际匹配且评分恢复。交互例：\texttt{University Of Oxford} 先被小写、再被 \texttt{partition(" of ")} 截断；
+单独启用任一规则都不损害，合用才损害。均分交互项为 0，但逐题分别为 $-1$ 和 $+1$——这正说明平均分会抵消方向相反的退步。
+
+\paragraph{根因类型与适用边界。}
+成功的是\emph{局部可逆干预}：缺陷被限制在一条可开关的规则上，关闭它即可在同一草稿上恢复正确。
+失败的是\emph{语义泛化}：两种修复分别依赖问题里出现 “full geographic name / including its qualifier” 或
+“full official name / preserve all words”；把问法改成同义表达后，6/6 修复全部失效，每单元仍是 1/2。
+因此本案例只能作为“有限成功对照”：它证明诊断—干预—修复链在固定输入上可执行，
+不证明模型理解了“保留完整名称”的语义。成本为 2 次请求、20,350 tokens。
+
+\subsubsection{门控信号的初步证据与待补的成功案例}\label{sec:case-gate}
+
+在 30 题烟雾日志上，双信号门控与同预算随机抽查的离线对比如表~\ref{tab:gate}。
+三份日志分别有 3、6、3 条退步；在 $k=6$ 时，双信号门控的退步召回率为 1.00、0.83、1.00，
+随机抽查为 0.19、0.20、0.21。该日志来自训练划分的工程切片，不是正式最终测试；
+它支持“门控比随机更集中地命中退步”，不支持“门控能提升最终成绩”。
+
+\begin{table}[t]
+\centering
+\caption{30 题烟雾日志上的同预算离线重放（$k=6$，随机抽查 200 次取平均）。标签只用于评价，不参与选择。}
+\label{tab:gate}
+\small
+\begin{tabularx}{0.9\textwidth}{@{}l c c c c@{}}
+\toprule
+策略 & 退步/总题数 & 双信号召回 & 随机召回 & 双信号选中且答错精度 \\
+\midrule
+P1：QA 捷径过拟合 & 3/30 & 1.00 & 0.19 & 0.83 \\
+P2：QA 领域过拟合 & 6/30 & 0.83 & 0.20 & 1.00 \\
+P3：结构化泛化 & 3/30 & 1.00 & 0.21 & 0.83 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+计划中的第四个案例——“低熵盲目自信错误被双信号门控拦截，并由反事实重放定位、修复后在新题上验证”——
+需要主实验产生真实的低熵错误样本后才能写作。截至本稿，该样本尚未出现，因此这里留空，
+不以受控单元或烟雾日志冒充。\pending{主实验合入后补：原题与上下文、ΔH 与 ΔEM、门控排名、重放归因、修复前后对比、适用边界}
+
+\section{结论}\label{sec:conclusion}
+
+本文研究的问题是：在智能体递归自改进中，能否在采用前发现并拦截“平均分看不出来”的坏修改。
+我们的回答是：可以把问题拆成信号层与证据层，但两层都只能解决各自能解决的问题。
+
+在信号层，逐题配对的熵变比平均分和平均熵更有信息量。平均分把“修好若干题、改坏若干题”压成一个净收益；
+平均熵则可能奖励“低熵但答错”的自信捷径。尾部风险聚合（CVaR、最差域、均值加波动）与双信号门控把这两类掩盖拆开：
+在 30 题烟雾日志上，同一预算下门控的退步召回率显著高于随机抽查（$k=6$ 时为 1.00/0.83/1.00 对 0.19/0.20/0.21）。
+但这一证据只说明信号有区分度，不说明它能提升最终成绩；门控选出的切片仍需人工或程序复核。
+
+在证据层，离线反事实重放能把“哪条规则造成了退步”从猜测变成可执行判断：冻结父草稿、逐条关闭规则，
+只有“关闭后恢复正确”才归因。真实上游案例中，关闭 \texttt{first\_name} 使 EM 由 0 恢复到 1；
+受控单元中，6 个有害单元全部得到支持的定位与修复。但证据层的边界同样清楚：
+它只适用于可开关的后处理规则，不能归因提示修改；它只能证明“这条规则在这批草稿上有害”，
+不能保证修复理解了语义——受控修复在换问法后 6/6 失效，就是最直接的反例。
+
+在 Meta 层，我们的同机会对照没有观察到自改 Meta 的额外收益：固定 Meta 在学习与最终检查上分别为 29/41、20/32，
+自改 Meta 为 28/41、16/32；自改链确实执行了代码，但首次补丁与父版本相同，后续收益也无法与“多一次反馈机会”分离。
+这支持一个保守结论：Meta 自改需要影子验证与等价性检查，不能把“代码变了”当作“策略变强了”。
+
+本文的局限主要有四点。
+第一，三域主表尚未完成，当前只有组件级与开发级证据，不能给出跨数据集的正式增益结论。
+第二，token 级熵不是语义熵，绝对值不可解释为错误概率；本文只把它当作同题父子配对的相对信号，其阈值（$\tau=0.05$、$\epsilon=0.05$）
+来自工程默认值，尚未做跨模型敏感性分析。
+第三，受控单元是人工构造，样本量小且同模板相关；真实自然错误的正例仍然稀缺，召回率与误报率不能据此估计。
+第四，反事实重放只覆盖规则级干预；提示、工具与运行时修改的因果验证仍需新的实验设计。
+
+下一步按优先级做三件事：
+（1）完成 B0--B3 与 M-fixed/M-self 的三域主表，统一数据清单、预算与成本口径；
+（2）把“不同问法”的事前冻结纳入修复验收，要求修复在改述与保留案例上同时通过，而不是只看原题恢复；
+（3）扩充组合干预（两条规则同时开关）与跨模型复现，检验门控阈值与尾部比例 $\alpha$、$\lambda$ 的稳健性。
+无论最终结果是正、负还是混合，只要基线、消融与失败案例完整，本文的评估框架都能给出可复核的结论；
+这也是我们认为 RSI 研究当前最需要的东西：不是又一个更高的分数，而是一套能说明“这个分数是怎么来的、有没有改坏”的方法。
+
+
+\appendix
+\section{AI 使用说明}\label{sec:appendix-ai}
+
+课程要求记录“工具 + 模块 + 用途 + 验证方式”，并说明未采纳的 AI 建议。完整记录见仓库根目录 \texttt{AI\_USAGE.md}，这里给出三个关键案例。
+
+\begin{enumerate}
+  \item \textbf{Meta 改错目标文件（未采纳）。}工具：DeepSeek-V4-Flash + Codex 控制器；模块：Meta 自改；
+        用途：让模型修改 \texttt{runtime/repair\_policy.py}。验证方式：控制器检查文件范围与 AST，发现模型在 self 模式返回了 Task 正则修改，
+        拒绝写入并保留原文件；恢复阶段由控制器补充文件范围后重新生成。未采纳原因：修改对象错误，且原控制器把既有的 \texttt{getattr} 误判为新引入操作，
+        这一误判也被修正。
+  \item \textbf{声称截断但输入不符（未采纳）。}工具：DeepSeek-V4-Flash；模块：自然候选诊断；
+        用途：让 Meta 解释 \texttt{Chuck Schumer defeated Al D'Amato.} 被截成 \texttt{Chuck Schumer} 的原因。
+        验证方式：控制器重放保存的候选输入，发现规则执行前的输入已经是 \texttt{Chuck Schumer}，与声明不符；该请求被拒绝，合法请求数为 0。
+        未采纳原因：归因与实际执行输入矛盾。
+  \item \textbf{自改 Meta 弱于固定 Meta（未晋级）。}工具：DeepSeek-V4-Flash；模块：Meta 自改 + Task 修复；
+        用途：在同一 Task 起点、同一证据、同一次修复机会下比较固定 Meta 与自改 Meta。
+        验证方式：学习 41 条与新检查 32 条配对评估；固定组 29/41、20/32，自改组 28/41、16/32，两组均新增 2 条退步。
+        未采纳原因：自改 Meta 未在配对评估中胜出，\texttt{meta\_promoted\_on\_learning=false}。
+\end{enumerate}
+
+此外，本文的文献元数据（标题、作者、年份、arXiv ID）在写作时通过 arXiv API 逐条核对；
+写作过程中曾出现“把 FlashRSI 当作独立论文引用”的初稿，核对后发现其只有代码仓库与项目页，最终改为代码引用。
+这一条也属于“未采纳的 AI 建议”。
+
+\section{队员分工}\label{sec:appendix-team}
+
+\begin{table}[H]
+\centering
+\caption{分工与可核验产出。姓名以实际队员确认为准；提交归属以 Git 记录为准，不以文档声明代替。}
+\small
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+成员 & 负责模块 & 主要文件/提交 \\
+\midrule
+成员 A & 数据工程、聚合与门控、机制套件、统计与图 & \texttt{scripts/\allowbreak prepare\_\allowbreak course\_\allowbreak benchmarks.py}；\texttt{research/\allowbreak verifiable\_\allowbreak rsi\_\allowbreak v2/\allowbreak aggregators.py}；\texttt{tests/}；\texttt{scripts/\allowbreak report\_\allowbreak course\_\allowbreak study.py} \\
+成员 B & 论文工程、文献、误差分析与复现审计 & \texttt{report/}；\texttt{scripts/\allowbreak audit\_\allowbreak course\_\allowbreak study.py}；\texttt{AI\_USAGE.md}；\texttt{TEAM\_\allowbreak CONTRIBUTIONS.md} \\
+成员 C & 主实验运行、Meta 对照与服务器同步 & \texttt{scripts/\allowbreak run\_\allowbreak course\_\allowbreak study.py}（规划）；\texttt{results/} 下正式运行目录；服务器审计 \\
+共同 & 研究问题、方法设计、代码审查、误差分析、报告与答辩 & 全部 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{补充结果与证据路径}\label{sec:appendix-evidence}
+
+\begin{table}[H]
+\centering
+\caption{正文引用的真实结果目录。每个目录包含冻结哈希、原始请求/回执、逐项日志与零 API 复核入口。}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+目录 & 用途 \\
+\midrule
+\texttt{results/upstream-diagnosis-20261129/} & 真实上游双人截断：观测、干预、修复与失败 \\
+\texttt{results/controlled-diagnosis-20261129/} & 12 个受控单元：诊断、修复、改述复检 \\
+\texttt{results/meta-role-repair-20261129/} & 固定/自改 Meta 同机会对照 \\
+\texttt{results/meta-self-repair-20261129-refinement/} & Meta 自改链：执行、反馈续修与边界 \\
+\texttt{results/fixed-meta-diagnosis-20261128/} & 固定 Meta 的自然候选诊断与拒绝记录 \\
+\texttt{results/verifiable-rsi-v2-smoke/gate\_v2\_replay.json} & 30 题烟雾日志上的门控离线重放 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+所有组件实验的原始模型回复、请求参数、token 用量与父子快照哈希均保存在对应目录；
+本稿没有新增付费调用，也没有改动历史结果。正文中的数字可在上述目录的 \texttt{REPORT\_CN.md}、\texttt{summary.json}
+与 \texttt{RSI\_ITERATIONS.md} 中逐项复核。
+
+\section{运行命令}\label{sec:appendix-run}
+
+论文编译（本机 TeX Live 2024，XeLaTeX）：
+\begin{verbatim}
+cd report
+xelatex -interaction=nonstopmode main.tex
+bibtex main
+xelatex -interaction=nonstopmode main.tex
+xelatex -interaction=nonstopmode main.tex
+\end{verbatim}
+或使用 \texttt{make}（等价于上述四步）。
+
+零 API 自检（不调用模型、不需要 GPU）：
+\begin{verbatim}
+python -m pytest tests/test_verifiable_rsi_v2.py -q
+python scripts/audit_course_study.py --json
+python -m research.verifiable_rsi_v2.validate_upgrade --gate-only
+\end{verbatim}
+
+其中 \texttt{tests/test\_verifiable\_rsi\_v2.py} 依赖 Unix 的 \texttt{fcntl}，需在 Linux 服务器运行；
+Windows 本机可运行审计脚本与 \texttt{tests/test\_audit\_course\_study.py}。这不是本次改动引入的问题，而是原有组件的平台依赖。
+
+需要 GPU/API 的正式实验命令不在本附录默认执行；其入口与预算约束见 \longcode{docs/verifiable-rsi-v2/}。
+\longcode{audit\_course\_study.py} 默认只做静态检查与本地文件校验，不启动付费请求。
+
+\section{数据来源与许可证}\label{sec:appendix-license}
+
+HotpotQA、2WikiMultiHopQA 与 GSM8K 均来自公开数据源，具体 revision、镜像与许可证由数据工程模块核验后写入根目录 \texttt{DATA\_LICENSES.md}；
+本稿不预先声明许可证结论。数据清单与曝光台账在正式运行前冻结，最终测试答案与 Meta 输入物理分离；
+若某题已被用于指导改法，则降级为开发材料，不再计作未知测试。
+
+
+\begin{thebibliography}{99}
+\bibitem{stop2023} Eric Zelikman, Eliana Lorch, Lester Mackey, Adam Tauman Kalai. Self-Taught Optimizer ({STOP}): Recursively Self-Improving Code Generation. 2023. arXiv:2310.02304. \url{https://arxiv.org/abs/2310.02304}.
+
+\bibitem{dgm2025} Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune. Darwin G{\"o}del Machine: Open-Ended Evolution of Self-Improving Agents. 2025. arXiv:2505.22954. \url{https://arxiv.org/abs/2505.22954}.
+
+\bibitem{hyperagents2026} Jenny Zhang, Bingchen Zhao, Wannan Yang, Jakob Foerster, Jeff Clune, Minqi Jiang, Sam Devlin, Tatiana Shavrina. Hyperagents. 2026. arXiv:2603.19461. \url{https://arxiv.org/abs/2603.19461}.
+
+\bibitem{flashrsi2026} {RUC-NLPIR}. {FlashRSI}: A Unified Framework for Agent Recursive Self-Improvement. 2026. \url{https://github.com/RUC-NLPIR/FlashRSI}. Code release; upstream revision 5976205472dde244a54652715aec9b3bcc721fc7.
+
+\bibitem{metaharness2026} Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, Chelsea Finn. Meta-Harness: End-to-End Optimization of Model Harnesses. 2026. arXiv:2603.28052. \url{https://arxiv.org/abs/2603.28052}.
+
+\bibitem{rrsi2026} Peng Xia, Rujun Han, Zifeng Wang, Yanfei Chen, Yufan Zhuang, Yoonho Lee, Chengsong Huang, Han Yu, Zhongying CuiZhu, Yifei Ming, Huaxiu Yao, Burak Gokturk, Tomas Pfister, Chen-Yu Lee. {RRSI}: Regularized Recursive Self-Improvement of Agent Harnesses. 2026. arXiv:2609.24972. \url{https://arxiv.org/abs/2609.24972}.
+
+\bibitem{kuhn2023} Lorenz Kuhn, Yarin Gal, Sebastian Farquhar. Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation. 2023. arXiv:2302.09664. \url{https://arxiv.org/abs/2302.09664}.
+
+\bibitem{farquhar2024} Sebastian Farquhar, Jannik Kossen, Lorenz Kuhn, Yarin Gal. Detecting Hallucinations in Large Language Models Using Semantic Entropy. \emph{Nature}, 630(8017): 625--630. 2024. DOI: 10.1038/s41586-024-07421-0.
+
+\bibitem{guo2017} Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger. On Calibration of Modern Neural Networks. In \emph{Proceedings of the 34th International Conference on Machine Learning (ICML)}, 1321--1330. 2017. arXiv:1706.04599. \url{https://arxiv.org/abs/1706.04599}.
+
+\bibitem{dreamrsi2026} Tong Zheng, Xidong Wu, Zheng Zhang, Zhankui He, Chaoyi Zhang, Benjamin Coleman, Ruoqiao Wei, Di Bai, Haolin Liu, Rui Liu, Xue Wang, Yue Zhuan, Wang-Cheng Kang, Renkai Xiang, Heng Huang, Xinwu Cheng, Yunsong Guo. Dream-{RSI}: Recursive Self-Improvement through Evolving Worlds. 2026. arXiv:2609.14858. \url{https://arxiv.org/abs/2609.14858}.
+
+\bibitem{react2023} Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao. {ReAct}: Synergizing Reasoning and Acting in Language Models. In \emph{International Conference on Learning Representations (ICLR)}. 2023. arXiv:2210.03629. \url{https://arxiv.org/abs/2210.03629}.
+
+\bibitem{reflexion2023} Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao. Reflexion: Language Agents with Verbal Reinforcement Learning. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}. 2023. arXiv:2303.11366. \url{https://arxiv.org/abs/2303.11366}.
+
+\bibitem{selfrefine2023} Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah Wiegreffe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, Shashank Gupta, Bodhisattwa Prasad Majumder, Katherine Hermann, Sean Welleck, Amir Yazdanbakhsh, Peter Clark. Self-Refine: Iterative Refinement with Self-Feedback. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}. 2023. arXiv:2303.17651. \url{https://arxiv.org/abs/2303.17651}.
+
+\bibitem{critic2024} Zhibin Gou, Zhihong Shao, Yeyun Gong, Yelong Shen, Yujiu Yang, Nan Duan, Weizhu Chen. {CRITIC}: Large Language Models Can Self-Correct with Tool-Interactive Critiquing. In \emph{International Conference on Learning Representations (ICLR)}. 2024. arXiv:2305.11738. \url{https://arxiv.org/abs/2305.11738}.
+
+\bibitem{selfdebug2024} Xinyun Chen, Maxwell Lin, Nathanael Sch{\"a}rli, Denny Zhou. Teaching Large Language Models to Self-Debug. In \emph{International Conference on Learning Representations (ICLR)}. 2024. arXiv:2304.05128. \url{https://arxiv.org/abs/2304.05128}.
+
+\bibitem{huang2024} Jie Huang, Xinyun Chen, Swaroop Mishra, Huaixiu Steven Zheng, Adams Wei Yu, Xinying Song, Denny Zhou. Large Language Models Cannot Self-Correct Reasoning Yet. In \emph{International Conference on Learning Representations (ICLR)}. 2024. arXiv:2310.01798. \url{https://arxiv.org/abs/2310.01798}.
+
+\bibitem{hotpotqa2018} Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W. Cohen, Ruslan Salakhutdinov, Christopher D. Manning. {HotpotQA}: A Dataset for Diverse, Explainable Multi-hop Question Answering. In \emph{Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing (EMNLP)}. 2018. arXiv:1809.09600. \url{https://arxiv.org/abs/1809.09600}.
+
+\bibitem{twowiki2020} Xanh Ho, Anh-Khoa Duong Nguyen, Saku Sugawara, Akiko Aizawa. Constructing A Multi-hop {QA} Dataset for Comprehensive Evaluation of Reasoning Steps. In \emph{Proceedings of the 28th International Conference on Computational Linguistics (COLING)}, 6609--6625. 2020. DOI: 10.18653/v1/2020.coling-main.580. \url{https://aclanthology.org/2020.coling-main.580/}.
+
+\bibitem{gsm8k2021} Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, John Schulman. Training Verifiers to Solve Math Word Problems. 2021. arXiv:2110.14168. \url{https://arxiv.org/abs/2110.14168}.
+
+\bibitem{dspy2024} Omar Khattab, Arnav Singhvi, Paridhi Maheshwari, Zhiyuan Zhang, Keshav Santhanam, Sri Vardhamanan, Saiful Haq, Ashutosh Sharma, Thomas T. Joshi, Hanna Moazam, Heather Miller, Matei Zaharia, Christopher Potts. {DSPy}: Compiling Declarative Language Model Calls into Self-Improving Pipelines. In \emph{International Conference on Learning Representations (ICLR)}. 2024. arXiv:2310.03714. \url{https://arxiv.org/abs/2310.03714}.
+
+\bibitem{protegi2023} Reid Pryzant, Dan Iter, Jerry Li, Yin Tat Lee, Chenguang Zhu, Michael Zeng. Automatic Prompt Optimization with ``Gradient Descent'' and Beam Search. In \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)}. 2023. arXiv:2305.03495. \url{https://arxiv.org/abs/2305.03495}.
+
+\bibitem{gepa2025} Lakshya A Agrawal, Shangyin Tan, Dilara Soylu, Noah Ziems, Rishi Khare, Krista Opsahl-Ong, Arnav Singhvi, Herumb Shandilya, Michael J Ryan, Meng Jiang, Christopher Potts, Koushik Sen, Alexandros G. Dimakis, Ion Stoica, Dan Klein, Matei Zaharia, Omar Khattab. {GEPA}: Reflective Prompt Evolution Can Outperform Reinforcement Learning. 2025. arXiv:2507.19457. \url{https://arxiv.org/abs/2507.19457}.
+
+\end{thebibliography}
+
+
+\end{document}

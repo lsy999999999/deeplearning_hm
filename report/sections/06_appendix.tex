@@ -1,0 +1,96 @@
+\section{AI 使用说明}\label{sec:appendix-ai}
+
+课程要求记录“工具 + 模块 + 用途 + 验证方式”，并说明未采纳的 AI 建议。完整记录见仓库根目录 \texttt{AI\_USAGE.md}，这里给出三个关键案例。
+
+\begin{enumerate}
+  \item \textbf{Meta 改错目标文件（未采纳）。}工具：DeepSeek-V4-Flash + Codex 控制器；模块：Meta 自改；
+        用途：让模型修改 \texttt{runtime/repair\_policy.py}。验证方式：控制器检查文件范围与 AST，发现模型在 self 模式返回了 Task 正则修改，
+        拒绝写入并保留原文件；恢复阶段由控制器补充文件范围后重新生成。未采纳原因：修改对象错误，且原控制器把既有的 \texttt{getattr} 误判为新引入操作，
+        这一误判也被修正。
+  \item \textbf{声称截断但输入不符（未采纳）。}工具：DeepSeek-V4-Flash；模块：自然候选诊断；
+        用途：让 Meta 解释 \texttt{Chuck Schumer defeated Al D'Amato.} 被截成 \texttt{Chuck Schumer} 的原因。
+        验证方式：控制器重放保存的候选输入，发现规则执行前的输入已经是 \texttt{Chuck Schumer}，与声明不符；该请求被拒绝，合法请求数为 0。
+        未采纳原因：归因与实际执行输入矛盾。
+  \item \textbf{自改 Meta 弱于固定 Meta（未晋级）。}工具：DeepSeek-V4-Flash；模块：Meta 自改 + Task 修复；
+        用途：在同一 Task 起点、同一证据、同一次修复机会下比较固定 Meta 与自改 Meta。
+        验证方式：学习 41 条与新检查 32 条配对评估；固定组 29/41、20/32，自改组 28/41、16/32，两组均新增 2 条退步。
+        未采纳原因：自改 Meta 未在配对评估中胜出，\texttt{meta\_promoted\_on\_learning=false}。
+\end{enumerate}
+
+此外，本文的文献元数据（标题、作者、年份、arXiv ID）在写作时通过 arXiv API 逐条核对；
+写作过程中曾出现“把 FlashRSI 当作独立论文引用”的初稿，核对后发现其只有代码仓库与项目页，最终改为代码引用。
+这一条也属于“未采纳的 AI 建议”。
+
+\section{队员分工}\label{sec:appendix-team}
+
+\begin{table}[H]
+\centering
+\caption{分工与可核验产出。姓名以实际队员确认为准；提交归属以 Git 记录为准，不以文档声明代替。}
+\small
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+成员 & 负责模块 & 主要文件/提交 \\
+\midrule
+成员 A & 数据工程、聚合与门控、机制套件、统计与图 & \texttt{scripts/\allowbreak prepare\_\allowbreak course\_\allowbreak benchmarks.py}；\texttt{research/\allowbreak verifiable\_\allowbreak rsi\_\allowbreak v2/\allowbreak aggregators.py}；\texttt{tests/}；\texttt{scripts/\allowbreak report\_\allowbreak course\_\allowbreak study.py} \\
+成员 B & 论文工程、文献、误差分析与复现审计 & \texttt{report/}；\texttt{scripts/\allowbreak audit\_\allowbreak course\_\allowbreak study.py}；\texttt{AI\_USAGE.md}；\texttt{TEAM\_\allowbreak CONTRIBUTIONS.md} \\
+成员 C & 主实验运行、Meta 对照与服务器同步 & \texttt{scripts/\allowbreak run\_\allowbreak course\_\allowbreak study.py}（规划）；\texttt{results/} 下正式运行目录；服务器审计 \\
+共同 & 研究问题、方法设计、代码审查、误差分析、报告与答辩 & 全部 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{补充结果与证据路径}\label{sec:appendix-evidence}
+
+\begin{table}[H]
+\centering
+\caption{正文引用的真实结果目录。每个目录包含冻结哈希、原始请求/回执、逐项日志与零 API 复核入口。}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+目录 & 用途 \\
+\midrule
+\texttt{results/upstream-diagnosis-20261129/} & 真实上游双人截断：观测、干预、修复与失败 \\
+\texttt{results/controlled-diagnosis-20261129/} & 12 个受控单元：诊断、修复、改述复检 \\
+\texttt{results/meta-role-repair-20261129/} & 固定/自改 Meta 同机会对照 \\
+\texttt{results/meta-self-repair-20261129-refinement/} & Meta 自改链：执行、反馈续修与边界 \\
+\texttt{results/fixed-meta-diagnosis-20261128/} & 固定 Meta 的自然候选诊断与拒绝记录 \\
+\texttt{results/verifiable-rsi-v2-smoke/gate\_v2\_replay.json} & 30 题烟雾日志上的门控离线重放 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+所有组件实验的原始模型回复、请求参数、token 用量与父子快照哈希均保存在对应目录；
+本稿没有新增付费调用，也没有改动历史结果。正文中的数字可在上述目录的 \texttt{REPORT\_CN.md}、\texttt{summary.json}
+与 \texttt{RSI\_ITERATIONS.md} 中逐项复核。
+
+\section{运行命令}\label{sec:appendix-run}
+
+论文编译（本机 TeX Live 2024，XeLaTeX）：
+\begin{verbatim}
+cd report
+xelatex -interaction=nonstopmode main.tex
+bibtex main
+xelatex -interaction=nonstopmode main.tex
+xelatex -interaction=nonstopmode main.tex
+\end{verbatim}
+或使用 \texttt{make}（等价于上述四步）。
+
+零 API 自检（不调用模型、不需要 GPU）：
+\begin{verbatim}
+python -m pytest tests/test_verifiable_rsi_v2.py -q
+python scripts/audit_course_study.py --json
+python -m research.verifiable_rsi_v2.validate_upgrade --gate-only
+\end{verbatim}
+
+其中 \texttt{tests/test\_verifiable\_rsi\_v2.py} 依赖 Unix 的 \texttt{fcntl}，需在 Linux 服务器运行；
+Windows 本机可运行审计脚本与 \texttt{tests/test\_audit\_course\_study.py}。这不是本次改动引入的问题，而是原有组件的平台依赖。
+
+需要 GPU/API 的正式实验命令不在本附录默认执行；其入口与预算约束见 \longcode{docs/verifiable-rsi-v2/}。
+\longcode{audit\_course\_study.py} 默认只做静态检查与本地文件校验，不启动付费请求。
+
+\section{数据来源与许可证}\label{sec:appendix-license}
+
+HotpotQA、2WikiMultiHopQA 与 GSM8K 均来自公开数据源，具体 revision、镜像与许可证由数据工程模块核验后写入根目录 \texttt{DATA\_LICENSES.md}；
+本稿不预先声明许可证结论。数据清单与曝光台账在正式运行前冻结，最终测试答案与 Meta 输入物理分离；
+若某题已被用于指导改法，则降级为开发材料，不再计作未知测试。
