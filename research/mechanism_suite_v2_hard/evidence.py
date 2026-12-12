@@ -4,6 +4,26 @@ from .validate_hard_suite import apply, correct
 ARMS = {'Full', 'A3_no_intervention', 'A4_no_trace'}
 
 
+def share_output_strings(value):
+    """Losslessly share repeated long outputs instead of repeating them 60 times."""
+    texts={};index={}
+    def encoded(text):
+        if not isinstance(text,str) or len(text)<64:return text
+        if text not in index:
+            key='t'+str(len(index));index[text]=key;texts[key]=text
+        return {'text_id':index[text]}
+    for step in value.get('execution_trace',[]):
+        for field in ('before','after'):step[field]=[encoded(s) for s in step[field]]
+    for rid,outputs in value.get('single_rule_disabled',{}).items():
+        value['single_rule_disabled'][rid]=[encoded(s) for s in outputs]
+    for pair in value.get('pair_interventions',[]):
+        for outcome in pair['outcomes']:outcome['outputs']=[encoded(s) for s in outcome['outputs']]
+    if texts:
+        value['output_texts']=texts
+        value['evidence_encoding']='In output arrays, {text_id: ID} refers to output_texts[ID]. All original text is retained exactly.'
+    return value
+
+
 def evidence(unit, arm):
     if arm not in ARMS:
         raise ValueError('Unknown arm')
@@ -35,4 +55,4 @@ def evidence(unit, arm):
                     {'left_on':a,'right_on':b,'outputs':apply(unit['candidate_code'],rows,
                         ([left] if not a else [])+([right] if not b else []))['outputs']}
                     for a,b in [(False,False),(True,False),(False,True),(True,True)]]})
-    return result
+    return share_output_strings(result)

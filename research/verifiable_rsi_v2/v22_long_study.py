@@ -40,9 +40,19 @@ def inspect(parent,raw,final,tasks,policy,working):
 
 def feedback(entry):
     report=entry.get('report',{})
+    cf=report.get('counterfactual')
+    if cf:
+        # Preserve every measured slice, outcome and entropy statistic without
+        # repeating long draft strings at every later round/checkpoint.
+        cf={**{k:v for k,v in cf.items() if k!='evidence'},'evidence':[
+            {**{k:e[k] for k in ['task_id','raw_em','full_em','parent_em','parent_entropy',
+                                 'candidate_entropy','delta_entropy','pred_changed','implicated_rules']},
+             'rule_leave_one_out':{rid:{k:v for k,v in value.items() if k!='output'}
+                                  for rid,value in e['rule_leave_one_out'].items()}}
+            for e in cf['evidence']]}
     return {'policy_id':entry['policy_id'],'status':entry['status'],
             'aggregation':report.get('aggregation'),'bounded_risk':report.get('bounded_risk'),
-            'gate':report.get('gate'), 'counterfactual':report.get('counterfactual'),
+            'gate':report.get('gate'), 'counterfactual':cf,
             'error_type':entry.get('error_type')}
 
 
@@ -117,24 +127,28 @@ def shadow(client,runner,parent,old_code,pools,history,out,prefix,working,seed,c
             request=call_meta_policy(code,'build_proposal_messages',parent.to_dict(),cases,history)
             policy,entry=propose(client,request,prefix+'_shadow_'+label,parent,'meta_'+label,out)
             records=dev_base
+            effective_policy=parent
             if policy is not None:
                 try:
                     raw,proposed=evaluate(runner,dev,policy)
                     report=inspect(dev_base,raw,proposed,dev,policy,working)
                     entry.update(report=report,rollouts=[r.to_dict() for r in proposed],status='shadow_evaluated')
-                    if report['bounded_risk']['accepted']:records=proposed
+                    if report['bounded_risk']['accepted']:
+                        records=proposed
+                        effective_policy=policy
                 except InvalidCandidate as exc:entry.update(status='invalid',error_type=type(exc).__name__)
-            branches[label]={'entry':entry,'records':records}
+            branches[label]={'entry':entry,'records':records,'effective_policy':effective_policy}
         paired=build_paired_deltas(branches['old']['records'],branches['new']['records'])
         comparison=aggregate_candidate(prefix,paired).to_dict()
         old_worst=stats(branches['old']['records'])['worst_domain_em']
         objective=(comparison['improvements']-comparison['regressions'])/len(dev)-working['beta']*comparison['cvar_delta_entropy']
         valid=all(b['entry']['status']=='shadow_evaluated' for b in branches.values())
-        promoted=(valid and comparison['regressions']<=working['r_max'] and
-                  comparison['improvements']>comparison['regressions'] and objective>0 and
-                  comparison['worst_domain_em']+1e-12>=old_worst-working['domain_drop_tolerance'])
+        new_raw,new_records=evaluate(runner,dev,branches['new']['effective_policy'])
+        direct=inspect(branches['old']['records'],new_raw,new_records,dev,branches['new']['effective_policy'],working)
+        promoted=valid and direct['bounded_risk']['accepted'] and objective>0
         result.update(promoted=promoted,comparison=comparison,risk_objective_new_minus_old=objective,
                       valid_shadow_pair=valid,old_worst_domain_em=old_worst,
+                      comparison_bounded_risk=direct['bounded_risk'],
                       branches={k:v['entry'] for k,v in branches.items()})
         if promoted:effective=new_code
     except (MetaResponseError,InvalidCandidate) as exc:result['error_type']=type(exc).__name__
@@ -149,6 +163,7 @@ def run_seed(client,runner,pools,seed,out,working):
     base=TaskPolicy('seed_task',None,BASE_PROMPT,'AUDIT_RULES = []\n','meta_seed','frozen baseline',[],[])
     train_tasks,dev_tasks=pools['train_task'],pools['dev_task']
     _,base_dev=evaluate(runner,dev_tasks,base)
+    write_json(out/'baseline_dev.json',[r.to_dict() for r in base_dev])
     pool=[]
     policies={base.policy_id:base.to_dict()}
     current,current_dev,history=base,base_dev,[]

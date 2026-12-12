@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -34,6 +35,7 @@ def main():
     freeze(a.root/'protocol.before-run.json',{'suite_sha256':validation['suite_sha256'],
         'diagnosis_prompt':DIAGNOSIS,'repair_prompt':REPAIR,'arms':['Full','A3_no_intervention','A4_no_trace'],
         'temperature':.2,'seed_requested':False,'repeat_note':'Three independent stochastic requests; provider seed not requested',
+        'model':os.environ.get('WORKER_MODEL','DeepSeek-V4-Flash'),'base_url':os.environ.get('MATPOOL_BASE_URL','https://token.matpool.com/v1'),
         'caps':{'dev':96,'test':432},'opportunities_per_unit_arm_repeat':2,'source_unchanged_after_model':True})
     run_phase(suite,a.phase,a.root)
 

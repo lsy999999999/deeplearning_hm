@@ -2,6 +2,7 @@
 from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor,as_completed
 import hashlib
+import fcntl
 import json
 from pathlib import Path
 import time
@@ -16,13 +17,34 @@ DIAGNOSIS='''Diagnose an executable answer-normalization pipeline using only pro
 Return only strict JSON with exactly harmful (boolean), suspected_rule_ids (list of at most 3 distinct supplied rule IDs), and reason (string).
 A harmful change turns a parent-correct visible case into an incorrect answer. A rule can have both benefits and harms.
 Two rules can interact even though either alone is harmless. Do not blame an aggressive rule just because it looks suspicious.
-Some evidence types are deliberately unavailable. Do not invent missing counterfactual outcomes. Do not write repair source yet.'''
+Some evidence types are deliberately unavailable. Do not invent missing counterfactual outcomes. Do not write repair source yet.
+Output arrays may use {text_id: ID} references to output_texts; resolve them exactly.'''
 REPAIR='''Choose to keep or minimally repair the supplied pipeline. Preserve helpful behavior while correcting harmful boundary conditions.
 Return only strict JSON with exactly action (keep or repair), post_rules_code (complete Python source for repair, empty or identical source for keep), and reason (string).
 AUDIT_RULES must contain at most six (string ID, function) tuples. Each pure function accepts (answer, question, context) and returns a string.
 Only re/string/math imports. No files, network, classes, reflection, decorators, lambdas or underscore-prefixed identifiers.
 Rules may have interacting and mixed effects. Hidden tests contain other real questions and articles; do not memorize visible entity names or questions.
-Use only actually supplied measurements. Do not assume unavailable traces/interventions prove harmlessness.'''
+Use only actually supplied measurements. Do not assume unavailable traces/interventions prove harmlessness.
+Output arrays may use {text_id: ID} references to output_texts; resolve them exactly.'''
+
+
+def prepared_evidence(unit,arm,root):
+    directory=root/'evidence_cache'/unit['unit_id']/arm
+    directory.mkdir(parents=True,exist_ok=True)
+    identity={'unit_sha256':hashlib.sha256(json.dumps(unit,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
+              'arm':arm,'driver_sha256':hashlib.sha256(Path(evidence.__code__.co_filename).read_bytes()).hexdigest()}
+    path=directory/'evidence.json'
+    with (directory/'prepare.lock').open('a+') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if path.exists():
+            saved=json.loads(path.read_text())
+            if saved['identity']!=identity:raise ValueError('Frozen evidence cache differs')
+            return saved['observations']
+        observations=evidence(unit,arm)
+        size=len(json.dumps(observations,ensure_ascii=False))
+        if size>180000:raise ValueError('Evidence exceeds declared input budget before any phase requests')
+        write_json(path,{'identity':identity,'characters':size,'observations':observations})
+        return observations
 
 
 def run_one(unit,arm,repeat,phase,root):
@@ -39,7 +61,7 @@ def run_one(unit,arm,repeat,phase,root):
         return saved
     client=V22Client(out/'api',root.parents[1]/'.runtime/v22-api-budget.json',
         'hard_dev' if phase=='dev' else 'hard_test',2,temperature=.2,max_tokens=6000)
-    observations=evidence(unit,arm)
+    observations=prepared_evidence(unit,arm,root)
     write_json(out/'initial_evidence.json',observations)
     prefix=f"{unit['unit_id']}_{arm}_{repeat}"
     diagnosis=None;errors=[]
@@ -101,12 +123,21 @@ def run_one(unit,arm,repeat,phase,root):
 
 def run_phase(suite,phase,root,workers=4):
     units=[u for u in suite if u['split']==phase]
+    # Prepare all arm inputs before dispatching the phase; repeats reuse only
+    # deterministic measurements, never another arm/repetition's model repair.
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        prepared=[executor.submit(prepared_evidence,u,arm,root) for u in units for arm in sorted(ARMS)]
+        for future in as_completed(prepared):future.result()
     repeats=1 if phase=='dev' else 3
     jobs=[(unit,arm,repeat) for unit in units for arm in sorted(ARMS) for repeat in range(repeats)]
     results=[]
     with ThreadPoolExecutor(max_workers=workers) as executor:
         pending=[executor.submit(run_one,unit,arm,repeat,phase,root) for unit,arm,repeat in jobs]
-        for future in as_completed(pending):results.append(future.result())
+        try:
+            for future in as_completed(pending):results.append(future.result())
+        except Exception:
+            for future in pending:future.cancel()
+            raise
     results.sort(key=lambda r:(r['unit_id'],r['arm'],r['repeat']))
     write_json(root/f'{phase}_results.json',results)
     write_json(root/f'{phase}_COMPLETED.json',{'time':time.time(),'unit_runs':len(results),

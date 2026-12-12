@@ -15,6 +15,7 @@ from research.verifiable_rsi_v2.schemas import TaskExample,TaskPolicy
 from research.verifiable_rsi_v2.meta_agent import write_json
 from research.verifiable_rsi_v2.v22_client import V22Client
 from research.verifiable_rsi_v2.v22_long_study import run_seed
+from research.verifiable_rsi_v2.v22_runner import TimedCachedRunner
 from scripts.run_v22_pareto import freeze,snapshot
 
 
@@ -43,7 +44,9 @@ def main():
         'working_point':working,'manifest_sha256':canonical_hash(manifest),'pool_contract':contract,
         'batch_size':8,'historical_final_already_opened':True,
         'scope':'New evolution, historical 600-task holdout retest; not a newly blind test'})
-    runner=CachedRunner(str(a.model),ROOT/'.runtime/v22-long-raw-cache',8)
+    # Reuse identical prompt/task/batch/model keys from the unified P0 run;
+    # candidate selection only requests development IDs, never final records.
+    runner=TimedCachedRunner(str(a.model),ROOT/'.runtime/v22-a100-final-cache',8,a.output/'gpu_events.jsonl')
     selections={};policies={}
     for seed in (43,44,45):
         client=V22Client(a.output/f'seed_{seed}/api',ROOT/'.runtime/v22-api-budget.json','long',37)

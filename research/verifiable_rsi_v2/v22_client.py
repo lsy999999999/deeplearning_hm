@@ -10,7 +10,11 @@ import time
 
 from .meta_agent import MatpoolMetaClient, MetaResponseError, BudgetExceededError, strict_object, write_json
 
-CAPS={'connectivity':1,'hard_dev':96,'hard_test':432,'long':111}
+CAPS={'connectivity':1,'hard_dev':96,'hard_test':432,'natural':36,'long':111}
+
+
+class RemoteServiceError(RuntimeError):
+    pass
 
 
 class V22Client(MatpoolMetaClient):
@@ -56,4 +60,13 @@ class V22Client(MatpoolMetaClient):
                 raise MetaResponseError('Previous attempt failed or was interrupted; no automatic retry')
             raw=json.loads((folder/'response_raw.json').read_text())
             return strict_object(raw['choices'][0]['message']['content'])
-        return super().request(messages,purpose)
+        try:
+            return super().request(messages,purpose)
+        except MetaResponseError:
+            for folder in self.output_dir.glob('call_*_'+purpose):
+                path=folder/'usage_receipt.json'
+                receipt=json.loads(path.read_text()) if path.exists() else {}
+                kind=receipt.get('error_type')
+                if kind in {'AuthenticationError','PermissionDeniedError','NotFoundError','RateLimitError'}:
+                    raise RemoteServiceError('Provider configuration/quota failure: '+kind+'; attempt retained') from None
+            raise

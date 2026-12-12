@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     p=argparse.ArgumentParser(__doc__)
-    p.add_argument('phase',choices=['hard_dev','hard_test','long'])
+    p.add_argument('phase',choices=['hard_dev','hard_test','long','suite_pipeline'])
     a=p.parse_args()
     packet=json.loads(sys.stdin.readline())
     if set(packet)!={'api_key','model','base_url'} or not all(isinstance(v,str) and v for v in packet.values()):
@@ -27,8 +27,13 @@ def main():
         old=json.loads(pidfile.read_text())
         try:os.kill(old['pid'],0)
         except ProcessLookupError:pass
-        else:raise RuntimeError('Existing phase process still alive; do not duplicate')
-    if a.phase=='long':
+        else:
+            stat=Path(f"/proc/{old['pid']}/stat")
+            zombie=stat.exists() and stat.read_text().split(') ',1)[1].startswith('Z ')
+            if not zombie:raise RuntimeError('Existing phase process still alive; do not duplicate')
+    if a.phase=='suite_pipeline':
+        command=[sys.executable,str(ROOT/'scripts/v22_hard_suite_worker.py')]
+    elif a.phase=='long':
         command=[sys.executable,str(ROOT/'scripts/run_v22_long_evolution.py'),
                  '--model',str(runtime/'models/Qwen2.5-7B-Instruct')]
     else:
