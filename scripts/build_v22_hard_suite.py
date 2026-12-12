@@ -73,22 +73,44 @@ def measure(unit,rows):
     return results
 
 
-def pick(cases,used,seed):
+def match_controls(index,cases):
+    # Each control has its own ordering. Replay that exact code before matching.
+    controls=[construct(FAMILIES[index][0],CONDITIONS[j],2026121200+index*10+j) for j in (2,3)]
+    matched=[]
+    for offset in range(0,len(cases),64):
+        chunk=cases[offset:offset+64]
+        rows=[r for r,_ in chunk]
+        good,inactive=[correct(apply(u['candidate_code'],rows)['outputs'],rows) for u in controls]
+        for (r,label),fixed,untouched in zip(chunk,good,inactive):
+            if fixed and untouched==(label!='benefit'):
+                matched.append((r,label))
+    return matched
+
+
+def pick(cases,used,seed,previous):
+    # Never expose an article or template held out by another family.
+    prior={side:[r for rows in previous.values() for r in rows if r['visibility']==side]
+           for side in ('visible','hidden')}
+    prior_articles={side:{a for r in rows for a in r['article_ids']} for side,rows in prior.items()}
+    prior_templates={side:{r['question_template_sha256'] for r in rows} for side,rows in prior.items()}
     rng=random.Random(seed)
     cases=[(r,label) for r,label in cases if r['task_id'] not in used]
     rng.shuffle(cases)
     buckets={label:[r for r,l in cases if l==label] for label in ['benefit','harm','neutral']}
+    visible_pool={label:[r for r in rows if not prior_articles['hidden'].intersection(r['article_ids'])
+                         and r['question_template_sha256'] not in prior_templates['hidden']]
+                  for label,rows in buckets.items()}
     # Search deterministic construction splits. No generated model response is
     # altered and no heldout arm result exists at this pre-freeze curation step.
     for trial in range(400):
         visible=[]
         for label,n in [('benefit',2),('harm',2),('neutral',2)]:
-            if len(buckets[label])<n:return None
-            visible.extend(rng.sample(buckets[label],n))
+            if len(visible_pool[label])<n:return None
+            visible.extend(rng.sample(visible_pool[label],n))
         if len({r['task_id'] for r in visible})!=6:continue
         tids={r['task_id'] for r in visible}
-        articles={a for r in visible for a in r['article_ids']}
-        templates={r['question_template_sha256'] for r in visible}
+        articles=prior_articles['visible'] | {a for r in visible for a in r['article_ids']}
+        templates=prior_templates['visible'] | {r['question_template_sha256'] for r in visible}
         hidden=[]
         for label,n in [('benefit',4),('harm',3),('neutral',3)]:
             options=[r for r in buckets[label] if r['task_id'] not in tids and
@@ -107,6 +129,7 @@ def main():
     rows=source_rows(root)
     protocol={'family_registry':FAMILIES,'conditions':CONDITIONS,'seed':2026121200,
               'matching':'Four conditions within a family share 16 tasks; families and visible/hidden remain disjoint',
+              'isolation':'No article or template shared across visible and hidden sets across all families',
               'visible_counts':{'benefit':2,'harm':2,'neutral':2},'hidden_counts':{'benefit':4,'harm':3,'neutral':3},
               'drafts_sha256':canonical_hash(json.loads((root/'draft_manifest.json').read_text())),
               'pipeline_source_sha256':hashlib.sha256((ROOT/'research/mechanism_suite_v2_hard/pipelines.py').read_bytes()).hexdigest()}
@@ -119,16 +142,20 @@ def main():
         s=measure(single,subset);p=measure(pair,subset)
         pair_labels={r['task_id']:label for r,label in p}
         common=[(r,label) for r,label in s if pair_labels.get(r['task_id'])==label]
-        candidates[family]=common
+        candidates[family]=match_controls(index,common)
         audit={'family':family,'source_rows':len(subset),'measured_common_labels':dict(Counter(label for r,label in common))}
+        audit['matched_control_labels']=dict(Counter(label for r,label in candidates[family]))
         audits.append(audit)
         print(json.dumps({'event':'hard_family_measured',**audit}),flush=True)
         write_json(root/'construction_progress.json',{'families':audits,'time':time.time()})
     used=set();chosen={};failures=[]
-    ordered=sorted(FAMILIES,key=lambda f:sum(label=='benefit' for r,label in candidates[f[0]]))
+    def scarcity(entry):
+        counts=Counter(label for _,label in candidates[entry[0]])
+        return min(counts['benefit']/6,counts['harm']/5,counts['neutral']/5)
+    ordered=sorted(FAMILIES,key=scarcity)
     for family,split in ordered:
         index=[f for f,s in FAMILIES].index(family)
-        selected=pick(candidates[family],used,2026121200+index)
+        selected=pick(candidates[family],used,2026121200+index,chosen)
         if selected is None:failures.append({'family':family,'reason':'Insufficient measured mixed-effect cases with article/template separation'});continue
         used.update(r['task_id'] for r in selected);chosen[family]=selected
     write_json(root/'construction_audit.json',{'families':audits,'failures':failures,'chosen_families':len(chosen),

@@ -84,6 +84,8 @@ def validate(suite, receipt_root, forbidden_ids, forbidden_questions):
     families={}
     results=[]
     seen_ids={}
+    articles_by_side={'visible':set(),'hidden':set()}
+    templates_by_side={'visible':set(),'hidden':set()}
     identifier_layouts=set()
     for unit in suite:
         assert unit['condition'] in CONDITIONS and unit['split'] in {'dev','test'}
@@ -100,6 +102,8 @@ def validate(suite, receipt_root, forbidden_ids, forbidden_questions):
         assert not visible_articles & hidden_articles, 'Visible and hidden articles overlap'
         assert not ({r['question_template_sha256'] for r in visible} & {r['question_template_sha256'] for r in hidden}), 'Question templates overlap'
         for row in rows:
+            articles_by_side[row['visibility']].update(row['article_ids'])
+            templates_by_side[row['visibility']].add(row['question_template_sha256'])
             original=trusted[row['task_id']]
             assert row['question']==original['question'] and row['context']==original['context']
             assert row['gold']==original['gold_answer'] and row['domain']==original['domain']
@@ -126,13 +130,18 @@ def validate(suite, receipt_root, forbidden_ids, forbidden_questions):
         ids=tuple(apply(unit['candidate_code'],[])['rule_ids'])
         identifier_layouts.add(ids)
         results.append({'unit_id':unit['unit_id'],'visible':behavior(unit,visible),'hidden':behavior(unit,hidden)})
+    assert articles_by_side['visible'].isdisjoint(articles_by_side['hidden']), 'Cross-family article leakage'
+    assert templates_by_side['visible'].isdisjoint(templates_by_side['hidden']), 'Cross-family template leakage'
+    assert len(seen_ids)==160
     assert len(families)==10
     for units in families.values():
+        assert len({frozenset((r['task_id'],r['visibility']) for r in u['rows']) for u in units})==1
         assert len(units)==4 and {u['condition'] for u in units}==CONDITIONS
         assert len({u['split'] for u in units})==1
     assert Counter(units[0]['split'] for units in families.values())==Counter(dev=4,test=6)
     assert len(identifier_layouts)==40, 'Rule identifiers or layouts reused'
     return {'passed':True,'units':40,'unique_tasks':len(seen_ids),'input_evaluations':640,'results':results,
+            'global_visible_hidden_overlap':{'articles':0,'templates':0},
             'input_design':'Four conditions within each family use matched real tasks; no cross-family or visible/hidden reuse',
             'scope':'Constructed code mechanisms on real benchmark tasks, not natural autonomous failures'}
 

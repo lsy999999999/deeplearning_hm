@@ -123,7 +123,8 @@ def boundary(name,family,mode,unpack,synergy=False):
     literal = value.strip().rstrip('.!?')
     evidence = re.sub(r'\\b(?:the|an|a)\\b', ' ', context, flags=re.IGNORECASE)
     evidence = re.sub(r' +', ' ', evidence)
-    found = literal and re.search(re.escape(literal), evidence, re.IGNORECASE)
+    found = literal and (re.search(re.escape(literal), context, re.IGNORECASE)
+                         or re.search(re.escape(literal), evidence, re.IGNORECASE))
     if found and len(literal.split()) <= 16:
         proposed = value
     elif proposed.lower() in ('yes', 'no'):
