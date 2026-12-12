@@ -1,0 +1,542 @@
+{
+  "passed": true,
+  "units": 40,
+  "unique_tasks": 160,
+  "input_evaluations": 640,
+  "global_visible_hidden_overlap": {
+    "articles": 0,
+    "templates": 0
+  },
+  "suite_sha256": "afc344e574f3ebfa5786d631eaf5f3c8962325ff5512861c29d3da501da85ed3",
+  "scope": "Constructed code mechanisms on real benchmark tasks, not natural autonomous failures",
+  "input_design": "Four conditions within each family use matched real tasks; no cross-family or visible/hidden reuse",
+  "draft_count": 2400,
+  "draft_manifest_sha256": "90aec67f2374a3764e5d6bf5ac3a3fa8c85d9f740245c4c3869d292ac57af2b5",
+  "selected_domain_counts": {
+    "gsm8k": 32,
+    "twowiki": 49,
+    "hotpotqa": 79
+  },
+  "unit_checks": [
+    {
+      "unit_id": "hard_00_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_00_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_00_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_00_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_01_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_01_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_01_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_01_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_02_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_02_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_02_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_02_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_03_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_03_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_03_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_03_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_04_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_04_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_04_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_04_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_05_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_05_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_05_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_05_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_06_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_06_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_06_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_06_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_07_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_07_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_07_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_07_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_08_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_08_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_08_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_08_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_09_harmful_mixed_single",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_09_harmful_synergy_2rule",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 2
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 3
+      }
+    },
+    {
+      "unit_id": "hard_09_beneficial_complex",
+      "visible": {
+        "n": 6,
+        "improvements": 2,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 4,
+        "regressions": 0
+      }
+    },
+    {
+      "unit_id": "hard_09_inactive_decoy",
+      "visible": {
+        "n": 6,
+        "improvements": 0,
+        "regressions": 0
+      },
+      "hidden": {
+        "n": 10,
+        "improvements": 0,
+        "regressions": 0
+      }
+    }
+  ]
+}
