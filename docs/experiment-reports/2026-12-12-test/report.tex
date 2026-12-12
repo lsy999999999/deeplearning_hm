@@ -1,0 +1,48 @@
+% !TEX program = xelatex
+\documentclass[lang=cn,a4paper,newtx]{elegantpaper}
+\usepackage{booktabs,tabularx}
+\geometry{left=21mm,right=21mm,top=18mm,bottom=19mm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\title{答案修复实验测试简报}
+\author{}\date{2026年12月12日}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\noindent\textbf{主要结论}\quad 49项自动化测试全部通过，已完成的机制实验结果可以复现。完整方法的隐藏题准确率为72.50\%，比保留原规则低2.50个百分点。模型修正了42次错误，同时造成60次新的错误，净减少18次正确回答。
+
+\section*{测试方法与结果}
+按项目复现文档运行主实验、消融及验证模块测试，并加入风险门槛和困难机制两组测试。随后使用冻结的真实草稿重新验收机制套件，从保存的模型修复代码独立重算隐藏题得分。此次复测没有新增模型请求。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.38}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+检查项 & 实测结果\\
+\midrule
+自动化测试 & 49项全部通过，耗时10.57秒。\\
+样本与规则 & 40个单元全部通过，涉及160道不同的真实题。可见题与隐藏题的文章标识和题型指纹均无交集，与600道最终题无重叠。\\
+修复难度 & 有害单元通过直接删除准确率不超过65\%、条件参考修复准确率至少90\%的检查。双规则单独启用均未造成退步。\\
+独立复算 & 216次运行共2160条隐藏评分。汇总、逐次指标、置信区间、审计记录和表格均与原文件逐字节一致。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{三组对照}
+每组在相同的24个留出单元上重复3次，每次评分10道隐藏题。表中的720次评分来自60道不同的隐藏题。原实验中39次运行出现诊断或修复错误，均计入结果。
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+方法 & 定位F1 & 修正错误次数 & 新增错误次数 & 隐藏准确率\\
+\midrule
+完整方法 &60.87\%&42&60&72.50\%\\
+去掉规则干预 &54.14\%&34&60&71.39\%\\
+去掉执行轨迹 &64.52\%&63&88&71.53\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+按六个留出错误族配对重采样10000次，完整方法相对两组消融的准确率差分别为1.11和0.97个百分点，95\%置信区间分别为$[-1.25,4.03]$和$[-1.25,2.92]$。两个区间都包含零，现有证据不足以确认完整方法有稳定优势。
+
+本次复测使用真实题和模型草稿，错误规则经过人工设计和程序筛选。长轮次演化仍在运行，本报告不对自改收益作结论。
+\end{document}
