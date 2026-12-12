@@ -1,0 +1,787 @@
+{
+  "methods": {
+    "B0": {
+      "macro_em": {
+        "mean": 0.6216666666666667,
+        "sd": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.6923805398868609,
+        "sd": 0.0
+      },
+      "worst_domain_em": {
+        "mean": 0.455,
+        "sd": 0.0
+      },
+      "regressions": {
+        "mean": 0,
+        "sd": 0.0
+      },
+      "improvements": {
+        "mean": 0,
+        "sd": 0.0
+      },
+      "nonincreasing_entropy_regressions": {
+        "mean": 0,
+        "sd": 0.0
+      },
+      "domain_em": {
+        "hotpotqa": {
+          "mean": 0.5,
+          "sd": 0.0
+        },
+        "twowiki": {
+          "mean": 0.455,
+          "sd": 0.0
+        },
+        "gsm8k": {
+          "mean": 0.91,
+          "sd": 0.0
+        }
+      },
+      "domain_f1": {
+        "hotpotqa": {
+          "mean": 0.6450135912562384,
+          "sd": 0.0
+        },
+        "twowiki": {
+          "mean": 0.5221280284043442,
+          "sd": 0.0
+        },
+        "gsm8k": {
+          "mean": 0.91,
+          "sd": 0.0
+        }
+      }
+    },
+    "B1": {
+      "macro_em": {
+        "mean": 0.6738888888888889,
+        "sd": 0.017347216662217772
+      },
+      "macro_f1": {
+        "mean": 0.7329368437950178,
+        "sd": 0.0184613981729905
+      },
+      "worst_domain_em": {
+        "mean": 0.5233333333333333,
+        "sd": 0.01527525231651948
+      },
+      "regressions": {
+        "mean": 31,
+        "sd": 4.58257569495584
+      },
+      "improvements": {
+        "mean": 62.333333333333336,
+        "sd": 7.023769168568493
+      },
+      "nonincreasing_entropy_regressions": {
+        "mean": 7.666666666666667,
+        "sd": 2.309401076758503
+      },
+      "domain_em": {
+        "hotpotqa": {
+          "mean": 0.585,
+          "sd": 0.026457513110645932
+        },
+        "twowiki": {
+          "mean": 0.5233333333333333,
+          "sd": 0.01527525231651948
+        },
+        "gsm8k": {
+          "mean": 0.9133333333333333,
+          "sd": 0.016072751268321604
+        }
+      },
+      "domain_f1": {
+        "hotpotqa": {
+          "mean": 0.6987332282415739,
+          "sd": 0.02627179304984336
+        },
+        "twowiki": {
+          "mean": 0.5867439698101463,
+          "sd": 0.017785591784958293
+        },
+        "gsm8k": {
+          "mean": 0.9133333333333333,
+          "sd": 0.016072751268321604
+        }
+      }
+    },
+    "B2": {
+      "macro_em": {
+        "mean": 0.6388888888888888,
+        "sd": 0.05287126223545612
+      },
+      "macro_f1": {
+        "mean": 0.6978117534462897,
+        "sd": 0.05016988124156632
+      },
+      "worst_domain_em": {
+        "mean": 0.48166666666666663,
+        "sd": 0.07815582725128901
+      },
+      "regressions": {
+        "mean": 43.333333333333336,
+        "sd": 12.342339054382412
+      },
+      "improvements": {
+        "mean": 53.666666666666664,
+        "sd": 20.5993527406405
+      },
+      "nonincreasing_entropy_regressions": {
+        "mean": 15.666666666666666,
+        "sd": 1.1547005383792515
+      },
+      "domain_em": {
+        "hotpotqa": {
+          "mean": 0.5066666666666666,
+          "sd": 0.09278110439811187
+        },
+        "twowiki": {
+          "mean": 0.49166666666666664,
+          "sd": 0.06525590650150628
+        },
+        "gsm8k": {
+          "mean": 0.9183333333333333,
+          "sd": 0.00763762615825974
+        }
+      },
+      "domain_f1": {
+        "hotpotqa": {
+          "mean": 0.6238940336352101,
+          "sd": 0.08347072460231937
+        },
+        "twowiki": {
+          "mean": 0.5512078933703253,
+          "sd": 0.06704222810419817
+        },
+        "gsm8k": {
+          "mean": 0.9183333333333333,
+          "sd": 0.00763762615825974
+        }
+      }
+    },
+    "B3(bounded)": {
+      "macro_em": {
+        "mean": 0.6344444444444445,
+        "sd": 0.022131760318935653
+      },
+      "macro_f1": {
+        "mean": 0.7004747704740825,
+        "sd": 0.014019618625245919
+      },
+      "worst_domain_em": {
+        "mean": 0.4766666666666667,
+        "sd": 0.03752776749732568
+      },
+      "regressions": {
+        "mean": 10.666666666666666,
+        "sd": 18.475208614068023
+      },
+      "improvements": {
+        "mean": 18.333333333333332,
+        "sd": 31.75426480542942
+      },
+      "nonincreasing_entropy_regressions": {
+        "mean": 3,
+        "sd": 5.196152422706632
+      },
+      "domain_em": {
+        "hotpotqa": {
+          "mean": 0.5216666666666666,
+          "sd": 0.03752776749732564
+        },
+        "twowiki": {
+          "mean": 0.4766666666666667,
+          "sd": 0.03752776749732568
+        },
+        "gsm8k": {
+          "mean": 0.905,
+          "sd": 0.008660254037844393
+        }
+      },
+      "domain_f1": {
+        "hotpotqa": {
+          "mean": 0.6550585358722614,
+          "sd": 0.017398354434167367
+        },
+        "twowiki": {
+          "mean": 0.5413657755499861,
+          "sd": 0.03332075547941485
+        },
+        "gsm8k": {
+          "mean": 0.905,
+          "sd": 0.008660254037844393
+        }
+      }
+    },
+    "M(fixed)": {
+      "macro_em": {
+        "mean": 0.6216666666666667,
+        "sd": 0.0
+      },
+      "macro_f1": {
+        "mean": 0.6923805398868609,
+        "sd": 0.0
+      },
+      "worst_domain_em": {
+        "mean": 0.455,
+        "sd": 0.0
+      },
+      "regressions": {
+        "mean": 0,
+        "sd": 0.0
+      },
+      "improvements": {
+        "mean": 0,
+        "sd": 0.0
+      },
+      "nonincreasing_entropy_regressions": {
+        "mean": 0,
+        "sd": 0.0
+      },
+      "domain_em": {
+        "hotpotqa": {
+          "mean": 0.5,
+          "sd": 0.0
+        },
+        "twowiki": {
+          "mean": 0.455,
+          "sd": 0.0
+        },
+        "gsm8k": {
+          "mean": 0.91,
+          "sd": 0.0
+        }
+      },
+      "domain_f1": {
+        "hotpotqa": {
+          "mean": 0.6450135912562384,
+          "sd": 0.0
+        },
+        "twowiki": {
+          "mean": 0.5221280284043442,
+          "sd": 0.0
+        },
+        "gsm8k": {
+          "mean": 0.91,
+          "sd": 0.0
+        }
+      }
+    },
+    "M(self)": {
+      "macro_em": {
+        "mean": 0.6344444444444445,
+        "sd": 0.022131760318935653
+      },
+      "macro_f1": {
+        "mean": 0.7004747704740825,
+        "sd": 0.014019618625245919
+      },
+      "worst_domain_em": {
+        "mean": 0.4766666666666667,
+        "sd": 0.03752776749732568
+      },
+      "regressions": {
+        "mean": 10.666666666666666,
+        "sd": 18.475208614068023
+      },
+      "improvements": {
+        "mean": 18.333333333333332,
+        "sd": 31.75426480542942
+      },
+      "nonincreasing_entropy_regressions": {
+        "mean": 3,
+        "sd": 5.196152422706632
+      },
+      "domain_em": {
+        "hotpotqa": {
+          "mean": 0.5216666666666666,
+          "sd": 0.03752776749732564
+        },
+        "twowiki": {
+          "mean": 0.4766666666666667,
+          "sd": 0.03752776749732568
+        },
+        "gsm8k": {
+          "mean": 0.905,
+          "sd": 0.008660254037844393
+        }
+      },
+      "domain_f1": {
+        "hotpotqa": {
+          "mean": 0.6550585358722614,
+          "sd": 0.017398354434167367
+        },
+        "twowiki": {
+          "mean": 0.5413657755499861,
+          "sd": 0.03332075547941485
+        },
+        "gsm8k": {
+          "mean": 0.905,
+          "sd": 0.008660254037844393
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "43": {
+      "B0": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      },
+      "B1": {
+        "policy_id": "s43_fixed_r5_proposal",
+        "domain_em": {
+          "hotpotqa": 0.615,
+          "twowiki": 0.54,
+          "gsm8k": 0.925
+        },
+        "domain_f1": {
+          "hotpotqa": 0.7270490951182498,
+          "twowiki": 0.6069461951447246,
+          "gsm8k": 0.925
+        },
+        "macro_em": 0.6933333333333334,
+        "macro_f1": 0.7529984300876581,
+        "worst_domain_em": 0.54,
+        "regressions": 26,
+        "improvements": 69,
+        "nonincreasing_entropy_regressions": 5
+      },
+      "B2": {
+        "policy_id": "s43_fixed_r6_proposal",
+        "domain_em": {
+          "hotpotqa": 0.595,
+          "twowiki": 0.565,
+          "gsm8k": 0.925
+        },
+        "domain_f1": {
+          "hotpotqa": 0.7031905398523045,
+          "twowiki": 0.6274609816982776,
+          "gsm8k": 0.925
+        },
+        "macro_em": 0.695,
+        "macro_f1": 0.7518838405168607,
+        "worst_domain_em": 0.565,
+        "regressions": 33,
+        "improvements": 77,
+        "nonincreasing_entropy_regressions": 15
+      },
+      "B3(bounded)": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      },
+      "M(fixed)": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      },
+      "M(self)": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      }
+    },
+    "44": {
+      "B0": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      },
+      "B1": {
+        "policy_id": "s44_self_r3_proposal",
+        "domain_em": {
+          "hotpotqa": 0.565,
+          "twowiki": 0.52,
+          "gsm8k": 0.895
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6751484251043075,
+          "twowiki": 0.5798412698412698,
+          "gsm8k": 0.895
+        },
+        "macro_em": 0.66,
+        "macro_f1": 0.7166632316485257,
+        "worst_domain_em": 0.52,
+        "regressions": 32,
+        "improvements": 55,
+        "nonincreasing_entropy_regressions": 9
+      },
+      "B2": {
+        "policy_id": "s44_fixed_r7_proposal",
+        "domain_em": {
+          "hotpotqa": 0.515,
+          "twowiki": 0.47,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6316948051948051,
+          "twowiki": 0.5246468253968254,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6316666666666667,
+        "macro_f1": 0.6887805435305435,
+        "worst_domain_em": 0.47,
+        "regressions": 40,
+        "improvements": 46,
+        "nonincreasing_entropy_regressions": 15
+      },
+      "B3(bounded)": {
+        "policy_id": "s44_self_r3_proposal",
+        "domain_em": {
+          "hotpotqa": 0.565,
+          "twowiki": 0.52,
+          "gsm8k": 0.895
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6751484251043075,
+          "twowiki": 0.5798412698412698,
+          "gsm8k": 0.895
+        },
+        "macro_em": 0.66,
+        "macro_f1": 0.7166632316485257,
+        "worst_domain_em": 0.52,
+        "regressions": 32,
+        "improvements": 55,
+        "nonincreasing_entropy_regressions": 9
+      },
+      "M(fixed)": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      },
+      "M(self)": {
+        "policy_id": "s44_self_r3_proposal",
+        "domain_em": {
+          "hotpotqa": 0.565,
+          "twowiki": 0.52,
+          "gsm8k": 0.895
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6751484251043075,
+          "twowiki": 0.5798412698412698,
+          "gsm8k": 0.895
+        },
+        "macro_em": 0.66,
+        "macro_f1": 0.7166632316485257,
+        "worst_domain_em": 0.52,
+        "regressions": 32,
+        "improvements": 55,
+        "nonincreasing_entropy_regressions": 9
+      }
+    },
+    "45": {
+      "B0": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      },
+      "B1": {
+        "policy_id": "s45_fixed_r7_proposal",
+        "domain_em": {
+          "hotpotqa": 0.575,
+          "twowiki": 0.51,
+          "gsm8k": 0.92
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6940021645021645,
+          "twowiki": 0.5734444444444444,
+          "gsm8k": 0.92
+        },
+        "macro_em": 0.6683333333333333,
+        "macro_f1": 0.7291488696488696,
+        "worst_domain_em": 0.51,
+        "regressions": 35,
+        "improvements": 63,
+        "nonincreasing_entropy_regressions": 9
+      },
+      "B2": {
+        "policy_id": "s45_self_r3_proposal",
+        "domain_em": {
+          "hotpotqa": 0.41,
+          "twowiki": 0.44,
+          "gsm8k": 0.92
+        },
+        "domain_f1": {
+          "hotpotqa": 0.5367967558585206,
+          "twowiki": 0.501515873015873,
+          "gsm8k": 0.92
+        },
+        "macro_em": 0.59,
+        "macro_f1": 0.6527708762914646,
+        "worst_domain_em": 0.41,
+        "regressions": 57,
+        "improvements": 38,
+        "nonincreasing_entropy_regressions": 17
+      },
+      "B3(bounded)": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      },
+      "M(fixed)": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      },
+      "M(self)": {
+        "policy_id": "seed_task",
+        "domain_em": {
+          "hotpotqa": 0.5,
+          "twowiki": 0.455,
+          "gsm8k": 0.91
+        },
+        "domain_f1": {
+          "hotpotqa": 0.6450135912562384,
+          "twowiki": 0.5221280284043442,
+          "gsm8k": 0.91
+        },
+        "macro_em": 0.6216666666666667,
+        "macro_f1": 0.6923805398868609,
+        "worst_domain_em": 0.455,
+        "regressions": 0,
+        "improvements": 0,
+        "nonincreasing_entropy_regressions": 0
+      }
+    }
+  },
+  "self_minus_fixed": {
+    "43": {
+      "macro_em": 0.0,
+      "worst_domain_em": 0.0,
+      "regressions": 0,
+      "improvements": 0
+    },
+    "44": {
+      "macro_em": 0.03833333333333333,
+      "worst_domain_em": 0.065,
+      "regressions": 32,
+      "improvements": 55
+    },
+    "45": {
+      "macro_em": 0.0,
+      "worst_domain_em": 0.0,
+      "regressions": 0,
+      "improvements": 0
+    }
+  },
+  "meta_promotions": 0,
+  "meta_checkpoints": 9,
+  "total_cost": {
+    "api_attempts_with_receipts": 101,
+    "prompt_tokens": 3012604,
+    "completion_tokens": 155990,
+    "prompt_unknown_calls": 0,
+    "completion_unknown_calls": 0
+  },
+  "meta_extra_cost": {
+    "api_attempts_with_receipts": 25,
+    "prompt_tokens": 932537,
+    "completion_tokens": 36022,
+    "prompt_unknown_calls": 0,
+    "completion_unknown_calls": 0
+  },
+  "meta_extra_gpu_cost": {
+    "actual_batch_attempts": 174,
+    "wall_seconds": 1243.3564288206398,
+    "task_generations": 1380,
+    "generated_tokens": 128047,
+    "per_checkpoint": {
+      "s43_checkpoint_2": {
+        "actual_batch_attempts": 42,
+        "wall_seconds": 293.31212179362774,
+        "task_generations": 330,
+        "generated_tokens": 32747
+      },
+      "s43_checkpoint_4": {
+        "actual_batch_attempts": 15,
+        "wall_seconds": 129.61009699851274,
+        "task_generations": 120,
+        "generated_tokens": 18837
+      },
+      "s43_checkpoint_6": {
+        "actual_batch_attempts": 0,
+        "wall_seconds": 0,
+        "task_generations": 0,
+        "generated_tokens": 0
+      },
+      "s44_checkpoint_2": {
+        "actual_batch_attempts": 30,
+        "wall_seconds": 208.9343658350408,
+        "task_generations": 240,
+        "generated_tokens": 21754
+      },
+      "s44_checkpoint_4": {
+        "actual_batch_attempts": 42,
+        "wall_seconds": 293.5337491929531,
+        "task_generations": 330,
+        "generated_tokens": 22121
+      },
+      "s44_checkpoint_6": {
+        "actual_batch_attempts": 0,
+        "wall_seconds": 0,
+        "task_generations": 0,
+        "generated_tokens": 0
+      },
+      "s45_checkpoint_2": {
+        "actual_batch_attempts": 15,
+        "wall_seconds": 118.82055823877454,
+        "task_generations": 120,
+        "generated_tokens": 12918
+      },
+      "s45_checkpoint_4": {
+        "actual_batch_attempts": 0,
+        "wall_seconds": 0,
+        "task_generations": 0,
+        "generated_tokens": 0
+      },
+      "s45_checkpoint_6": {
+        "actual_batch_attempts": 30,
+        "wall_seconds": 199.1455367617309,
+        "task_generations": 240,
+        "generated_tokens": 19670
+      }
+    },
+    "scope": "Batch wall time on cache misses from Meta request reservation through checkpoint completion, including parent probes. Excludes API latency and cache hits."
+  },
+  "actual_meta_self_requests": 9,
+  "valid_shadow_pairs": 6,
+  "incremental_task_gpu_cost": {
+    "actual_batch_attempts": 1146,
+    "wall_seconds": 9285.72441752255,
+    "task_generations": 9120,
+    "generated_tokens": 1042670,
+    "scope": "Only actual cache misses; reused P0 records are not charged as new GPU work"
+  },
+  "scope": "Eight-round real evolution with frozen bounded risk; historical final holdout retest, not a newly blind test"
+}

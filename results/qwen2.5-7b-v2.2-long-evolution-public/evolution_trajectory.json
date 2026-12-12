@@ -1,0 +1,380 @@
+[
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 0,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 1,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 2,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 3,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 4,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 5,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 6,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 7,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "fixed",
+    "round": 8,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 0,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 1,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 2,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 3,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 4,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 5,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 6,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 7,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 43,
+    "branch": "self",
+    "round": 8,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 0,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 1,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 2,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 3,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 4,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 5,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 6,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 7,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "fixed",
+    "round": 8,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 0,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 1,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 2,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 3,
+    "policy_id": "s44_self_r3_proposal",
+    "dev_em": 0.875
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 4,
+    "policy_id": "s44_self_r3_proposal",
+    "dev_em": 0.875
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 5,
+    "policy_id": "s44_self_r3_proposal",
+    "dev_em": 0.875
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 6,
+    "policy_id": "s44_self_r3_proposal",
+    "dev_em": 0.875
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 7,
+    "policy_id": "s44_self_r3_proposal",
+    "dev_em": 0.875
+  },
+  {
+    "seed": 44,
+    "branch": "self",
+    "round": 8,
+    "policy_id": "s44_self_r3_proposal",
+    "dev_em": 0.875
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 0,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 1,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 2,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 3,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 4,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 5,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 6,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 7,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "fixed",
+    "round": 8,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 0,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 1,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 2,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 3,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 4,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 5,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 6,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 7,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  },
+  {
+    "seed": 45,
+    "branch": "self",
+    "round": 8,
+    "policy_id": "seed_task",
+    "dev_em": 0.7916666666666666
+  }
+]

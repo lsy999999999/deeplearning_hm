@@ -76,7 +76,7 @@ def main():
     write_json(a.output/'summary_tables.json',tables)
     write_json(a.output/'EVALUATION_COMPLETED.json',{'time':time.time(),'seeds':3,'task_rounds_per_seed':8,
         'meta_checkpoints':9,'meta_promotions':sum(s['meta_promotions'] for s in selections.values()),
-        'note':'Raw experiment complete; independent rescore and agy reports still required'})
+        'note':'Raw experiment complete; independent rescore and reports follow separately'})
 
 
 if __name__=='__main__':main()

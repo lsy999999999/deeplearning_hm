@@ -1,0 +1,804 @@
+{
+  "43": [
+    {
+      "purpose": "s43_shared_r1_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 8,
+      "regressions": 12
+    },
+    {
+      "purpose": "s43_shared_r1_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 8,
+      "regressions": 12
+    },
+    {
+      "purpose": "s43_shared_r2_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 9,
+      "regressions": 12
+    },
+    {
+      "purpose": "s43_shared_r2_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 9,
+      "regressions": 12
+    },
+    {
+      "purpose": "s43_fixed_r3_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "causal_veto"
+      ],
+      "improvements": 7,
+      "regressions": 7
+    },
+    {
+      "purpose": "s43_fixed_r3_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "causal_veto"
+      ],
+      "improvements": 7,
+      "regressions": 7
+    },
+    {
+      "purpose": "s43_fixed_r4_proposal",
+      "status": "invalid",
+      "error_type": "InvalidCandidate",
+      "reasons": [],
+      "improvements": null,
+      "regressions": null
+    },
+    {
+      "purpose": "s43_fixed_r5_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 4
+    },
+    {
+      "purpose": "s43_fixed_r5_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 4
+    },
+    {
+      "purpose": "s43_fixed_r6_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 8,
+      "regressions": 4
+    },
+    {
+      "purpose": "s43_fixed_r6_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 8,
+      "regressions": 4
+    },
+    {
+      "purpose": "s43_fixed_r7_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 7,
+      "regressions": 3
+    },
+    {
+      "purpose": "s43_fixed_r7_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 7,
+      "regressions": 3
+    },
+    {
+      "purpose": "s43_fixed_r8_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop"
+      ],
+      "improvements": 7,
+      "regressions": 15
+    },
+    {
+      "purpose": "s43_fixed_r8_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop"
+      ],
+      "improvements": 7,
+      "regressions": 15
+    },
+    {
+      "purpose": "s43_self_r3_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 8,
+      "regressions": 4
+    },
+    {
+      "purpose": "s43_self_r3_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 8,
+      "regressions": 4
+    },
+    {
+      "purpose": "s43_self_r4_proposal",
+      "status": "invalid",
+      "error_type": "InvalidCandidate",
+      "reasons": [],
+      "improvements": null,
+      "regressions": null
+    },
+    {
+      "purpose": "s43_self_r5_proposal",
+      "status": "invalid",
+      "error_type": "MetaResponseError",
+      "reasons": [],
+      "improvements": null,
+      "regressions": null
+    },
+    {
+      "purpose": "s43_self_r6_proposal",
+      "status": "invalid",
+      "error_type": "MetaResponseError",
+      "reasons": [],
+      "improvements": null,
+      "regressions": null
+    },
+    {
+      "purpose": "s43_self_r7_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 10,
+      "regressions": 6
+    },
+    {
+      "purpose": "s43_self_r7_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 10,
+      "regressions": 6
+    },
+    {
+      "purpose": "s43_self_r8_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 4
+    },
+    {
+      "purpose": "s43_self_r8_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 4
+    }
+  ],
+  "44": [
+    {
+      "purpose": "s44_shared_r1_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "causal_veto"
+      ],
+      "improvements": 6,
+      "regressions": 6
+    },
+    {
+      "purpose": "s44_shared_r1_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "causal_veto"
+      ],
+      "improvements": 6,
+      "regressions": 6
+    },
+    {
+      "purpose": "s44_shared_r2_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 11,
+      "regressions": 8
+    },
+    {
+      "purpose": "s44_shared_r2_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 11,
+      "regressions": 8
+    },
+    {
+      "purpose": "s44_fixed_r3_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 10,
+      "regressions": 12
+    },
+    {
+      "purpose": "s44_fixed_r3_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 10,
+      "regressions": 12
+    },
+    {
+      "purpose": "s44_fixed_r4_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 3
+    },
+    {
+      "purpose": "s44_fixed_r4_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 3
+    },
+    {
+      "purpose": "s44_fixed_r5_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 9,
+      "regressions": 15
+    },
+    {
+      "purpose": "s44_fixed_r5_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 9,
+      "regressions": 15
+    },
+    {
+      "purpose": "s44_fixed_r6_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 10,
+      "regressions": 8
+    },
+    {
+      "purpose": "s44_fixed_r6_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 10,
+      "regressions": 8
+    },
+    {
+      "purpose": "s44_fixed_r7_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 7,
+      "regressions": 6
+    },
+    {
+      "purpose": "s44_fixed_r7_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 5
+    },
+    {
+      "purpose": "s44_fixed_r8_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 6,
+      "regressions": 7
+    },
+    {
+      "purpose": "s44_fixed_r8_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 6,
+      "regressions": 7
+    },
+    {
+      "purpose": "s44_self_r3_proposal",
+      "status": "adopted",
+      "error_type": null,
+      "reasons": [],
+      "improvements": 11,
+      "regressions": 1
+    },
+    {
+      "purpose": "s44_self_r4_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r4_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r5_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r5_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r6_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r6_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r7_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r7_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r8_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    },
+    {
+      "purpose": "s44_self_r8_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "nonpositive_net_gain"
+      ],
+      "improvements": 0,
+      "regressions": 0
+    }
+  ],
+  "45": [
+    {
+      "purpose": "s45_shared_r1_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop"
+      ],
+      "improvements": 7,
+      "regressions": 27
+    },
+    {
+      "purpose": "s45_shared_r1_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop"
+      ],
+      "improvements": 7,
+      "regressions": 27
+    },
+    {
+      "purpose": "s45_shared_r2_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 8,
+      "regressions": 12
+    },
+    {
+      "purpose": "s45_shared_r2_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain"
+      ],
+      "improvements": 8,
+      "regressions": 12
+    },
+    {
+      "purpose": "s45_fixed_r3_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop",
+        "causal_veto"
+      ],
+      "improvements": 2,
+      "regressions": 53
+    },
+    {
+      "purpose": "s45_fixed_r3_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop",
+        "causal_veto"
+      ],
+      "improvements": 2,
+      "regressions": 53
+    },
+    {
+      "purpose": "s45_fixed_r4_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop"
+      ],
+      "improvements": 6,
+      "regressions": 30
+    },
+    {
+      "purpose": "s45_fixed_r4_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop"
+      ],
+      "improvements": 6,
+      "regressions": 30
+    },
+    {
+      "purpose": "s45_fixed_r5_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 8,
+      "regressions": 4
+    },
+    {
+      "purpose": "s45_fixed_r5_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 8,
+      "regressions": 4
+    },
+    {
+      "purpose": "s45_fixed_r6_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop",
+        "causal_veto"
+      ],
+      "improvements": 3,
+      "regressions": 34
+    },
+    {
+      "purpose": "s45_fixed_r6_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop",
+        "causal_veto"
+      ],
+      "improvements": 3,
+      "regressions": 34
+    },
+    {
+      "purpose": "s45_fixed_r7_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 4
+    },
+    {
+      "purpose": "s45_fixed_r7_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 4
+    },
+    {
+      "purpose": "s45_fixed_r8_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 7
+    },
+    {
+      "purpose": "s45_fixed_r8_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 9,
+      "regressions": 7
+    },
+    {
+      "purpose": "s45_self_r3_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "causal_veto"
+      ],
+      "improvements": 8,
+      "regressions": 15
+    },
+    {
+      "purpose": "s45_self_r3_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "causal_veto"
+      ],
+      "improvements": 8,
+      "regressions": 15
+    },
+    {
+      "purpose": "s45_self_r4_proposal",
+      "status": "invalid",
+      "error_type": "MetaResponseError",
+      "reasons": [],
+      "improvements": null,
+      "regressions": null
+    },
+    {
+      "purpose": "s45_self_r5_proposal",
+      "status": "invalid",
+      "error_type": "InvalidCandidate",
+      "reasons": [],
+      "improvements": null,
+      "regressions": null
+    },
+    {
+      "purpose": "s45_self_r6_proposal",
+      "status": "invalid",
+      "error_type": "InvalidCandidate",
+      "reasons": [],
+      "improvements": null,
+      "regressions": null
+    },
+    {
+      "purpose": "s45_self_r7_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop"
+      ],
+      "improvements": 10,
+      "regressions": 17
+    },
+    {
+      "purpose": "s45_self_r7_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit",
+        "nonpositive_net_gain",
+        "worst_domain_drop"
+      ],
+      "improvements": 10,
+      "regressions": 17
+    },
+    {
+      "purpose": "s45_self_r8_proposal",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 5,
+      "regressions": 3
+    },
+    {
+      "purpose": "s45_self_r8_repair",
+      "status": "rejected",
+      "error_type": null,
+      "reasons": [
+        "regression_limit"
+      ],
+      "improvements": 5,
+      "regressions": 3
+    }
+  ]
+}

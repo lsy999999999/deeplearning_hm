@@ -11,6 +11,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from research.verifiable_rsi_v2.meta_agent import write_json
+from research.verifiable_rsi_v2.data_guard import canonical_hash
 from research.verifiable_rsi_v2.scoring import score_prediction
 from scripts.run_v22_pareto import snapshot
 
@@ -53,6 +54,13 @@ def main():
     a=p.parse_args();root=a.root
     complete=json.loads((root/'EVALUATION_COMPLETED.json').read_text())
     selections=json.loads((root/'selection.before-final.json').read_text())
+    receipt=json.loads((root/'final_open_receipt.json').read_text())
+    assert canonical_hash(selections)==receipt['selection_sha256']
+    final=json.loads((ROOT/'configs/study_v2/tasks.json').read_text())['final']
+    gold=json.loads((ROOT/'configs/study_v2/final_gold_sealed.json').read_text())
+    assert canonical_hash(gold)==receipt['final_gold_sha256']
+    assert set(gold)=={t['task_id'] for t in final}
+    assert len(gold)==600
     tables=json.loads((root/'summary_tables.json').read_text())
     assert set(selections)==set(tables)=={'43','44','45'}
     assert len({s['pool_id_sha256'] for s in selections.values()})==1
@@ -70,6 +78,7 @@ def main():
                 records=json.loads(path.read_text())
                 assert len(records)==600 and len({r['task_id'] for r in records})==600
                 for r in records:
+                    assert r['gold_answer']==gold[r['task_id']]
                     em,f1,_=score_prediction(r['domain'],r['metadata']['post_rules_output'],r['gold_answer'])
                     assert abs(em-r['em'])<1e-10 and abs(f1-r['f1'])<1e-10
                 saved[key]=records
@@ -112,6 +121,14 @@ def main():
     delta={seed:{k:metrics[seed]['M(self)'][k]-metrics[seed]['M(fixed)'][k]
                 for k in ['macro_em','worst_domain_em','regressions','improvements']} for seed in selections}
     a.output.mkdir(parents=True,exist_ok=True)
+    decisions={}
+    for seed in selections:
+        entries=json.loads((root/f'seed_{seed}/candidates_pool.json').read_text())
+        decisions[seed]=[{'purpose':e['purpose'],'status':e['status'],'error_type':e.get('error_type'),
+            'reasons':e.get('report',{}).get('bounded_risk',{}).get('reasons',[]),
+            **{k:e.get('report',{}).get('aggregation',{}).get(k) for k in ['improvements','regressions']}}
+            for e in entries]
+    write_json(a.output/'task_decisions.json',decisions)
     write_json(a.output/'summary.json',{'methods':summary,'per_seed':metrics,'self_minus_fixed':delta,
         'meta_promotions':complete['meta_promotions'],'meta_checkpoints':9,'total_cost':cost(receipts),'meta_extra_cost':cost(meta),
         'meta_extra_gpu_cost':checkpoint_gpu_cost(root,gpu),
@@ -135,7 +152,10 @@ def main():
             row={'seed':seed,'checkpoint':checkpoint,'promoted':result['promoted'],
                  'candidate_sha256':hashlib.sha256(candidate.encode()).hexdigest() if candidate else None,
                  'old_sha256':hashlib.sha256(old.encode()).hexdigest(),'error_type':result.get('error_type'),
-                 'risk_objective_new_minus_old':result.get('risk_objective_new_minus_old')}
+                 'valid_shadow_pair':result.get('valid_shadow_pair',False),
+                 'shadow_status':{k:{'status':v['status'],'error_type':v.get('error_type')}
+                                  for k,v in result.get('branches',{}).items()},
+                 'risk_objective_new_minus_old':result.get('risk_objective_new_minus_old') if result.get('valid_shadow_pair') else None}
             if candidate:
                 # Publish generic strategy source, omitting source with any frozen question embedded.
                 all_questions=[]

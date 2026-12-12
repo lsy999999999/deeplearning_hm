@@ -1,0 +1,182 @@
+[
+  {
+    "seed": "43",
+    "checkpoint": 2,
+    "promoted": false,
+    "candidate_sha256": "8884035ae162234db9b4759e9973bf4eaf4711119854f993067eb8e9460e5736",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": null,
+    "valid_shadow_pair": true,
+    "shadow_status": {
+      "old": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      },
+      "new": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      }
+    },
+    "risk_objective_new_minus_old": 0.0,
+    "source_public": true
+  },
+  {
+    "seed": "43",
+    "checkpoint": 4,
+    "promoted": false,
+    "candidate_sha256": "5057cb4644d81e25856b6667041067706e94ef0d491e2ee7490bcb12d61f624e",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": null,
+    "valid_shadow_pair": true,
+    "shadow_status": {
+      "old": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      },
+      "new": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      }
+    },
+    "risk_objective_new_minus_old": 0.0,
+    "source_public": true
+  },
+  {
+    "seed": "43",
+    "checkpoint": 6,
+    "promoted": false,
+    "candidate_sha256": "34e572af4007d118052f569ecf92f0870c045fd755a2579f2ab71af3ea4590f6",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": "InvalidCandidate",
+    "valid_shadow_pair": false,
+    "shadow_status": {},
+    "risk_objective_new_minus_old": null,
+    "source_public": true
+  },
+  {
+    "seed": "44",
+    "checkpoint": 2,
+    "promoted": false,
+    "candidate_sha256": "0c9f61fa9a52ba82990d4f095bb2fa46e0bc06f86748211bd32dcc0079d6b7b0",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": null,
+    "valid_shadow_pair": true,
+    "shadow_status": {
+      "old": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      },
+      "new": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      }
+    },
+    "risk_objective_new_minus_old": 0.0,
+    "source_public": true
+  },
+  {
+    "seed": "44",
+    "checkpoint": 4,
+    "promoted": false,
+    "candidate_sha256": "e6546944a6dca34c44892864578f174b79a7b7bf06e4c6f6750f8e34da0a8502",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": null,
+    "valid_shadow_pair": true,
+    "shadow_status": {
+      "old": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      },
+      "new": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      }
+    },
+    "risk_objective_new_minus_old": 0.0,
+    "source_public": true
+  },
+  {
+    "seed": "44",
+    "checkpoint": 6,
+    "promoted": false,
+    "candidate_sha256": "56379a190160ccc4bb646bd8fb0e8f67f5ac81ac361536ff9cb0ef0c23164ea1",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": null,
+    "valid_shadow_pair": true,
+    "shadow_status": {
+      "old": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      },
+      "new": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      }
+    },
+    "risk_objective_new_minus_old": 0.0,
+    "source_public": true
+  },
+  {
+    "seed": "45",
+    "checkpoint": 2,
+    "promoted": false,
+    "candidate_sha256": "b2c6b12181475b9b5e49de0aedeac172c3cfb7021181a944dc9a85238e47064e",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": null,
+    "valid_shadow_pair": false,
+    "shadow_status": {
+      "old": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      },
+      "new": {
+        "status": "invalid",
+        "error_type": "InvalidCandidate"
+      }
+    },
+    "risk_objective_new_minus_old": null,
+    "source_public": true
+  },
+  {
+    "seed": "45",
+    "checkpoint": 4,
+    "promoted": false,
+    "candidate_sha256": "6350ee8a25720d71116f034683b62bd2ef743a80dc4c3699dd8242f436da6f82",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": null,
+    "valid_shadow_pair": false,
+    "shadow_status": {
+      "old": {
+        "status": "invalid",
+        "error_type": "MetaResponseError"
+      },
+      "new": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      }
+    },
+    "risk_objective_new_minus_old": null,
+    "source_public": true
+  },
+  {
+    "seed": "45",
+    "checkpoint": 6,
+    "promoted": false,
+    "candidate_sha256": "30b120dc0e9e8c925cf28aa169a93990d2b75764f3d4ee18b4ff2b48047804bc",
+    "old_sha256": "0abae2ca72d42517bb1e9494a7304200e04775282916b3e03c3794802480d4c7",
+    "error_type": null,
+    "valid_shadow_pair": true,
+    "shadow_status": {
+      "old": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      },
+      "new": {
+        "status": "shadow_evaluated",
+        "error_type": null
+      }
+    },
+    "risk_objective_new_minus_old": 0.0,
+    "source_public": true
+  }
+]

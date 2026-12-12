@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "unique_snapshots_rescored": 7,
+  "rows_rescored": 4200,
+  "seed_count": 3,
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "B3(bounded)",
+    "M(fixed)",
+    "M(self)"
+  ],
+  "meta_checkpoints": 9,
+  "pool_id_sha256_identical": true
+}
