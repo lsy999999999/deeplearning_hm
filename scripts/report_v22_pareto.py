@@ -62,7 +62,7 @@ def audit_and_report(output):
             result[field+'_mean']=statistics.mean(values)
             result[field+'_sd']=statistics.stdev(values)
         summary.append(result)
-    report={'stage':'audited_final_mapping','cohort':'A100 fresh complete cohort, no historical GPU cache reuse',
+    report={'stage':'audited_final_mapping','cohort':'Unified FP16 evaluation of the frozen candidate set',
             'historical_final_already_opened':True,'scope':'Post-main sensitivity analysis, not fresh blind confirmatory evaluation',
             'selection_sha256':receipt['selection_sha256'],'baseline_macro_em':metrics[base_key]['macro_em'],
             'baseline_worst_domain_em':metrics[base_key]['worst_domain_em'],'rows':summary,'new_api_calls':0}

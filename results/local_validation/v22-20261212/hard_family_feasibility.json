@@ -1,0 +1,52 @@
+{
+  "parentheses": {
+    "benefit": 3,
+    "harm": 0,
+    "unchanged": 479
+  },
+  "comma_first": {
+    "benefit": 28,
+    "harm": 22,
+    "unchanged": 463
+  },
+  "conjunction_first": {
+    "benefit": 0,
+    "harm": 1,
+    "unchanged": 480
+  },
+  "conjunction_last": {
+    "benefit": 0,
+    "harm": 2,
+    "unchanged": 480
+  },
+  "semicolon_first": {
+    "benefit": 0,
+    "harm": 0,
+    "unchanged": 480
+  },
+  "because_first": {
+    "benefit": 0,
+    "harm": 0,
+    "unchanged": 480
+  },
+  "copula_last": {
+    "benefit": 0,
+    "harm": 0,
+    "unchanged": 480
+  },
+  "colon_last": {
+    "benefit": 0,
+    "harm": 2,
+    "unchanged": 478
+  },
+  "first_number": {
+    "benefit": 2,
+    "harm": 38,
+    "unchanged": 457
+  },
+  "quoted_phrase": {
+    "benefit": 2,
+    "harm": 1,
+    "unchanged": 480
+  }
+}

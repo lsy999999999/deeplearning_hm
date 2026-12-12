@@ -95,9 +95,9 @@ class MatpoolMetaClient:
             for m in messages
         ):
             raise MetaResponseError("Invalid messages")
-        if len(json.dumps(messages, ensure_ascii=False)) > 60000:
-            raise MetaResponseError("Input exceeds 60000 characters; no request sent")
-        request = {"model": self.model, "messages": messages, "temperature": 0,
+        if len(json.dumps(messages, ensure_ascii=False)) > getattr(self, 'input_char_limit', 60000):
+            raise MetaResponseError("Input exceeds the declared character budget; no request sent")
+        request = {"model": self.model, "messages": messages, "temperature": getattr(self, 'temperature', 0),
                    "max_tokens": self.max_tokens, "extra_body": {"thinking": {"type": "disabled"}}}
         idx = self.reserve(purpose)
         folder = self.output_dir / f"call_{idx:02d}_{purpose}"
