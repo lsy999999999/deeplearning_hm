@@ -1,0 +1,8 @@
+{
+  "verified_utc": "2026-12-12T06:45:43.350851+00:00",
+  "authorized_scope": "User explicitly approved private frozen-input and necessary log migration; no GitHub upload",
+  "file_count": 6014,
+  "bytes": 29274170,
+  "all_sha256_match": true,
+  "github_uploaded": false
+}
