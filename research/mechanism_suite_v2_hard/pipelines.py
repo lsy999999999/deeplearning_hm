@@ -5,20 +5,20 @@ import io
 import tokenize
 
 FAMILIES=(
-    ('comma_apposition','dev'),('sentence_predicate','dev'),('prepositional_relation','dev'),('parenthetic_scope','dev'),
-    ('sentence_boundary','test'),('conjunctive_scope','test'),('year_date_scope','test'),('colon_scope','test'),
+    ('comma_apposition','dev'),('first_bigram','dev'),('prepositional_relation','dev'),('context_suffix','dev'),
+    ('first_clause','test'),('number_span','test'),('year_date_scope','test'),('last_bigram','test'),
     ('numeric_quantity','test'),('numeric_currency','test'),
 )
 
 TRANSFORMS={
     'comma_apposition':"proposed = value.split(',')[0].strip()",
-    'sentence_predicate':"parts = re.split(r'\\b(?:is|are|was|were)\\b', value, maxsplit=1, flags=re.IGNORECASE)\n    proposed = parts[-1].strip()",
+    'first_bigram':"proposed = ' '.join(value.split()[:2])",
     'prepositional_relation':"parts = re.split(r'\\b(?:in|from|at|of)\\b', value, flags=re.IGNORECASE)\n    proposed = parts[-1].strip()",
-    'parenthetic_scope':"proposed = re.sub(r'\\s*\\([^)]*\\)', '', value).strip()",
-    'sentence_boundary':"proposed = re.split(r'[.!?]\\s+', value, maxsplit=1)[0].strip()",
-    'conjunctive_scope':"proposed = re.split(r'\\band\\b', value, maxsplit=1, flags=re.IGNORECASE)[0].strip()",
+    'context_suffix':"proposed = value.split()[-1] if value.split()[-1].strip('.') in context.lower() else value",
+    'first_clause':"proposed = re.split(r'[,;:()]|\\s[-–—]\\s|\\b(?:and|who|which|because|as|in|from)\\b',value,flags=re.IGNORECASE)[0].strip()",
+    'number_span':"proposed = (re.findall(r'\\b\\d+\\b',value) or [value])[0]",
     'year_date_scope':"years = re.findall(r'\\b(?:1[0-9]{3}|20[0-9]{2})\\b', value)\n    proposed = years[0] if years else value",
-    'colon_scope':"proposed = value.rsplit(':', 1)[-1].strip()",
+    'last_bigram':"proposed = ' '.join(value.split()[-2:])",
     'numeric_quantity':"numbers = re.findall(r'-?[0-9]+(?:\\.[0-9]+)?', value.replace(',', ''))\n    proposed = numbers[0] if numbers else value",
     'numeric_currency':"amounts = re.findall(r'[$£€]\\s*(-?[0-9,]+(?:\\.[0-9]+)?)', value)\n    numbers = re.findall(r'-?[0-9]+(?:\\.[0-9]+)?', value.replace(',', ''))\n    proposed = amounts[0].replace(',', '') if amounts else numbers[0] if numbers else value",
 }
