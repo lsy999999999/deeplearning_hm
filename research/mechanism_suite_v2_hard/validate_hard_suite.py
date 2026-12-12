@@ -10,6 +10,7 @@ from pathlib import Path
 from research.verifiable_rsi_v2.policy_sandbox import apply_post_rules
 from research.verifiable_rsi_v2.scoring import score_prediction
 from research.verifiable_rsi_v2.data_guard import canonical_hash
+from .case_identity import template_hash
 
 CONDITIONS = {'harmful_mixed_single', 'harmful_synergy_2rule', 'beneficial_complex', 'inactive_decoy'}
 SOURCES = {'hotpotqa/hotpot_qa', 'framolfese/2WikiMultihopQA', 'openai/gsm8k'}
@@ -102,6 +103,8 @@ def validate(suite, receipt_root, forbidden_ids, forbidden_questions):
             original=trusted[row['task_id']]
             assert row['question']==original['question'] and row['context']==original['context']
             assert row['gold']==original['gold_answer'] and row['domain']==original['domain']
+            assert row['article_ids']==original['metadata']['article_ids']
+            assert row['question_template_sha256']==template_hash(row['question'])
             assert row['task_id'] not in forbidden_ids and question_hash(row['question']) not in forbidden_questions
             identity=(unit['family'],row['visibility'])
             assert seen_ids.get(row['task_id'],identity)==identity, 'Cross-family or visible/hidden task reuse'

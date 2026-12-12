@@ -1,0 +1,9 @@
+{
+  "time": 1797062595.7337813,
+  "snapshots": 7,
+  "tasks_per_snapshot": 600,
+  "selection_points": 336,
+  "selection_sha256": "218af7cdc5ca28e631edd7962a8790caaa0f5dac4017c11932beb4324f6fc9b2",
+  "new_api_calls": 0,
+  "note": "Raw evaluation complete; independent audit, plots and agy report still required"
+}

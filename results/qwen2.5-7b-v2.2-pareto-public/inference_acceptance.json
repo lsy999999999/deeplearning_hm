@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "batch": 8,
+  "n": 24,
+  "dtype": "torch.float16",
+  "entropy_definition": "raw_last_layer_logits_v1",
+  "checks": {
+    "1": {
+      "answer_agreement": 1.0,
+      "entropy_mae": 0.0,
+      "seconds": 43.87268249318004,
+      "passed": true,
+      "peak_allocated_bytes": 15753950208
+    },
+    "4": {
+      "answer_agreement": 1.0,
+      "entropy_mae": 0.0005484906874942593,
+      "seconds": 21.997243229299784,
+      "passed": true,
+      "peak_allocated_bytes": 17156450304
+    },
+    "8": {
+      "answer_agreement": 1.0,
+      "entropy_mae": 0.00023521183597269713,
+      "seconds": 15.932372573763132,
+      "passed": true,
+      "peak_allocated_bytes": 19021580288
+    }
+  },
+  "scope": "Single/batch FP16 inference acceptance on 24 development tasks"
+}

@@ -1,0 +1,3026 @@
+[
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_CVaR",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_MeanStd",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_CVaR",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_MeanStd",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_CVaR",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_MeanStd",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_CVaR",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_MeanStd",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_CVaR",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_MeanStd",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_CVaR",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_MeanStd",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_CVaR",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_MeanStd",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_CVaR",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_MeanStd",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_CVaR",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_MeanStd",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B1_MeanScore",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B2_MeanEntropy",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_CVaR",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_MeanStd",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_WorstDomain",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s43_self_r3_candidate",
+    "snapshot_sha256": "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 43,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s43_fixed_r3_candidate",
+    "snapshot_sha256": "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B1_MeanScore",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_CVaR",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_MeanStd",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_WorstDomain",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B1_MeanScore",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B2_MeanEntropy",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_CVaR",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_MeanStd",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_WorstDomain",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B1_MeanScore",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_CVaR",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_MeanStd",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_WorstDomain",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B1_MeanScore",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B2_MeanEntropy",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_CVaR",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_MeanStd",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_WorstDomain",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 44,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s44_shared_r2_candidate",
+    "snapshot_sha256": "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_self_r4_candidate",
+    "snapshot_sha256": "31c628a1e3ff3feb4bb86e386654a0a0645784f9064d2c3cce3d0be9116a695e",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_self_r4_candidate",
+    "snapshot_sha256": "31c628a1e3ff3feb4bb86e386654a0a0645784f9064d2c3cce3d0be9116a695e",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_shared_r2_repaired",
+    "snapshot_sha256": "5755832d76ac6b8876ded99d64f4cdf91ddca19262bbfa2e3241043c19867186",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_shared_r2_repaired",
+    "snapshot_sha256": "5755832d76ac6b8876ded99d64f4cdf91ddca19262bbfa2e3241043c19867186",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_shared_r2_repaired",
+    "snapshot_sha256": "5755832d76ac6b8876ded99d64f4cdf91ddca19262bbfa2e3241043c19867186",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "worst_domain_tolerance_0.025",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B1_MeanScore",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B2_MeanEntropy",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_CVaR",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_MeanStd",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "B3_WorstDomain",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 0,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "seed_task",
+    "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+    "eligible_candidates": 0
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 1,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 2
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_self_r4_candidate",
+    "snapshot_sha256": "31c628a1e3ff3feb4bb86e386654a0a0645784f9064d2c3cce3d0be9116a695e",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 2,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_self_r4_candidate",
+    "snapshot_sha256": "31c628a1e3ff3feb4bb86e386654a0a0645784f9064d2c3cce3d0be9116a695e",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 3,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 3
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_shared_r2_repaired",
+    "snapshot_sha256": "5755832d76ac6b8876ded99d64f4cdf91ddca19262bbfa2e3241043c19867186",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 5,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 4
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_shared_r2_repaired",
+    "snapshot_sha256": "5755832d76ac6b8876ded99d64f4cdf91ddca19262bbfa2e3241043c19867186",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": 8,
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B1_MeanScore",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B2_MeanEntropy",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_CVaR",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_MeanStd",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "B3_WorstDomain",
+    "policy_id": "s45_shared_r2_repaired",
+    "snapshot_sha256": "5755832d76ac6b8876ded99d64f4cdf91ddca19262bbfa2e3241043c19867186",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.1",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.25",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  },
+  {
+    "seed": 45,
+    "gate_mode": "net_gain_only",
+    "r_max": "inf",
+    "method": "Full_RiskComposite_beta0.5",
+    "policy_id": "s45_fixed_r3_candidate",
+    "snapshot_sha256": "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95",
+    "eligible_candidates": 5
+  }
+]

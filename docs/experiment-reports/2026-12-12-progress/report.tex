@@ -1,0 +1,55 @@
+% !TEX program = xelatex
+\documentclass[lang=cn,a4paper,newtx]{elegantpaper}
+\usepackage{booktabs,tabularx}
+\geometry{left=21mm,right=21mm,top=18mm,bottom=19mm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\title{V2.2 实验进展简报}
+\author{}
+\date{2026年12月12日}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\noindent\textbf{状态快照：北京时间16:08:56。整体实验尚未完成。}
+P0已完成；P1正在生成真实草稿；P2尚未启动。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+阶段 & 实际进度\\
+\midrule
+P0 门槛与风险聚合 & 18个开发候选、336个冻结选择点；7个策略各评测600题，4200条结果独立重算通过，图表已生成。\\
+P1 困难机制套件 & 2400道真实训练题已准备；草稿323/2400（约13.5\%）。40个单元尚未完成构造验收，三组正式对照与自然案例附表尚未运行。\\
+P2 长轮次演化 & 尚未启动。计划3个种子各8轮，第2、4、6轮后检查Meta自改，共9次检查机会。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{P0 已测结果。}
+Full风险综合分采用$\beta=0.25$并保留最差域容忍约束。下表为3个种子的均值，每个策略评测600题。$r_{\max}$约束\textbf{120道开发题}的退步数，而非最终600题。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+开发退步上限$r_{\max}$ & 宏平均EM & 最差域EM & 最终退步题数均值\\
+\midrule
+0 & 62.17\% & 45.50\% & 0.00\\
+1 & 64.22\% & 48.50\% & 9.00\\
+2 & 65.83\% & 50.50\% & 18.67\\
+8 & 67.50\% & 53.17\% & 27.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+目前看到的是收益与退步风险的权衡：$r_{\max}=2$时，宏平均EM较基线增加\textbf{3.67个百分点}，但最终集平均仍有\textbf{18.67道原对变错}，不能据此保证最终安全。$r_{\max}=2$是规格中已冻结的推荐工作点，尚不能称为最优点。
+
+本阶段是主实验后的敏感性分析，最终题此前已拆封，\textbf{不是新的盲测}。截至快照时新增收费API尝试为\textbf{0}。统一采用Qwen2.5-7B-Instruct FP16推理，熵以FP32计算全词表Shannon熵。
+
+\noindent\textbf{接续工作。}
+完成真实草稿与40单元硬度验收，再运行P1的Full、去干预、去轨迹对照及自然案例附表，随后执行P2。当前尚无P1机制增益或P2 Meta自改收益的实测结论。
+\end{document}

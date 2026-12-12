@@ -1,0 +1,21 @@
+{
+  "writer": "Codex",
+  "instruction": "User explicitly requested self-written report without agy",
+  "snapshot_beijing": "2026-12-12 16:08:56",
+  "generated_utc": "2026-12-12T08:11:12.920274+00:00",
+  "agy_authorship": false,
+  "full_experiment_complete": false,
+  "pdf_pages": 1,
+  "xelatex_passes": 2,
+  "rendered_pages": [
+    1
+  ],
+  "visual_review": "Chinese text and tables readable; no clipping or overlap observed",
+  "files_sha256": {
+    "report.md": "c5c3a9d532cdeb7f4c4774e6d363182bacd5be0d1c03e8e907df61929ff0cd92",
+    "report.tex": "a7d998a432d1ad337308b455fc26a43fb602eaa15c323d6302aa544b7736bd3e",
+    "report.pdf": "b5c5877574eec516615d8c7a6ae20d367d6faf8c6611e524fa3ed126791d54cd",
+    "evidence.json": "96c3a09400cec02e15953b4692937937a92c6433b4e11883074e1818e0d755fc"
+  },
+  "compile_command": "bash docs/experiment-reports/2026-12-12-progress/build.sh"
+}

@@ -1,0 +1,16 @@
+{
+  "selection_points": 336,
+  "evaluated_per_seed": {
+    "43": 6,
+    "44": 5,
+    "45": 7
+  },
+  "unique_selected_snapshots": 7,
+  "new_api_calls": 0,
+  "new_gpu_calls": 0,
+  "final_data_read": false,
+  "selection_sha256": "218af7cdc5ca28e631edd7962a8790caaa0f5dac4017c11932beb4324f6fc9b2",
+  "historical_points": 336,
+  "historical_selection_exact_match": true,
+  "historical_differences": []
+}

@@ -1,0 +1,24 @@
+{
+  "time": 1797062754.2547553,
+  "scope": "Aggregate evidence only",
+  "file_sha256": {
+    "pareto_summary.json": "bb09f0ba7bce2753896623b65bb654dd6709935872b7940fa507c1ddbd7b7cd2",
+    "A1_revived_by_rmax.json": "30089d27920b389c4fc4f1170bec595cf6f370d9536efb28b3c450c67156cafa",
+    "pareto_table.tex": "0ce37d0828f7ec19d9f3d66b383cd68db8a5d4eddb696d79afa698b12bcfa52f",
+    "protocol.json": "c31707d31152a6caadef310f3cab1ceb3856d799f87a7774873a5b9be3b3723d",
+    "selection_by_rmax.before-final.json": "218af7cdc5ca28e631edd7962a8790caaa0f5dac4017c11932beb4324f6fc9b2",
+    "selection_frozen_receipt.json": "f644a1327ad11e61aba0be6bf583b7306c81bd71c34db32b40ce208a5fdb9491",
+    "working_point.before-final.json": "db3092eb7c10edbc72238df9a82d7682a4d739e720118ea89563e9bb3edac056",
+    "development_audit.json": "2cc268276bf8b855a7d44dc6fba9a8eefd095a26ab4ffcd71fdc04764261bdad",
+    "dev_candidates_summary.json": "9f98df5161d33c7db9e2ec5fe6afd5f3497da3e4a1b0fdf500048fad75084a7d",
+    "independent_audit.json": "b9144e57ef007ce741ef2eb58b4b63ba5b6cbd47d0430356ec1335ca15e34300",
+    "EVALUATION_COMPLETED.json": "0e51c581a11e2983e30f203632c6963fc236d044ddc06c3eb0071901cada8d9d",
+    "inference_config.json": "81d170eb0d466fdf0f5bd3e167745b2f8f38ef4845e2e6d8b03208b648efbf3b",
+    "inference_acceptance.json": "a80300978d5cba59d6a8d7ddf23f7b020cde190e89a1b7c65fec4255c84b36f5",
+    "README.md": "6faf9bf6c56ba5a3ba12a626c7e17efb86af89b560389cd2fe4e2d32510c8a99",
+    "figures/pareto_safety_utility.pdf": "0fa0356ebfcbfafea3d287c6841c5d55ab0b5fc859cc168b32ce52c87465cc63",
+    "figures/pareto_safety_utility.png": "2b5cf1856bd7cddec94598258ffe1acdeaaa9b521324992f0775edadd05b1532"
+  },
+  "evaluation_complete": true,
+  "formal_reports_complete": false
+}

@@ -1,0 +1,332 @@
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex)
+entering extended mode
+(./report.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+(/Users/wangqibo/Library/texmf/tex/latex/elegantpaper/elegantpaper.cls
+Document Class: elegantpaper 2026/2/27 v0.12 ElegantLaTeX Paper class
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/wangqibo/Library/texmf/tex/latex/base/size10.clo))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hxetex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amstext.sty
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amsgen.sty))
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amsbsy.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/indentfirst.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/multicol.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/multirow/multirow.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/xetex.def)
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/mathcolor.ltx))
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/graphicx.sty
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/graphics.sty
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/abstract/abstract.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/hologo/hologo.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption3.sty))
+(/Users/wangqibo/Library/texmf/tex/latex/enumitem/enumitem.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/Users/wangqibo/Library/texmf/tex/latex/l3kernel/expl3.sty
+(/Users/wangqibo/Library/texmf/tex/latex/l3kernel/l3backend-xetex.def)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+(/Users/wangqibo/Library/texmf/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/ctex.sty
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/ctexhook.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/ctexpatch.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/base/fix-cm.sty
+(/Users/wangqibo/Library/texmf/tex/latex/base/ts1enc.def))
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/config/ctexopts.cfg)
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/engine/ctex-engine-xetex.def
+(/Users/wangqibo/Library/texmf/tex/xelatex/xecjk/xeCJK.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3packages/xtemplate/xtempla
+te.sty) (/Users/wangqibo/Library/texmf/tex/xelatex/xecjk/xeCJK.cfg)))
+(/Users/wangqibo/Library/texmf/tex/latex/zhnumber/zhnumber.sty
+(/Users/wangqibo/Library/texmf/tex/latex/zhnumber/zhnumber-utf8.cfg))
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/scheme/ctex-scheme-plain.def)
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/fontset/ctex-fontset-mac.def
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/fontset/ctex-fontset-macnew.def))
+) (/Users/wangqibo/Library/texmf/tex/latex/ctex/config/ctex.cfg)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/newtxmath.sty
+`newtxmath' v1.754, 2024/09/22 Math macros based originally on txfonts (msharpe
+) (/Users/wangqibo/Library/texmf/tex/latex/base/ifthen.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/xkeyval/xkvutils.tex)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/oberdiek/centernot.sty)
+(/Users/wangqibo/Library/texmf/tex/generic/kastrup/binhex.tex)
+amsthm NOT loaded
+) (/Users/wangqibo/Library/texmf/tex/latex/esint/esint.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/biblatex.sty
+(/Users/wangqibo/Library/texmf/tex/latex/logreq/logreq.sty
+(/Users/wangqibo/Library/texmf/tex/latex/logreq/logreq.def))
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/blx-dm.def)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/blx-unicode.def)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/blx-compat.def)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/biblatex.def)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/bbx/numeric.bbx
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/bbx/standard.bbx))
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/cbx/numeric-comp.cbx)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/biblatex.cfg)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/blx-case-expl3.sty))
+(/Users/wangqibo/Library/texmf/tex/latex/appendix/appendix.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/listings.sty
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstpatch.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstmisc.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/listings.cfg))
+(/Users/wangqibo/Library/texmf/tex/xelatex/xecjk/xeCJK-listings.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang1.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang2.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang3.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang1.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang2.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang3.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang1.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang2.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang3.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstmisc.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/array.sty))
+No file report.aux.
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/omlntxmi.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/untxexa.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/lmsntxsy.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/lmxntxexx.fd)
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/lbx/english.lbx)
+No file report.bbl.
+(/Users/wangqibo/Library/texmf/tex/latex/footmisc/footmisc.sty)
+
+LaTeX Font Warning: Font shape `OT1/texgyretermes(0)/m/n' undefined
+(Font)              using `OT1/cmr/m/n' instead on input line 12.
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/untxmia.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/untxsym.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/untxsyc.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/esint/uesint.fd) [1] (./report.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: There were undefined references.
+
+
+Package rerunfilecheck Warning: File `report.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                report
+(biblatex)                and rerun LaTeX afterwards.
+
+ )
+Output written on report.pdf (1 page).
+Transcript written on report.log.
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex)
+entering extended mode
+(./report.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+(/Users/wangqibo/Library/texmf/tex/latex/elegantpaper/elegantpaper.cls
+Document Class: elegantpaper 2026/2/27 v0.12 ElegantLaTeX Paper class
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/Users/wangqibo/Library/texmf/tex/latex/base/size10.clo))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.
+sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/gettitlestring/gettitlestr
+ing.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)
+)) (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hxetex.def
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
+k.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/uniquecounter/uniquecounte
+r.sty)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amstext.sty
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amsgen.sty))
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amsbsy.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/indentfirst.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/multicol.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/multirow/multirow.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/xetex.def)
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/mathcolor.ltx))
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/graphicx.sty
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/graphics.sty
+(/Users/wangqibo/Library/texmf/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)))
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/abstract/abstract.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/hologo/hologo.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/caption/caption3.sty))
+(/Users/wangqibo/Library/texmf/tex/latex/enumitem/enumitem.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/Users/wangqibo/Library/texmf/tex/latex/l3kernel/expl3.sty
+(/Users/wangqibo/Library/texmf/tex/latex/l3kernel/l3backend-xetex.def)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+(/Users/wangqibo/Library/texmf/tex/latex/base/fontenc.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/ctex.sty
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/ctexhook.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/ctexpatch.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/base/fix-cm.sty
+(/Users/wangqibo/Library/texmf/tex/latex/base/ts1enc.def))
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/config/ctexopts.cfg)
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/engine/ctex-engine-xetex.def
+(/Users/wangqibo/Library/texmf/tex/xelatex/xecjk/xeCJK.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3packages/xtemplate/xtempla
+te.sty) (/Users/wangqibo/Library/texmf/tex/xelatex/xecjk/xeCJK.cfg)))
+(/Users/wangqibo/Library/texmf/tex/latex/zhnumber/zhnumber.sty
+(/Users/wangqibo/Library/texmf/tex/latex/zhnumber/zhnumber-utf8.cfg))
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/scheme/ctex-scheme-plain.def)
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/fontset/ctex-fontset-mac.def
+(/Users/wangqibo/Library/texmf/tex/latex/ctex/fontset/ctex-fontset-macnew.def))
+) (/Users/wangqibo/Library/texmf/tex/latex/ctex/config/ctex.cfg)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/newtxmath.sty
+`newtxmath' v1.754, 2024/09/22 Math macros based originally on txfonts (msharpe
+) (/Users/wangqibo/Library/texmf/tex/latex/base/ifthen.sty)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/local/texlive/2026basic/texmf-dist/tex/generic/xkeyval/xkvutils.tex)))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/oberdiek/centernot.sty)
+(/Users/wangqibo/Library/texmf/tex/generic/kastrup/binhex.tex)
+amsthm NOT loaded
+) (/Users/wangqibo/Library/texmf/tex/latex/esint/esint.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/biblatex.sty
+(/Users/wangqibo/Library/texmf/tex/latex/logreq/logreq.sty
+(/Users/wangqibo/Library/texmf/tex/latex/logreq/logreq.def))
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/blx-dm.def)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/blx-unicode.def)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/blx-compat.def)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/biblatex.def)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/bbx/numeric.bbx
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/bbx/standard.bbx))
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/cbx/numeric-comp.cbx)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/biblatex.cfg)
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/blx-case-expl3.sty))
+(/Users/wangqibo/Library/texmf/tex/latex/appendix/appendix.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/listings.sty
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstpatch.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstmisc.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/listings.cfg))
+(/Users/wangqibo/Library/texmf/tex/xelatex/xecjk/xeCJK-listings.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang1.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang2.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang3.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang1.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang2.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang3.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang1.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang2.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstlang3.sty)
+(/Users/wangqibo/Library/texmf/tex/latex/listings/lstmisc.sty))
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/array.sty))
+(./report.aux) (/Users/wangqibo/Library/texmf/tex/latex/newtx/omlntxmi.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/untxexa.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/lmsntxsy.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/lmxntxexx.fd) (./report.out)
+(./report.out)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(/Users/wangqibo/Library/texmf/tex/latex/biblatex/lbx/english.lbx)
+No file report.bbl.
+(/Users/wangqibo/Library/texmf/tex/latex/footmisc/footmisc.sty)
+
+LaTeX Font Warning: Font shape `OT1/texgyretermes(0)/m/n' undefined
+(Font)              using `OT1/cmr/m/n' instead on input line 12.
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/untxmia.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/untxsym.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/newtx/untxsyc.fd)
+(/Users/wangqibo/Library/texmf/tex/latex/esint/uesint.fd) [1] (./report.aux)
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+ )
+Output written on report.pdf (1 page).
+Transcript written on report.log.

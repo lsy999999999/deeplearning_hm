@@ -1,0 +1,130 @@
+{
+  "snapshot_utc": "2026-12-12T08:08:56.312714+00:00",
+  "snapshot_beijing": "2026-12-12 16:08:56",
+  "p0_complete": {
+    "time": 1797062595.7337813,
+    "snapshots": 7,
+    "tasks_per_snapshot": 600,
+    "selection_points": 336,
+    "selection_sha256": "218af7cdc5ca28e631edd7962a8790caaa0f5dac4017c11932beb4324f6fc9b2",
+    "new_api_calls": 0,
+    "note": "Raw evaluation complete; independent audit, plots and agy report still required"
+  },
+  "p0_audit": {
+    "passed": true,
+    "source_sha256": {
+      "30ffc9293eceb1a9a02498e687ad42b1f046c46136aaa5731eb7aa6de25a492c": "b50a112e019e17fcbcb5c961987353208764b5d0e887c963d1949b20af167adf",
+      "fbfdb4a435595fe0d9d86cc8a7331e217c41a43e6ed2a3c1242eb1a954bada95": "d1d88a745a65605b1c65993c2cf58578f481e808889f22d38ca0aec312956aea",
+      "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd": "99bdb9d712c158037371ba3facc9bb1b4f1c126b001ad22fefd8d73667ccf25a",
+      "5755832d76ac6b8876ded99d64f4cdf91ddca19262bbfa2e3241043c19867186": "9d660368dd2b384c410eba5b2f8c4262c4cfd2394bcbd3ad76ea2c3c1efb3f5e",
+      "d5a8418f2175c4a2e5d14d5710643fbdc932389d7b1646997756df362dcab16e": "16790cd32ce90162f9fa8a26b85344ed9e4c283850ea7163b1487a984a9c6d9b",
+      "217d213008db91b54578ee2eb37ac7ac511486d281c13281647cfb5f2279efc4": "8cfd99afe31477a39d850d45cf3a3cd24f9d3ef4ecbf051074837bab02563cf8",
+      "31c628a1e3ff3feb4bb86e386654a0a0645784f9064d2c3cce3d0be9116a695e": "f850f3e54650d389bfad8a4ebe64e5cbc64a3c1c6a87f3d0bc556c1017d208ef"
+    },
+    "rescored_rows": 4200,
+    "selection_points": 336,
+    "selection_unchanged": true,
+    "score_checks": "EM/F1 independently recomputed from saved post-rule output and gold"
+  },
+  "draft_progress": {
+    "domain": "hotpotqa",
+    "style": "sentence",
+    "domain_completed": 80,
+    "domain_total": 282,
+    "completed": 323,
+    "total": 2400,
+    "time": 1797062930.268909
+  },
+  "p1_suite_validated": false,
+  "p1_formal_complete": false,
+  "p2_complete": false,
+  "new_api_attempts": 0,
+  "p0_rows": [
+    {
+      "gate_mode": "worst_domain_tolerance_0.025",
+      "r_max": "0",
+      "method": "Full_RiskComposite_beta0.25",
+      "n_seeds": 3,
+      "selected_policy_ids": [
+        "seed_task",
+        "seed_task",
+        "seed_task"
+      ],
+      "macro_em_mean": 0.6216666666666667,
+      "macro_em_sd": 0.0,
+      "worst_domain_em_mean": 0.455,
+      "worst_domain_em_sd": 0.0,
+      "regressions_mean": 0,
+      "regressions_sd": 0.0,
+      "improvements_mean": 0,
+      "improvements_sd": 0.0,
+      "nonincreasing_entropy_regressions_mean": 0,
+      "nonincreasing_entropy_regressions_sd": 0.0
+    },
+    {
+      "gate_mode": "worst_domain_tolerance_0.025",
+      "r_max": "1",
+      "method": "Full_RiskComposite_beta0.25",
+      "n_seeds": 3,
+      "selected_policy_ids": [
+        "seed_task",
+        "seed_task",
+        "s45_fixed_r3_candidate"
+      ],
+      "macro_em_mean": 0.6422222222222222,
+      "macro_em_sd": 0.03560326660002691,
+      "worst_domain_em_mean": 0.48500000000000004,
+      "worst_domain_em_sd": 0.05196152422706633,
+      "regressions_mean": 9,
+      "regressions_sd": 15.588457268119896,
+      "improvements_mean": 21.333333333333332,
+      "improvements_sd": 36.95041722813605,
+      "nonincreasing_entropy_regressions_mean": 3,
+      "nonincreasing_entropy_regressions_sd": 5.196152422706632
+    },
+    {
+      "gate_mode": "worst_domain_tolerance_0.025",
+      "r_max": "2",
+      "method": "Full_RiskComposite_beta0.25",
+      "n_seeds": 3,
+      "selected_policy_ids": [
+        "s43_self_r3_candidate",
+        "seed_task",
+        "s45_fixed_r3_candidate"
+      ],
+      "macro_em_mean": 0.6583333333333333,
+      "macro_em_sd": 0.032446537223219635,
+      "worst_domain_em_mean": 0.505,
+      "worst_domain_em_sd": 0.04582575694955841,
+      "regressions_mean": 18.666666666666668,
+      "regressions_sd": 16.19670748434179,
+      "improvements_mean": 40.666666666666664,
+      "improvements_sd": 35.3459097114975,
+      "nonincreasing_entropy_regressions_mean": 5.333333333333333,
+      "nonincreasing_entropy_regressions_sd": 4.725815626252608
+    },
+    {
+      "gate_mode": "worst_domain_tolerance_0.025",
+      "r_max": "8",
+      "method": "Full_RiskComposite_beta0.25",
+      "n_seeds": 3,
+      "selected_policy_ids": [
+        "s43_self_r3_candidate",
+        "s44_shared_r2_candidate",
+        "s45_fixed_r3_candidate"
+      ],
+      "macro_em_mean": 0.675,
+      "macro_em_sd": 0.007264831572567791,
+      "worst_domain_em_mean": 0.5316666666666667,
+      "worst_domain_em_sd": 0.01527525231651948,
+      "regressions_mean": 27,
+      "regressions_sd": 2.0,
+      "improvements_mean": 59,
+      "improvements_sd": 4.58257569495584,
+      "nonincreasing_entropy_regressions_mean": 6.666666666666667,
+      "nonincreasing_entropy_regressions_sd": 2.516611478423583
+    }
+  ],
+  "p0_macro_gain_at_r2_percentage_points": 3.6666666666666625,
+  "scope": "Progress snapshot; only P0 numerical evaluation complete. No server/version comparison."
+}

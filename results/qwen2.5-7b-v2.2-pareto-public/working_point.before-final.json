@@ -1,0 +1,6 @@
+{
+  "r_max": 2,
+  "beta": 0.25,
+  "domain_drop_tolerance": 0.025,
+  "reason": "Specification recommendation frozen independently of final; not claimed optimal"
+}

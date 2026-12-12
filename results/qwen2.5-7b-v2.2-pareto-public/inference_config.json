@@ -1,0 +1,17 @@
+{
+  "selection_sha256": "218af7cdc5ca28e631edd7962a8790caaa0f5dac4017c11932beb4324f6fc9b2",
+  "batch": 8,
+  "model_path": "/home/ubuntu/deeplearning_hm/.runtime/models/Qwen2.5-7B-Instruct",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "torch": "2.4.0+cu121",
+  "transformers": "4.57.1",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "dtype": "float16",
+  "limits": {
+    "hotpotqa": 256,
+    "twowiki": 256,
+    "gsm8k": 512
+  },
+  "entropy_definition": "raw_last_layer_logits_v1",
+  "new_api_calls": 0
+}

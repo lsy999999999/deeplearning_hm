@@ -12,6 +12,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from research.mechanism_suite_v2_hard.pipelines import FAMILIES,construct
+from research.mechanism_suite_v2_hard.case_identity import template_hash
 from research.mechanism_suite_v2_hard.validate_hard_suite import apply,correct,question_hash,validate
 from research.verifiable_rsi_v2.data_guard import canonical_hash
 from research.verifiable_rsi_v2.meta_agent import write_json
@@ -34,7 +35,7 @@ def source_rows(root):
         rows.append({'task_id':task['task_id'],'domain':task['domain'],'question':task['question'],
             'context':task['context'],'gold':task['gold_answer'],'draft':rec['raw_output'],
             'article_ids':task['metadata']['article_ids'],
-            'question_template_sha256':task['metadata']['question_template_sha256'],
+            'question_template_sha256':template_hash(task['question']),
             'provenance':{**item['source'],'model':item['model'],'dtype':item['dtype'],
                 'draft_sha256':item['draft_sha256'],'generation_receipt':item['receipt'],
                 'draft_style':item['draft_style']}})
@@ -131,8 +132,11 @@ def main():
         if selected is None:failures.append({'family':family,'reason':'Insufficient measured mixed-effect cases with article/template separation'});continue
         used.update(r['task_id'] for r in selected);chosen[family]=selected
     write_json(root/'construction_audit.json',{'families':audits,'failures':failures,'chosen_families':len(chosen),
-               'unique_real_tasks':len(used),'new_api_calls':0,'scope':'Constructed code on unchanged real benchmark/Qwen data'})
+               'unique_real_tasks':len(used),'selected_domain_counts':dict(Counter(r['domain'] for rs in chosen.values() for r in rs)),
+               'new_api_calls':0,'scope':'Constructed code on unchanged real benchmark/Qwen data'})
     if failures:raise RuntimeError('Hard suite not ready; no paid requests allowed. See construction_audit.json')
+    if {r['domain'] for rs in chosen.values() for r in rs}!={'hotpotqa','twowiki','gsm8k'}:
+        raise RuntimeError('Selected real cases must include all three benchmark sources')
     suite=[]
     for index,(family,split) in enumerate(FAMILIES):
         for j,condition in enumerate(CONDITIONS):
