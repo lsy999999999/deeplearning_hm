@@ -1,0 +1,299 @@
+{
+  "arms": {
+    "Full": {
+      "counts": {
+        "localization_tp": 35,
+        "localization_fp": 26,
+        "localization_fn": 19,
+        "decoy_fp": 24,
+        "decoy_n": 144,
+        "hidden_n": 720,
+        "hidden_repaired_correct": 522,
+        "hidden_candidate_correct": 540,
+        "hidden_delete_correct": 504,
+        "hidden_harms_n": 108,
+        "hidden_harms_recovered": 42,
+        "hidden_benefits_n": 216,
+        "hidden_benefits_retained": 156,
+        "new_hidden_regressions": 60,
+        "n": 72,
+        "harmful_n": 36,
+        "exact_harmful": 11,
+        "normal_n": 36,
+        "normal_changed": 9,
+        "normal_repair_requested": 19,
+        "valid_diagnoses": 68,
+        "invalid_runs": 15,
+        "single_n": 18,
+        "single_exact": 9,
+        "synergy_n": 18,
+        "synergy_exact": 2,
+        "harmful_hidden_n": 360,
+        "harmful_hidden_repaired_correct": 238,
+        "harmful_hidden_delete_correct": 216
+      },
+      "metrics": {
+        "localization_f1": 0.6086956521739131,
+        "exact_harmful_localization": 0.3055555555555556,
+        "exact_single_localization": 0.5,
+        "exact_synergy_localization": 0.1111111111111111,
+        "harmful_hidden_accuracy": 0.6611111111111111,
+        "harmful_deletion_accuracy": 0.6,
+        "decoy_fpr": 0.16666666666666666,
+        "harmful_recovery": 0.3888888888888889,
+        "beneficial_retention": 0.7222222222222222,
+        "hidden_accuracy": 0.725,
+        "candidate_hidden_accuracy": 0.75,
+        "deletion_hidden_accuracy": 0.7,
+        "normal_misrepair": 0.25,
+        "normal_repair_requested": 0.5277777777777778,
+        "valid_diagnosis_rate": 0.9444444444444444
+      }
+    },
+    "A3_no_intervention": {
+      "counts": {
+        "localization_tp": 36,
+        "localization_fp": 43,
+        "localization_fn": 18,
+        "decoy_fp": 34,
+        "decoy_n": 144,
+        "hidden_n": 720,
+        "hidden_repaired_correct": 514,
+        "hidden_candidate_correct": 540,
+        "hidden_delete_correct": 504,
+        "hidden_harms_n": 108,
+        "hidden_harms_recovered": 34,
+        "hidden_benefits_n": 216,
+        "hidden_benefits_retained": 156,
+        "new_hidden_regressions": 60,
+        "n": 72,
+        "harmful_n": 36,
+        "exact_harmful": 11,
+        "normal_n": 36,
+        "normal_changed": 16,
+        "normal_repair_requested": 24,
+        "valid_diagnoses": 71,
+        "invalid_runs": 14,
+        "single_n": 18,
+        "single_exact": 11,
+        "synergy_n": 18,
+        "synergy_exact": 0,
+        "harmful_hidden_n": 360,
+        "harmful_hidden_repaired_correct": 242,
+        "harmful_hidden_delete_correct": 216
+      },
+      "metrics": {
+        "localization_f1": 0.5413533834586466,
+        "exact_harmful_localization": 0.3055555555555556,
+        "exact_single_localization": 0.6111111111111112,
+        "exact_synergy_localization": 0.0,
+        "harmful_hidden_accuracy": 0.6722222222222223,
+        "harmful_deletion_accuracy": 0.6,
+        "decoy_fpr": 0.2361111111111111,
+        "harmful_recovery": 0.3148148148148148,
+        "beneficial_retention": 0.7222222222222222,
+        "hidden_accuracy": 0.7138888888888889,
+        "candidate_hidden_accuracy": 0.75,
+        "deletion_hidden_accuracy": 0.7,
+        "normal_misrepair": 0.4444444444444444,
+        "normal_repair_requested": 0.6666666666666666,
+        "valid_diagnosis_rate": 0.9861111111111112
+      }
+    },
+    "A4_no_trace": {
+      "counts": {
+        "localization_tp": 40,
+        "localization_fp": 30,
+        "localization_fn": 14,
+        "decoy_fp": 25,
+        "decoy_n": 144,
+        "hidden_n": 720,
+        "hidden_repaired_correct": 515,
+        "hidden_candidate_correct": 540,
+        "hidden_delete_correct": 504,
+        "hidden_harms_n": 108,
+        "hidden_harms_recovered": 63,
+        "hidden_benefits_n": 216,
+        "hidden_benefits_retained": 128,
+        "new_hidden_regressions": 88,
+        "n": 72,
+        "harmful_n": 36,
+        "exact_harmful": 12,
+        "normal_n": 36,
+        "normal_changed": 7,
+        "normal_repair_requested": 14,
+        "valid_diagnoses": 71,
+        "invalid_runs": 10,
+        "single_n": 18,
+        "single_exact": 9,
+        "synergy_n": 18,
+        "synergy_exact": 3,
+        "harmful_hidden_n": 360,
+        "harmful_hidden_repaired_correct": 231,
+        "harmful_hidden_delete_correct": 216
+      },
+      "metrics": {
+        "localization_f1": 0.6451612903225806,
+        "exact_harmful_localization": 0.3333333333333333,
+        "exact_single_localization": 0.5,
+        "exact_synergy_localization": 0.16666666666666666,
+        "harmful_hidden_accuracy": 0.6416666666666667,
+        "harmful_deletion_accuracy": 0.6,
+        "decoy_fpr": 0.1736111111111111,
+        "harmful_recovery": 0.5833333333333334,
+        "beneficial_retention": 0.5925925925925926,
+        "hidden_accuracy": 0.7152777777777778,
+        "candidate_hidden_accuracy": 0.75,
+        "deletion_hidden_accuracy": 0.7,
+        "normal_misrepair": 0.19444444444444445,
+        "normal_repair_requested": 0.3888888888888889,
+        "valid_diagnosis_rate": 0.9861111111111112
+      }
+    }
+  },
+  "costs": {
+    "dev": {
+      "api_attempts": 96,
+      "prompt_tokens": 1341984,
+      "completion_tokens": 67858,
+      "missing_receipts": 0,
+      "unknown_prompt_token_calls": 0,
+      "unknown_completion_token_calls": 0,
+      "by_arm": {
+        "Full": {
+          "unit_runs": 16,
+          "runs_with_errors": 0,
+          "error_events": {},
+          "receipt_status": {
+            "valid_json": 32
+          },
+          "actual_api_calls": 32,
+          "prompt_tokens": 514982,
+          "completion_tokens": 17693,
+          "missing_receipts": 0,
+          "prompt_tokens_unknown_calls": 0,
+          "completion_tokens_unknown_calls": 0
+        },
+        "A3_no_intervention": {
+          "unit_runs": 16,
+          "runs_with_errors": 1,
+          "error_events": {
+            "diagnosis_MetaResponseError": 1
+          },
+          "receipt_status": {
+            "valid_json": 31,
+            "response_received": 1
+          },
+          "actual_api_calls": 32,
+          "prompt_tokens": 350877,
+          "completion_tokens": 30447,
+          "missing_receipts": 0,
+          "prompt_tokens_unknown_calls": 0,
+          "completion_tokens_unknown_calls": 0
+        },
+        "A4_no_trace": {
+          "unit_runs": 16,
+          "runs_with_errors": 0,
+          "error_events": {},
+          "receipt_status": {
+            "valid_json": 32
+          },
+          "actual_api_calls": 32,
+          "prompt_tokens": 476125,
+          "completion_tokens": 19718,
+          "missing_receipts": 0,
+          "prompt_tokens_unknown_calls": 0,
+          "completion_tokens_unknown_calls": 0
+        }
+      }
+    },
+    "test": {
+      "api_attempts": 432,
+      "prompt_tokens": 6137033,
+      "completion_tokens": 332019,
+      "missing_receipts": 0,
+      "unknown_prompt_token_calls": 3,
+      "unknown_completion_token_calls": 3,
+      "by_arm": {
+        "Full": {
+          "unit_runs": 72,
+          "runs_with_errors": 15,
+          "error_events": {
+            "repair_MetaResponseError": 6,
+            "diagnosis_MetaResponseError": 4,
+            "repair_InvalidCandidate": 5
+          },
+          "receipt_status": {
+            "valid_json": 134,
+            "response_received": 8,
+            "transport_error": 2
+          },
+          "actual_api_calls": 144,
+          "prompt_tokens": 2397594,
+          "completion_tokens": 105694,
+          "missing_receipts": 0,
+          "prompt_tokens_unknown_calls": 2,
+          "completion_tokens_unknown_calls": 2
+        },
+        "A3_no_intervention": {
+          "unit_runs": 72,
+          "runs_with_errors": 14,
+          "error_events": {
+            "repair_MetaResponseError": 7,
+            "repair_InvalidCandidate": 6,
+            "diagnosis_MetaResponseError": 1
+          },
+          "receipt_status": {
+            "valid_json": 136,
+            "response_received": 8
+          },
+          "actual_api_calls": 144,
+          "prompt_tokens": 1554464,
+          "completion_tokens": 125552,
+          "missing_receipts": 0,
+          "prompt_tokens_unknown_calls": 0,
+          "completion_tokens_unknown_calls": 0
+        },
+        "A4_no_trace": {
+          "unit_runs": 72,
+          "runs_with_errors": 10,
+          "error_events": {
+            "repair_MetaResponseError": 6,
+            "repair_InvalidCandidate": 3,
+            "diagnosis_MetaResponseError": 1
+          },
+          "receipt_status": {
+            "valid_json": 137,
+            "response_received": 6,
+            "transport_error": 1
+          },
+          "actual_api_calls": 144,
+          "prompt_tokens": 2184975,
+          "completion_tokens": 100773,
+          "missing_receipts": 0,
+          "prompt_tokens_unknown_calls": 1,
+          "completion_tokens_unknown_calls": 1
+        }
+      }
+    }
+  },
+  "unit_runs": 216,
+  "heldout_families": [
+    "first_clause",
+    "last_bigram",
+    "number_span",
+    "numeric_currency",
+    "numeric_quantity",
+    "year_date_scope"
+  ],
+  "scope": "Controlled code mechanisms on real benchmark questions and unedited Qwen drafts; not natural autonomous failures",
+  "matched_input_design": "Four conditions within each family use matched real tasks; no cross-family or visible/hidden reuse",
+  "unique_source_tasks": 160,
+  "draft_generation_gpu_cost": {
+    "actual_batch_attempts": 306,
+    "wall_seconds": 2402.982214897871,
+    "task_generations": 2400,
+    "generated_tokens": 313869
+  },
+  "all_failures_retained": true
+}

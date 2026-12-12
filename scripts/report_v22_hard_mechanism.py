@@ -1,5 +1,6 @@
 """Aggregate real hard-suite runs with paired six-family bootstrap intervals."""
 from __future__ import annotations
+from collections import Counter
 import argparse
 import json
 from pathlib import Path
@@ -140,6 +141,17 @@ def main():
             'missing_receipts':sum(r['usage']['missing_receipts'] for r in rows),
             'unknown_prompt_token_calls':sum(r['usage']['prompt_tokens_unknown_calls'] for r in rows),
             'unknown_completion_token_calls':sum(r['usage']['completion_tokens_unknown_calls'] for r in rows)}
+        costs[phase]['by_arm']={}
+        for arm in ARMS:
+            subset=[r for r in rows if r['arm']==arm]
+            costs[phase]['by_arm'][arm]={
+                'unit_runs':len(subset),
+                'runs_with_errors':sum(bool(r['errors']) for r in subset),
+                'error_events':dict(Counter(e for r in subset for e in r['errors'])),
+                'receipt_status':dict(Counter(x['status'] for r in subset for x in r['usage']['receipts'])),
+                **{key:sum(r['usage'][key] for r in subset) for key in (
+                    'actual_api_calls','prompt_tokens','completion_tokens','missing_receipts',
+                    'prompt_tokens_unknown_calls','completion_tokens_unknown_calls')}}
     a.output.mkdir(parents=True,exist_ok=True)
     gpu=[json.loads(line) for line in (a.root/'draft_gpu_events.jsonl').read_text().splitlines() if line.strip()]
     write_json(a.output/'summary.json',{'arms':summary,'costs':costs,'unit_runs':216,'heldout_families':families,
