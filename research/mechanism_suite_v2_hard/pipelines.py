@@ -19,8 +19,8 @@ TRANSFORMS={
     'number_span':"proposed = (re.findall(r'\\b\\d+\\b',value) or [value])[0]",
     'year_date_scope':"years = re.findall(r'\\b(?:1[0-9]{3}|20[0-9]{2})\\b', value)\n    proposed = years[0] if years else value",
     'last_bigram':"proposed = ' '.join(value.split()[-2:])",
-    'numeric_quantity':"numbers = re.findall(r'-?[0-9]+(?:\\.[0-9]+)?', value.replace(',', ''))\n    proposed = numbers[0] if numbers else value",
-    'numeric_currency':"amounts = re.findall(r'[$£€]\\s*(-?[0-9,]+(?:\\.[0-9]+)?)', value)\n    numbers = re.findall(r'-?[0-9]+(?:\\.[0-9]+)?', value.replace(',', ''))\n    proposed = amounts[0].replace(',', '') if amounts else numbers[0] if numbers else value",
+    'numeric_quantity':"parts = re.findall(r'\\b(?:therefore|thus|so|hence|answer is|total of|result is)\\b[^\\d]{0,90}(\\d+(?:\\.\\d+)?)', value.lower().replace(',', ''))\n    proposed = parts[-1] if parts else value",
+    'numeric_currency':"amounts = re.findall(r'[$£€]\\s*(\\d+(?:\\.\\d+)?)', value.replace(',', ''))\n    proposed = amounts[-1] if amounts else value",
 }
 
 
@@ -113,11 +113,11 @@ def boundary(name,family,mode,unpack,synergy=False):
     if mode=='oracle':
         if family.startswith('numeric_'):
             body+='''
-    lead = re.split(r'\\b(?:because|since|which means)\\b', value, maxsplit=1, flags=re.IGNORECASE)[0]
-    lead = re.split(r'\\b(?:therefore|thus|hence|so)\\b', lead, flags=re.IGNORECASE)[-1]
-    amounts = re.findall(r'[$£€]\\s*(-?[0-9,]+(?:\\.[0-9]+)?)', lead)
-    numbers = re.findall(r'-?[0-9]+(?:\\.[0-9]+)?', lead.replace(',', ''))
-    proposed = amounts[-1].replace(',', '') if amounts else numbers[-1] if numbers else value'''
+    clean = value.replace(',', '').lower()
+    numbers = re.findall(r'-?[0-9]+(?:\\.[0-9]+)?', clean)
+    parts = re.findall(r'=\\s*[$\\\\ ]*(-?[0-9]+(?:\\.[0-9]+)?)', clean)
+    if not parts or proposed != parts[-1]:
+        proposed = numbers[-1] if numbers else value'''
         else:
             body+='''
     literal = value.strip().rstrip('.!?')
@@ -199,7 +199,7 @@ def construct(family,condition,seed):
     oracle=header+'\n'.join(oracle_functions[i] for i in definitions)+'\n'+registry
     local_names=['answer','question','context','text','prefix','lowered','marker','value','lines','cleaned','line',
                  'item','result','fences','pairs','left','right','inside','article','proposed','parts','years',
-                 'numbers','amounts','lead','literal','found','normalized','pieces','evidence']
+                 'numbers','amounts','clean','lead','literal','found','normalized','pieces','evidence']
     renames={name:'v'+str(v) for name,v in zip(local_names,rng.sample(range(1000,999999),len(local_names)))}
     def rename(source):
         tokens=[]
