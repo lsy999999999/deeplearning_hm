@@ -56,6 +56,37 @@ def feedback(entry):
             'error_type':entry.get('error_type')}
 
 
+def fit_history(build,history,limit):
+    """Keep the original prompt when it fits. Never discard a measured case."""
+    messages=build(history)
+    if len(json.dumps(messages,ensure_ascii=False))<=limit:
+        return messages
+    compact=json.loads(json.dumps(history))
+    for item in compact:
+        cf=item.get('counterfactual') or {}
+        for row in cf.get('evidence',[]):
+            for observation in row['rule_leave_one_out'].values():
+                observation.pop('disabled_output',None)
+    messages=build(compact)
+    if len(json.dumps(messages,ensure_ascii=False))<=limit:
+        return messages
+    # Store repeated field names once per table, preserving order and values.
+    for item in compact:
+        cf=item.get('counterfactual') or {}
+        for container,key in [(cf,'evidence'),(item,'gate')]:
+            rows=container.get(key)
+            if rows:
+                columns=list(rows[0])
+                if all(set(row)==set(columns) for row in rows):
+                    container[key]={'columns':columns,'rows':[[row[k] for k in columns] for row in rows]}
+    return build(compact)
+
+
+def proposal_messages(client,code,parent,cases,history):
+    return fit_history(lambda h:call_meta_policy(code,'build_proposal_messages',parent.to_dict(),cases,h),
+                       history,client.input_char_limit)
+
+
 def propose(client,messages,purpose,parent,meta_id,out):
     entry={'policy_id':purpose,'parent_id':parent.policy_id,'meta_snapshot_id':meta_id,
            'purpose':purpose,'status':'invalid','adopted':False}
@@ -74,7 +105,7 @@ def propose(client,messages,purpose,parent,meta_id,out):
 def task_round(client,runner,parent,parent_dev,tasks,meta_code,cases,history,out,prefix,working,meta_id):
     out.mkdir(parents=True,exist_ok=True)
     pool=[]
-    messages=call_meta_policy(meta_code,'build_proposal_messages',parent.to_dict(),cases,history)
+    messages=proposal_messages(client,meta_code,parent,cases,history)
     candidate,entry=propose(client,messages,prefix+'_proposal',parent,meta_id,out)
     pool.append(entry)
     if candidate is None:return parent,parent_dev,pool
@@ -103,13 +134,14 @@ def task_round(client,runner,parent,parent_dev,tasks,meta_code,cases,history,out
 def shadow(client,runner,parent,old_code,pools,history,out,prefix,working,seed,checkpoint):
     out.mkdir(parents=True,exist_ok=True)
     result={'attempted':True,'promoted':False,'checkpoint':prefix,'opportunities_per_meta':1}
-    messages=[{'role':'system','content':
+    system={'role':'system','content':
         'Return only strict JSON with exactly meta_policy_code (complete Python source) and change_reason. '
         'Improve Meta learning-case selection, proposal and repair instructions using the actual feedback. '
         'Preserve select_learning_cases(train_records,max_cases=12), build_proposal_messages(parent_policy,selected_cases,feedback_history), '
         'build_repair_messages(parent_policy,candidate_policy,counterfactual_report). Pure re/string/math imports only; '
-        'no files/network/reflection/classes/decorators/lambdas. Do not change Task JSON schema or AUDIT_RULES contracts.'},
-        {'role':'user','content':json.dumps({'current_meta_policy':old_code,'feedback':history},ensure_ascii=False)}]
+        'no files/network/reflection/classes/decorators/lambdas. Do not change Task JSON schema or AUDIT_RULES contracts.'}
+    messages=fit_history(lambda h:[system,{'role':'user','content':json.dumps(
+        {'current_meta_policy':old_code,'feedback':h},ensure_ascii=False)}],history,client.input_char_limit)
     effective=old_code
     try:
         obj=client.request(messages,prefix+'_meta_self')
@@ -124,7 +156,7 @@ def shadow(client,runner,parent,old_code,pools,history,out,prefix,working,seed,c
         branches={}
         for label,code in [('old',old_code),('new',new_code)]:
             cases=learning_cases(code,train_base,train,seed,checkpoint)
-            request=call_meta_policy(code,'build_proposal_messages',parent.to_dict(),cases,history)
+            request=proposal_messages(client,code,parent,cases,history)
             policy,entry=propose(client,request,prefix+'_shadow_'+label,parent,'meta_'+label,out)
             records=dev_base
             effective_policy=parent

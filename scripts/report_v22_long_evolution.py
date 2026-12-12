@@ -15,6 +15,37 @@ from research.verifiable_rsi_v2.scoring import score_prediction
 from scripts.run_v22_pareto import snapshot
 
 
+def checkpoint_gpu_cost(root, gpu):
+    """Attribute actual cache misses in the sequential checkpoint windows."""
+    evidence=root/'checkpoint_windows.json'
+    if not evidence.exists():
+        ledger=json.loads((ROOT/'.runtime/v22-api-budget.json').read_text())
+        starts={r['purpose']:r['reserved_unix'] for r in ledger['attempts'] if r['phase']=='long'}
+        windows=[]
+        for seed in (43,44,45):
+            for step in (2,4,6):
+                marker=root/f'seed_{seed}/self/meta_after_{step}/checkpoint_complete.json'
+                name=f's{seed}_checkpoint_{step}'
+                assert json.loads(marker.read_text())['result']['checkpoint']==name
+                windows.append([name,starts[name+'_meta_self'],marker.stat().st_mtime])
+        write_json(evidence,windows)
+    windows=json.loads(evidence.read_text())
+    assert len(windows)==9
+    breakdown={}
+    last_end=0
+    for name,start,end in windows:
+        assert last_end<=start<=end
+        last_end=end
+        events=[e for e in gpu if start<=e['time']<end]
+        breakdown[name]={'actual_batch_attempts':len(events),
+            'wall_seconds':sum(e['wall_seconds'] for e in events),
+            'task_generations':sum(e.get('task_generations',0) for e in events),
+            'generated_tokens':sum(e.get('generated_tokens',0) for e in events)}
+    totals={k:sum(row[k] for row in breakdown.values()) for k in next(iter(breakdown.values()))}
+    return {**totals,'per_checkpoint':breakdown,
+            'scope':'Batch wall time on cache misses from Meta request reservation through checkpoint completion, including parent probes. Excludes API latency and cache hits.'}
+
+
 def main():
     p=argparse.ArgumentParser(__doc__)
     p.add_argument('--root',type=Path,default=ROOT/'results/qwen2.5-7b-v2.2-long-evolution-private')
@@ -83,6 +114,7 @@ def main():
     a.output.mkdir(parents=True,exist_ok=True)
     write_json(a.output/'summary.json',{'methods':summary,'per_seed':metrics,'self_minus_fixed':delta,
         'meta_promotions':complete['meta_promotions'],'meta_checkpoints':9,'total_cost':cost(receipts),'meta_extra_cost':cost(meta),
+        'meta_extra_gpu_cost':checkpoint_gpu_cost(root,gpu),
         'actual_meta_self_requests':sum('_meta_self' in r['purpose'] for r in receipts),
         'valid_shadow_pairs':sum(c.get('valid_shadow_pair',False) for s in selections.values() for c in s['meta_checkpoints']),
         'incremental_task_gpu_cost':{'actual_batch_attempts':len(gpu),'wall_seconds':sum(e['wall_seconds'] for e in gpu),

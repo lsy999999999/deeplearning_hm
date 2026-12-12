@@ -33,6 +33,10 @@ def main():
                 ('natural',['scripts/run_v22_natural_cases.py']),
                 ('long',['scripts/run_v22_long_evolution.py','--model',str(runtime/'models/Qwen2.5-7B-Instruct')]),
                 ('long_report',['scripts/report_v22_long_evolution.py'])]
+        if sys.argv[1:]==['--resume-long']:
+            if not (private/'natural/COMPLETED.json').exists():
+                raise RuntimeError('Natural cases incomplete')
+            phases=phases[-2:]
         for name,arguments in phases:
             status.write_text(json.dumps({'stage':name,'time':time.time()}))
             subprocess.run([sys.executable,*[str(ROOT/arguments[0]),*arguments[1:]]],cwd=ROOT,check=True)
