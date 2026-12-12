@@ -1,7 +1,12 @@
 # 项目协作与代码同步
 
+## 定期更新与三端同步
+
+- 开始工作时同时阅读根目录 [`agent.md`](agent.md)，执行其中的阶段同步、每 30 分钟状态检查和结束前校验要求。该文件不代表已创建后台定时任务。
+
 ## 工作目录与 GitHub
 
+- 当前云服务器：`ssh -p 29179 root@px-cloud2.matpool.com`；先核对本机环境，不直接套用旧服务器的 CUDA 路径或激活脚本。
 - 服务器运行目录：`/home/ubuntu/deeplearning_hm`。
 - 本地仓库：`/Users/wangqibo/cs3.1/deeplearning/dp`。
 - GitHub：`https://github.com/lsy999999999/deeplearning_hm`。
