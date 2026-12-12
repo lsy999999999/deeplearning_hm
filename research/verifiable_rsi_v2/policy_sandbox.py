@@ -99,8 +99,8 @@ try:
     exec(compile(data["source"], "<model-policy>", "exec"), scope, scope)
     if data["kind"] == "task":
         rules = scope.get("AUDIT_RULES")
-        if not isinstance(rules, list) or len(rules) > 4:
-            raise ValueError("AUDIT_RULES must be a list with <= 4 rules")
+        if not isinstance(rules, list) or len(rules) > data['max_rules']:
+            raise ValueError("AUDIT_RULES exceeds the trusted rule limit")
         ids = []
         for rule in rules:
             if not isinstance(rule, tuple) or len(rule) != 2:
@@ -134,9 +134,12 @@ except BaseException as exc:
 '''
 
 
-def run_policy(code, kind="task", timeout=10, **payload):
+def run_policy(code, kind="task", timeout=10, max_rules=4, **payload):
+    if type(max_rules) is not int or not 1 <= max_rules <= 6:
+        raise InvalidCandidate("Trusted rule limit must be between 1 and 6")
     validate_source(code, kind)
-    request = {"source": code, "kind": kind, "builtins": sorted(SAFE_BUILTINS), **payload}
+    request = {"source": code, "kind": kind, "builtins": sorted(SAFE_BUILTINS),
+               "max_rules": max_rules, **payload}
     env = {"PATH": os.defpath, "LANG": "C.UTF-8"}
     try:
         proc = subprocess.run([sys.executable, "-I", "-c", WORKER],
@@ -150,8 +153,8 @@ def run_policy(code, kind="task", timeout=10, **payload):
     return reply["result"]
 
 
-def apply_post_rules(code, rows, disabled_ids=()):
-    return run_policy(code, rows=rows, disabled_ids=list(disabled_ids))
+def apply_post_rules(code, rows, disabled_ids=(), *, max_rules=4):
+    return run_policy(code, rows=rows, disabled_ids=list(disabled_ids), max_rules=max_rules)
 
 
 def call_meta_policy(code, function, *args):

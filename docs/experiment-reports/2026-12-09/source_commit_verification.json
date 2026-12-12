@@ -1,0 +1,182 @@
+[
+  {
+    "evidence": "evidence/main/REPORT_CN.md",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/REPORT_CN.md",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/COMPLETED.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/COMPLETED.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/run_config.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/run_config.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/main_results.csv",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/main_results.csv",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/summary_aggregate.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/summary_aggregate.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/summary_tables.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/summary_tables.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/paired_bootstrap.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/paired_bootstrap.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/uncertainty_summary.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/uncertainty_summary.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/total_usage_receipt.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/total_usage_receipt.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/usage_receipt.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/usage_receipt.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/independent_audit.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/independent_audit.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/delivery_audit.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/delivery_audit.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/preflight/environment.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/preflight/environment.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/main/preflight/batch_equivalence.json",
+    "source_commit": "6267671",
+    "repository_path": "results/qwen2.5-7b-followup-main-public/preflight/batch_equivalence.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/REPORT_CN.md",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/REPORT_CN.md",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/log_replay/REPORT_CN.md",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/log_replay/REPORT_CN.md",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/log_replay/SUMMARY.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/log_replay/SUMMARY.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/log_replay/A1_aggregation.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/log_replay/A1_aggregation.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/log_replay/A2_gate_summary.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/log_replay/A2_gate_summary.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/log_replay/A5_meta.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/log_replay/A5_meta.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/log_replay/A6_acceptance.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/log_replay/A6_acceptance.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/log_replay/validation.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/log_replay/validation.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/mechanism/protocol.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/mechanism/protocol.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/mechanism/summary.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/mechanism/summary.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/mechanism/family_summary.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/mechanism/family_summary.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/mechanism/family_cluster_bootstrap.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/mechanism/family_cluster_bootstrap.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/mechanism/usage_receipts.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/mechanism/usage_receipts.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/mechanism/independent_audit.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/mechanism/independent_audit.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/mechanism/test_COMPLETED.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/mechanism/test_COMPLETED.json",
+    "sha256_match": true
+  },
+  {
+    "evidence": "evidence/ablations/mechanism/validation.json",
+    "source_commit": "275f350",
+    "repository_path": "results/qwen2.5-7b-followup-ablations-public/mechanism/validation.json",
+    "sha256_match": true
+  }
+]

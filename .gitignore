@@ -34,3 +34,7 @@ results/qwen2.5-7b-followup-raw-cache/
 
 # Full synthetic inputs, hidden gold and raw API requests remain local.
 results/qwen2.5-7b-followup-ablations-private/
+
+results/*-private/
+
+results/qwen2.5-7b-v2.2-pareto-20261212/

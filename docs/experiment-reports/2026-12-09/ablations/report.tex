@@ -1,0 +1,227 @@
+% !TEX program = xelatex
+\documentclass[lang=cn,a4paper,twocolumn,newtx]{elegantpaper}
+\usepackage{float,cuted}
+\def\UrlBreaks{\do\/\do-\do\_\do\.\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\definecolor{captionink}{HTML}{4B4B4B}
+\DeclareCaptionFont{reportcaption}{\fontsize{8}{10}\selectfont\color{captionink}}
+\captionsetup{font=reportcaption,labelfont=bf,textfont=normalfont}
+\newcommand{\figurenote}[1]{\par\smallskip{\raggedright\fontsize{7.5}{9.5}\selectfont\color{captionink}#1\par}}
+\title{基于局部熵风险门控与递归元策略的六项消融实验报告（A1--A6）}
+\author{\fontsize{12}{15}\selectfont 实验项目组}
+\date{2026 年 12 月 9 日}
+\IfFontExistsTF{Consolas}
+  {\setmonofont{Consolas}}
+  {\setmonofont{lmmono10-regular.otf}}
+\setlength{\emergencystretch}{2.5em}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\epath}[1]{{\footnotesize\path{#1}}}
+
+\geometry{left=19mm,right=19mm,top=21mm,bottom=22mm}
+\setlength{\columnsep}{15pt}
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {5pt}{2pt}{\normalfont\large\bfseries}}
+\def\subsection@cntformat{\thesubsection.\enspace}
+\let\report@seccntformat\@seccntformat
+\renewcommand{\@seccntformat}[1]{%
+  \ifcsname #1@cntformat\endcsname
+    \csname #1@cntformat\endcsname
+  \else
+    \report@seccntformat{#1}%
+  \fi}
+\makeatother
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+本报告系统汇总并独立核对 A1--A6 全部六项消融实验的冻结证据，严格区分\textbf{主实验后同日志离线重放}（A1、A2、A5、A6，新增模型调用 0 次，未读取最终集金答案）与\textbf{固定草稿构造机制对照}（A3、A4，无新增 Qwen 推理，消耗 480 次 Meta 请求）。实测结果表明：(1) \textbf{A1}：在相同严格安全门槛下，五种排序聚合器跨 135 组参数敏感性配置均合格候选为 0、全部退回初始策略 \code{seed\_task}，本轮无法声称任一风险聚合器胜出；(2) \textbf{A2}：在 18 次完整评估候选机会（105 次退步暴露）上，完整 V2 双信号门控在默认 $\varepsilon=0.05, k=12$ 时退步 micro recall 达 $74.29\%$，大幅高于无父置信加权 V1（$38.10\%$）、仅熵暴涨（$38.10\%$）、仅低熵分歧（$28.57\%$）与同预算随机（$9.92\%$），体现了无标签选题阶段的检出效率（未做独立样本显著性检验），但不可直接等同于端到端安全性提升；(3) \textbf{A3/A4}：在 6 个留出构造族（每组 72 单元运行）上，\code{Full} 与去反事实 \code{A3} 均达到 $100.00\%$ 隐藏有害恢复与 $100.00\%$ 隐藏总体准确率（差值 $0.00$ 百分点），呈现明显天花板效应，不能证明反事实干预一般无用；去执行轨迹 \code{A4} 在 \code{temporal\_override} 族降至 $83.33\%$，总体隐藏有害恢复 $97.22\%$、隐藏准确率 $98.61\%$，\code{Full} 相对 \code{A4} 差值为 $+1.39$ 百分点，但 6 族聚类 Bootstrap 95\% 区间为 $[0.00, 4.17]$ 百分点（包含零），不能宣称显著优势；(4) \textbf{A5}：3 次 Meta 自改晋级 $0/3$，额外消耗 9 次调用、61,140 输入 tokens 与 12,128 输出 tokens，未观察到递归收益；(5) \textbf{A6}：仅去除逐题零退步门槛使 18 次候选的放行由 0 增至 6（去重后 4 份，均含退步），有别于删除全部否决的 \code{score\_only} 基线（放行 11 次）。独立审计通过，但工程审计通过不等于算法有效。
+\end{abstract}
+
+\section{消融总体设计与方法边界}
+为避免将不同来源、不同成本和不同外推能力的证据混为一谈，表~\ref{tab:ablation_overview} 按执行方式将六项消融划分为两类，并固定其核心对照条件与边界：
+
+\begin{table*}[!t]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cllllr@{}}
+    \toprule
+    编号 & 移除或替换的因素 & 保持固定的条件 & 执行模式 & 评估口径与数据 & 新增 API \\
+    \midrule
+    A1 & 排序聚合器（5种）及 $\alpha,\lambda$ & 同候选池、同标签可见性、同严格门槛 & 同日志离线重放 & 3种子$\times$135开发配置（无新final） & 0 \\
+    A2 & 双信号门控与父置信加权 & 同批 18 候选/105 退步逐题配对日志 & 同日志离线重放 & 风险排序检出率（选题无标签） & 0 \\
+    A5 & Meta 自改 vs 固定分支 & 同初始Task、同前2轮历史、同Task机会 & 复用 E0 真实分支 & 3种子 600 题最终集配对比较 & 0$^*$ \\
+    A6 & 仅去逐题零退步门槛 & 同批 18 候选、同父版本、留域/因果否决 & 同日志离线重放 & 开发集放行/退步（不模拟演化） & 0 \\
+    \midrule
+    A3 & 移除规则关闭反事实干预 & 同父/子代码、同固定草稿、同轨迹/两阶段 & 构造机制新生成 & 2开发族+6留出族（模板内迁移） & 160 \\
+    A4 & 移除逐步执行轨迹 & 同父/子代码、同固定草稿、同干预接口 & 构造机制新生成 & 2开发族+6留出族（模板内迁移） & 160 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{A1--A6 六项消融实验总览（$^*$A5 复用的主实验 Meta 检查已计入主实验 36 次正式调用，本项无新增调用；机制套件含 Full 组共 $160 \times 3 = 480$ 次 Meta 请求）}
+  \label{tab:ablation_overview}
+\end{table*}
+
+\textbf{两类实验的关键方法边界}：
+\begin{enumerate}
+  \item \textbf{同日志离线重放（A1/A2/A5/A6）}：基于 E0 主实验冻结的 3 种子、28 次主 Task 尝试（其中 18 次有效可评估、10 次无效/未评估、15 份精确源码去重）日志开展事后离线分析，\textbf{新增模型调用数为 0}，且全程\textbf{未读取最终集金答案}（\code{no\_final\_gold\_read=true}）。需明确：18 次候选机会中存在跨轮/跨种子重复补丁，彼此存在统计依赖，\textbf{不是} 18 次独立实验；离线接纳重放亦不模拟改变门槛后的长期在线演化轨迹。
+  \item \textbf{构造机制对照实验（A3/A4）}：采用 12 错误族 $\times$ 4 修改条件 $\times$ 6 独特输入 = 48 个修改单元、288 条构造输入（学习 4 族 96 条仅留作工程素材，未加入本轮 Meta 提示；开发 2 族 8 单元 48 条用于冻结白名单，每组 1 次生成；留出 6 族 24 单元 144 条用于正式测试，每组 3 次重复生成）。三组（\code{Full}、\code{A3\_no\_intervention}、\code{A4\_no\_trace}）均基于固定草稿、通过 Matpool \code{DeepSeek-V4.1-Flash}（回执 \code{deepseek/deepseek-v4.1-flash}，\code{temperature=0}、关闭 thinking、\code{max\_tokens=3000}、\code{automatic\_retries=0}）独立执行诊断与修复两阶段请求，\textbf{无新增本地 Qwen 推理}，也不访问主实验最终集。必须指出：隐藏评分输入仅更换实体名与数值、保留句式模板，因此\textbf{仅衡量模板内迁移，不能声称全新语义泛化}；\code{temperature=0} 下的三次独立请求是确定性配置下的重复调用，\textbf{不是}三次独立训练或三种随机温度探索。
+\end{enumerate}
+
+\section{同日志离线重放消融（A1、A2、A5、A6）}
+\subsection{A1：风险聚合方式与超参数敏感性}
+\textbf{消融因素与假设}：在保持主实验候选池、标签可见性与严格安全门槛（相对 \code{seed\_task} 零逐题退步 + 正净改善 + 无反事实否决）不变的前提下，将排序统计在 5 种规则间替换：\code{MeanScore}、\code{MeanEntropy}、\code{CVaR}($\Delta H$)、\code{WorstDomain}（最大域均值 $\Delta H$）与 \code{MeanStd}（$\mathrm{Mean}(\Delta H)+\lambda\mathrm{Std}(\Delta H)$），并扫描开发敏感性网格 $\alpha \in \{0.15, 0.25, 0.35\}$、$\lambda \in \{0.5, 1.0, 2.0\}$，覆盖 3 种子合计 $3 \times 3 \times 3 \times 5 = 135$ 组配置（\epath{evidence/ablations/log_replay/A1_aggregation.json}）。
+
+\textbf{实测结果与边界}：全部 135 组配置中，通过严格安全门槛的合格候选数均为 \textbf{0}，五种聚合器在所有参数组合与三个种子上均一致退回 \code{seed\_task}（\code{A1\_all\_strict\_rules\_retain\_seed=true}）。新增模型调用为 0。
+
+\textbf{结论边界}：本项属于主实验后的开发选择敏感性分析，未对最终测试集做任何新增选优。由于安全门槛已将候选集过滤为空，排序聚合器本身并未获得区分机会，因此\textbf{本轮不能声称任何风险聚合器优于其他聚合器}。主实验中无安全门槛的 B1/B2/B3 属于整体方法基线，不可与严格单因素 A1 混为一谈。
+
+\subsection{A2：双信号门控与父置信度加权}
+\textbf{消融因素与假设}：检验在仅使用无标签答案与原始草稿熵变化的抽查排序阶段，完整 V2 双信号门控（\code{dual}，结合父置信度加权的熵暴涨与低熵分歧）相对去掉父置信度加权（\code{v1}）、仅保留熵暴涨（\code{spike\_only}）、仅保留低熵分歧（\code{confident\_disagreement\_only}）以及随机抽查（同最大预算 $k$ 随机与按实际选题数 $m$ 匹配随机，每点 200 次重复）在退步检出效率上的差异。测试网格覆盖预算 $k \in \{5, 10, 12, 15, 20, 30\}$ 与平滑项 $\varepsilon \in \{0.01, 0.05, 0.10\}$。
+
+\textbf{实测结果}：18 次有效候选机会在 120 题 \code{dev\_task} 上共包含 105 次逐题退步暴露。表~\ref{tab:a2_main} 与图~\ref{fig:a2_curves} 给出了默认 $\varepsilon=0.05$ 下的完整预算--召回曲线与平均实际抽查题数 $\bar{m}$：
+
+\begin{table*}[!t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}crrrrrrrrrr@{}}
+    \toprule
+    \multirow{2}{*}{预算 $k$} & \multicolumn{2}{c}{完整 V2 (\code{dual})} & \multicolumn{2}{c}{V1 无加权 (\code{v1})} & \multicolumn{2}{c}{仅熵暴涨 (\code{spike})} & \multicolumn{2}{c}{仅低熵分歧 (\code{conf})} & \multicolumn{2}{c}{随机基线 (Micro\%)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+     & Micro\% & Macro\% & Micro\% & Macro\% & Micro\% & $\bar{m}$ & Micro\% & $\bar{m}$ & 同预算 $k$ & 匹配 $m$ (conf) \\
+    \midrule
+    5  & 38.10 & 34.87 & 20.00 & 29.05 & 23.81 & 5.00  & 14.29 & 5.00  & 4.48  & 4.48 \\
+    10 & 63.81 & 62.29 & 33.33 & 39.72 & 35.24 & 10.00 & 25.71 & 9.72  & 8.22  & 7.88 \\
+    \textbf{12} & \textbf{74.29} & \textbf{72.40} & 38.10 & 43.51 & 38.10 & 11.89 & 28.57 & 11.06 & 9.92  & 9.03 \\
+    15 & 83.81 & 78.88 & 55.24 & 57.70 & 40.95 & 14.28 & 29.52 & 11.83 & 12.25 & 9.40 \\
+    20 & 92.38 & 95.51 & 86.67 & 86.52 & 45.71 & 17.00 & 29.52 & 11.94 & 16.73 & 9.61 \\
+    30 & 100.00 & 100.00 & 100.00 & 100.00 & 45.71 & 17.78 & 29.52 & 11.94 & 24.98 & 9.62 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{A2 门控消融在默认 $\varepsilon=0.05$ 下的退步检出召回率与实际检查题数（18 次候选机会、105 次退步暴露；随机每点 200 次均值；\code{dual} 与 \code{v1} 在 $k \le 20$ 时 $\bar{m}=k$，$k=30$ 时 $\bar{m}=29.39$）}
+  \label{tab:a2_main}
+\end{table*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_a2_gate_curves.pdf}
+  \caption{A2 门控消融实测曲线（$\varepsilon=0.05$）：(a) 各门控方法与随机基线的预算--退步 Micro Recall 曲线；(b) 不同预算上限 $k$ 下的平均实际抽查题数 $\bar{m}$，揭示单信号触发饱和现象。}
+  \label{fig:a2_curves}
+  \figurenote{数据来源：\epath{evidence/ablations/log_replay/A2_gate_summary.json}。18 次有效候选机会共含 105 次退步暴露，存在跨种子/重复策略依赖。}
+\end{figure*}
+
+\begin{enumerate}
+  \item \textbf{默认预算 $k=12$ 表现}：完整 V2（\code{dual}）取得 $74.29\%$ 退步 micro recall（macro recall $72.40\%$），较同预算随机（$9.92\%$）高出 64.37 个百分点（约 $7.49\times$），较无父置信加权的 \code{v1}（$38.10\%$）高出 36.19 个百分点，较仅熵暴涨（$38.10\%$）和仅低熵分歧（$28.57\%$）分别高出 36.19 与 45.72 个百分点。
+  \item \textbf{单信号互补性与饱和现象}：如图~\ref{fig:a2_curves}(b) 所示，随着预算增至 $k=30$，\code{spike\_only} 最多仅触发 $\bar{m}=17.78$ 题（micro recall 止步于 $45.71\%$），\code{confident\_disagreement\_only} 最多仅触发 $\bar{m}=11.94$ 题（micro recall 止步于 $29.52\%$）；而双信号结合后在 $k=20$ 即达 $92.38\%$、$k=30$ 达 $100.00\%$，说明两类信号分别捕获了“熵跃升退步”与“低熵分歧退步”两个互补子集。
+  \item \textbf{$\varepsilon$ 敏感性与无标签校验}：在 $\varepsilon \in \{0.01, 0.05, 0.10\}$ 上，\code{dual} 在 $k=12$ 时的 micro recall 分别为 $74.29\%$、$74.29\%$、$73.33\%$，在 $k=20$ 时分别为 $87.62\%$、$92.38\%$、$93.33\%$，排序优势稳定。依据 \epath{log_replay/validation.json}，18/18 次候选的标签不变性检验全部通过，确认门控选题阶段未读取正确性标签。
+\end{enumerate}
+
+\textbf{现象解释与结论边界}：父置信度加权（\code{dual} vs \code{v1}）在中低预算（$k=5\sim 15$）带来 18--36 个百分点的召回提升，\textbf{可能解释}是父版本原本高置信（低熵）的题目更容易是“原本答对的题”，因此对这类题目上的变化赋予更高权重有助于将有限抽查预算集中在真正的“原对变错”而非“原本就答错”的题目上。但必须强调边界：(1) 无标签仅指选题排序，不指后续采用判定；(2) 主实验默认采用规则会检查全 \code{dev\_task} 逐题退步，因此 A2 仅证明门控的\textbf{排序检出效率}，不能直接外推为完整系统在全量开发集下的端到端安全性提升；(3) 无退步候选的召回定义为 \code{null}，FPR 分母为全部非退步题。
+
+\subsection{A5：Meta 自改分支 vs 固定分支}
+\textbf{消融因素与实测结果}：A5 严格复用主实验的真实双分支 \code{M(fixed)} 与 \code{M(self)}（\epath{evidence/ablations/log_replay/A5_meta.json}），无新增模型调用。三个种子第 2 轮后的 Meta 自改检查均未通过晋级条件（晋级率 $0/3$）：种子 43 的新 Meta 影子分支因输出达 3,000 tokens 截断失败（\code{valid=false}，\code{dev\_em=73.33\%}）；种子 44 与 45 的新旧影子分支均合法，但探针 \code{dev\_em} 均持平于 $73.33\%$（\code{dev\_gain=0.0}）。
+
+因此，\code{M(self)} 在第 3--4 轮继续加载旧 Meta，两条分支在全部三个种子的最终 600 题测试集上均停留于 \code{seed\_task}，三域宏平均 EM（$62.50\%$）、最差域 EM（$45.50\%$）及退步数（0）的配对差值均为 $0.00 \pm 0.00$。但自改检查本身产生了明确额外开销：共 9 次 Meta API 调用（每种子 1 次自改 + 2 次影子），输入 61,140 tokens（缓存命中 2,048 tokens），输出 12,128 tokens，累计 API 等待 69.39\,s（货币费用未直接测量）。\textbf{结论}：本轮未观察到递归 Meta 自改的下游性能收益，仅观察到净增检查成本。
+
+\subsection{A6：去除逐题零退步门槛}
+\textbf{消融因素与对比设置}：对相同 18 次有效候选机会及其实际父版本，比较三种接纳规则（\epath{evidence/ablations/log_replay/A6_acceptance.json}）：(1) 默认规则（合法源码 + 正净改善 + 原始域/LOO 因果否决 + 逐题零退步）；(2) \textbf{单因素 A6（\code{A\_gate\_off}）}：仅删除“逐题零退步”条件，完整保留重新计算的原始域/LOO 因果否决与正净改善条件；(3) \textbf{整体对照 \code{score\_only}}：删除全部退步与域/因果否决，仅看净改善为正。
+
+\textbf{实测结果}：如表~\ref{tab:a6_summary} 与图~\ref{fig:a6_mech}(a) 所示，默认规则放行 \textbf{0/18} 次；单因素 A6 仅去逐题零退步门槛后放行 \textbf{6/18} 次（精确源码去重后 4/15 份），涉及 \code{s43\_self\_r3\_candidate/repaired}（2 退步、8 改善）、\code{s45\_shared\_r2\_candidate}（6 退步、7 改善）、\code{s45\_fixed\_r3\_candidate/repaired}（1 退步、9 改善）与 \code{s45\_self\_r4\_candidate}（2 退步、6 改善）。这 6 次放行全部包含真实逐题退步（1--6 道），即额外放行 6 次坏候选机会。相比之下，删除全部否决的 \code{score\_only} 放行 \textbf{11/18} 次（去重后 9/15 份，退步数高达 1--8 道）。
+
+\begin{table}[H]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    接纳规则 & 放行/18 & 去重/15 & 含退步 & 退步范围 \\
+    \midrule
+    默认规则（完整） & 0 & 0 & 0 & -- \\
+    A6（去逐题门槛） & 6 & 4 & 6 & 1--6 \\
+    \code{score\_only}（整体） & 11 & 9 & 11 & 1--8 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{A6 接纳重放对比（18 次开发集有效候选机会；无新增模型调用）}
+  \label{tab:a6_summary}
+\end{table}
+
+\textbf{结论边界}：(1) 严禁将 \code{score\_only}（11 次）冒充单因素 A6（6 次），两者间相差的 5 次候选正是由保留的域/LOO 因果否决拦截的；(2) 离线重放固定了已有候选池，不能声称关闭门槛后在线演化一定会走出相同轨迹；(3) A6 同时暴露出零退步门槛的双刃剑效应：它拦下了所有退步候选，但也一并拦下了 \code{s45\_fixed\_r3\_candidate} 等在最终集上净收益较高的候选。
+
+\section{构造机制对照消融（A3、A4）}
+\subsection{实验协议、信息白名单与数据切分}
+机制套件（\epath{evidence/ablations/mechanism/protocol.json}，套件哈希 \code{919d26bd...38e25}）共包含 12 个规则错误族、48 个修改单元与 288 条独特输入，全部通过父/子行为与参考 LOO 归因校验（\epath{mechanism/validation.json}）：
+\begin{itemize}
+  \item \textbf{三池划分}：学习 4 族（\code{cast\_plural}、\code{director\_actor}、\code{comma\_number}、\code{multiplicative\_units}，96 输入，仅作工程素材未加入提示）；开发 2 族（\code{quotation\_scope}、\code{contrast\_roles}，8 单元 48 输入，每组 1 次生成）；留出 6 族（\code{alias\_scope}、\code{comparison\_direction}、\code{compound\_negation}、\code{cross\_sentence\_reference}、\code{relation\_composition}、\code{temporal\_override}，24 单元 144 输入，含 12 有害、6 有益、6 未触发，每组 3 次重复生成，构成每组 72 单元运行：36 有害、36 非有害）。
+  \item \textbf{输入隔离}：每个修改单元的 6 条输入事前划分为 3 条可见诊断输入与 3 条隐藏评分输入；后者仅替换实体与数值，保留模板。
+  \item \textbf{冻结信息白名单}：三组共享 \code{parent\_code}、\code{candidate\_code}、\code{candidate\_rule\_ids} 与可见 \code{examples}。\code{Full} 额外获得逐步 \code{execution\_trace} 与真实执行的 \code{model\_requested\_intervention\_results}；\textbf{A3（\code{A3\_no\_intervention}）}移除反事实干预执行与结果，保留相同轨迹与同等两阶段修复机会；\textbf{A4（\code{A4\_no\_trace}）}移除逐步执行轨迹，保留最小单规则关闭干预接口与结果。
+\end{itemize}
+
+\subsection{实测结果与六族聚类 Bootstrap 统计}
+表~\ref{tab:mech_summary} 汇总了开发 2 族与留出 6 族的完整指标与资源用量，图~\ref{fig:a6_mech}(b) 展示了留出 6 族的逐族隐藏有害恢复率。
+
+\begin{table*}[!t]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrr@{}}
+    \toprule
+    划分 & 组别 & 单元运行 & 诊断覆盖 & 有害召回 & 定位召回 & 隐藏恢复 & 隐藏总准确 & 非有害FPR & 执行干预 & API调用 / 输入Tokens \\
+    \midrule
+    \multirow{3}{*}{开发 (2族)} & Full & 8 & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 100.00\% & 0.0\% & 4 & 16 / 14,420 \\
+     & A3 (去干预) & 8 & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 100.00\% & 0.0\% & 0 & 16 / 14,260 \\
+     & A4 (去轨迹) & 8 & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 100.00\% & 0.0\% & 4 & 16 / 12,816 \\
+    \midrule
+    \multirow{3}{*}{留出 (6族)} & Full & 72 & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 100.00\% & 0.0\% & 36 & 144 / 136,157 \\
+     & A3 (去干预) & 72 & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 100.00\% & 0.0\% & 0 & 144 / 135,055 \\
+     & A4 (去轨迹) & 72 & 100.0\% & 100.0\% & 100.0\% & \textbf{97.22\%} & \textbf{98.61\%} & 0.0\% & 36 & 144 / 122,065 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{A3/A4 构造机制实验汇总（三组有益保留率均为 100.0\%，无效诊断、无效修复、误修与非有害退步均为 0；无新增 Qwen 推理）}
+  \label{tab:mech_summary}
+\end{table*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_a6_and_mechanism.pdf}
+  \caption{(a) A6 接纳重放中 18 次开发集候选机会的改善--退步分布与放行边界；(b) A3/A4 留出 6 族逐族隐藏有害恢复率对比。}
+  \label{fig:a6_mech}
+  \figurenote{数据来源：\epath{evidence/ablations/log_replay/A6_acceptance.json} 与 \epath{evidence/ablations/mechanism/family_summary.json}。图 (a) 对完全重合坐标施加微小确定性偏移以示区分；图 (b) 仅反映 6 个构造族上的模板内迁移。}
+\end{figure*}
+
+\begin{enumerate}
+  \item \textbf{A3（去反事实干预）与 Full 完全持平}：在开发 2 族（8 单元运行）与留出 6 族（72 单元运行）上，\code{A3\_no\_intervention} 虽然未执行任何单规则关闭干预（0 次 vs \code{Full} 的 36 次），但有害判定 Precision/Recall、规则定位 Precision/Recall、隐藏有害恢复、有益保留与隐藏总体准确率均与 \code{Full} 同为 $100.00\%$，非有害 FPR、误修率与无效修复率均为 $0.00\%$。按 6 族聚类 Bootstrap 10,000 次（\epath{family_cluster_bootstrap.json}），\code{Full} $-$ \code{A3} 隐藏总体准确率差值为 $0.00$ 百分点，95\% 区间 $[0.00, 0.00]$。
+  \item \textbf{A4（去执行轨迹）仅在单族出现小幅下降，区间跨零}：在留出 6 族中，\code{A4\_no\_trace} 在 5 个族上全部达到 $100.00\%$，仅在 \code{temporal\_override} 族（6 次有害运行）的隐藏有害恢复率降至 $83.33\%$（隐藏总体准确率 $91.67\%$），使总体隐藏有害恢复率降至 $97.22\%$、隐藏总体准确率降至 $98.61\%$。按 6 族聚类 Bootstrap 10,000 次，\code{Full} $-$ \code{A4} 隐藏总体准确率差值为 $+1.39$ 百分点，95\% 区间为 $[0.00, 4.17]$ 百分点（包含零）。
+  \item \textbf{成本与调用统计}：开发与留出两阶段合计 480 次 Meta 请求（48 开发 + 432 留出），全部返回 \code{valid\_json}（0 失败），总输入 434,773 tokens（缓存命中 235,520 tokens）、总输出 48,095 tokens、总 API 等待 653.92\,s。留出阶段 \code{A4} 因移除轨迹，输入 token 数（122,065）较 \code{Full}（136,157）与 \code{A3}（135,055）减少约 $10.3\%$，但输出 token 数略高（14,880 vs 13,998 / 14,671）。货币费用未直接测量，不写成零。
+\end{enumerate}
+
+\subsection{机制结果的现象分析}
+\textbf{A3 与 Full 持平的可能解释}：机制套件的后处理代码限定在 $\le 4$ 条纯 Python 规则且输入为清晰模板，对于能力较强的 \code{DeepSeek-V4.1-Flash} 而言，仅阅读父/子源码与逐步执行轨迹已足以准确静态推理出致错规则并完成修复，从而在构造套件上产生强烈的\textbf{天花板效应}。因此，A3 与 Full 指标相同\textbf{不能证明反事实干预在更复杂的自然候选或多规则强耦合场景下无用}。
+
+\textbf{A4 在 \code{temporal\_override} 下降的可能解释}：缺少逐步执行轨迹时，模型虽能借助最小干预接口定位出错规则（定位召回仍为 100\%），但在时序覆盖类规则的条件边界修复上偶尔写出不够精准的补丁，导致 1/6 有害运行的隐藏输入未完全恢复。然而，由于 6 族聚类 95\% 区间 $[0.00, 4.17]$ 百分点包含零，且样本仅涵盖 6 个模板族，该差异\textbf{不足以支持“执行轨迹带来稳定或显著增益”的强结论}。
+
+\section{独立审计、局限与结论边界}
+依据 \epath{evidence/ablations/mechanism/independent_audit.json} 与 \epath{log_replay/validation.json}，独立审计全部通过：机制实验 240 个单元运行（24 开发 + 216 留出）全部复算一致，480 个 API 请求核查通过，隐藏上下文泄漏为 0、被移除证据夹带为 0、人工改写模型补丁为 0，阶段预算上限校验通过；同日志重放 18/18 次标签不变性通过。再次强调：\textbf{审计通过仅保证实验执行合规，不等于证明方法有效}。
+
+\subsection{本轮消融可支持的结论}
+\begin{itemize}
+  \item \textbf{A2}：在 28 次主 Task 尝试中进入完整评估的 18 次候选机会（去重 15 份、含 105 次退步暴露）的逐题配对日志上，完整 V2 双信号门控与父置信度加权在本轮离线重放中大幅提高了无标签选题阶段的退步检出率（$k=12$ 时 micro recall $74.29\%$，高于 V1 的 $38.10\%$、单信号的 $28.57\%$--$38.10\%$ 与同预算随机的 $9.92\%$），且双信号在预算增大时避免了单信号的触发饱和；该对比属于同日志描述性重放，未做独立样本显著性检验。
+  \item \textbf{A6}：逐题零退步门槛在当前候选池中起到了实质拦截作用，单因素移除它会额外放行 6/18 次含退步候选（去重 4 份），而域/LOO 因果否决自身另拦截了 5/18 次含退步候选。
+  \item \textbf{A1 与 A5}：在严格零退步门槛下，所有 135 组 A1 聚合配置均退回初始策略；A5 真实双分支中 3 次 Meta 自改均未晋级，未观察到递归收益但产生了 9 次额外调用开销。
+  \item \textbf{A3 与 A4}：在当前 6 个留出构造族上，未观察到反事实干预的增量收益（存在天花板效应），执行轨迹带来的 $+1.39$ 百分点隐藏准确率差值在 6 族聚类下跨零。
+\end{itemize}
+
+\subsection{本轮消融不可支持的结论}
+\begin{itemize}
+  \item \textbf{不可宣称} 某一风险聚合器在 A1 中胜出，或将无门槛基线 B1/B2/B3 冒充严格单因素 A1。
+  \item \textbf{不可宣称} A2 的高检出率直接转化为全开发集端到端安全性提升，或将整个算法称作无标签方法。
+  \item \textbf{不可宣称} A3 证明反事实干预一般无用，或 A4 证明执行轨迹具有稳定显著优势；亦不可将模板内实体/数值替换宣称为全新语义泛化，或将 \code{temperature=0} 的三次重复调用视作三次独立训练。
+  \item \textbf{不可宣称} A6 的离线固定候选重放等价于关闭门槛后的长期在线演化结果，或将 \code{score\_only}（11 次）当作单因素 A6（6 次）。
+\end{itemize}
+
+\section{证据来源清单}
+本报告全部指标与审计均核对自只读证据目录 \epath{docs/experiment-reports/2026-12-09/evidence/}（16 份消融公开证据均已逐项核对对应仓库提交 \code{275f350}；\epath{evidence/source_manifest.json} 中的 \code{repository\_base} 仅记录工作区初始基准，逐文件提交与 SHA256 核验见 \epath{source_commit_verification.json}）：
+\begin{itemize}
+  \item 消融总览与同日志重放：\epath{ablations/REPORT_CN.md}、\epath{ablations/log_replay/REPORT_CN.md}、\epath{SUMMARY.json}、\epath{A1_aggregation.json}、\epath{A2_gate_summary.json}、\epath{A5_meta.json}、\epath{A6_acceptance.json}、\epath{validation.json}。
+  \item 构造机制实验：\epath{ablations/mechanism/protocol.json}、\epath{summary.json}、\epath{family_summary.json}、\epath{family_cluster_bootstrap.json}、\epath{usage_receipts.json}、\epath{independent_audit.json}、\epath{test_COMPLETED.json}、\epath{validation.json}。
+\end{itemize}
+
+\end{document}

@@ -95,3 +95,7 @@ rsi_run="runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-
 已执行上述零 API 历史记录复核：第 6 题 `5abc8507554299700f9d78de` 因 `drop_trailing_clause` 实际触发而被选入，旧诊断被新门槛拒绝。没有执行候选代码，没有新模型调用，不改写首个自然案例的原结论。[原始来源哈希与复核输出](../results/local_validation/diagnosis-v2-retrospective-selection.json)。
 
 另已完成的 [10 个连续候选实验](../results/continuous-diagnosis-20261128/REPORT_CN.md) 使用合并前冻结代码加独立驱动，不是本文件第二步原生 v2 配置的实测；该版本边界保持分开。
+
+## 本次执行（2026-11-29）
+
+已按本指南执行，详见[执行报告](../results/diagnosis-v2-execution-20261129/REPORT_CN.md)与[实际命令](diagnosis-v2-execution-20261129.zh-CN.md)。原始八题另存零调用复核；原生 v2 因历史曝光先停一次，再以预先冻结的新 seed 真实运行并触发输入预算停止。另以受限 JSON 提案接口执行原生 v2 的严格证据门槛，分别记录连续自然候选、12 个受控单元与四版本完整任务结果，不把受限接口冒充原生编辑入口成功。

@@ -1,0 +1,338 @@
+{
+  "run": "recursive_ca_rsi-miniagent-hotpotqa-20261129-000228-576508",
+  "result": {
+    "status": "error",
+    "error": "miniagent failed: llm_error: input character budget exceeded"
+  },
+  "evaluations_omitted_sha256": "4ebbd5cee68741a33ae179d25efa4acb252da24120d1d758a2d4856d12e9a418",
+  "diagnoses": [],
+  "interventions": [],
+  "changes": [],
+  "repairs": [],
+  "audits": [],
+  "meta_decisions": [],
+  "rule_case_selections": [],
+  "repair_gates": [],
+  "config": {
+    "run": {
+      "output_dir": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/fixed_meta_diagnosis_v2_20261129"
+    },
+    "benchmark": {
+      "name": "hotpotqa",
+      "split": "auto",
+      "mode": "context",
+      "scoring": "official",
+      "seed": 20261201,
+      "split_counts": {
+        "train": 8,
+        "dev": 8,
+        "test": 16
+      },
+      "dataset": {
+        "source": "hotpotqa/hotpot_qa",
+        "config": "distractor",
+        "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+        "splits": [
+          "validation"
+        ]
+      }
+    },
+    "agent": {
+      "name": "miniagent",
+      "llm": {
+        "model_name": "DeepSeek-V4-Flash",
+        "api_key": null,
+        "base_url": "https://token.matpool.com/v1",
+        "llm_max_retries": 0,
+        "extra_body": {
+          "temperature": 0,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "unlimited_output": false,
+        "reasoning_effort": "none",
+        "max_tokens": 2600
+      },
+      "max_turns": 3,
+      "timeout": 300,
+      "container_image": "ca-rsi-runtime:local"
+    },
+    "algorithm": {
+      "name": "recursive_ca_rsi",
+      "worker": {
+        "type": "agent",
+        "llm": {
+          "model_name": "DeepSeek-V4-Flash",
+          "api_key": null,
+          "base_url": "https://token.matpool.com/v1",
+          "llm_max_retries": 0,
+          "extra_body": {
+            "temperature": 0,
+            "thinking": {
+              "type": "disabled"
+            }
+          },
+          "unlimited_output": false,
+          "reasoning_effort": "none",
+          "max_tokens": 2600
+        },
+        "name": "miniagent",
+        "max_turns": 12,
+        "timeout": 600
+      },
+      "max_steps": 1,
+      "max_edit_units": 3,
+      "max_task_regressions": 0,
+      "repair_attempts": 1,
+      "meta_self_update": false,
+      "rule_verification": true,
+      "max_rule_cases": 4,
+      "diagnosis_max_chars": 120000,
+      "repair_max_turns": 12,
+      "worker_repeat_limit": 3,
+      "worker_input_char_limit": 120000,
+      "max_meta_edit_units": 3,
+      "meta_repeats": 2,
+      "meta_train_tasks_per_step": 2
+    }
+  },
+  "frozen_plan": {
+    "status": "frozen_before_model_calls",
+    "source_commit": "7b7051de0ba07cc80f71893312e1ada1e8705e4a",
+    "config": "configs/fixed_meta_diagnosis_v2_20261129.yaml",
+    "splits": {
+      "train": [
+        {
+          "task_id": "5ae54b3d5542990ba0bbb260",
+          "content_sha256": "d1ad4f967fe289cb5745ba4b6b994210fea98b55f1636cc340f845bebbf3798e",
+          "question_checksum": "add201c214f31028b48b4e60acade52c856d3727116ed73b82792d9b90b58053"
+        },
+        {
+          "task_id": "5ae720e9554299572ea54715",
+          "content_sha256": "9d025f9a50c4c0f4349325f33114a5b703336480863af9b91aac6aba7f16e7d5",
+          "question_checksum": "d67507854804372378af8d7af269928ace2bd3b069ac6fa6aec994201aad0a8b"
+        },
+        {
+          "task_id": "5a831fcc55429940e5e1a96a",
+          "content_sha256": "4d238daf0ee8f755a7ee8e5231dd517540e3b44f093a80b48ec62968db82eb8b",
+          "question_checksum": "5ebaae6a24b916c55b8b3ef63d8445a90ab00b2777db2910b32e5593a83798d8"
+        },
+        {
+          "task_id": "5ac1f4495542991316484bd2",
+          "content_sha256": "ef90336fe0aa19dfe7d4dc2b239579a8177921dc3f2b2d5d3cdfe7dbc01f1380",
+          "question_checksum": "ef52561c94c1af91bd05f3f007c083ddcb8f177b5769da5560fb1e6d9dc24ce2"
+        },
+        {
+          "task_id": "5a83972f5542996488c2e46d",
+          "content_sha256": "f71334d36828030e02647fb613973eb3ae51f3c1f1f20e0ee66e48f61bc4be39",
+          "question_checksum": "fea970bc0ce4e3d367eac31db13edfac0acb783029705c0d2c20c3dc925e649a"
+        },
+        {
+          "task_id": "5a78f59755429970f5fffdf8",
+          "content_sha256": "acac3677101a3506e207dc1ba3946e86b2b71e1a49292ea31409f69bb98991c3",
+          "question_checksum": "d341a8a15783436eae9bca8b8889ffe0d6ac1452ecbb5959020fb1a31a01250b"
+        },
+        {
+          "task_id": "5a8a5a1955429930ff3c0da7",
+          "content_sha256": "83fbacd67de00651e44f4145bdec2f07be8c81ebf5af624b0b41d9966cf0e2c2",
+          "question_checksum": "6afb1711b890926b12dfb603d59aa2360c1d2b28d9b4d16905cce30b71745e39"
+        },
+        {
+          "task_id": "5abc219655429959677d6a1d",
+          "content_sha256": "0028d2e45c64d74c9984c632cadcac7df9100683b8cf8f591d4e3f5500c497f2",
+          "question_checksum": "a2464f9790017e69a165d4c57327749a8d332ce714b43cda6e505b64d8d28fc1"
+        }
+      ],
+      "dev": [
+        {
+          "task_id": "5adc126f5542996e685252c5",
+          "content_sha256": "e476a5970e260a794bda06fedc349043407beb9e6b3a3ccaffdacaff361b0a8f",
+          "question_checksum": "4b70a2e7b269602f42e153b78b87d83e1fdaf9d938c71b5f1508194941a1dc52"
+        },
+        {
+          "task_id": "5ab9988b554299131ca4238e",
+          "content_sha256": "c93368994c9ae0e761ebc31efb7840defc8ee8377be38d3823e8b425ef934a85",
+          "question_checksum": "e208aa62db3816cb2777b0e433a97f8aeb3da841e0accfd648a790b2539e33b4"
+        },
+        {
+          "task_id": "5a84ad3a5542992a431d1a8b",
+          "content_sha256": "44af38ca6be0f45ef7ae02cefaa64076db21cfd837579e3041895fac99e7f7b8",
+          "question_checksum": "91d8dc5082a4e875a0eeed5327cd9f20152e9ada8cca182c8ee3cf25200f8f33"
+        },
+        {
+          "task_id": "5a7c43c65542990527d5547e",
+          "content_sha256": "cbd61ca56199c95e83dbd34d627dd893c6de7a69d1d147d24faa769f311a665d",
+          "question_checksum": "c5e61bffca93fb53a6bf5df87117d5c87c922ae3306262b4f9fbef977e52f9fc"
+        },
+        {
+          "task_id": "5add61d65542995b365fab21",
+          "content_sha256": "47543f66fe5964a09cff3965c8fa0ced03aff238f15810c20229e645a34b37e5",
+          "question_checksum": "7f72f7139d0027b1d950104ae8ea39be303288e6043a4bd8375e6a64f4ff2c44"
+        },
+        {
+          "task_id": "5ab7f0995542995dae37e9fb",
+          "content_sha256": "8e0039ca64c9e26c121346c70f5b6afe0732e9c77c84d67aed06f54afc35148d",
+          "question_checksum": "76ce3131592316b0fca41fd09957de0026c7d6051fc3227100a7adb76d8aae76"
+        },
+        {
+          "task_id": "5a8c9641554299585d9e36f5",
+          "content_sha256": "29aff1b1498aa8b54c4e4a5e3b0261e15c52e7a33eae687595876e3d758c0d69",
+          "question_checksum": "ad7b83e9eb8e225176b4df12276985d1c90965fa4bd6a36c5a6f7795561fd660"
+        },
+        {
+          "task_id": "5ab90f5755429934fafe6e57",
+          "content_sha256": "d2644609d7a46f80a4021a5a6e1d1bb80ac1e3d4d1d43a8401d92a251a0f8ba3",
+          "question_checksum": "22d5910bd6839672ba87c4f95d03bc3133ffed297368ba2c5d205645270503c5"
+        }
+      ],
+      "test": [
+        {
+          "task_id": "5ab9405c554299743d22ea7c",
+          "content_sha256": "11b548b5e2dc75c9e1619375d4cf6aa3d4e6daa617282a0aebf2ba79a3bd0203",
+          "question_checksum": "189abcf5667648aabac61416f6984822da13ddab757e960fd7ee5debb31a5275"
+        },
+        {
+          "task_id": "5ac048ea554299294b218f74",
+          "content_sha256": "3cbd1339ffb09b16cc6919ca0e20a09c6b1129ab0074ba22bee7b8f1aab4879c",
+          "question_checksum": "8feb744f5184fb6e65f98cfd5f49ed69e61bc46fd26f532b8d5e6690eeae4cd9"
+        },
+        {
+          "task_id": "5ab6bae95542995eadef0086",
+          "content_sha256": "6494cee2e37199c087733f5e93df4a57cba3a86a86995b9522114688901c84b6",
+          "question_checksum": "9840ceb79f87625387e1bdb9919bf99ae21d5154524e5fb1af323c1c87a1e6d2"
+        },
+        {
+          "task_id": "5abdf72055429976d4830a37",
+          "content_sha256": "d8249d3b32e4ae108cd91739db4db0562727ec5ba7c8b42db13fcf10ae3320e2",
+          "question_checksum": "80054607bdc9175898f7c35a9256454fda7747e400a3d81635b4aba7e10f4d68"
+        },
+        {
+          "task_id": "5a74af7e55429916b01641d2",
+          "content_sha256": "f1c142fc95a5cce2dc5e5b08112df8c5dedab51b491609f819676ee673185a43",
+          "question_checksum": "7ed6fa94ccb8d921f7df9374b5302a19137b01a4ada709110df88655ce39713e"
+        },
+        {
+          "task_id": "5aba7c7155429955dce3ee58",
+          "content_sha256": "ff25f0c14d22175f894e3173cb989907df86c9b914242d0add6e6a4ed0ac6e18",
+          "question_checksum": "2cc4ecab95b56b5af9759d03056c68bcb9c68362b5c4b454e81c1190efcb8c75"
+        },
+        {
+          "task_id": "5ab3d764554299233954ffc7",
+          "content_sha256": "30679565c73baecc592d17da69ec98804800bac13b11e6459247ec5abaf4deff",
+          "question_checksum": "9ed9e7c7f13ae94024df7fe247858194785fa3ecab2d354eb6c341035a2e0c00"
+        },
+        {
+          "task_id": "5a866fed554299211dda2b2e",
+          "content_sha256": "aef7d9161c1357cea37e819bcd264fd5db95082943a39d9814d4292a583d98dd",
+          "question_checksum": "af682b831d4f784b8d60b5e133808a86cc8cea9bd2f63f3054361a8afc52a448"
+        },
+        {
+          "task_id": "5ade1eda55429975fa854e71",
+          "content_sha256": "f2075f291ab6a0a1f15c449f04c33b5c205365687b4e128b6c19c0d4f63b001d",
+          "question_checksum": "53ea54979944bc438e9368b8a054d5ef85468ecf66041982dae4bcdb4249db93"
+        },
+        {
+          "task_id": "5a77c3d55542995d831812af",
+          "content_sha256": "44a04f44e7cf7a7623127314e80b5e043718fa12945724d27f4d1943e48dff3e",
+          "question_checksum": "1e9691caa8411667dfb3c879a34c52eef59d01e2b381fc6689f146edda6f1716"
+        },
+        {
+          "task_id": "5a7c38c955429935c91b5132",
+          "content_sha256": "5124abbbf652b1c7221fd0f589ee956652d7bbdae12b16fb36e6514fd60a4eb2",
+          "question_checksum": "2b36d575052a9f3d720d1bf5c5341e94e9c63ec15eaf6ffc3d38424b84269ea3"
+        },
+        {
+          "task_id": "5a7d9bc65542990b8f5039cb",
+          "content_sha256": "a2fefe98d2c983899cf0efaa999dcee212efded65a645946098078ad1c9d2658",
+          "question_checksum": "3a7225e2af149ce1224bf66e655d56b4ff51b54ccf964551d96f7616f1330e3e"
+        },
+        {
+          "task_id": "5ac3d9c9554299204fd21ea3",
+          "content_sha256": "7eabf0b995ff7868479deb26b6a798c891a9cdc82313a5ad5fe7ccc7e48d7cf4",
+          "question_checksum": "12bd903f200a74388e792528e4b98a9d46f5d56806f553a94870d0f2d3b15f1c"
+        },
+        {
+          "task_id": "5a8efef05542997ba9cb3178",
+          "content_sha256": "7f5641e26593c989fbaa47d67fbba8764aade8af84df3a220eb0a5b650a11ad9",
+          "question_checksum": "0257b4ef19c9cc2eb2386e39b9e64cbba0e75e1bbaf658c5f68dd3e287237546"
+        },
+        {
+          "task_id": "5ab29956554299194fa9342d",
+          "content_sha256": "dc2464c6930880ec2c93760844fd0031e4c7463f13fa3c1d573276815c8fc7ec",
+          "question_checksum": "6bbf68a30c66959a7784e14ab411b7380b1bf8c275ee2b68bfd1c4cf5b630ecf"
+        },
+        {
+          "task_id": "5ae762985542995703ce8c04",
+          "content_sha256": "0b85ab76a5546652a9b15927893ab63d9844ead5b45983006a4cbde34aa28333",
+          "question_checksum": "61e41b71e868579c852bffd13ac6e46bf587c94851c3148e5607abf083694d7f"
+        }
+      ]
+    },
+    "historical_records_checked": 335,
+    "historical_task_ids": 160,
+    "overlap": 0,
+    "meta_self_update": false,
+    "scope": "one consecutive natural candidate; unsupported diagnosis remains a result",
+    "test_feedback_to_repair": false
+  },
+  "usage": {
+    "roles": {
+      "target": {
+        "finished": {
+          "input_tokens": 34323,
+          "output_tokens": 95,
+          "cache_read_tokens": 12288,
+          "cache_write_tokens": 0,
+          "usage_entries": 16,
+          "usage_entries_missing_tokens": 0,
+          "sdk_cost_entries": 0,
+          "duplicate_usage_entries": 0,
+          "records": 16,
+          "finished_records": 16,
+          "failed_records": 0,
+          "sdk_cost_usd": null,
+          "cost_bases": []
+        }
+      },
+      "worker": {
+        "failed": {
+          "input_tokens": 96462,
+          "output_tokens": 765,
+          "cache_read_tokens": 72832,
+          "cache_write_tokens": 0,
+          "usage_entries": 8,
+          "usage_entries_missing_tokens": 0,
+          "sdk_cost_entries": 0,
+          "duplicate_usage_entries": 0,
+          "records": 1,
+          "finished_records": 0,
+          "failed_records": 1,
+          "sdk_cost_usd": null,
+          "cost_bases": []
+        }
+      }
+    },
+    "total": {
+      "input_tokens": 130785,
+      "output_tokens": 860,
+      "cache_read_tokens": 85120,
+      "cache_write_tokens": 0,
+      "usage_entries": 24,
+      "usage_entries_missing_tokens": 0,
+      "sdk_cost_entries": 0,
+      "duplicate_usage_entries": 0,
+      "records": 17,
+      "finished_records": 16,
+      "failed_records": 1,
+      "sdk_cost_usd": null,
+      "cost_bases": []
+    },
+    "gateway_actual_cost_usd": null,
+    "scope": "saved_trajectories"
+  },
+  "execution": {
+    "status": "launcher_stopped_before_completion"
+  },
+  "scope": "single natural candidate; no general precision/recall or repair efficacy claim"
+}

@@ -1,0 +1,2914 @@
+{
+  "protocol": {
+    "protocol": "bounded-json-native-v2-gates-v1",
+    "target_candidates": 8,
+    "maximum_proposals": 16,
+    "source_commit": "7b7051de0ba07cc80f71893312e1ada1e8705e4a",
+    "driver_sha256": "1b17a3b38913bd10c2b06db4974cc91952a131ecd6eb8943e1f8833848c4ed8b",
+    "config_sha256": "b252b7414c00146388d4832edb0d35fba9b477c2858483c44c9e1fcbd3e009b3",
+    "config": {
+      "run": {
+        "output_dir": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/diagnosis_study_v2_20261129"
+      },
+      "benchmark": {
+        "name": "hotpotqa",
+        "split": "auto",
+        "mode": "context",
+        "scoring": "official",
+        "seed": 20261202,
+        "split_counts": {
+          "train": 8,
+          "dev": 80,
+          "test": 80
+        },
+        "dataset": {
+          "source": "hotpotqa/hotpot_qa",
+          "config": "distractor",
+          "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+          "splits": [
+            "validation"
+          ]
+        }
+      },
+      "agent": {
+        "name": "miniagent",
+        "llm": {
+          "model_name": "DeepSeek-V4-Flash",
+          "api_key": null,
+          "base_url": "https://token.matpool.com/v1",
+          "llm_max_retries": 0,
+          "extra_body": {
+            "temperature": 0,
+            "thinking": {
+              "type": "disabled"
+            }
+          },
+          "unlimited_output": false,
+          "reasoning_effort": "none",
+          "max_tokens": 2600
+        },
+        "max_turns": 3,
+        "timeout": 300,
+        "container_image": "ca-rsi-runtime:local"
+      },
+      "algorithm": {
+        "name": "recursive_ca_rsi",
+        "worker": {
+          "type": "agent",
+          "llm": {
+            "model_name": "DeepSeek-V4-Flash",
+            "api_key": null,
+            "base_url": "https://token.matpool.com/v1",
+            "llm_max_retries": 0,
+            "extra_body": {
+              "temperature": 0,
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "unlimited_output": false,
+            "reasoning_effort": "none",
+            "max_tokens": 2600
+          },
+          "name": "miniagent",
+          "max_turns": 1,
+          "timeout": 600
+        },
+        "max_steps": 1,
+        "max_edit_units": 3,
+        "max_task_regressions": 0,
+        "repair_attempts": 1,
+        "max_meta_edit_units": 3,
+        "meta_repeats": 2,
+        "meta_train_tasks_per_step": 2,
+        "meta_self_update": false,
+        "rule_verification": true,
+        "max_rule_cases": 4,
+        "diagnosis_max_chars": 120000,
+        "repair_max_turns": 12,
+        "worker_repeat_limit": 3,
+        "worker_input_char_limit": 120000
+      }
+    },
+    "initial_snapshot": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+    "worker_snapshot": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+    "max_recorded_tokens": 1200000,
+    "repeats": 1,
+    "learning": 8,
+    "validation_per_candidate": 4,
+    "test_per_candidate": 4,
+    "case_selection": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+    "test_feedback_to_worker": false,
+    "enhanced_selection": "strict EM improvement and zero regressions among B,C,and learning-approved D; tie B then C then D",
+    "cost_gate": "pilot required before candidate 2; projected first-case cost times N plus 128k final evaluation <= token cap",
+    "scope": "shared candidates; complete task evaluation, fixed Meta; not independent equal-budget evolution"
+  },
+  "result": {
+    "status": "finished",
+    "cases": [
+      {
+        "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "B": "36cf30c98ef6ff93308cd69c7af15f176d8f116cbd69f48fc254665e82d97936",
+        "C": null,
+        "D": null,
+        "gate_status": "not_needed",
+        "diagnosis_problem": null,
+        "supported_issues": 0,
+        "repair_eligible": false,
+        "missing_C": "no controller-supported harmful request",
+        "missing_D": "repair not permitted",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9047619047619048,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "index": 0,
+        "attempt": 0,
+        "proposal_reason": "Adds a reusable answer-audit middleware that enforces the task's stated output constraints (short answer only, no preamble/explanation) and trims trailing punctuation/whitespace, which addresses the observed failure mode where answers included extra enumerations or full-sentence phrasing. Rules are generic, pure, and task-agnostic.",
+        "dev": {
+          "A": {
+            "em": 1.0,
+            "f1": 1.0,
+            "n": 4,
+            "per_task": {
+              "5a90bd7b55429916514e7547": 1.0,
+              "5add750c5542990dbb2f7e53": 1.0,
+              "5ae603ba5542996de7b71af4": 1.0,
+              "5a7a0e1e5542990783324e1a": 1.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 1.0,
+            "f1": 1.0,
+            "n": 4,
+            "per_task": {
+              "5a90bd7b55429916514e7547": 1.0,
+              "5add750c5542990dbb2f7e53": 1.0,
+              "5ae603ba5542996de7b71af4": 1.0,
+              "5a7a0e1e5542990783324e1a": 1.0
+            },
+            "usable": true
+          }
+        },
+        "selection": {
+          "base": "A",
+          "gate_only": "A",
+          "enhanced": "A"
+        },
+        "history": {
+          "attempt": 0,
+          "reason": "Adds a reusable answer-audit middleware that enforces the task's stated output constraints (short answer only, no preamble/explanation) and trims trailing punctuation/whitespace, which addresses the observed failure mode where answers included extra enumerations or full-sentence phrasing. Rules are generic, pure, and task-agnostic.",
+          "train": {
+            "em": 0.75,
+            "f1": 0.9047619047619048,
+            "n": 8,
+            "per_task": {
+              "5adc393f5542996e685252e7": 0.0,
+              "5ae4890a5542995ad6573d60": 0.0,
+              "5a7f7b3b5542992097ad2f81": 1.0,
+              "5ae1fa2b5542997f29b3c1df": 1.0,
+              "5abf2e605542993fe9a41de4": 1.0,
+              "5ab3bb7b55429969a97a8198": 1.0,
+              "5abd4fe05542993062266c4e": 1.0,
+              "5ac09da45542996f0d89cc1d": 1.0
+            },
+            "usable": true
+          },
+          "gate": "not_needed",
+          "candidate": "36cf30c98ef6ff93308cd69c7af15f176d8f116cbd69f48fc254665e82d97936"
+        },
+        "test": {
+          "A": {
+            "em": 0.5,
+            "f1": 0.7625,
+            "n": 4,
+            "per_task": {
+              "5abc0ba05542996583600409": 0.0,
+              "5ac344d6554299741d48a23f": 0.0,
+              "5ae5a4e5554299546bf82f01": 1.0,
+              "5a7ca33f5542990527d554ee": 1.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.8,
+            "n": 4,
+            "per_task": {
+              "5abc0ba05542996583600409": 0.0,
+              "5ac344d6554299741d48a23f": 0.0,
+              "5ae5a4e5554299546bf82f01": 1.0,
+              "5a7ca33f5542990527d554ee": 1.0
+            },
+            "usable": true
+          }
+        }
+      },
+      {
+        "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "B": "da6fe980c097d2a6e9f009b9da12effb84a49a471d2dafca59796958d50bcd0c",
+        "C": null,
+        "D": null,
+        "gate_status": "not_needed",
+        "diagnosis_problem": null,
+        "supported_issues": 0,
+        "repair_eligible": false,
+        "missing_C": "no controller-supported harmful request",
+        "missing_D": "repair not permitted",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "index": 1,
+        "attempt": 1,
+        "proposal_reason": "The two failing training tasks both involve multi-hop questions whose expected answers are a subset of the occupations/services the model listed. The model over-enumerates (e.g. adds 'screenwriter' or 'leadership strategy services'). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation, and (2) for list-style answers, normalizes separators and removes redundant trailing conjunctions. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers. Rules are pure functions with no I/O, model calls, or randomness, and the middleware only replaces the answer when a rule changes it.",
+        "dev": {
+          "A": {
+            "em": 0.5,
+            "f1": 0.6666666666666666,
+            "n": 4,
+            "per_task": {
+              "5a72c6565542992359bc31a7": 1.0,
+              "5ac50c0355429924173fb581": 0.0,
+              "5a90719b5542995b442420b7": 1.0,
+              "5adff34555429942ec259baa": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.6666666666666666,
+            "n": 4,
+            "per_task": {
+              "5a72c6565542992359bc31a7": 1.0,
+              "5ac50c0355429924173fb581": 0.0,
+              "5a90719b5542995b442420b7": 1.0,
+              "5adff34555429942ec259baa": 0.0
+            },
+            "usable": true
+          }
+        },
+        "selection": {
+          "base": "A",
+          "gate_only": "A",
+          "enhanced": "A"
+        },
+        "history": {
+          "attempt": 1,
+          "reason": "The two failing training tasks both involve multi-hop questions whose expected answers are a subset of the occupations/services the model listed. The model over-enumerates (e.g. adds 'screenwriter' or 'leadership strategy services'). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation, and (2) for list-style answers, normalizes separators and removes redundant trailing conjunctions. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers. Rules are pure functions with no I/O, model calls, or randomness, and the middleware only replaces the answer when a rule changes it.",
+          "train": {
+            "em": 0.75,
+            "f1": 0.9166666666666666,
+            "n": 8,
+            "per_task": {
+              "5adc393f5542996e685252e7": 0.0,
+              "5ae4890a5542995ad6573d60": 0.0,
+              "5a7f7b3b5542992097ad2f81": 1.0,
+              "5ae1fa2b5542997f29b3c1df": 1.0,
+              "5abf2e605542993fe9a41de4": 1.0,
+              "5ab3bb7b55429969a97a8198": 1.0,
+              "5abd4fe05542993062266c4e": 1.0,
+              "5ac09da45542996f0d89cc1d": 1.0
+            },
+            "usable": true
+          },
+          "gate": "not_needed",
+          "candidate": "da6fe980c097d2a6e9f009b9da12effb84a49a471d2dafca59796958d50bcd0c"
+        },
+        "test": {
+          "A": {
+            "em": 0.75,
+            "f1": 0.8653846153846154,
+            "n": 4,
+            "per_task": {
+              "5adf9b1e5542992d7e9f93b5": 1.0,
+              "5a8bd43c5542997f31a41dd6": 0.0,
+              "5a8dacf2554299068b959d91": 1.0,
+              "5ab3306a55429969a97a80fd": 1.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 1.0,
+            "f1": 1.0,
+            "n": 4,
+            "per_task": {
+              "5adf9b1e5542992d7e9f93b5": 1.0,
+              "5a8bd43c5542997f31a41dd6": 1.0,
+              "5a8dacf2554299068b959d91": 1.0,
+              "5ab3306a55429969a97a80fd": 1.0
+            },
+            "usable": true
+          }
+        }
+      },
+      {
+        "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "B": "cb4e9e3ea009b388631a063d987172877e70ec11ee0793da9dc9e58b300fca35",
+        "C": null,
+        "D": null,
+        "gate_status": "not_needed",
+        "diagnosis_problem": null,
+        "supported_issues": 0,
+        "repair_eligible": false,
+        "missing_C": "no controller-supported harmful request",
+        "missing_D": "repair not permitted",
+        "train": {
+          "em": 0.625,
+          "f1": 0.7916666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 0.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "index": 2,
+        "attempt": 2,
+        "proposal_reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+        "dev": {
+          "A": {
+            "em": 0.5,
+            "f1": 0.7651515151515151,
+            "n": 4,
+            "per_task": {
+              "5a7a43f25542996a35c1716c": 0.0,
+              "5a8e03375542995a26add458": 1.0,
+              "5ae0f2bf5542997b2ef7d09e": 1.0,
+              "5ae0a74e554299603e41842f": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.7651515151515151,
+            "n": 4,
+            "per_task": {
+              "5a7a43f25542996a35c1716c": 0.0,
+              "5a8e03375542995a26add458": 1.0,
+              "5ae0f2bf5542997b2ef7d09e": 1.0,
+              "5ae0a74e554299603e41842f": 0.0
+            },
+            "usable": true
+          }
+        },
+        "selection": {
+          "base": "A",
+          "gate_only": "A",
+          "enhanced": "A"
+        },
+        "history": {
+          "attempt": 2,
+          "reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+          "train": {
+            "em": 0.625,
+            "f1": 0.7916666666666666,
+            "n": 8,
+            "per_task": {
+              "5adc393f5542996e685252e7": 0.0,
+              "5ae4890a5542995ad6573d60": 0.0,
+              "5a7f7b3b5542992097ad2f81": 1.0,
+              "5ae1fa2b5542997f29b3c1df": 1.0,
+              "5abf2e605542993fe9a41de4": 1.0,
+              "5ab3bb7b55429969a97a8198": 1.0,
+              "5abd4fe05542993062266c4e": 0.0,
+              "5ac09da45542996f0d89cc1d": 1.0
+            },
+            "usable": true
+          },
+          "gate": "not_needed",
+          "candidate": "cb4e9e3ea009b388631a063d987172877e70ec11ee0793da9dc9e58b300fca35"
+        },
+        "test": {
+          "A": {
+            "em": 0.5,
+            "f1": 0.5,
+            "n": 4,
+            "per_task": {
+              "5a7cd5b05542990527d5553d": 1.0,
+              "5adcc21f5542990d50227d05": 0.0,
+              "5adca5a45542994d58a2f692": 1.0,
+              "5a74c3f455429979e2882a0a": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.5,
+            "n": 4,
+            "per_task": {
+              "5a7cd5b05542990527d5553d": 1.0,
+              "5adcc21f5542990d50227d05": 0.0,
+              "5adca5a45542994d58a2f692": 1.0,
+              "5a74c3f455429979e2882a0a": 0.0
+            },
+            "usable": true
+          }
+        }
+      },
+      {
+        "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "B": "415fd2c1e6ce76ecf6eb897e5fc178e6e80045efd4328d136a75e30e3b33bdb7",
+        "C": null,
+        "D": null,
+        "gate_status": "not_needed",
+        "diagnosis_problem": null,
+        "supported_issues": 0,
+        "repair_eligible": false,
+        "missing_C": "no controller-supported harmful request",
+        "missing_D": "repair not permitted",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "index": 3,
+        "attempt": 3,
+        "proposal_reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+        "dev": {
+          "A": {
+            "em": 0.75,
+            "f1": 0.875,
+            "n": 4,
+            "per_task": {
+              "5a75d45f5542994ccc918630": 1.0,
+              "5ac2f34455429921a00ab0b6": 1.0,
+              "5ac2758b55429963665199c3": 1.0,
+              "5a7f8b8c5542995d8a8ddea1": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.7916666666666666,
+            "n": 4,
+            "per_task": {
+              "5a75d45f5542994ccc918630": 1.0,
+              "5ac2f34455429921a00ab0b6": 0.0,
+              "5ac2758b55429963665199c3": 1.0,
+              "5a7f8b8c5542995d8a8ddea1": 0.0
+            },
+            "usable": true
+          }
+        },
+        "selection": {
+          "base": "A",
+          "gate_only": "A",
+          "enhanced": "A"
+        },
+        "history": {
+          "attempt": 3,
+          "reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+          "train": {
+            "em": 0.75,
+            "f1": 0.9166666666666666,
+            "n": 8,
+            "per_task": {
+              "5adc393f5542996e685252e7": 0.0,
+              "5ae4890a5542995ad6573d60": 0.0,
+              "5a7f7b3b5542992097ad2f81": 1.0,
+              "5ae1fa2b5542997f29b3c1df": 1.0,
+              "5abf2e605542993fe9a41de4": 1.0,
+              "5ab3bb7b55429969a97a8198": 1.0,
+              "5abd4fe05542993062266c4e": 1.0,
+              "5ac09da45542996f0d89cc1d": 1.0
+            },
+            "usable": true
+          },
+          "gate": "not_needed",
+          "candidate": "415fd2c1e6ce76ecf6eb897e5fc178e6e80045efd4328d136a75e30e3b33bdb7"
+        },
+        "test": {
+          "A": {
+            "em": 0.25,
+            "f1": 0.4857142857142857,
+            "n": 4,
+            "per_task": {
+              "5add564a5542990dbb2f7e38": 1.0,
+              "5addfdfa5542997dc790710b": 0.0,
+              "5ae5e852554299546bf82fb8": 0.0,
+              "5a8841ee5542994846c1ce6b": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.5357142857142857,
+            "n": 4,
+            "per_task": {
+              "5add564a5542990dbb2f7e38": 1.0,
+              "5addfdfa5542997dc790710b": 0.0,
+              "5ae5e852554299546bf82fb8": 1.0,
+              "5a8841ee5542994846c1ce6b": 0.0
+            },
+            "usable": true
+          }
+        }
+      },
+      {
+        "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "B": "fe0ca7285f6967a97e9ee591a70a66f875d7c445bc1dc4cdece3dc4ec1d862a1",
+        "C": null,
+        "D": null,
+        "gate_status": "not_needed",
+        "diagnosis_problem": null,
+        "supported_issues": 0,
+        "repair_eligible": false,
+        "missing_C": "no controller-supported harmful request",
+        "missing_D": "repair not permitted",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9242424242424242,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "index": 4,
+        "attempt": 4,
+        "proposal_reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+        "dev": {
+          "A": {
+            "em": 0.75,
+            "f1": 0.8333333333333334,
+            "n": 4,
+            "per_task": {
+              "5ab67aba55429954757d32e7": 1.0,
+              "5abba584554299642a094afa": 1.0,
+              "5adc398755429947ff173912": 1.0,
+              "5ae5d19155429929b08079bc": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.75,
+            "n": 4,
+            "per_task": {
+              "5ab67aba55429954757d32e7": 1.0,
+              "5abba584554299642a094afa": 0.0,
+              "5adc398755429947ff173912": 1.0,
+              "5ae5d19155429929b08079bc": 0.0
+            },
+            "usable": true
+          }
+        },
+        "selection": {
+          "base": "A",
+          "gate_only": "A",
+          "enhanced": "A"
+        },
+        "history": {
+          "attempt": 4,
+          "reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+          "train": {
+            "em": 0.75,
+            "f1": 0.9242424242424242,
+            "n": 8,
+            "per_task": {
+              "5adc393f5542996e685252e7": 0.0,
+              "5ae4890a5542995ad6573d60": 0.0,
+              "5a7f7b3b5542992097ad2f81": 1.0,
+              "5ae1fa2b5542997f29b3c1df": 1.0,
+              "5abf2e605542993fe9a41de4": 1.0,
+              "5ab3bb7b55429969a97a8198": 1.0,
+              "5abd4fe05542993062266c4e": 1.0,
+              "5ac09da45542996f0d89cc1d": 1.0
+            },
+            "usable": true
+          },
+          "gate": "not_needed",
+          "candidate": "fe0ca7285f6967a97e9ee591a70a66f875d7c445bc1dc4cdece3dc4ec1d862a1"
+        },
+        "test": {
+          "A": {
+            "em": 0.25,
+            "f1": 0.6256613756613757,
+            "n": 4,
+            "per_task": {
+              "5ac1725c5542994d76dcce2c": 0.0,
+              "5ae4bcfc55429913cc2044eb": 1.0,
+              "5ae163b3554299422ee99678": 0.0,
+              "5adf9f6c5542992d7e9f93c2": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.7142857142857143,
+            "n": 4,
+            "per_task": {
+              "5ac1725c5542994d76dcce2c": 1.0,
+              "5ae4bcfc55429913cc2044eb": 1.0,
+              "5ae163b3554299422ee99678": 0.0,
+              "5adf9f6c5542992d7e9f93c2": 0.0
+            },
+            "usable": true
+          }
+        }
+      },
+      {
+        "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "B": "a54f426ff77d9a4c4e62c8e16d9b0db1c2d299becc10019f4da50eec34ca85bb",
+        "C": null,
+        "D": null,
+        "gate_status": "not_needed",
+        "diagnosis_problem": null,
+        "supported_issues": 0,
+        "repair_eligible": false,
+        "missing_C": "no controller-supported harmful request",
+        "missing_D": "repair not permitted",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "index": 5,
+        "attempt": 5,
+        "proposal_reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+        "dev": {
+          "A": {
+            "em": 0.75,
+            "f1": 0.9772727272727273,
+            "n": 4,
+            "per_task": {
+              "5ac01e77554299012d1db5ac": 0.0,
+              "5a7518cb55429916b0164259": 1.0,
+              "5ae471fa55429970de88d965": 1.0,
+              "5a89bb0b5542992e4fca83a0": 1.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.75,
+            "f1": 1.0,
+            "n": 4,
+            "per_task": {
+              "5ac01e77554299012d1db5ac": 0.0,
+              "5a7518cb55429916b0164259": 1.0,
+              "5ae471fa55429970de88d965": 1.0,
+              "5a89bb0b5542992e4fca83a0": 1.0
+            },
+            "usable": true
+          }
+        },
+        "selection": {
+          "base": "A",
+          "gate_only": "A",
+          "enhanced": "A"
+        },
+        "history": {
+          "attempt": 5,
+          "reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+          "train": {
+            "em": 0.75,
+            "f1": 0.9166666666666666,
+            "n": 8,
+            "per_task": {
+              "5adc393f5542996e685252e7": 0.0,
+              "5ae4890a5542995ad6573d60": 0.0,
+              "5a7f7b3b5542992097ad2f81": 1.0,
+              "5ae1fa2b5542997f29b3c1df": 1.0,
+              "5abf2e605542993fe9a41de4": 1.0,
+              "5ab3bb7b55429969a97a8198": 1.0,
+              "5abd4fe05542993062266c4e": 1.0,
+              "5ac09da45542996f0d89cc1d": 1.0
+            },
+            "usable": true
+          },
+          "gate": "not_needed",
+          "candidate": "a54f426ff77d9a4c4e62c8e16d9b0db1c2d299becc10019f4da50eec34ca85bb"
+        },
+        "test": {
+          "A": {
+            "em": 0.75,
+            "f1": 0.75,
+            "n": 4,
+            "per_task": {
+              "5a8887a055429938390d3f72": 1.0,
+              "5a7458ff55429979e2882918": 0.0,
+              "5ae09ec055429924de1b7116": 1.0,
+              "5a772c395542993735360207": 1.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.75,
+            "f1": 0.75,
+            "n": 4,
+            "per_task": {
+              "5a8887a055429938390d3f72": 1.0,
+              "5a7458ff55429979e2882918": 0.0,
+              "5ae09ec055429924de1b7116": 1.0,
+              "5a772c395542993735360207": 1.0
+            },
+            "usable": true
+          }
+        }
+      },
+      {
+        "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "B": "43b725d68bfca859a51a6b98708091109f8986f5fc1ef424da1eba52fa1d4ea9",
+        "C": null,
+        "D": null,
+        "gate_status": "not_needed",
+        "diagnosis_problem": null,
+        "supported_issues": 0,
+        "repair_eligible": false,
+        "missing_C": "no controller-supported harmful request",
+        "missing_D": "repair not permitted",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "index": 6,
+        "attempt": 6,
+        "proposal_reason": "Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.",
+        "dev": {
+          "A": {
+            "em": 0.75,
+            "f1": 0.782258064516129,
+            "n": 4,
+            "per_task": {
+              "5ade662155429975fa854ebd": 1.0,
+              "5a794119554299029c4b5f3c": 0.0,
+              "5ac29cf8554299218029dac2": 1.0,
+              "5ae82c3d55429952e35eaa75": 1.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.7,
+            "n": 4,
+            "per_task": {
+              "5ade662155429975fa854ebd": 0.0,
+              "5a794119554299029c4b5f3c": 0.0,
+              "5ac29cf8554299218029dac2": 1.0,
+              "5ae82c3d55429952e35eaa75": 1.0
+            },
+            "usable": true
+          }
+        },
+        "selection": {
+          "base": "A",
+          "gate_only": "A",
+          "enhanced": "A"
+        },
+        "history": {
+          "attempt": 6,
+          "reason": "Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.",
+          "train": {
+            "em": 0.75,
+            "f1": 0.9166666666666666,
+            "n": 8,
+            "per_task": {
+              "5adc393f5542996e685252e7": 0.0,
+              "5ae4890a5542995ad6573d60": 0.0,
+              "5a7f7b3b5542992097ad2f81": 1.0,
+              "5ae1fa2b5542997f29b3c1df": 1.0,
+              "5abf2e605542993fe9a41de4": 1.0,
+              "5ab3bb7b55429969a97a8198": 1.0,
+              "5abd4fe05542993062266c4e": 1.0,
+              "5ac09da45542996f0d89cc1d": 1.0
+            },
+            "usable": true
+          },
+          "gate": "not_needed",
+          "candidate": "43b725d68bfca859a51a6b98708091109f8986f5fc1ef424da1eba52fa1d4ea9"
+        },
+        "test": {
+          "A": {
+            "em": 0.25,
+            "f1": 0.5049019607843137,
+            "n": 4,
+            "per_task": {
+              "5ab51ddf5542990594ba9d11": 0.0,
+              "5a7b74485542997c3ec97190": 1.0,
+              "5adbd1d25542994650320bf6": 0.0,
+              "5a8ad6805542992d82986f93": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.25,
+            "f1": 0.5238095238095238,
+            "n": 4,
+            "per_task": {
+              "5ab51ddf5542990594ba9d11": 0.0,
+              "5a7b74485542997c3ec97190": 1.0,
+              "5adbd1d25542994650320bf6": 0.0,
+              "5a8ad6805542992d82986f93": 0.0
+            },
+            "usable": true
+          }
+        }
+      },
+      {
+        "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "B": "fedfb56b75aafaffa51a757429e3623382e5562b6a014d8a940e0a3bc2e3205e",
+        "C": null,
+        "D": null,
+        "gate_status": "not_needed",
+        "diagnosis_problem": null,
+        "supported_issues": 0,
+        "repair_eligible": false,
+        "missing_C": "no controller-supported harmful request",
+        "missing_D": "repair not permitted",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "index": 7,
+        "attempt": 7,
+        "proposal_reason": "Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.",
+        "dev": {
+          "A": {
+            "em": 0.25,
+            "f1": 0.775,
+            "n": 4,
+            "per_task": {
+              "5a7c99705542990527d554de": 0.0,
+              "5ae077735542993d6555eb6d": 0.0,
+              "5ae0819155429924de1b70ea": 1.0,
+              "5a88d7875542993b751ca876": 0.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.5,
+            "f1": 0.825,
+            "n": 4,
+            "per_task": {
+              "5a7c99705542990527d554de": 0.0,
+              "5ae077735542993d6555eb6d": 1.0,
+              "5ae0819155429924de1b70ea": 1.0,
+              "5a88d7875542993b751ca876": 0.0
+            },
+            "usable": true
+          }
+        },
+        "selection": {
+          "base": "B",
+          "gate_only": "B",
+          "enhanced": "B"
+        },
+        "history": {
+          "attempt": 7,
+          "reason": "Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.",
+          "train": {
+            "em": 0.75,
+            "f1": 0.9166666666666666,
+            "n": 8,
+            "per_task": {
+              "5adc393f5542996e685252e7": 0.0,
+              "5ae4890a5542995ad6573d60": 0.0,
+              "5a7f7b3b5542992097ad2f81": 1.0,
+              "5ae1fa2b5542997f29b3c1df": 1.0,
+              "5abf2e605542993fe9a41de4": 1.0,
+              "5ab3bb7b55429969a97a8198": 1.0,
+              "5abd4fe05542993062266c4e": 1.0,
+              "5ac09da45542996f0d89cc1d": 1.0
+            },
+            "usable": true
+          },
+          "gate": "not_needed",
+          "candidate": "fedfb56b75aafaffa51a757429e3623382e5562b6a014d8a940e0a3bc2e3205e"
+        },
+        "test": {
+          "A": {
+            "em": 0.75,
+            "f1": 0.8611111111111112,
+            "n": 4,
+            "per_task": {
+              "5a8c92dd554299653c1aa0c4": 0.0,
+              "5abbf64055429965836003bc": 1.0,
+              "5a7768cb5542993569682d88": 1.0,
+              "5ae75e335542991e8301cc70": 1.0
+            },
+            "usable": true
+          },
+          "B": {
+            "em": 0.75,
+            "f1": 0.75,
+            "n": 4,
+            "per_task": {
+              "5a8c92dd554299653c1aa0c4": 0.0,
+              "5abbf64055429965836003bc": 1.0,
+              "5a7768cb5542993569682d88": 1.0,
+              "5ae75e335542991e8301cc70": 1.0
+            },
+            "usable": true
+          }
+        }
+      }
+    ],
+    "actual_candidates": 8,
+    "all_proposals_included": true,
+    "elapsed_seconds": 1020.8859412500169,
+    "usage": {
+      "roles": {
+        "target": {
+          "finished": {
+            "input_tokens": 461985,
+            "output_tokens": 1058,
+            "cache_read_tokens": 149632,
+            "cache_write_tokens": 0,
+            "usage_entries": 200,
+            "usage_entries_missing_tokens": 0,
+            "sdk_cost_entries": 0,
+            "duplicate_usage_entries": 0,
+            "records": 200,
+            "finished_records": 200,
+            "failed_records": 0,
+            "sdk_cost_usd": null,
+            "cost_bases": []
+          }
+        },
+        "worker": {
+          "finished": {
+            "input_tokens": 181095,
+            "output_tokens": 9293,
+            "cache_read_tokens": 97408,
+            "cache_write_tokens": 0,
+            "usage_entries": 16,
+            "usage_entries_missing_tokens": 0,
+            "sdk_cost_entries": 0,
+            "duplicate_usage_entries": 0,
+            "records": 16,
+            "finished_records": 16,
+            "failed_records": 0,
+            "sdk_cost_usd": null,
+            "cost_bases": []
+          }
+        }
+      },
+      "total": {
+        "input_tokens": 643080,
+        "output_tokens": 10351,
+        "cache_read_tokens": 247040,
+        "cache_write_tokens": 0,
+        "usage_entries": 216,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 216,
+        "finished_records": 216,
+        "failed_records": 0,
+        "sdk_cost_usd": null,
+        "cost_bases": []
+      },
+      "gateway_actual_cost_usd": null,
+      "scope": "saved_trajectories"
+    }
+  },
+  "policies": {
+    "base": {
+      "accepted": 1,
+      "observed_bad_passes": 0,
+      "observed_good_B_blocked": 3,
+      "observed_bad_B_count": 0,
+      "observed_good_B_count": 3,
+      "test_correct": 16.0,
+      "test_f1_sum": 20.97664895017836,
+      "test_n": 32,
+      "selected_regressions": 0,
+      "test_em": 0.5,
+      "test_f1": 0.6555202796930738
+    },
+    "gate_only": {
+      "accepted": 1,
+      "observed_bad_passes": 0,
+      "observed_good_B_blocked": 3,
+      "observed_bad_B_count": 0,
+      "observed_good_B_count": 3,
+      "test_correct": 16.0,
+      "test_f1_sum": 20.97664895017836,
+      "test_n": 32,
+      "selected_regressions": 0,
+      "test_em": 0.5,
+      "test_f1": 0.6555202796930738
+    },
+    "enhanced": {
+      "accepted": 1,
+      "observed_bad_passes": 0,
+      "observed_good_B_blocked": 3,
+      "observed_bad_B_count": 0,
+      "observed_good_B_count": 3,
+      "test_correct": 16.0,
+      "test_f1_sum": 20.97664895017836,
+      "test_n": 32,
+      "selected_regressions": 0,
+      "test_em": 0.5,
+      "test_f1": 0.6555202796930738
+    }
+  },
+  "usage": {
+    "roles": {
+      "target": {
+        "finished": {
+          "input_tokens": 461985,
+          "output_tokens": 1058,
+          "cache_read_tokens": 149632,
+          "cache_write_tokens": 0,
+          "usage_entries": 200,
+          "usage_entries_missing_tokens": 0,
+          "sdk_cost_entries": 0,
+          "duplicate_usage_entries": 0,
+          "records": 200,
+          "finished_records": 200,
+          "failed_records": 0,
+          "sdk_cost_usd": null,
+          "cost_bases": []
+        }
+      },
+      "worker": {
+        "finished": {
+          "input_tokens": 181095,
+          "output_tokens": 9293,
+          "cache_read_tokens": 97408,
+          "cache_write_tokens": 0,
+          "usage_entries": 16,
+          "usage_entries_missing_tokens": 0,
+          "sdk_cost_entries": 0,
+          "duplicate_usage_entries": 0,
+          "records": 16,
+          "finished_records": 16,
+          "failed_records": 0,
+          "sdk_cost_usd": null,
+          "cost_bases": []
+        }
+      }
+    },
+    "total": {
+      "input_tokens": 643080,
+      "output_tokens": 10351,
+      "cache_read_tokens": 247040,
+      "cache_write_tokens": 0,
+      "usage_entries": 216,
+      "usage_entries_missing_tokens": 0,
+      "sdk_cost_entries": 0,
+      "duplicate_usage_entries": 0,
+      "records": 216,
+      "finished_records": 216,
+      "failed_records": 0,
+      "sdk_cost_usd": null,
+      "cost_bases": []
+    },
+    "gateway_actual_cost_usd": null,
+    "scope": "saved_trajectories"
+  },
+  "exposure": {
+    "overlap": 0,
+    "historical_task_ids": 192,
+    "excluded": 2,
+    "sources": [
+      {
+        "path": "results/RSI_ITERATIONS.index.json",
+        "sha256": "c6952da7e211bf592b4e7ff314419ba78e176af0be2e8e9bdb0f31098940cca8"
+      },
+      {
+        "path": "results/continuous-diagnosis-20261128/evidence.json",
+        "sha256": "d33018718b58d41495cfd00aeec1d80f4a91d14f639f97b83155de55c9bccf96"
+      },
+      {
+        "path": "results/continuous-diagnosis-20261128/plan.json",
+        "sha256": "a5ff98da102ee6d76fde569bfc4f3c0cf6e7a5683cc9b8a05a97b777713a99b4"
+      },
+      {
+        "path": "results/deepseek-unlimited-study.json",
+        "sha256": "3f51bed498363545b52a4caf91844016445087186f41db59fde11f1f199c482c"
+      },
+      {
+        "path": "results/evolution-annotations.json",
+        "sha256": "ccf7c403fdc128cd5046db6c09221346827cf4a3e4afc5d66dfb5dee9e643c36"
+      },
+      {
+        "path": "results/evolution-live-runs.json",
+        "sha256": "5106a8f8d686eecaaa5511daef4eaa57d1424820b6563b35e8aa37c001006d03"
+      },
+      {
+        "path": "results/evolution-live.json",
+        "sha256": "872b763c35d3585986af9df5574cb7e9e928d144a7afeb804b0922167587d889"
+      },
+      {
+        "path": "results/evolution-view-runs.json",
+        "sha256": "5238a067be82d6a99d3335594574a6006c1ec32db5f81d1cba9a16ae1757701f"
+      },
+      {
+        "path": "results/evolution-view.json",
+        "sha256": "f4c53dc4c794799bb6ceb278d079aaf762ca2983555659c0505ff79efa492a5f"
+      },
+      {
+        "path": "results/fixed-meta-diagnosis-20261128/evidence.json",
+        "sha256": "bc2729862a0667b1b62bc74fb66f031b7ffc1616a9ae2e2ef2b07b1341ba66fb"
+      },
+      {
+        "path": "results/fixed-meta-diagnosis-20261128-plan.json",
+        "sha256": "b0f092f96922d35b95ac930bcf210fb97e110ef4cd1a029b43a84c445389fa3c"
+      },
+      {
+        "path": "results/fixed-meta-diagnosis-v2-20261129/evidence.json",
+        "sha256": "50504f106522b1be88381b95c59641addfa38fab614ce8e0d16e2e42f2788eaa"
+      },
+      {
+        "path": "results/fixed-meta-diagnosis-v2-20261129-plan.json",
+        "sha256": "7f415ecbee247edb335f2eb693e0dad549250d1a510a4b490d1d971188662995"
+      },
+      {
+        "path": "results/four-round-hotpotqa.json",
+        "sha256": "33dc911ff89395174eb978b1411ba234d269435ed38f0d7417e65b9fb035492e"
+      },
+      {
+        "path": "results/local_validation/deepseek-api-check.json",
+        "sha256": "768486616a7443837df2458faa47f91bb3d4e149dd699afc44ffc62cfae4117f"
+      },
+      {
+        "path": "results/local_validation/deepseek-no-thinking-api-check.json",
+        "sha256": "e64010cfa4d9ee6c2aa18f293d1db72c4c2fa67dea252004540402aba0114a1d"
+      },
+      {
+        "path": "results/local_validation/deepseek-pilot-config.json",
+        "sha256": "3f6db1eadcb67693e094bd9215081ca533d4841fa514f357f6e3ffdfd78dd1e6"
+      },
+      {
+        "path": "results/local_validation/deepseek-unlimited-config.json",
+        "sha256": "ce3ee6f6a0404978497d86eae5c64fe4ffc2f618408aed6fea7c0659f67678c4"
+      },
+      {
+        "path": "results/local_validation/diagnosis-guard-validation.json",
+        "sha256": "e40a116310c1b949e9baf638621dbf02920e1651926bc0e720d5c76557333231"
+      },
+      {
+        "path": "results/local_validation/diagnosis-v2-preflight-20261129.json",
+        "sha256": "860c1003f22b2a3084cb04319d706d61ff5623679739b36c82c23679972c674e"
+      },
+      {
+        "path": "results/local_validation/diagnosis-v2-retrospective-selection.json",
+        "sha256": "b126fdd9b4afbc52cf24cebf3e16dcfd9c895f666db10984adc113dd7d37a2d6"
+      },
+      {
+        "path": "results/local_validation/docker-base-digest.json",
+        "sha256": "cdb8a6e3b72e4fb9e11a2a6e07dfdfa5adb0c0db9add7472a4fb3f3f1edeb200"
+      },
+      {
+        "path": "results/local_validation/iteration-journal-validation.json",
+        "sha256": "4d462761d317b779fa91dea230f6f1d6d83301f1d691c60ee72e8e5866cc2ae2"
+      },
+      {
+        "path": "results/local_validation/meta-harness-source-check.json",
+        "sha256": "3fc73ae2740df2b6f732a37e48fb4e60ab2fa4739a7def951454955ce56259fa"
+      },
+      {
+        "path": "results/local_validation/recursive-ca-rsi-validation.json",
+        "sha256": "73f8ff5c44b18f7dd5a1e076fbee1f1202e0471ae3a7800d35d0d1b3d8212ed1"
+      },
+      {
+        "path": "results/meta-harness-baseline.json",
+        "sha256": "9f11fed5af9ec0becd6f4233b82d7882d08a79fe840d117cb7c4372e568a2c61"
+      },
+      {
+        "path": "results/private/deepseek-none-frozen-tests/test-plan.json",
+        "sha256": "fa1099170424e1a93e4b3a36a2a1ebf2776da2a309fde34ebd5e49edcda52b35"
+      },
+      {
+        "path": "results/private/diagnosis-v2-retrospective-selection-20261129.json",
+        "sha256": "b126fdd9b4afbc52cf24cebf3e16dcfd9c895f666db10984adc113dd7d37a2d6"
+      },
+      {
+        "path": "results/private/diagnosis-v2-retrospective-selection.json",
+        "sha256": "b126fdd9b4afbc52cf24cebf3e16dcfd9c895f666db10984adc113dd7d37a2d6"
+      },
+      {
+        "path": "results/private/fixed-meta-diagnosis-20261128-manifest.json",
+        "sha256": "9b941e30622fea5bcd25b6523f4bd1ae0141c6ce6fe8e8bef37cfb16c618de4a"
+      },
+      {
+        "path": "results/private/fixed-meta-dry-run.json",
+        "sha256": "e0d50f571bc2b6b50592aec587176da6d177a4d40f0e36252ca4067655305fb2"
+      },
+      {
+        "path": "results/recursive-vs-base-20261128-activation-check.json",
+        "sha256": "d685b6aa46d3f446db6df544d19169deed50aca1bd3741e5c39b609faeaa9807"
+      },
+      {
+        "path": "results/recursive-vs-base-20261128-plan.json",
+        "sha256": "08c264607162d980d0ec7790c4c47757f54dbd6f2766b549153687e8adc31466"
+      },
+      {
+        "path": "results/recursive-vs-base-20261128.json",
+        "sha256": "152907679ef9a3ca6bd0e22d4a66b5b8af6a1d2478ee0628d21f6c8a0ebc6c14"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/VERIFICATION.json",
+        "sha256": "e08db07636dc0b7bda791defc080c6c14ea134441cb57734c8f05bde00a8664c"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/evidence-v0-quality-assumption.json",
+        "sha256": "71e5326d33fca9b1c7c937ae5885f63d6db403ed4b4941eda861a51c8446f4cd"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/evidence.json",
+        "sha256": "23d9a95f6981be513b3ca1fdca0e8cb7315170275d392ca74d064004ed87b52a"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/input-hashes.json",
+        "sha256": "15a2e0fb7d63255df8b9481010d6d8788a277092b56764ce43e6509c5564e25e"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/proposal-recovery-request.json",
+        "sha256": "e77a23fdd29dde626fab8de7e6c266ea58bf490ca54358c18aad78fd74aa95fe"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/proposal-recovery-response.json",
+        "sha256": "4739d87d05e4bf6cdf42837b4adb45dd0e5cb78a9b91958442790690fc036b47"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/proposal-recovery-usage.json",
+        "sha256": "5b508fa3bafd783ec099315d4cb9cf7a24f6e1cf887c8baae1e3e8ad794ad5c6"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/proposal-request.json",
+        "sha256": "6277f7077feed652cd81cd03e41e387e5cd4f6a48b74a9ddca62b1d26e8ad639"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/proposal-response.json",
+        "sha256": "202fe6c915fd691c889bdfd4d5b70d36e4bc60abb6fa58b3b2446e8a26b70391"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/proposal-usage.json",
+        "sha256": "0bc22799f4f8fd27e6d9c338b6a249913acf74ae131f83f449957f69a82f967a"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/proposal.json",
+        "sha256": "47b76768e5632dad4acad4875275e741aae0acb22f21147adc908640173a31a3"
+      },
+      {
+        "path": "results/rule-audit-pilot-20261128/run-status.json",
+        "sha256": "da545c3a4c3647b471e11aa379300f34a17a0004f63c1be608593898a1e77dce"
+      },
+      {
+        "path": "results/three-way-hotpotqa-comparison.json",
+        "sha256": "ef458076657d1f26186ad3858e62cc71ec9f60852455be190cc3c1f858a23f11"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/plan-precall-dd5aae570c9a.json",
+        "sha256": "dd5aae570c9ac60fd0803d25a1328255e7d3029b559a8c20067a688fcadc7865"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/plan.json",
+        "sha256": "6cf75f5fea71fef9c0b0fcdc8c451531ce7927401fdb0172eb364cf2fe0e4ccc"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/tasks.json",
+        "sha256": "a9b28ca269b7f32cd6f288faf0690f94232440870b73978b8921be967b6ea2af"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00001-study_train_baseline.json",
+        "sha256": "bbe325268216c9fb4bc00190b10c5588a670e218ef9dc96036255b44643451d2"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00002-worker.json",
+        "sha256": "4e33262c09741411f7b612ce51e7c6b0c26753c79b6c5fe4cc53b53062a5efc8"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00003-study_train_candidate.json",
+        "sha256": "a70081263a814f48ea1174f9663e4fb1d98ce91e7fe7e57fca3b8ca0ee8db9ab"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00004-worker.json",
+        "sha256": "5562f6e24855bd0adbf7cd28aaa1f0906798a9676010a0e0f3e0512c88132d08"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00005-worker.json",
+        "sha256": "ca008060ebae65a8128dfef96cbf644b311fb5921ed8a60a4e6facadb1d58afb"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00006-study_dev_A.json",
+        "sha256": "f4d9488b3281689267a49f75e923d1807825bc809b1f49b131e70c2616a32fa3"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00007-study_dev_B.json",
+        "sha256": "9124490091a1ed9065a7ec2218904d631eefbd6316806c5819d3d2589a0690b4"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00008-worker.json",
+        "sha256": "ef251160966790f444860581e9c16bf5524b0cae1faddb713aa568636fecadfc"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00009-study_train_candidate.json",
+        "sha256": "63d6883612459fdaddb9d6daca4cfd70fa561e3fb123cd00a5445672d8ca77f0"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00010-worker.json",
+        "sha256": "8b1a2e2f5f32eb54ccfe92979332cfbaed625f0ce75cd5bfdf2b93fa4fb3ee64"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00011-worker.json",
+        "sha256": "cc59b496187861854e4fab5095a88577af07a74df99e18c90e063f3603ca4375"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00012-study_dev_A.json",
+        "sha256": "363a483c81b8ddd3d2f60db707b04fc53067746223bd85ec0d8fd4487b812a3d"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00013-study_dev_B.json",
+        "sha256": "0a334ded34a038609db81dff7ce8baa33d0d24d7b77b67cd291780a9e5d63c6b"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00014-worker.json",
+        "sha256": "01a0d973b7c261026e653b5b7a920a9f51fe7ecb1322d5d01e17e06970e42365"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00015-study_train_candidate.json",
+        "sha256": "d4f2a87101321bc0ae43a716ea145cad9ff32461cea4a400454893e55064246c"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00016-worker.json",
+        "sha256": "c47659cabe725f3558e6fd435b8e6f6da5bd2ff22c2c5e072a7919da3d49d0a0"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00017-worker.json",
+        "sha256": "7db850f42c25266edba766f3bf0db52c09963b96e9baa8166a96693cc08147b8"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00018-study_dev_A.json",
+        "sha256": "12fa6b444c4bec151d2faeb41dde1704044cb37bac557968e5e9136c0b389c1f"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00019-study_dev_B.json",
+        "sha256": "4272e0e01940a38ca3656a261395a0c6c928fe8547a8b0a2a6719c46c707e92b"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00020-worker.json",
+        "sha256": "26dc0102dc82a006041c060bebe647c8d67ecf8d8eb97dc8011cfc6462ce2412"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00021-study_train_candidate.json",
+        "sha256": "13a8b2a7e76f32e9e8a1ec5e2955202bfded33577ec93cf0c256d34ff95995f8"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00022-worker.json",
+        "sha256": "a054d63aeffde591082d4b3d733790977d5508eaf5c5a9935c2ea61ad61947b7"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00023-worker.json",
+        "sha256": "ce7bafc529e299c3d8faf501e78b6e80650f0c127891171697ce6b6a4a5b12c8"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00024-study_dev_A.json",
+        "sha256": "892feb0d78a415d26f99721bd36d3ca14c5c2c27f3cfede13047ac7126124b1e"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00025-study_dev_B.json",
+        "sha256": "355e575e798b8f3f829efdd1dfa0ac7827b5866bd5fff5a59a150aa5332d2e42"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00026-worker.json",
+        "sha256": "011c803df15b323c6c57458174c182f54a7e2173a2dd91b96eca2e9a23466fbe"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00027-study_train_candidate.json",
+        "sha256": "3a692938dd72979a37d3fa03b15fed003697f0310029227a0437b9d18d3830e3"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00028-worker.json",
+        "sha256": "fb6a6bee7325559c67fd9206bb46f4ce8ddb9446354520b4c4fe953e54d933a4"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00029-worker.json",
+        "sha256": "e77b6630b37fe5b82a3bf217881b45b15bd900b835c58f07a87c862d718bd347"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00030-study_dev_A.json",
+        "sha256": "34023388e8b24b64e8aae02041759f1a0a3df2cf1b913aed563f567955dae875"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00031-study_dev_B.json",
+        "sha256": "f6e8493386eea8b78962996dbd06a90415e74afaf54dfd04858f378f812e3e6a"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00032-worker.json",
+        "sha256": "dbffcb42a91feabc4599cfc3e0cc0c03763514c3955571522e85b9a9ebbb7135"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00033-study_train_candidate.json",
+        "sha256": "0b792d3b0373d7099a56200681ce53603a7565bea304d3058d37de3d7ed82a40"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00034-worker.json",
+        "sha256": "68320ab64464cf24f57b73c0e1ecf67a6adc38e7e275aa1047e2dbfc53e7dc18"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00035-worker.json",
+        "sha256": "23c9045ae57aa0934e2b36025c9586766eb5d5c58249c932b96f655593afc5a6"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00036-study_dev_A.json",
+        "sha256": "3329182fcb3959d66afa82a1c5d5b17256d37665ce7843c80ccc231c6b034d95"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00037-study_dev_B.json",
+        "sha256": "421fd767a02f8bd1185f57e2c43d5bbf78e3099badc62017c72cdf45a564771c"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00038-worker.json",
+        "sha256": "ea6f65715039cb6282f4564bd54794803c77b43b9b4e9daf9cc27145892c339d"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00039-study_train_candidate.json",
+        "sha256": "cbd5249c89b5dcc01bb09520e5aae3febfb1e5d8bf35dc6d62be7ec4f0e0b53c"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00040-worker.json",
+        "sha256": "bdfd9641892aac33b601ba6390a1d8dcfb31740b63a31c4f1092a3b52e267a49"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00041-worker.json",
+        "sha256": "dfb8a3d2aacb5f2ede8201c4ecac5c7a6e1418bab5e00e6f5ed43a926578cbc6"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00042-study_dev_A.json",
+        "sha256": "18adbe46d8f187805c56fe44c35487b8d2b8e8206a2d26bec3d611a817f7e01e"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00043-study_dev_B.json",
+        "sha256": "0f8c97c4b0210242175e886208a6359ba47a0ebdae737dceab6b941fed9ab4ea"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00044-worker.json",
+        "sha256": "e18751000253cb10de8303f13a64f51cae93f84480de7be5f98824ee57a37a7c"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00045-study_train_candidate.json",
+        "sha256": "0c30bb965a79ee8305c9a17d047f551259cc91a94cdc3b22a3ffd2068a1e65be"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00046-worker.json",
+        "sha256": "1724de6c5cc02ba27662ce12619ac03ad4fb6c9e0c58c9ca4e2e48c82c201d92"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00047-worker.json",
+        "sha256": "423e929f4ec30eb003d452d4ebd6a0200ebecc9fba35102aab387fec852d06b2"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00048-study_dev_A.json",
+        "sha256": "b49326575c9ba2369a8c765e3bddfabea7da0a600e1cadd3f3e966a69abd73f4"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00049-study_dev_B.json",
+        "sha256": "7b1d13503e0911c84facf87ffe4b4eb4d7e30416a1a8ee4febc9af2e40b7e7c3"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00050-worker.json",
+        "sha256": "7d54036ae48928520943810a43a611b4da9e2b8755a51f004a5dc9ac65ea14d6"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00051-study_train_candidate.json",
+        "sha256": "48492866b8af9938c401ff2964799f44d325d25feaf950fd8feeeb3641063037"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00052-worker.json",
+        "sha256": "f2bdf9dc4c5cee8d7fc188a5939aae18d2292b940d19fbb5b1c84e542077150c"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00053-worker.json",
+        "sha256": "e59f9ab44bf98fb961ab32d464fa510f2313802c1af0cc16b851fdf3b788467e"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00054-study_dev_A.json",
+        "sha256": "a61b2aaba37238f3ba1327e6e6ac9bfe1d706e0dcccbdbec7e669891a5189c39"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00055-study_dev_B.json",
+        "sha256": "3386c6f8d0443326976197e39e7954f549c2dbe40c7c3c8c3e8c8280f023fb44"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00056-worker.json",
+        "sha256": "0929857f4080ef51d6d757c62f6b33ccc4dfcc0aa7e3585fd4f669e71583222f"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00057-study_train_candidate.json",
+        "sha256": "e4774465d942cf1145476721dee1fe5f52385c8ec7a76fa875e71d852201a6ec"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00058-worker.json",
+        "sha256": "c3dc7c45b3797ceb0946714ef9b4a8691ea5b475a2bf05b2b284b4294799812e"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00059-worker.json",
+        "sha256": "eed08337857615f088c2419d906320a6352556c9a1d48da13597f2012fce6032"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00060-study_dev_A.json",
+        "sha256": "c93a5ff7116f39c8d0aef741fdc7a576eb4edd3af849dc1bc9dfaf1b1be6015e"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00061-study_dev_B.json",
+        "sha256": "7c949a12907c5302d60e80fad605f9b83ac98282a537935ed21917084b61eead"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00062-study_test_A.json",
+        "sha256": "dc5bd2beb0b04cadd1cbb11442482c12c93220c7b3c3c4bfe914d5d52ef8ff7b"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00063-study_test_B.json",
+        "sha256": "c7d782111f913fd8338739e84695208376bca28415295830792d5e5cd9be5d90"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00064-study_test_A.json",
+        "sha256": "07cbf1cc8c60dba0d94d9431f4f3aa5cd2bac66bbf5df64c841bcbd5c263475c"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00065-study_test_B.json",
+        "sha256": "2192770cd9b2433d394c52ea63a11ce7751f2a88e6ab05d5a46685b767d49b5b"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00066-study_test_A.json",
+        "sha256": "132f4ca74791cb4c65e1855d44791ee7e07cf65fd284e0246cb63ea22ef6e9a3"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00067-study_test_B.json",
+        "sha256": "93c70a7d9131db713172213d65df275dee0d980a12697fc242e4be89590d6019"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00068-study_test_A.json",
+        "sha256": "3486717f18c9f9d24ac2cdbd6c9325d1558061513e71cd4885e40add9efea987"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00069-study_test_B.json",
+        "sha256": "c453ed2d7f76af810865390787af64f20f83c2706a7e9c518d46a25d5c91e69a"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00070-study_test_A.json",
+        "sha256": "2d339710d768e145adc5926a55a6c9d2c9f8940aede1b341526f33b0e444c74d"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00071-study_test_B.json",
+        "sha256": "5108d9e4d6046002948e4e5307af0f6d3b496d32a9fa5ca26d1220e75ca3cfeb"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00072-study_test_A.json",
+        "sha256": "f1eb4d8b51e13c626eb042f193b4e8e0c1738ab8f7d3d0aa90b36c0057c8ccf0"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00073-study_test_B.json",
+        "sha256": "4688c10a225bb75258d0347598762ee2364d9c4c6900423d9b3f4d901e3ae0d5"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00074-study_test_A.json",
+        "sha256": "feac77ae2cdb13defcb9a519cce3b4e73a6479e7f2dd4ec1925ad104e8f96457"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00075-study_test_B.json",
+        "sha256": "9c0b1bbf7e7395a02affd401e72390d454decad686f319b29a6a22cf2746d5df"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00076-study_test_A.json",
+        "sha256": "159c0e9561417acd390c972436ea686867b4f50ecc6525593f12292292748a2d"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00077-study_test_B.json",
+        "sha256": "a75cf453a24286e229d246e080b83292dd623b825546484fe91becbd1d0fa7aa"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00078-study_test_A.json",
+        "sha256": "e628e458ccb4f682e76923c8fce131ef9055eca9d824ce70ce6f640e4fc45ba0"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00079-study_test_B.json",
+        "sha256": "47cbe9dec102271c65314cd894a612ca8ed368711fbce035f4dd15c584028aed"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00080-study_test_A.json",
+        "sha256": "295cf36b6783842ef8381d0596c59f389c89f75c78b8d931fca8ff841277b17b"
+      },
+      {
+        "path": "runs/continuous_diagnosis_20261128/trajectories/00081-study_test_B.json",
+        "sha256": "635d63dcedef361fadb8736a54bba6c6aa24566dd49ca7564672adbd00abfbb8"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00001-recursive_protocol.json",
+        "sha256": "a5e0cc21cc40a6062a2248e4028a3b43e168d3f8b443f182d159090641126d22"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00002-train.json",
+        "sha256": "4b4357dd0928b903eed14da0f7fd803f6f0867d7eceea3eaf72fb9cfe34b2aaf"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00003-audit_baseline.json",
+        "sha256": "5c7520f264aa69a64b302889ae951713d2bf3cd34e5852f5b49d47e19670d10d"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00004-worker.json",
+        "sha256": "14dfe8213d3547415562f41b0585c861b91e4330c7e5c012d3886a7b5a9315c2"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00005-code_change.json",
+        "sha256": "1e05de03814ed966653333a9f305e458328a4b2bb4e87a65ad147de25fa5f017"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00006-repair_baseline.json",
+        "sha256": "5bd3aab05c9487836eb554c3ba0b9b9835e8595cf32b0ce617516b644d8fca70"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00007-repair_candidate.json",
+        "sha256": "86747d80c32ecdea911638bb8ecea64324c35c48ed97c3713b772b1f1cf912fd"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00008-worker.json",
+        "sha256": "4d36c6f842f8ecaea274305c04860ff8bf3e739ebfee9b38fa6bc0f277e58154"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00009-diagnosis.json",
+        "sha256": "0cfeca2c9589e17d5aa90b98bd78cda911001ea9f2a193846e19c28cc865967a"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00010-rule_intervention.json",
+        "sha256": "1365717cfc6be5c705629b8de485aecd0039cef7e23e5ede47b6093cc6546462"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00011-worker.json",
+        "sha256": "56832c2d92f916db1b0b4b9885b56c0f8571c33b913f3045de9e2c3f5ac7c955"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00012-code_change.json",
+        "sha256": "f0d7832208881ebfe24c3175f0f2317305fe3cd5406daca49ed159b49e9026dc"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00013-repair_check.json",
+        "sha256": "1fc102e7958003b70a982adab7d4d3b2bd199feecfea0b29997d54ba56695e15"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00014-rule_intervention.json",
+        "sha256": "e03dd3d2f7fbad09b430e3cd3f51745e2f0fd8e8e3f5d54ab9baffdd79492492"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00015-repair.json",
+        "sha256": "4ee3363bd39bebac8b5a74cc1feac0ed2c9ec448942e0321aafb8f726ce16258"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00016-audit_subset.json",
+        "sha256": "3754008da06be931e033facbf5b00f1f89eab6d0f549874787a7c82d069efde5"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00017-audit_subset.json",
+        "sha256": "dc3403e785bf3aeaa70e9514285d4052bbd4bf30fe4ef9461f28f4f44b94f3ab"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00018-audit_subset.json",
+        "sha256": "abc7a0b17bf598ab6af0642e2ed8b28d53238efcd822ee9313a0a3eee5d6e91b"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00019-audit_subset.json",
+        "sha256": "e0856e4d504d61f3556fd4109f2a8c3da104bd37a3b7e2b0b665b3b81ee7e930"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00020-audit_candidate.json",
+        "sha256": "951fb70fb25027744b19b6f940451349b3416953616885353a7439f4aa793fa5"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00021-audit.json",
+        "sha256": "9cf5068136a3169a1519069bc7d3d9e1aa7ffce70c611516df352807b0795c51"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00022-task_feedback.json",
+        "sha256": "e37e1e17404c947bd3c7b404754ec1d4b1dc63915a5dadeb6b981f1c8bba52df"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00023-meta_decision.json",
+        "sha256": "88a0b5a955d1f40963478fbfb116a8baae4c219bc05f77920b234f0db72cc3d2"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00024-decision.json",
+        "sha256": "6541f203380c058d69bd002b624811c6ff1f804285ccf9aa05b7e9ec0868c5f1"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00025-test.json",
+        "sha256": "bf27e03048bf62eec36da745bb9ef39b5f09f5b0da83f7db087931af47f4e161"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_v2_20261129/recursive_ca_rsi-miniagent-hotpotqa-20261129-000228-576508/trajectories/00001-recursive_protocol.json",
+        "sha256": "bd522c71dd8bf921499bb9c44da79b4a30fa860f664892a85c10c913c11875c2"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_v2_20261129/recursive_ca_rsi-miniagent-hotpotqa-20261129-000228-576508/trajectories/00002-train.json",
+        "sha256": "170c4d83e25c40d3fe190b0d8a08476d82ef9db19b4ea9a3d6f3883fcda495e4"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_v2_20261129/recursive_ca_rsi-miniagent-hotpotqa-20261129-000228-576508/trajectories/00003-audit_baseline.json",
+        "sha256": "178aed9094f4ff8a8e118cdcd2ad5ebcbdabac32919814ba84aadd80c4d9dd83"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_v2_20261129/recursive_ca_rsi-miniagent-hotpotqa-20261129-000228-576508/trajectories/00004-worker.json",
+        "sha256": "e25e1de6da433e9421d921110c6ae7e76c4609347fc285978b714debed9f32aa"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-180731-671911/trajectories/00001-train.json",
+        "sha256": "8729b2d02a71176175e29b62e0732668f00d2f1d76e8995871d5dc047ce41993"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-180731-671911/trajectories/00002-audit_baseline.json",
+        "sha256": "32bfdc77722c252882b1d184c37809b75d93a58ebd77128fb2d73bb85940bf75"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-180731-671911/trajectories/00003-worker.json",
+        "sha256": "96e881b652fe2d166f012004a1840dbb032f9e416b3240564339e2ef76334126"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-181251-381456/trajectories/00001-train.json",
+        "sha256": "f106c9d8c7a351366d16a2e71728e3708060d1734ab85c30936aa390627062db"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-181251-381456/trajectories/00002-audit_baseline.json",
+        "sha256": "1e74c6c0e620bbf2d2fd62ca39003214936a366ee45005061b96825c54972851"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-181251-381456/trajectories/00003-worker.json",
+        "sha256": "f248553893c96a7a1ae052b92cbeecd7a7246db24ddc6f555362a139fe0e2080"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-181251-381456/trajectories/00004-audit.json",
+        "sha256": "a8555312800696fc59eb5727a1db2c046c7592b11f7cc4ecf0dc529145878de7"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-181251-381456/trajectories/00005-decision.json",
+        "sha256": "36bd5c8378df74ab77972318939dc7629ea021f6a7072a5bdfd1fb549898d4ef"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-181251-381456/trajectories/00006-test.json",
+        "sha256": "26ab4eb87da2381eddd97479536d8d3030abbf0f2e93a0332bbfa9c0f85adb31"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00001-train.json",
+        "sha256": "7f4de3aca274a348ee8669a1fdfaa88b5ca9a0e6fc7fba06a7547e776e43083a"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00002-audit_baseline.json",
+        "sha256": "0c0d72688b21c53db5a6acd080276096f45d9f81e212f244515b4368300f53f1"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00003-worker.json",
+        "sha256": "ef62c28a9260b02f6640669f43ca1bc7bca8c0ecf70dbdf46940779328736661"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00004-audit_candidate.json",
+        "sha256": "0e40c59e670b2940ed93ff95154c77770613690692d4bf62ae739d12863c8c31"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00005-audit_subset.json",
+        "sha256": "498aff73cd4ace825dd3ef5bcfc68b258cb1a75085981dc226dc727ff02c0dd4"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00006-audit_subset.json",
+        "sha256": "c5e8b3b71ca252f1822a485c90f9da2e30d657af1b5d6025951d0591487d9fba"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00007-audit.json",
+        "sha256": "6f796d1746ee7ca573b03208e0dfb29eb3ca517a8c2261937a49f466bd336935"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00008-decision.json",
+        "sha256": "888c5e927c86bca0b4c8274198e170c1c1bb2d44cd3383805025ba4af4a580c6"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/ca_rsi-miniagent-hotpotqa-20261127-182117-253432/trajectories/00009-test.json",
+        "sha256": "f77095e7ce70ec433d592c0f626a6cf19bf61a33129f4d3edeb9bd992d2bfac5"
+      },
+      {
+        "path": "runs/hotpotqa_pilot/shared-candidate-tests/evaluation-miniagent-hotpotqa-20261127-183044-698897/trajectories/000002-test.json",
+        "sha256": "435838ef1d1abcba5b5ae16e01fb97926c4ed9590031ce1ead949cccd4b5fe37"
+      },
+      {
+        "path": "runs/meta_harness_hotpotqa_pilot/meta_harness-miniagent-hotpotqa-20261127-183624-453530/trajectories/00001-baseline.json",
+        "sha256": "1d1a0bb415001e4a346ebd08e3390be02a990d43c344ccfab3a1b762e5caabb9"
+      },
+      {
+        "path": "runs/meta_harness_hotpotqa_pilot/meta_harness-miniagent-hotpotqa-20261127-183624-453530/trajectories/00002-scores.json",
+        "sha256": "65943aff4737c904616e2e0d43f6f31cad603bed3056a47c77d44d584d00df65"
+      },
+      {
+        "path": "runs/meta_harness_hotpotqa_pilot/meta_harness-miniagent-hotpotqa-20261127-183624-453530/trajectories/00003-worker.json",
+        "sha256": "d742e218e4f71f591ba68b9b8421c6bc78371de434f70da3bb4974e54dd6a695"
+      },
+      {
+        "path": "runs/meta_harness_hotpotqa_pilot/meta_harness-miniagent-hotpotqa-20261127-183624-453530/trajectories/00004-candidate.json",
+        "sha256": "259263f355368eefc5a5050e0eb80707602ff828dfdb297747ec029bdf4ff53d"
+      },
+      {
+        "path": "runs/meta_harness_hotpotqa_pilot/meta_harness-miniagent-hotpotqa-20261127-183624-453530/trajectories/00005-decision.json",
+        "sha256": "0ebbe5e1f642cd5572883f1a292b0bff7c222ff630f477e1800cddf853623a6f"
+      },
+      {
+        "path": "runs/meta_harness_hotpotqa_pilot/meta_harness-miniagent-hotpotqa-20261127-183624-453530/trajectories/00006-decision.json",
+        "sha256": "adac8738df8e8e8fcda72c715fa75b61d3c811c7063307812a5d78bc6b136e9a"
+      },
+      {
+        "path": "runs/meta_harness_hotpotqa_pilot/meta_harness-miniagent-hotpotqa-20261127-183624-453530/trajectories/00007-test.json",
+        "sha256": "5842fd3682959f98804667e914c0fad88f69b36ca2106935c52514cdbd1e14d3"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00001-train.json",
+        "sha256": "5a5125cee842975133fdd5483d89bb45d644971996937a631f9dee864a773e02"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00002-audit_baseline.json",
+        "sha256": "86d5f6c2c34a29a2a65d1bf7181ab94ee35186fc67327bc132d3d01038668d1d"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00003-worker.json",
+        "sha256": "8adc47a04600fe7881a39eb84072872df4f2ce013cf599ba1158588582dafd1b"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00004-audit_candidate.json",
+        "sha256": "22156f967bfe460b71093f0e1698d9700f5b3b727d373333013bffb0243ca0f2"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00005-audit_subset.json",
+        "sha256": "aade58993e55df2dda34e8fedb96ba923e458f517562d765bbaa5559a9fa80fe"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00006-audit_subset.json",
+        "sha256": "4423523894f8bd46aca191fff9c093e383c35ba21ac97e4d70a1189572f62cbd"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00007-audit.json",
+        "sha256": "867948d0dcf05259078f6e44c6883a24767b1ce7c6728f906c6a5c7041e41847"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00008-train.json",
+        "sha256": "e9e3bfe7896f821b63f1ac3527e89f0140d2dfb118d19a79dec56ea5a0ce1a5c"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00009-audit_baseline.json",
+        "sha256": "665c15796fd48e5967430f2fd6b309979edf6434ce6564174b4a42d7ed34697a"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00010-worker.json",
+        "sha256": "7cf8347aa2b07c6b21cff403f8ef53092b4086db4ddcb754a546937a9f98e42e"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00011-audit_candidate.json",
+        "sha256": "49b55d15a7127cd479ff2e9085f1f95ede38750a41c9a251282bc83bc052a486"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00012-audit_subset.json",
+        "sha256": "3e3e129df17276f3713753722115f2124f5981dc342cd0cd85b576e77bc2899a"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00013-audit_subset.json",
+        "sha256": "83cc47092574342d14413215f815790511d25d3d5dde7e3a5fb15beceee2d91e"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00014-audit_subset.json",
+        "sha256": "220a4aba5c3d0bbea55d284cbccd0695c3837deb5c087d49efc7c770ddf7833b"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00015-audit_subset.json",
+        "sha256": "08659b16f8fae209bd66345ab6a3c2f6093cf08e688862e95d121fe86a0a69e5"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00016-audit_subset.json",
+        "sha256": "10f670104bd9523bffd4f2ad89642bb70ea621818da30087596b073596f61f91"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00017-audit_subset.json",
+        "sha256": "b564c999e54357711a6a387105b0ae8dc3de17fdf840fa0edf87b1e6763f8147"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00018-retention_baseline.json",
+        "sha256": "adbfb58fc288794ed008b69c00ddb04ef41dbd6d2720f0116895c9460c71260d"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00019-retention_candidate.json",
+        "sha256": "2a36453ba4e876a328a088dd889bc20b315f0ece727d401dd1067da50a404334"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00020-audit.json",
+        "sha256": "826ed39cd272fccb26b6d35c49644b0a5c55db5d332ece18375537142196fb1f"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00021-train.json",
+        "sha256": "36cf8cd8f8a147d7b9eaf919ecbd7712613f6d823da5bab520e9aa51c7c25ed7"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00022-audit_baseline.json",
+        "sha256": "0aa7f4d0edd4c7879d6968f7efe8afc3bb94fa24c14c63298d44a7e145d17d0c"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00023-worker.json",
+        "sha256": "25013cfbde86b084045822809a680240b81015e30afe871c2855085f0530ba6f"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00024-audit_candidate.json",
+        "sha256": "694c7c5b026af7805592c3be952f908cee4d3d951a38ec17dd29c1325cb8866b"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00025-audit_subset.json",
+        "sha256": "832cce5807a7afcef8cb1c69cbd9728b41bd2235f7f15d0637a062ce4ca135cc"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00026-audit_subset.json",
+        "sha256": "4dc6082b6c8b0a6ceeaa052f5240b5237ea2575671683892bdf09118b759a0ce"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00027-audit_subset.json",
+        "sha256": "eaad5852162657aaab573b3a5a0dedea92942b65163fdb4d83ac66ed2d8b3aaf"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00028-audit_subset.json",
+        "sha256": "f0e6df6c87e31ea49e7d5b352f146e793363f14b97fb65997fb8925f48d267d7"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00029-audit_subset.json",
+        "sha256": "6f79861e975d5fcc521c81d8eeeb7d75834e08f2d08d0aca7838bf223de6eac6"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00030-audit_subset.json",
+        "sha256": "03c762f0510ecb2b6a586e036c8697692e0b982722e23b8235407eb6aa68f4d4"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00031-retention_baseline.json",
+        "sha256": "356d6c8157e3dfbb53860cf4233639abdf6c50d5e7407de7722a28f7f1f4f201"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00032-retention_candidate.json",
+        "sha256": "b4b9d9b737715ddc9eff96455797f9368bca5d1cd69c43b4ab6cc9d47c7ecce8"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00033-audit.json",
+        "sha256": "35fdafcb04257cff65cc92a2c4c01b975c9f58f85297b873dc79a40bb97a08fb"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00034-train.json",
+        "sha256": "297e00249056bef5bb4e45f66a6100300512e91365c6f38484377bb2955d5669"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00035-audit_baseline.json",
+        "sha256": "80cd86a2ff154244ee848b588189a9c1ac2818f1b9a2fc0bdc600fabc07cd4f0"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00036-worker.json",
+        "sha256": "39b964fb640369003f837261dc865cbda16cc49efde383e187525dd8c5568f0b"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00037-audit.json",
+        "sha256": "0d865791df94b4e91c36978b25897774cc761653970d2c8ab1d6b9c75844886e"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00038-decision.json",
+        "sha256": "8ebf675b3434304491a066c51c1bd983fcbecfa6899693498c191a80ad2e3843"
+      },
+      {
+        "path": "runs/study/ca_rsi/seed-43/ca_rsi-miniagent-hotpotqa-20261127-193749-026674/trajectories/00039-test.json",
+        "sha256": "9c803b6591160245edefa26e19efc103c087120ed077dc74d607259f0f3b7c8a"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00001-baseline.json",
+        "sha256": "610ac905fe97986108062741417c916294236816ea169ab36e3b616a3fcfd0ec"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00002-scores.json",
+        "sha256": "65943aff4737c904616e2e0d43f6f31cad603bed3056a47c77d44d584d00df65"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00003-worker.json",
+        "sha256": "85d880a9b47c8297e8831d14da67c754a5468aeb7db3a43aae57b7757ba6f18f"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00004-candidate.json",
+        "sha256": "194c9e00960da285f7c1c06e63c8d84083a0eef50ec41211fbd6733809b05780"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00005-decision.json",
+        "sha256": "6348dd698bd6f9daccadda24e225ff3812e13e0ac6cb1d7971963851f7a640c7"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00006-worker.json",
+        "sha256": "5363d5548619dfa1c857757a315f03d79fd3d5254d0484e4358d829a444c43c6"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00007-candidate.json",
+        "sha256": "386b319958a47da994e1c4df2d1335f17cb75f2c7b569dee5bf03484074f32c6"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00008-decision.json",
+        "sha256": "76b1e9089ab864b8d1414bdabc9aed7f5c124ae5c1b4ca065ad7904f3bfe1979"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00009-worker.json",
+        "sha256": "2057100e67e7e596e535a33299c4197b0e414ab6669de286129a1e4df1aaeba2"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00010-decision.json",
+        "sha256": "dea20d9c9a80409f3a3659417420ceffd063a3cebc048596c5a6b00d01e4d2ad"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00011-worker.json",
+        "sha256": "1b2af8590a4385709b232c2491bc875fbea71daf76bf94bbb93b380814bf8ea3"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00012-candidate.json",
+        "sha256": "8ce247377d4c005c640517d39d48f10e9e48d57c471ff9d6aab2981de2039ab3"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00013-decision.json",
+        "sha256": "8b7a88f039139356cf738491ebc14297c1717c57118a7a4703b27c35380313dc"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00014-decision.json",
+        "sha256": "a7039794062ed7aebeea9d41a22f46ce24ac14e92219bac4951ffd2121e9e745"
+      },
+      {
+        "path": "runs/study/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261127-193656-488919/trajectories/00015-test.json",
+        "sha256": "a63595d056047985c96143a4f0e86a3dad4a8f7f1b097372800c4b86bff99683"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00001-baseline.json",
+        "sha256": "d99be462468231bdfb33c843d2ed9b6487880cb94a4f3b2e1f02d5a8c72f97fa"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00002-scores.json",
+        "sha256": "22b3426e6097d116d43dd9f1724dd0d813caad18e6ede74d8ea682d1927869d7"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00003-worker.json",
+        "sha256": "c3f7a4ce7e780887b74589ab9beb655bf7512772b86840b7c981925a6312d62b"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00004-candidate.json",
+        "sha256": "7928b7616f6e5f1d63748ae0f12a21213f89bf508c2b2c097a35b32e647ba012"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00005-decision.json",
+        "sha256": "860b04a14dac421322e48e71b25081a41739f6a27a1ec6de91c5ad6db5b22d69"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00006-worker.json",
+        "sha256": "f8e0d542b64546144c674275ade15c068bc1ef7759910f6425978434d7cf7a4d"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00007-candidate.json",
+        "sha256": "14367607eeb8b945e5780d42bb4db21c692f8aa313bad07c31bb53be5c71eb21"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00008-decision.json",
+        "sha256": "eb1a597a84aefd3ca9de3adda3b6a078197607608d524a2c4c45d9db57eeb7b3"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00009-worker.json",
+        "sha256": "aca1185d3bfb85f067ff8e750e002b79af12f252d5f2fdfa6e8ada79565047ba"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00010-decision.json",
+        "sha256": "2965fd93b0c6f3fdb042b33623b4da25519201ae22dab7e79255516fb68c55e8"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00011-worker.json",
+        "sha256": "9ddfee631a761e6b0072dfe5decc9373e8753c5b6683f8d6d0b7bb568e99fdeb"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00012-recovery.json",
+        "sha256": "2885e4518b86c7506d0fa42185e8e6771b3bb423f250e25907d59f6d5ea132a1"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00013-worker.json",
+        "sha256": "abdf9deec70f6bd5a699ad8ce7d27a3d20909ce199d5ff23963b174a0215e17b"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00014-decision.json",
+        "sha256": "0ef08ebf10baafd52074cce6ccccea8be40e1eb777737e73c4ca23330754e56c"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00015-decision.json",
+        "sha256": "24de3008c363eec3b3bd0c0f08489683e84fdfcb6fcf502daf710351b8f48ddc"
+      },
+      {
+        "path": "runs/study_20261128/meta_harness/seed-43/meta_harness-miniagent-hotpotqa-20261128-163106-609439/trajectories/00016-test.json",
+        "sha256": "8cc00cdde889f7df8b7db797ca1eb12367372b1ac3b3e24d0ebb7bc3f5613c6d"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00001-recursive_protocol.json",
+        "sha256": "9f42c1d8cabc1272c17aac40be946bf6f14aee7000c8176cba07fb356c227747"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00002-train.json",
+        "sha256": "247b2cda88fd0d1a3f513b4bfd5c10cbc6fa31efcb32d819aa554ee31bc5c1ee"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00003-audit_baseline.json",
+        "sha256": "1cc50eee77c8359db04baeda7f3fed41640e6327683a0b60a1fb933f5304affc"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00004-worker.json",
+        "sha256": "b4613c0a1c6bab26022324439b56bf34ab08e2bb8992f173f32472a390e49cc3"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00005-repair_baseline.json",
+        "sha256": "1ac00f55251a4ae51d5b1dbd3a101a5b8eaeba0251ab4fb799bba3c5daa36db5"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00006-repair_candidate.json",
+        "sha256": "11aebf05a1aa2cac64346f6d986ff65e97c55d9f932aaf4bb928e47f8ca44861"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00007-worker.json",
+        "sha256": "136705973abf29609bb1d5d044bfdede976764e64fe709b2c9d0a3a5fe5ceeed"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00008-diagnosis.json",
+        "sha256": "9e43a3fa0241301061db7ed50f5312810bbde208e900c1d9a0dc399c718c3b56"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00009-worker.json",
+        "sha256": "ad5053f6b412beaed7bdb172d14d2b33672f88f65bb4f62cbf9d7a629b7db5e9"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00010-repair_check.json",
+        "sha256": "7011c790dcad4bbacbbe90675c226bbbeac419a99e6bc6da4df1873161db38a5"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00011-repair.json",
+        "sha256": "14331782b907cb526077d11c1c2f0a1e7e00f5461154c221fa1a52e5e1553f4f"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00012-audit_subset.json",
+        "sha256": "b55c36f9bb503dae6997a24de63d3b617cbdea017d351dcb852a458ddf93a257"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00013-audit_subset.json",
+        "sha256": "3b88b092de7252a0b8fbe0db76cb3ac3adfac2051563160af145041e2ce7e041"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00014-audit_subset.json",
+        "sha256": "9d01f06e322571f87cd2be055c66bb6163c1ed6d24c425bb2358c27524765b20"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00015-audit_subset.json",
+        "sha256": "c8e2763109fa398b467185c9fcd696d8ebb703d2e0e42f359178de52703568b8"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00016-audit_candidate.json",
+        "sha256": "e53fadf73129b51f4439b1411437665629b2bffe235651041a465f759f322db0"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00017-audit.json",
+        "sha256": "15212ea711cb483e8f95f68cc4127bc1b15944ab8ed2034aec84e60b32073725"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00018-task_feedback.json",
+        "sha256": "efca1e754b0ae1bd6103e81ebe74174dfb6953d3348b84fb0e1c0ad02598844f"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00019-worker.json",
+        "sha256": "8a6438e277dfb92c8fa2e321469ac05c3f0bf1446a6d7d33772da92c12ed2914"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00020-meta_probe_train.json",
+        "sha256": "ee0048e6d3fb8dfc0599d8e751c69a4dcf82a9f98306fe460e2838db2aa02cef"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00021-meta_probe_baseline.json",
+        "sha256": "08cb9d4f683ff817e3e314ac83bc7d3c70bfaa971c59f531bd2e6221059cf669"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00022-worker.json",
+        "sha256": "10e424e1df4780c461a5d24db938803b99d198846d49e016c5619bf4a2d53a3c"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00023-meta_probe_result.json",
+        "sha256": "ec1a8f9e8ce86f8cc0bfdd77730b7276ffd192f60f77e0bcc9869e8643d04af4"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00024-worker.json",
+        "sha256": "f50a12495f4862dc4829be2c1690fd9c0dc748b2473303b938b5d2ffa696c0ce"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00025-meta_probe_result.json",
+        "sha256": "bc6ec0fcb2963133084d7bf59ed63c51fedc2d582ce28b9682b803b60731f1e3"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00026-worker.json",
+        "sha256": "bc48f1a9c97bb62e4de92a951004f8ccbff8129474c0ffda6e7e75d20c267db0"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00027-meta_probe_result.json",
+        "sha256": "f34b4cca5b88e11e19fb307950baec03f30ced03d5fb1f9504523bf5fd4e48ce"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00028-worker.json",
+        "sha256": "5b2aeece121b3647af97c62180ef2b37407a190e2c949c17f6f6f40a2553b911"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00029-meta_decision.json",
+        "sha256": "61f8a2ec5109f19cf8fb79908b4b1c1fd3bf9939ddd3bb8cbfd60b2e12f7b3ac"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00030-audit_baseline.json",
+        "sha256": "9ba0545d60b39f62bbb906e922414801fa1adff3606851df29d0e1a86fcb2257"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00031-worker.json",
+        "sha256": "3c17ba3ae2ee53c45254bf7b29fa756eddb2fd284b76161cd322c305692b166d"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00032-repair_baseline.json",
+        "sha256": "3fe9597b5d1aa4b93b5e3bdbe7829e86e484405db4236c03b902cb9067eb42dc"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00033-repair_candidate.json",
+        "sha256": "1be80f14ab0adf294db0d6631143e57a2370144d2a4a4afe747a704baa9df0f4"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00034-worker.json",
+        "sha256": "df1a62b484d97e29d423bc2de4014c5f97de86c2f6c8a1851652554bc0720d60"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00035-diagnosis.json",
+        "sha256": "f5f5d8283f5acfdd801396164405d393b47878ce2be38721aca385a07d9f91a6"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00036-worker.json",
+        "sha256": "06c22fab475e71e49759ab923495d234dbd59a9259a4c37bbff81d1e736edf39"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00037-repair_check.json",
+        "sha256": "d06819d5df8aee1d0ed051e30fecf041651d241f40cf7698ea9682752bf1cd93"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00038-repair.json",
+        "sha256": "0ffc6ed1fb3e0c8c9be4b6772d9db2dd9826fffd10dee467f48c7e05a55dc25d"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00039-audit_candidate.json",
+        "sha256": "fb3b9b6f2b045e9b08c710356b362ad6e60efc0b60e20dbce64f04f61ea10c9c"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00040-audit.json",
+        "sha256": "8820f32bd00d277248cf4252125879c11d74f127d2e248421db385c6aeb20f93"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00041-task_feedback.json",
+        "sha256": "24e0d18ebd27a93596548fa36a1cd73aa648f721cebe8e8d714ca3995ad7c8a6"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00042-worker.json",
+        "sha256": "29d60741d5500baeb0c69974821fa1e7d74374782a8ffaa29e63c119f7faba9b"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00043-meta_probe_train.json",
+        "sha256": "6fdb7c1c0531328d958049c59af440a8ff0a5edbd7ed122e19dc5fef826723a5"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00044-meta_probe_baseline.json",
+        "sha256": "b6673d2e954b533e6ff694b25ded23d7d4726302d2b351bc7997d5ab9a23b036"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00045-worker.json",
+        "sha256": "a2f7d1de3268f7b29cc895448afe48c099cf67cfd82f839bf531d03175575008"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00046-meta_probe_result.json",
+        "sha256": "902ff4704f8ae59dd4196117f3051ee656ff54e3d53e8cd18e62c403f22ef9b8"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00047-worker.json",
+        "sha256": "d8f4305a538a45b28d9f4b8c4a377b043742ae0c6fabf62d85712ebd9f6a2f9e"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00048-meta_probe_result.json",
+        "sha256": "805dcd16750a836038604cb015c5b2cc0543b07d29cec015038d1b458b546c54"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00049-worker.json",
+        "sha256": "925a3ade4d85d1ac6772bc73929d6908e279498f0435b8d69ca7f5cb1a42f441"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00050-meta_probe_result.json",
+        "sha256": "b994f313c16f8e9d970e15dd3b288c88220fb7a9a6a36ccf928f37bf0c21a624"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00051-worker.json",
+        "sha256": "5c373d16978a60e0e844b62be108e30120178065c2e7bc6fafab1095a7efa397"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00052-meta_probe_result.json",
+        "sha256": "b6d26cf8f6434f8afe7314ced6f60763fa857a437ae0fe3d562ad51d15d17e91"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00053-meta_decision.json",
+        "sha256": "163da36c834c8058bafe14cf9d0346b63f3862b0b0e74e4a18278e024e6af817"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00054-audit_baseline.json",
+        "sha256": "8c47680326ed779b6d205d0222563911755fad6936c3c8fc5cc59027f18a0271"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00055-worker.json",
+        "sha256": "1f2d49a1b06fa98b9bb97b418f4caed015289312881cdd3b5a891353eb690461"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00056-repair_baseline.json",
+        "sha256": "450c5054c069780a0038ecc0d6761fd3f2bb74997b93e08a04c552e0a3c062e5"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00057-repair_candidate.json",
+        "sha256": "ea396e2cc624b7824288f437f3a2fa4ad9ec8100ce1770ba12edee25fd846ecf"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00058-worker.json",
+        "sha256": "90eb932fb0ea30247f0e809df566748071cace7052b1a5be33852ba6fe04a542"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00059-diagnosis.json",
+        "sha256": "eef98675af2a9d53eaecae7f7e30b3e508abeabc7f78910f90bac7a11ffb9941"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00060-worker.json",
+        "sha256": "bdbd41ffc5f083b8f6a27ae222bb7083e2310d785e5d8893d304dab04c21548d"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00061-repair_check.json",
+        "sha256": "5b4fc986849f215278ab0fe7d2e151bf4d9c56688eb621245975cea470e38061"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00062-repair.json",
+        "sha256": "96a047d3b492c0186ec5085b309e7d50f5deaadbf8549792c52e1ee548f2c8e1"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00063-audit_candidate.json",
+        "sha256": "cf78a53c37917a18ff8eeff8faccdcdab78d38ab1fd335be6b90894515b767f0"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00064-retention_baseline.json",
+        "sha256": "1f45f821a849fd3e579ee69dfe4146eb1b0929588d3f2cb337b9749007e0f136"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00065-retention_candidate.json",
+        "sha256": "77d98992c23a67c815909e43157823ade95c817a63726f833aeeaa16a68234b8"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00066-audit.json",
+        "sha256": "ea3841a3401fa913e1dde72b6607def42d625b37eeaeb3c827c7c78fc77e816a"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00067-train.json",
+        "sha256": "b6a8b234e4a72b038db883bf2ddad2d00a12722e54f8e1cdc09ad6ffb3ccc9e5"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00068-task_feedback.json",
+        "sha256": "a03879035ef176aea536ec273c1dbebefff1adc9f5a26f40f9cbd6cb51bacda8"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00069-worker.json",
+        "sha256": "193fcbadf6d56a4fba5ef60fe68bf61da7ed67d2536f502c5b8f6cace4349c9c"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00070-meta_probe_train.json",
+        "sha256": "6d3f9d44705ec57bd7b3e142c56a68b5204e22b2677dc8f877aa32958b1f2af7"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00071-meta_probe_baseline.json",
+        "sha256": "5cb295b194509f85adfc85428c84ed2153409f0e2daebae3b00545e0c84533a0"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00072-worker.json",
+        "sha256": "22c1f13cf994ec17d32ce8a275550d3f6ec5adcc8528ea0a237f886714720f48"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00073-meta_probe_result.json",
+        "sha256": "9683701d09c8c89e33438c200ae95f5ff93da37017687b78061ae6a5daf0f5da"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00074-worker.json",
+        "sha256": "2ec7872450bbe1e5e80f379e7836b7a0d51ab322e33c8e343189fd59942ed5c6"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00075-meta_probe_result.json",
+        "sha256": "e95975f66cd39cc442c63a73d1d22eddfaa4680e94dee2a557412599a05714bc"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00076-worker.json",
+        "sha256": "c54651243559054559d1b0684e13c32fd31c38c307ea32149f3283ed230d3a04"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00077-meta_probe_result.json",
+        "sha256": "40e37b5eefabf646666612b714eb0672e9240b62dfe4a49c802eb556924ec605"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00078-worker.json",
+        "sha256": "236c856111b57d041af686e6c6a578163f02978b22e6d4c9d33748a944c45a73"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00079-meta_probe_result.json",
+        "sha256": "ea34081f4d70a0e8733d256725231f1294ee3a0389e00c0cdf8e234d43b7b903"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00080-meta_decision.json",
+        "sha256": "855eb11243e00d170fe464e7bd53b425b371f9286304b48d2b26b133382c7cc5"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00081-audit_baseline.json",
+        "sha256": "ee2585e2ca995a6107fef62c28a52a09ae33d0c5bd1e01e3a8b108bdeb5871f4"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00082-worker.json",
+        "sha256": "56187e49a4422526e8301bbbff22a75fab361d7ec2d8965367141b088c2481d0"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00083-audit.json",
+        "sha256": "b954e6aede4f88185a1e1b62e8faea330e59cda253d4d0942815f3030402934f"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00084-task_feedback.json",
+        "sha256": "b75f46e7149ba6e8d853d2caa8f782ae3ac29599846aa0f9f5ed55083e0c3ee3"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00085-worker.json",
+        "sha256": "007382c85d8150209282dd793043b5c6e6d145e2c25e76ae46e7f8f103342026"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00086-meta_decision.json",
+        "sha256": "b22a5d6f8c2547859e151fa4d77dbb6e3e841b7dcb4caed773198846799b64f5"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00087-decision.json",
+        "sha256": "27e4e2891966ea9cd1a3a11d6eb869b35d7daee5657182199475e9ae1a0d429e"
+      },
+      {
+        "path": "runs/study_20261128/recursive_ca_rsi/seed-43/recursive_ca_rsi-miniagent-hotpotqa-20261128-163113-702609/trajectories/00088-test.json",
+        "sha256": "3655fd171b0875cc717a0b73a308857abfd33b6b54b3889ef0bed5be9cbfcd4e"
+      }
+    ]
+  },
+  "events": [
+    {
+      "record": "00003-code_change.json",
+      "step": 0,
+      "phase": "task_proposal",
+      "actor": "Meta",
+      "subject": "Task",
+      "before_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "parent_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "candidate_id": "36cf30c98ef6ff93308cd69c7af15f176d8f116cbd69f48fc254665e82d97936",
+      "worker_snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "worker_agent": "miniagent",
+      "worker_model": "DeepSeek-V4-Flash",
+      "changes": [
+        {
+          "path": "agent.yaml",
+          "operation": "modify",
+          "component": "config",
+          "diff": "--- before/agent.yaml\n+++ after/agent.yaml\n@@ -3,7 +3,8 @@\n   extract: prompts/extract.md\n tools:\n   - shell\n-middlewares: []\n+middlewares:\n+  - answer_audit\n skills:\n   - main\n sub_agents: []\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "middleware/answer_audit.py",
+          "operation": "add",
+          "component": "code",
+          "diff": "--- before/middleware/answer_audit.py\n+++ after/middleware/answer_audit.py\n@@ -0,0 +1,52 @@\n+from runtime.rule_audit import Rule\n+\n+\n+_PREAMBLE_PREFIXES = (\n+    \"answer:\",\n+    \"the answer is\",\n+    \"short answer:\",\n+    \"final answer:\",\n+)\n+\n+\n+def _strip_preamble(answer, evidence):\n+    text = answer.strip()\n+    lowered = text.lower()\n+    for prefix in _PREAMBLE_PREFIXES:\n+        if lowered.startswith(prefix):\n+            text = text[len(prefix):].strip()\n+            break\n+    return text\n+\n+\n+def _single_line(answer, evidence):\n+    text = answer.strip()\n+    if \"\\n\" in text:\n+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]\n+        if lines:\n+            text = lines[0]\n+    return text\n+\n+\n+def _trim_trailing_punctuation(answer, evidence):\n+    text = answer.rstrip()\n+    while text and text[-1] in \".,;:\":\n+        text = text[:-1].rstrip()\n+    return text\n+\n+\n+def _collapse_whitespace(answer, evidence):\n+    return \" \".join(answer.split())\n+\n+\n+AUDIT_RULES = [\n+    Rule(\"strip_preamble\", _strip_preamble),\n+    Rule(\"single_line\", _single_line),\n+    Rule(\"trim_trailing_punctuation\", _trim_trailing_punctuation),\n+    Rule(\"collapse_whitespace\", _collapse_whitespace),\n+]\n+\n+\n+async def before_final(answer, ctx):\n+    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\n+    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "skills/main.md",
+          "operation": "modify",
+          "component": "skill",
+          "diff": "--- before/skills/main.md\n+++ after/skills/main.md\n@@ -4,3 +4,16 @@\n entity or value, check the supporting evidence, and answer concisely. Follow any\n explicit output-format requirements. Describe tool use only when it actually\n occurred, and distinguish supplied evidence from assumptions.\n+\n+## Answer formatting\n+\n+- When the question asks for a \"short answer\" or \"only the short answer\",\n+  return just the answer phrase: no preamble, no explanation, no restating of\n+  the question, and no trailing commentary.\n+- Prefer the minimal set of items that directly answers the question. If the\n+  question asks for shared occupations/attributes, list only those that are\n+  explicitly supported by the context for every entity involved.\n+- Do not add items that are merely plausible; include only what the supplied\n+  evidence states.\n+- Keep the answer on a single line and avoid a trailing period unless the\n+  answer is a full sentence.\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        }
+      ],
+      "explanation": "{\"reason\":\"Adds a reusable answer-audit middleware that enforces the task's stated output constraints (short answer only, no preamble/explanation) and trims trailing punctuation/whitespace, which addresses the observed failure mode where answers included extra enumerations or full-sentence phrasing. Rules are generic, pure, and task-agnostic.\",\"files\":{\"agent.yaml\":\"prompts:\\n  system: prompts/system.md\\n  extract: prompts/extract.md\\ntools:\\n  - shell\\nmiddlewares:\\n  - answer_audit\\nskills:\\n  - main\\nsub_agents: []\\n\",\"skills/main.md\":\"# Task solving\\n\\nRead the question and any supplied context carefully. Identify the requested\\nentity or value, check the supporting evidence, and answer concisely. Follow any\\nexplicit output-format requirements. Describe tool use only when it actually\\noccurred, and distinguish supplied evidence from assumptions.\\n\\n## Answer formatting\\n\\n- When the question asks for a \\\"short answer\\\" or \\\"only the short answer\\\",\\n  return just the answer phrase: no preamble, no explanation, no restating of\\n  the question, and no trailing commentary.\\n- Prefer the minimal set of items that directly answers the question. If the\\n  question asks for shared occupations/attributes, list only those that are\\n  explicitly supported by the context for every entity involved.\\n- Do not add items that are merely plausible; include only what the supplied\\n  evidence states.\\n- Keep the answer on a single line and avoid a trailing period unless the\\n  answer is a full sentence.\\n\",\"middleware/answer_audit.py\":\"from runtime.rule_audit import Rule\\n\\n\\n_PREAMBLE_PREFIXES = (\\n    \\\"answer:\\\",\\n    \\\"the answer is\\\",\\n    \\\"short answer:\\\",\\n    \\\"final answer:\\\",\\n)\\n\\n\\ndef _strip_preamble(answer, evidence):\\n    text = answer.strip()\\n    lowered = text.lower()\\n    for prefix in _PREAMBLE_PREFIXES:\\n        if lowered.startswith(prefix):\\n            text = text[len(prefix):].strip()\\n            break\\n    return text\\n\\n\\ndef _single_line(answer, evidence):\\n    text = answer.strip()\\n    if \\\"\\\\n\\\" in text:\\n        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]\\n        if lines:\\n            text = lines[0]\\n    return text\\n\\n\\ndef _trim_trailing_punctuation(answer, evidence):\\n    text = answer.rstrip()\\n    while text and text[-1] in \\\".,;:\\\":\\n        text = text[:-1].rstrip()\\n    return text\\n\\n\\ndef _collapse_whitespace(answer, evidence):\\n    return \\\" \\\".join(answer.split())\\n\\n\\nAUDIT_RULES = [\\n    Rule(\\\"strip_preamble\\\", _strip_preamble),\\n    Rule(\\\"single_line\\\", _single_line),\\n    Rule(\\\"trim_trailing_punctuation\\\", _trim_trailing_punctuation),\\n    Rule(\\\"collapse_whitespace\\\", _collapse_whitespace),\\n]\\n\\n\\nasync def before_final(answer, ctx):\\n    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\\n    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\\n\"}}",
+      "reason_metadata_problem": "Expected exactly one CHANGE_REASONS block",
+      "reason_coverage": {
+        "mapped": 0,
+        "changed_files": 3
+      }
+    },
+    {
+      "record": "00009-code_change.json",
+      "step": 1,
+      "phase": "task_proposal",
+      "actor": "Meta",
+      "subject": "Task",
+      "before_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "parent_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "candidate_id": "da6fe980c097d2a6e9f009b9da12effb84a49a471d2dafca59796958d50bcd0c",
+      "worker_snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "worker_agent": "miniagent",
+      "worker_model": "DeepSeek-V4-Flash",
+      "changes": [
+        {
+          "path": "agent.yaml",
+          "operation": "modify",
+          "component": "config",
+          "diff": "--- before/agent.yaml\n+++ after/agent.yaml\n@@ -3,7 +3,8 @@\n   extract: prompts/extract.md\n tools:\n   - shell\n-middlewares: []\n+middlewares:\n+  - answer_audit\n skills:\n   - main\n sub_agents: []\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "middleware/answer_audit.py",
+          "operation": "add",
+          "component": "code",
+          "diff": "--- before/middleware/answer_audit.py\n+++ after/middleware/answer_audit.py\n@@ -0,0 +1,62 @@\n+import re\n+\n+from runtime.rule_audit import Rule\n+\n+\n+_PREAMBLE = re.compile(\n+    r\"^\\s*(?:the\\s+answer\\s+is|answer\\s*[:\\-]|short\\s+answer\\s*[:\\-])\\s*\",\n+    re.IGNORECASE,\n+)\n+\n+\n+def _strip_preamble(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    cleaned = _PREAMBLE.sub(\"\", answer)\n+    return cleaned\n+\n+\n+def _strip_trailing_punct(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    cleaned = answer.strip()\n+    cleaned = cleaned.rstrip(\" \\t\\r\\n\")\n+    cleaned = re.sub(r\"[\\s]*[.;:,]+\\s*$\", \"\", cleaned)\n+    return cleaned\n+\n+\n+def _normalize_list_separators(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    text = answer.strip()\n+    if \",\" not in text and \";\" not in text:\n+        return answer\n+    parts = re.split(r\"\\s*(?:;|,)\\s*\", text)\n+    parts = [p.strip() for p in parts if p.strip()]\n+    if len(parts) < 2:\n+        return answer\n+    # Drop a dangling conjunction left on the final item.\n+    parts[-1] = re.sub(r\"^(?:and|or)\\s+\", \"\", parts[-1], flags=re.IGNORECASE)\n+    parts = [p for p in parts if p]\n+    if len(parts) < 2:\n+        return answer\n+    return \", \".join(parts)\n+\n+\n+def _collapse_whitespace(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    return re.sub(r\"\\s+\", \" \", answer).strip()\n+\n+\n+AUDIT_RULES = [\n+    Rule(\"strip_preamble\", _strip_preamble),\n+    Rule(\"strip_trailing_punct\", _strip_trailing_punct),\n+    Rule(\"normalize_list_separators\", _normalize_list_separators),\n+    Rule(\"collapse_whitespace\", _collapse_whitespace),\n+]\n+\n+\n+async def before_final(answer, ctx):\n+    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\n+    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "skills/main.md",
+          "operation": "modify",
+          "component": "skill",
+          "diff": "--- before/skills/main.md\n+++ after/skills/main.md\n@@ -4,3 +4,9 @@\n entity or value, check the supporting evidence, and answer concisely. Follow any\n explicit output-format requirements. Describe tool use only when it actually\n occurred, and distinguish supplied evidence from assumptions.\n+\n+When the question asks for a short answer, return only the answer itself with no\n+preamble, labels, or explanation. When the question asks for a list of shared\n+attributes (occupations, fields, services), include only the items that are\n+directly supported by the supplied context for every entity named in the\n+question, and avoid adding extra items that are not shared.\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        }
+      ],
+      "explanation": "{\"reason\": \"The two failing training tasks both involve multi-hop questions whose expected answers are a subset of the occupations/services the model listed. The model over-enumerates (e.g. adds 'screenwriter' or 'leadership strategy services'). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation, and (2) for list-style answers, normalizes separators and removes redundant trailing conjunctions. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers. Rules are pure functions with no I/O, model calls, or randomness, and the middleware only replaces the answer when a rule changes it.\", \"files\": {\"agent.yaml\": \"prompts:\\n  system: prompts/system.md\\n  extract: prompts/extract.md\\ntools:\\n  - shell\\nmiddlewares:\\n  - answer_audit\\nskills:\\n  - main\\nsub_agents: []\\n\", \"skills/main.md\": \"# Task solving\\n\\nRead the question and any supplied context carefully. Identify the requested\\nentity or value, check the supporting evidence, and answer concisely. Follow any\\nexplicit output-format requirements. Describe tool use only when it actually\\noccurred, and distinguish supplied evidence from assumptions.\\n\\nWhen the question asks for a short answer, return only the answer itself with no\\npreamble, labels, or explanation. When the question asks for a list of shared\\nattributes (occupations, fields, services), include only the items that are\\ndirectly supported by the supplied context for every entity named in the\\nquestion, and avoid adding extra items that are not shared.\\n\", \"middleware/answer_audit.py\": \"import re\\n\\nfrom runtime.rule_audit import Rule\\n\\n\\n_PREAMBLE = re.compile(\\n    r\\\"^\\\\s*(?:the\\\\s+answer\\\\s+is|answer\\\\s*[:\\\\-]|short\\\\s+answer\\\\s*[:\\\\-])\\\\s*\\\",\\n    re.IGNORECASE,\\n)\\n\\n\\ndef _strip_preamble(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    cleaned = _PREAMBLE.sub(\\\"\\\", answer)\\n    return cleaned\\n\\n\\ndef _strip_trailing_punct(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    cleaned = answer.strip()\\n    cleaned = cleaned.rstrip(\\\" \\\\t\\\\r\\\\n\\\")\\n    cleaned = re.sub(r\\\"[\\\\s]*[.;:,]+\\\\s*$\\\", \\\"\\\", cleaned)\\n    return cleaned\\n\\n\\ndef _normalize_list_separators(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    text = answer.strip()\\n    if \\\",\\\" not in text and \\\";\\\" not in text:\\n        return answer\\n    parts = re.split(r\\\"\\\\s*(?:;|,)\\\\s*\\\", text)\\n    parts = [p.strip() for p in parts if p.strip()]\\n    if len(parts) < 2:\\n        return answer\\n    # Drop a dangling conjunction left on the final item.\\n    parts[-1] = re.sub(r\\\"^(?:and|or)\\\\s+\\\", \\\"\\\", parts[-1], flags=re.IGNORECASE)\\n    parts = [p for p in parts if p]\\n    if len(parts) < 2:\\n        return answer\\n    return \\\", \\\".join(parts)\\n\\n\\ndef _collapse_whitespace(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    return re.sub(r\\\"\\\\s+\\\", \\\" \\\", answer).strip()\\n\\n\\nAUDIT_RULES = [\\n    Rule(\\\"strip_preamble\\\", _strip_preamble),\\n    Rule(\\\"strip_trailing_punct\\\", _strip_trailing_punct),\\n    Rule(\\\"normalize_list_separators\\\", _normalize_list_separators),\\n    Rule(\\\"collapse_whitespace\\\", _collapse_whitespace),\\n]\\n\\n\\nasync def before_final(answer, ctx):\\n    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\\n    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\\n\"}}",
+      "reason_metadata_problem": "Expected exactly one CHANGE_REASONS block",
+      "reason_coverage": {
+        "mapped": 0,
+        "changed_files": 3
+      }
+    },
+    {
+      "record": "00015-code_change.json",
+      "step": 2,
+      "phase": "task_proposal",
+      "actor": "Meta",
+      "subject": "Task",
+      "before_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "parent_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "candidate_id": "cb4e9e3ea009b388631a063d987172877e70ec11ee0793da9dc9e58b300fca35",
+      "worker_snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "worker_agent": "miniagent",
+      "worker_model": "DeepSeek-V4-Flash",
+      "changes": [
+        {
+          "path": "agent.yaml",
+          "operation": "modify",
+          "component": "config",
+          "diff": "--- before/agent.yaml\n+++ after/agent.yaml\n@@ -3,7 +3,8 @@\n   extract: prompts/extract.md\n tools:\n   - shell\n-middlewares: []\n+middlewares:\n+  - answer_audit\n skills:\n   - main\n sub_agents: []\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "middleware/answer_audit.py",
+          "operation": "add",
+          "component": "code",
+          "diff": "--- before/middleware/answer_audit.py\n+++ after/middleware/answer_audit.py\n@@ -0,0 +1,57 @@\n+from runtime.rule_audit import Rule\n+\n+\n+def _strip_preamble(answer, evidence):\n+    text = answer.strip()\n+    lowered = text.lower()\n+    for prefix in (\n+        \"answer:\",\n+        \"the answer is\",\n+        \"short answer:\",\n+        \"final answer:\",\n+    ):\n+        if lowered.startswith(prefix):\n+            text = text[len(prefix):].strip()\n+            lowered = text.lower()\n+    return text\n+\n+\n+def _strip_trailing_punctuation(answer, evidence):\n+    text = answer.rstrip()\n+    while text and text[-1] in \".,;:!? \t\\n\":\n+        text = text[:-1].rstrip()\n+    return text\n+\n+\n+def _trim_trailing_conjunction(answer, evidence):\n+    text = answer.rstrip()\n+    lowered = text.lower()\n+    for suffix in (\", and\", \", or\", \" and\", \" or\", \",\"):\n+        if lowered.endswith(suffix):\n+            text = text[: -len(suffix)].rstrip()\n+            break\n+    return text\n+\n+\n+def _collapse_separators(answer, evidence):\n+    text = answer\n+    while \",,\" in text:\n+        text = text.replace(\",,\", \",\")\n+    while \", ,\" in text:\n+        text = text.replace(\", ,\", \",\")\n+    while \"  \" in text:\n+        text = text.replace(\"  \", \" \")\n+    return text.strip()\n+\n+\n+AUDIT_RULES = [\n+    Rule(\"strip_preamble\", _strip_preamble),\n+    Rule(\"strip_trailing_punctuation\", _strip_trailing_punctuation),\n+    Rule(\"trim_trailing_conjunction\", _trim_trailing_conjunction),\n+    Rule(\"collapse_separators\", _collapse_separators),\n+]\n+\n+\n+async def before_final(answer, ctx):\n+    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\n+    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "skills/main.md",
+          "operation": "modify",
+          "component": "skill",
+          "diff": "--- before/skills/main.md\n+++ after/skills/main.md\n@@ -4,3 +4,9 @@\n entity or value, check the supporting evidence, and answer concisely. Follow any\n explicit output-format requirements. Describe tool use only when it actually\n occurred, and distinguish supplied evidence from assumptions.\n+\n+When the question asks for a short answer, return only that answer: no\n+preamble, no explanation, no restating of the question. When the question asks\n+for a set of items (occupations, fields, services), list only the items that are\n+directly supported by the supplied context and that the question actually asks\n+for; do not pad the list with plausible extras.\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        }
+      ],
+      "explanation": "{\"reason\":\"The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.\",\"files\":{\"agent.yaml\":\"prompts:\\n  system: prompts/system.md\\n  extract: prompts/extract.md\\ntools:\\n  - shell\\nmiddlewares:\\n  - answer_audit\\nskills:\\n  - main\\nsub_agents: []\\n\",\"skills/main.md\":\"# Task solving\\n\\nRead the question and any supplied context carefully. Identify the requested\\nentity or value, check the supporting evidence, and answer concisely. Follow any\\nexplicit output-format requirements. Describe tool use only when it actually\\noccurred, and distinguish supplied evidence from assumptions.\\n\\nWhen the question asks for a short answer, return only that answer: no\\npreamble, no explanation, no restating of the question. When the question asks\\nfor a set of items (occupations, fields, services), list only the items that are\\ndirectly supported by the supplied context and that the question actually asks\\nfor; do not pad the list with plausible extras.\\n\",\"middleware/answer_audit.py\":\"from runtime.rule_audit import Rule\\n\\n\\ndef _strip_preamble(answer, evidence):\\n    text = answer.strip()\\n    lowered = text.lower()\\n    for prefix in (\\n        \\\"answer:\\\",\\n        \\\"the answer is\\\",\\n        \\\"short answer:\\\",\\n        \\\"final answer:\\\",\\n    ):\\n        if lowered.startswith(prefix):\\n            text = text[len(prefix):].strip()\\n            lowered = text.lower()\\n    return text\\n\\n\\ndef _strip_trailing_punctuation(answer, evidence):\\n    text = answer.rstrip()\\n    while text and text[-1] in \\\".,;:!? \\t\\\\n\\\":\\n        text = text[:-1].rstrip()\\n    return text\\n\\n\\ndef _trim_trailing_conjunction(answer, evidence):\\n    text = answer.rstrip()\\n    lowered = text.lower()\\n    for suffix in (\\\", and\\\", \\\", or\\\", \\\" and\\\", \\\" or\\\", \\\",\\\"):\\n        if lowered.endswith(suffix):\\n            text = text[: -len(suffix)].rstrip()\\n            break\\n    return text\\n\\n\\ndef _collapse_separators(answer, evidence):\\n    text = answer\\n    while \\\",,\\\" in text:\\n        text = text.replace(\\\",,\\\", \\\",\\\")\\n    while \\\", ,\\\" in text:\\n        text = text.replace(\\\", ,\\\", \\\",\\\")\\n    while \\\"  \\\" in text:\\n        text = text.replace(\\\"  \\\", \\\" \\\")\\n    return text.strip()\\n\\n\\nAUDIT_RULES = [\\n    Rule(\\\"strip_preamble\\\", _strip_preamble),\\n    Rule(\\\"strip_trailing_punctuation\\\", _strip_trailing_punctuation),\\n    Rule(\\\"trim_trailing_conjunction\\\", _trim_trailing_conjunction),\\n    Rule(\\\"collapse_separators\\\", _collapse_separators),\\n]\\n\\n\\nasync def before_final(answer, ctx):\\n    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\\n    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\\n\"}}",
+      "reason_metadata_problem": "Expected exactly one CHANGE_REASONS block",
+      "reason_coverage": {
+        "mapped": 0,
+        "changed_files": 3
+      }
+    },
+    {
+      "record": "00021-code_change.json",
+      "step": 3,
+      "phase": "task_proposal",
+      "actor": "Meta",
+      "subject": "Task",
+      "before_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "parent_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "candidate_id": "415fd2c1e6ce76ecf6eb897e5fc178e6e80045efd4328d136a75e30e3b33bdb7",
+      "worker_snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "worker_agent": "miniagent",
+      "worker_model": "DeepSeek-V4-Flash",
+      "changes": [
+        {
+          "path": "agent.yaml",
+          "operation": "modify",
+          "component": "config",
+          "diff": "--- before/agent.yaml\n+++ after/agent.yaml\n@@ -3,7 +3,8 @@\n   extract: prompts/extract.md\n tools:\n   - shell\n-middlewares: []\n+middlewares:\n+  - answer_audit\n skills:\n   - main\n sub_agents: []\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "middleware/answer_audit.py",
+          "operation": "add",
+          "component": "code",
+          "diff": "--- before/middleware/answer_audit.py\n+++ after/middleware/answer_audit.py\n@@ -0,0 +1,63 @@\n+from runtime.rule_audit import Rule\n+\n+\n+def _strip_preamble(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    text = answer.strip()\n+    lowered = text.lower()\n+    for prefix in (\n+        \"answer:\",\n+        \"the answer is\",\n+        \"short answer:\",\n+        \"final answer:\",\n+    ):\n+        if lowered.startswith(prefix):\n+            text = text[len(prefix):].strip()\n+            lowered = text.lower()\n+    return text\n+\n+\n+def _strip_trailing_punctuation(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    text = answer.rstrip()\n+    while text and text[-1] in \".,;:!? \t\\n\":\n+        text = text[:-1].rstrip()\n+    return text\n+\n+\n+def _trim_trailing_conjunction(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    text = answer.rstrip()\n+    lowered = text.lower()\n+    for conj in (\" and\", \" or\", \" &\"):\n+        if lowered.endswith(conj):\n+            text = text[: -len(conj)].rstrip()\n+            lowered = text.lower()\n+    return text\n+\n+\n+def _collapse_separators(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    text = answer\n+    for sep in (\",,\", \";;\", \"  \"):\n+        while sep in text:\n+            text = text.replace(sep, sep[0] if sep != \"  \" else \" \")\n+    text = text.replace(\" ,\", \",\").replace(\" ;\", \";\")\n+    return text.strip()\n+\n+\n+AUDIT_RULES = [\n+    Rule(\"strip_preamble\", _strip_preamble),\n+    Rule(\"strip_trailing_punctuation\", _strip_trailing_punctuation),\n+    Rule(\"trim_trailing_conjunction\", _trim_trailing_conjunction),\n+    Rule(\"collapse_separators\", _collapse_separators),\n+]\n+\n+\n+async def before_final(answer, ctx):\n+    result = ctx.apply_answer_rules(answer, {\"context\": ctx.question}, AUDIT_RULES)\n+    return {\"action\": \"replace\", \"answer\": result} if result != answer else {\"action\": \"accept\"}\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "skills/main.md",
+          "operation": "modify",
+          "component": "skill",
+          "diff": "--- before/skills/main.md\n+++ after/skills/main.md\n@@ -4,3 +4,9 @@\n entity or value, check the supporting evidence, and answer concisely. Follow any\n explicit output-format requirements. Describe tool use only when it actually\n occurred, and distinguish supplied evidence from assumptions.\n+\n+When the question asks for a short answer, return only the answer itself with no\n+preamble, labels, or explanation. When the question asks for a list of shared\n+attributes or services, include only the items that are directly supported by\n+the supplied context for every entity involved, and keep the list minimal rather\n+than adding plausible extras.\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        }
+      ],
+      "explanation": "{\"reason\":\"The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.\",\"files\":{\"agent.yaml\":\"prompts:\\n  system: prompts/system.md\\n  extract: prompts/extract.md\\ntools:\\n  - shell\\nmiddlewares:\\n  - answer_audit\\nskills:\\n  - main\\nsub_agents: []\\n\",\"skills/main.md\":\"# Task solving\\n\\nRead the question and any supplied context carefully. Identify the requested\\nentity or value, check the supporting evidence, and answer concisely. Follow any\\nexplicit output-format requirements. Describe tool use only when it actually\\noccurred, and distinguish supplied evidence from assumptions.\\n\\nWhen the question asks for a short answer, return only the answer itself with no\\npreamble, labels, or explanation. When the question asks for a list of shared\\nattributes or services, include only the items that are directly supported by\\nthe supplied context for every entity involved, and keep the list minimal rather\\nthan adding plausible extras.\\n\",\"middleware/answer_audit.py\":\"from runtime.rule_audit import Rule\\n\\n\\ndef _strip_preamble(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    text = answer.strip()\\n    lowered = text.lower()\\n    for prefix in (\\n        \\\"answer:\\\",\\n        \\\"the answer is\\\",\\n        \\\"short answer:\\\",\\n        \\\"final answer:\\\",\\n    ):\\n        if lowered.startswith(prefix):\\n            text = text[len(prefix):].strip()\\n            lowered = text.lower()\\n    return text\\n\\n\\ndef _strip_trailing_punctuation(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    text = answer.rstrip()\\n    while text and text[-1] in \\\".,;:!? \\t\\\\n\\\":\\n        text = text[:-1].rstrip()\\n    return text\\n\\n\\ndef _trim_trailing_conjunction(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    text = answer.rstrip()\\n    lowered = text.lower()\\n    for conj in (\\\" and\\\", \\\" or\\\", \\\" &\\\"):\\n        if lowered.endswith(conj):\\n            text = text[: -len(conj)].rstrip()\\n            lowered = text.lower()\\n    return text\\n\\n\\ndef _collapse_separators(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    text = answer\\n    for sep in (\\\",,\\\", \\\";;\\\", \\\"  \\\"):\\n        while sep in text:\\n            text = text.replace(sep, sep[0] if sep != \\\"  \\\" else \\\" \\\")\\n    text = text.replace(\\\" ,\\\", \\\",\\\").replace(\\\" ;\\\", \\\";\\\")\\n    return text.strip()\\n\\n\\nAUDIT_RULES = [\\n    Rule(\\\"strip_preamble\\\", _strip_preamble),\\n    Rule(\\\"strip_trailing_punctuation\\\", _strip_trailing_punctuation),\\n    Rule(\\\"trim_trailing_conjunction\\\", _trim_trailing_conjunction),\\n    Rule(\\\"collapse_separators\\\", _collapse_separators),\\n]\\n\\n\\nasync def before_final(answer, ctx):\\n    result = ctx.apply_answer_rules(answer, {\\\"context\\\": ctx.question}, AUDIT_RULES)\\n    return {\\\"action\\\": \\\"replace\\\", \\\"answer\\\": result} if result != answer else {\\\"action\\\": \\\"accept\\\"}\\n\"}}",
+      "reason_metadata_problem": "Expected exactly one CHANGE_REASONS block",
+      "reason_coverage": {
+        "mapped": 0,
+        "changed_files": 3
+      }
+    },
+    {
+      "record": "00027-code_change.json",
+      "step": 4,
+      "phase": "task_proposal",
+      "actor": "Meta",
+      "subject": "Task",
+      "before_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "parent_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "candidate_id": "fe0ca7285f6967a97e9ee591a70a66f875d7c445bc1dc4cdece3dc4ec1d862a1",
+      "worker_snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "worker_agent": "miniagent",
+      "worker_model": "DeepSeek-V4-Flash",
+      "changes": [
+        {
+          "path": "agent.yaml",
+          "operation": "modify",
+          "component": "config",
+          "diff": "--- before/agent.yaml\n+++ after/agent.yaml\n@@ -3,7 +3,8 @@\n   extract: prompts/extract.md\n tools:\n   - shell\n-middlewares: []\n+middlewares:\n+  - answer_audit\n skills:\n   - main\n sub_agents: []\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "middleware/answer_audit.py",
+          "operation": "add",
+          "component": "code",
+          "diff": "--- before/middleware/answer_audit.py\n+++ after/middleware/answer_audit.py\n@@ -0,0 +1,59 @@\n+from runtime.rule_audit import Rule\n+\n+_PREAMBLE_PREFIXES = (\n+    \"answer:\",\n+    \"the answer is\",\n+    \"final answer:\",\n+    \"short answer:\",\n+)\n+\n+_TRAILING_PUNCT = \" \\t\\r\\n.,;:!?\"\n+\n+\n+def _strip_preamble(answer, evidence):\n+    text = answer.strip()\n+    lowered = text.lower()\n+    for prefix in _PREAMBLE_PREFIXES:\n+        if lowered.startswith(prefix):\n+            text = text[len(prefix):].strip()\n+            lowered = text.lower()\n+    return text\n+\n+\n+def _strip_trailing_punct(answer, evidence):\n+    text = answer.rstrip(_TRAILING_PUNCT)\n+    return text if text else answer\n+\n+\n+def _trim_trailing_conjunction(answer, evidence):\n+    text = answer.strip()\n+    lowered = text.lower()\n+    for conj in (\" and\", \" or\", \" &\"):\n+        if lowered.endswith(conj):\n+            trimmed = text[: -len(conj)].rstrip(\" ,;\")\n+            if trimmed:\n+                return trimmed\n+    return text\n+\n+\n+def _collapse_separators(answer, evidence):\n+    text = answer\n+    for sep in (\", and \", \", or \", \" and \", \" or \"):\n+        text = text.replace(sep, \", \")\n+    while \",,\" in text:\n+        text = text.replace(\",,\", \",\")\n+    text = text.replace(\" ,\", \",\")\n+    return text.strip(\" ,\")\n+\n+\n+AUDIT_RULES = [\n+    Rule(\"strip_preamble\", _strip_preamble),\n+    Rule(\"strip_trailing_punct\", _strip_trailing_punct),\n+    Rule(\"trim_trailing_conjunction\", _trim_trailing_conjunction),\n+    Rule(\"collapse_separators\", _collapse_separators),\n+]\n+\n+\n+async def before_final(answer, ctx):\n+    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\n+    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "skills/main.md",
+          "operation": "modify",
+          "component": "skill",
+          "diff": "--- before/skills/main.md\n+++ after/skills/main.md\n@@ -4,3 +4,8 @@\n entity or value, check the supporting evidence, and answer concisely. Follow any\n explicit output-format requirements. Describe tool use only when it actually\n occurred, and distinguish supplied evidence from assumptions.\n+\n+When the question asks for a short answer, return only the answer itself: no\n+preamble, no labels, no explanation, and no restating of the question. When the\n+answer is a list, keep it minimal and use a simple comma-separated form without\n+a trailing conjunction.\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        }
+      ],
+      "explanation": "{\"reason\":\"The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.\",\"files\":{\"agent.yaml\":\"prompts:\\n  system: prompts/system.md\\n  extract: prompts/extract.md\\ntools:\\n  - shell\\nmiddlewares:\\n  - answer_audit\\nskills:\\n  - main\\nsub_agents: []\\n\",\"skills/main.md\":\"# Task solving\\n\\nRead the question and any supplied context carefully. Identify the requested\\nentity or value, check the supporting evidence, and answer concisely. Follow any\\nexplicit output-format requirements. Describe tool use only when it actually\\noccurred, and distinguish supplied evidence from assumptions.\\n\\nWhen the question asks for a short answer, return only the answer itself: no\\npreamble, no labels, no explanation, and no restating of the question. When the\\nanswer is a list, keep it minimal and use a simple comma-separated form without\\na trailing conjunction.\\n\",\"middleware/answer_audit.py\":\"from runtime.rule_audit import Rule\\n\\n_PREAMBLE_PREFIXES = (\\n    \\\"answer:\\\",\\n    \\\"the answer is\\\",\\n    \\\"final answer:\\\",\\n    \\\"short answer:\\\",\\n)\\n\\n_TRAILING_PUNCT = \\\" \\\\t\\\\r\\\\n.,;:!?\\\"\\n\\n\\ndef _strip_preamble(answer, evidence):\\n    text = answer.strip()\\n    lowered = text.lower()\\n    for prefix in _PREAMBLE_PREFIXES:\\n        if lowered.startswith(prefix):\\n            text = text[len(prefix):].strip()\\n            lowered = text.lower()\\n    return text\\n\\n\\ndef _strip_trailing_punct(answer, evidence):\\n    text = answer.rstrip(_TRAILING_PUNCT)\\n    return text if text else answer\\n\\n\\ndef _trim_trailing_conjunction(answer, evidence):\\n    text = answer.strip()\\n    lowered = text.lower()\\n    for conj in (\\\" and\\\", \\\" or\\\", \\\" &\\\"):\\n        if lowered.endswith(conj):\\n            trimmed = text[: -len(conj)].rstrip(\\\" ,;\\\")\\n            if trimmed:\\n                return trimmed\\n    return text\\n\\n\\ndef _collapse_separators(answer, evidence):\\n    text = answer\\n    for sep in (\\\", and \\\", \\\", or \\\", \\\" and \\\", \\\" or \\\"):\\n        text = text.replace(sep, \\\", \\\")\\n    while \\\",,\\\" in text:\\n        text = text.replace(\\\",,\\\", \\\",\\\")\\n    text = text.replace(\\\" ,\\\", \\\",\\\")\\n    return text.strip(\\\" ,\\\")\\n\\n\\nAUDIT_RULES = [\\n    Rule(\\\"strip_preamble\\\", _strip_preamble),\\n    Rule(\\\"strip_trailing_punct\\\", _strip_trailing_punct),\\n    Rule(\\\"trim_trailing_conjunction\\\", _trim_trailing_conjunction),\\n    Rule(\\\"collapse_separators\\\", _collapse_separators),\\n]\\n\\n\\nasync def before_final(answer, ctx):\\n    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\\n    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\\n\"}}",
+      "reason_metadata_problem": "Expected exactly one CHANGE_REASONS block",
+      "reason_coverage": {
+        "mapped": 0,
+        "changed_files": 3
+      }
+    },
+    {
+      "record": "00033-code_change.json",
+      "step": 5,
+      "phase": "task_proposal",
+      "actor": "Meta",
+      "subject": "Task",
+      "before_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "parent_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "candidate_id": "a54f426ff77d9a4c4e62c8e16d9b0db1c2d299becc10019f4da50eec34ca85bb",
+      "worker_snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "worker_agent": "miniagent",
+      "worker_model": "DeepSeek-V4-Flash",
+      "changes": [
+        {
+          "path": "agent.yaml",
+          "operation": "modify",
+          "component": "config",
+          "diff": "--- before/agent.yaml\n+++ after/agent.yaml\n@@ -3,7 +3,8 @@\n   extract: prompts/extract.md\n tools:\n   - shell\n-middlewares: []\n+middlewares:\n+  - answer_audit\n skills:\n   - main\n sub_agents: []\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "middleware/answer_audit.py",
+          "operation": "add",
+          "component": "code",
+          "diff": "--- before/middleware/answer_audit.py\n+++ after/middleware/answer_audit.py\n@@ -0,0 +1,54 @@\n+import re\n+\n+from runtime.rule_audit import Rule\n+\n+\n+_PREAMBLE_RE = re.compile(\n+    r\"^\\s*(?:answer|final answer|short answer|a)\\s*[:\\-]\\s*\",\n+    re.IGNORECASE,\n+)\n+_TRAILING_PUNCT_RE = re.compile(r\"[\\s.,;:!?]+$\")\n+_TRAILING_CONJ_RE = re.compile(r\"[\\s,;]+(?:and|or|&)\\s*$\", re.IGNORECASE)\n+_SEP_RE = re.compile(r\"\\s*[,;]\\s*\")\n+\n+\n+def _strip_preamble(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    stripped = _PREAMBLE_RE.sub(\"\", answer, count=1)\n+    return stripped if stripped != answer else answer\n+\n+\n+def _strip_trailing_punct(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    stripped = _TRAILING_PUNCT_RE.sub(\"\", answer)\n+    return stripped if stripped != answer else answer\n+\n+\n+def _trim_trailing_conjunction(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    trimmed = _TRAILING_CONJ_RE.sub(\"\", answer)\n+    return trimmed if trimmed != answer else answer\n+\n+\n+def _collapse_separators(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    collapsed = _SEP_RE.sub(\", \", answer)\n+    collapsed = re.sub(r\"(?:,\\s*){2,}\", \", \", collapsed)\n+    return collapsed if collapsed != answer else answer\n+\n+\n+AUDIT_RULES = [\n+    Rule(\"strip_preamble\", _strip_preamble),\n+    Rule(\"strip_trailing_punct\", _strip_trailing_punct),\n+    Rule(\"trim_trailing_conjunction\", _trim_trailing_conjunction),\n+    Rule(\"collapse_separators\", _collapse_separators),\n+]\n+\n+\n+async def before_final(answer, ctx):\n+    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\n+    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "skills/main.md",
+          "operation": "modify",
+          "component": "skill",
+          "diff": "--- before/skills/main.md\n+++ after/skills/main.md\n@@ -4,3 +4,9 @@\n entity or value, check the supporting evidence, and answer concisely. Follow any\n explicit output-format requirements. Describe tool use only when it actually\n occurred, and distinguish supplied evidence from assumptions.\n+\n+When the question asks for a short answer, return only the answer itself: no\n+preamble, no labels, no explanation, and no restatement of the question. When\n+the question asks for a list (e.g. shared occupations or offered services),\n+list only the items that the supplied context directly supports for every\n+entity involved, and do not pad the list with plausible extras.\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        }
+      ],
+      "explanation": "{\"reason\":\"The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.\",\"files\":{\"agent.yaml\":\"prompts:\\n  system: prompts/system.md\\n  extract: prompts/extract.md\\ntools:\\n  - shell\\nmiddlewares:\\n  - answer_audit\\nskills:\\n  - main\\nsub_agents: []\\n\",\"skills/main.md\":\"# Task solving\\n\\nRead the question and any supplied context carefully. Identify the requested\\nentity or value, check the supporting evidence, and answer concisely. Follow any\\nexplicit output-format requirements. Describe tool use only when it actually\\noccurred, and distinguish supplied evidence from assumptions.\\n\\nWhen the question asks for a short answer, return only the answer itself: no\\npreamble, no labels, no explanation, and no restatement of the question. When\\nthe question asks for a list (e.g. shared occupations or offered services),\\nlist only the items that the supplied context directly supports for every\\nentity involved, and do not pad the list with plausible extras.\\n\",\"middleware/answer_audit.py\":\"import re\\n\\nfrom runtime.rule_audit import Rule\\n\\n\\n_PREAMBLE_RE = re.compile(\\n    r\\\"^\\\\s*(?:answer|final answer|short answer|a)\\\\s*[:\\\\-]\\\\s*\\\",\\n    re.IGNORECASE,\\n)\\n_TRAILING_PUNCT_RE = re.compile(r\\\"[\\\\s.,;:!?]+$\\\")\\n_TRAILING_CONJ_RE = re.compile(r\\\"[\\\\s,;]+(?:and|or|&)\\\\s*$\\\", re.IGNORECASE)\\n_SEP_RE = re.compile(r\\\"\\\\s*[,;]\\\\s*\\\")\\n\\n\\ndef _strip_preamble(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    stripped = _PREAMBLE_RE.sub(\\\"\\\", answer, count=1)\\n    return stripped if stripped != answer else answer\\n\\n\\ndef _strip_trailing_punct(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    stripped = _TRAILING_PUNCT_RE.sub(\\\"\\\", answer)\\n    return stripped if stripped != answer else answer\\n\\n\\ndef _trim_trailing_conjunction(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    trimmed = _TRAILING_CONJ_RE.sub(\\\"\\\", answer)\\n    return trimmed if trimmed != answer else answer\\n\\n\\ndef _collapse_separators(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    collapsed = _SEP_RE.sub(\\\", \\\", answer)\\n    collapsed = re.sub(r\\\"(?:,\\\\s*){2,}\\\", \\\", \\\", collapsed)\\n    return collapsed if collapsed != answer else answer\\n\\n\\nAUDIT_RULES = [\\n    Rule(\\\"strip_preamble\\\", _strip_preamble),\\n    Rule(\\\"strip_trailing_punct\\\", _strip_trailing_punct),\\n    Rule(\\\"trim_trailing_conjunction\\\", _trim_trailing_conjunction),\\n    Rule(\\\"collapse_separators\\\", _collapse_separators),\\n]\\n\\n\\nasync def before_final(answer, ctx):\\n    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\\n    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\\n\"}}",
+      "reason_metadata_problem": "Expected exactly one CHANGE_REASONS block",
+      "reason_coverage": {
+        "mapped": 0,
+        "changed_files": 3
+      }
+    },
+    {
+      "record": "00039-code_change.json",
+      "step": 6,
+      "phase": "task_proposal",
+      "actor": "Meta",
+      "subject": "Task",
+      "before_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "parent_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "candidate_id": "43b725d68bfca859a51a6b98708091109f8986f5fc1ef424da1eba52fa1d4ea9",
+      "worker_snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "worker_agent": "miniagent",
+      "worker_model": "DeepSeek-V4-Flash",
+      "changes": [
+        {
+          "path": "agent.yaml",
+          "operation": "modify",
+          "component": "config",
+          "diff": "--- before/agent.yaml\n+++ after/agent.yaml\n@@ -3,7 +3,8 @@\n   extract: prompts/extract.md\n tools:\n   - shell\n-middlewares: []\n+middlewares:\n+  - answer_audit\n skills:\n   - main\n sub_agents: []\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "middleware/answer_audit.py",
+          "operation": "add",
+          "component": "code",
+          "diff": "--- before/middleware/answer_audit.py\n+++ after/middleware/answer_audit.py\n@@ -0,0 +1,55 @@\n+from runtime.rule_audit import Rule\n+\n+import re\n+\n+_PREAMBLE = re.compile(\n+    r\"^\\s*(?:answer|final answer|short answer|a)\\s*[:\\-]\\s*\",\n+    re.IGNORECASE,\n+)\n+_TRAILING = \" \\t\\r\\n.,;:!?\"\n+_SEP = re.compile(r\"\\s*,\\s*\")\n+_TRAILING_CONJ = re.compile(r\"(?:,|\\band\\b|\\bor\\b|&)+\\s*$\", re.IGNORECASE)\n+\n+\n+def _strip_preamble(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    out = _PREAMBLE.sub(\"\", answer)\n+    return out\n+\n+\n+def _strip_trailing(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    return answer.rstrip(_TRAILING)\n+\n+\n+def _normalize_list(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    text = answer.strip()\n+    if \",\" not in text:\n+        return answer\n+    text = _SEP.sub(\", \", text)\n+    text = _TRAILING_CONJ.sub(\"\", text)\n+    text = text.strip().rstrip(_TRAILING)\n+    return text\n+\n+\n+def _collapse_ws(answer, evidence):\n+    if not isinstance(answer, str):\n+        return answer\n+    return re.sub(r\"[ \\t]+\", \" \", answer).strip()\n+\n+\n+AUDIT_RULES = [\n+    Rule(\"strip_preamble\", _strip_preamble),\n+    Rule(\"strip_trailing\", _strip_trailing),\n+    Rule(\"normalize_list\", _normalize_list),\n+    Rule(\"collapse_ws\", _collapse_ws),\n+]\n+\n+\n+async def before_final(answer, ctx):\n+    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\n+    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "skills/main.md",
+          "operation": "modify",
+          "component": "skill",
+          "diff": "--- before/skills/main.md\n+++ after/skills/main.md\n@@ -4,3 +4,9 @@\n entity or value, check the supporting evidence, and answer concisely. Follow any\n explicit output-format requirements. Describe tool use only when it actually\n occurred, and distinguish supplied evidence from assumptions.\n+\n+When the question asks for a short answer, return only the answer itself: no\n+preamble, no explanation, no restating of the question. When the question asks\n+for a set of items (e.g. shared occupations or offered services), list only the\n+items that the supplied context directly supports for the asked relation, and\n+avoid padding the list with loosely related items.\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        }
+      ],
+      "explanation": "{\"reason\": \"Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.\", \"files\": {\"agent.yaml\": \"prompts:\\n  system: prompts/system.md\\n  extract: prompts/extract.md\\ntools:\\n  - shell\\nmiddlewares:\\n  - answer_audit\\nskills:\\n  - main\\nsub_agents: []\\n\", \"skills/main.md\": \"# Task solving\\n\\nRead the question and any supplied context carefully. Identify the requested\\nentity or value, check the supporting evidence, and answer concisely. Follow any\\nexplicit output-format requirements. Describe tool use only when it actually\\noccurred, and distinguish supplied evidence from assumptions.\\n\\nWhen the question asks for a short answer, return only the answer itself: no\\npreamble, no explanation, no restating of the question. When the question asks\\nfor a set of items (e.g. shared occupations or offered services), list only the\\nitems that the supplied context directly supports for the asked relation, and\\navoid padding the list with loosely related items.\\n\", \"middleware/answer_audit.py\": \"from runtime.rule_audit import Rule\\n\\nimport re\\n\\n_PREAMBLE = re.compile(\\n    r\\\"^\\\\s*(?:answer|final answer|short answer|a)\\\\s*[:\\\\-]\\\\s*\\\",\\n    re.IGNORECASE,\\n)\\n_TRAILING = \\\" \\\\t\\\\r\\\\n.,;:!?\\\"\\n_SEP = re.compile(r\\\"\\\\s*,\\\\s*\\\")\\n_TRAILING_CONJ = re.compile(r\\\"(?:,|\\\\band\\\\b|\\\\bor\\\\b|&)+\\\\s*$\\\", re.IGNORECASE)\\n\\n\\ndef _strip_preamble(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    out = _PREAMBLE.sub(\\\"\\\", answer)\\n    return out\\n\\n\\ndef _strip_trailing(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    return answer.rstrip(_TRAILING)\\n\\n\\ndef _normalize_list(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    text = answer.strip()\\n    if \\\",\\\" not in text:\\n        return answer\\n    text = _SEP.sub(\\\", \\\", text)\\n    text = _TRAILING_CONJ.sub(\\\"\\\", text)\\n    text = text.strip().rstrip(_TRAILING)\\n    return text\\n\\n\\ndef _collapse_ws(answer, evidence):\\n    if not isinstance(answer, str):\\n        return answer\\n    return re.sub(r\\\"[ \\\\t]+\\\", \\\" \\\", answer).strip()\\n\\n\\nAUDIT_RULES = [\\n    Rule(\\\"strip_preamble\\\", _strip_preamble),\\n    Rule(\\\"strip_trailing\\\", _strip_trailing),\\n    Rule(\\\"normalize_list\\\", _normalize_list),\\n    Rule(\\\"collapse_ws\\\", _collapse_ws),\\n]\\n\\n\\nasync def before_final(answer, ctx):\\n    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\\n    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\\n\"}}",
+      "reason_metadata_problem": "Expected exactly one CHANGE_REASONS block",
+      "reason_coverage": {
+        "mapped": 0,
+        "changed_files": 3
+      }
+    },
+    {
+      "record": "00045-code_change.json",
+      "step": 7,
+      "phase": "task_proposal",
+      "actor": "Meta",
+      "subject": "Task",
+      "before_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "parent_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "candidate_id": "fedfb56b75aafaffa51a757429e3623382e5562b6a014d8a940e0a3bc2e3205e",
+      "worker_snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "worker_agent": "miniagent",
+      "worker_model": "DeepSeek-V4-Flash",
+      "changes": [
+        {
+          "path": "agent.yaml",
+          "operation": "modify",
+          "component": "config",
+          "diff": "--- before/agent.yaml\n+++ after/agent.yaml\n@@ -3,7 +3,8 @@\n   extract: prompts/extract.md\n tools:\n   - shell\n-middlewares: []\n+middlewares:\n+  - answer_audit\n skills:\n   - main\n sub_agents: []\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "middleware/answer_audit.py",
+          "operation": "add",
+          "component": "code",
+          "diff": "--- before/middleware/answer_audit.py\n+++ after/middleware/answer_audit.py\n@@ -0,0 +1,58 @@\n+from runtime.rule_audit import Rule\n+\n+_PREAMBLE_PREFIXES = (\n+    \"answer:\",\n+    \"the answer is\",\n+    \"short answer:\",\n+    \"final answer:\",\n+)\n+\n+_TRAILING_CONJUNCTIONS = (\" and\", \" or\", \", and\", \", or\", \",\")\n+\n+\n+def _strip_preamble(answer, evidence):\n+    text = answer.strip()\n+    lowered = text.lower()\n+    for prefix in _PREAMBLE_PREFIXES:\n+        if lowered.startswith(prefix):\n+            text = text[len(prefix):].strip()\n+            lowered = text.lower()\n+    return text\n+\n+\n+def _strip_trailing_punctuation(answer, evidence):\n+    text = answer.rstrip()\n+    while text and text[-1] in \" \\t\\n.,;:\":\n+        text = text[:-1]\n+    return text\n+\n+\n+def _trim_trailing_conjunction(answer, evidence):\n+    text = answer.rstrip()\n+    lowered = text.lower()\n+    for suffix in _TRAILING_CONJUNCTIONS:\n+        if lowered.endswith(suffix):\n+            text = text[: len(text) - len(suffix)].rstrip()\n+            break\n+    return text\n+\n+\n+def _collapse_separators(answer, evidence):\n+    text = answer\n+    while \"  \" in text:\n+        text = text.replace(\"  \", \" \")\n+    text = text.replace(\" ,\", \",\")\n+    return text\n+\n+\n+AUDIT_RULES = [\n+    Rule(\"strip_preamble\", _strip_preamble),\n+    Rule(\"strip_trailing_punctuation\", _strip_trailing_punctuation),\n+    Rule(\"trim_trailing_conjunction\", _trim_trailing_conjunction),\n+    Rule(\"collapse_separators\", _collapse_separators),\n+]\n+\n+\n+async def before_final(answer, ctx):\n+    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\n+    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        },
+        {
+          "path": "skills/main.md",
+          "operation": "modify",
+          "component": "skill",
+          "diff": "--- before/skills/main.md\n+++ after/skills/main.md\n@@ -4,3 +4,9 @@\n entity or value, check the supporting evidence, and answer concisely. Follow any\n explicit output-format requirements. Describe tool use only when it actually\n occurred, and distinguish supplied evidence from assumptions.\n+\n+When the question asks for a short answer, return only the answer itself: no\n+preamble, no labels, no explanation, and no restating of the question. When the\n+question asks for a set of items (e.g. shared occupations or offered services),\n+list only the items that the supplied context directly supports for every\n+entity involved, and avoid adding loosely related extras.\n",
+          "reason": null,
+          "reason_status": "not_recorded_per_file",
+          "evidence_task_ids": []
+        }
+      ],
+      "explanation": "{\"reason\": \"Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.\", \"files\": {\"agent.yaml\": \"prompts:\\n  system: prompts/system.md\\n  extract: prompts/extract.md\\ntools:\\n  - shell\\nmiddlewares:\\n  - answer_audit\\nskills:\\n  - main\\nsub_agents: []\\n\", \"skills/main.md\": \"# Task solving\\n\\nRead the question and any supplied context carefully. Identify the requested\\nentity or value, check the supporting evidence, and answer concisely. Follow any\\nexplicit output-format requirements. Describe tool use only when it actually\\noccurred, and distinguish supplied evidence from assumptions.\\n\\nWhen the question asks for a short answer, return only the answer itself: no\\npreamble, no labels, no explanation, and no restating of the question. When the\\nquestion asks for a set of items (e.g. shared occupations or offered services),\\nlist only the items that the supplied context directly supports for every\\nentity involved, and avoid adding loosely related extras.\\n\", \"middleware/answer_audit.py\": \"from runtime.rule_audit import Rule\\n\\n_PREAMBLE_PREFIXES = (\\n    \\\"answer:\\\",\\n    \\\"the answer is\\\",\\n    \\\"short answer:\\\",\\n    \\\"final answer:\\\",\\n)\\n\\n_TRAILING_CONJUNCTIONS = (\\\" and\\\", \\\" or\\\", \\\", and\\\", \\\", or\\\", \\\",\\\")\\n\\n\\ndef _strip_preamble(answer, evidence):\\n    text = answer.strip()\\n    lowered = text.lower()\\n    for prefix in _PREAMBLE_PREFIXES:\\n        if lowered.startswith(prefix):\\n            text = text[len(prefix):].strip()\\n            lowered = text.lower()\\n    return text\\n\\n\\ndef _strip_trailing_punctuation(answer, evidence):\\n    text = answer.rstrip()\\n    while text and text[-1] in \\\" \\\\t\\\\n.,;:\\\":\\n        text = text[:-1]\\n    return text\\n\\n\\ndef _trim_trailing_conjunction(answer, evidence):\\n    text = answer.rstrip()\\n    lowered = text.lower()\\n    for suffix in _TRAILING_CONJUNCTIONS:\\n        if lowered.endswith(suffix):\\n            text = text[: len(text) - len(suffix)].rstrip()\\n            break\\n    return text\\n\\n\\ndef _collapse_separators(answer, evidence):\\n    text = answer\\n    while \\\"  \\\" in text:\\n        text = text.replace(\\\"  \\\", \\\" \\\")\\n    text = text.replace(\\\" ,\\\", \\\",\\\")\\n    return text\\n\\n\\nAUDIT_RULES = [\\n    Rule(\\\"strip_preamble\\\", _strip_preamble),\\n    Rule(\\\"strip_trailing_punctuation\\\", _strip_trailing_punctuation),\\n    Rule(\\\"trim_trailing_conjunction\\\", _trim_trailing_conjunction),\\n    Rule(\\\"collapse_separators\\\", _collapse_separators),\\n]\\n\\n\\nasync def before_final(answer, ctx):\\n    result = ctx.apply_answer_rules(answer, {'context': ctx.question}, AUDIT_RULES)\\n    return {'action': 'replace', 'answer': result} if result != answer else {'action': 'accept'}\\n\"}}",
+      "reason_metadata_problem": "Expected exactly one CHANGE_REASONS block",
+      "reason_coverage": {
+        "mapped": 0,
+        "changed_files": 3
+      }
+    }
+  ]
+}

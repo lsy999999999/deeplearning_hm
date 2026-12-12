@@ -1,0 +1,3102 @@
+{
+  "date": "2026-11-29",
+  "historical_review": {
+    "scope": "retrospective_learning_selection_only_not_new_model_experiment",
+    "model_calls": 0,
+    "candidate_code_executed": false,
+    "candidate_snapshot_id": "bfe2eded0a59af752a5c7427a1325d38a5aface09e6a246551c74c905819be0b",
+    "baseline_snapshot_id": "11280ae5ce35838edf42b7b9eadf5ea353444041b0587821430c2ace694028ef",
+    "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+    "limit": 4,
+    "metric": "exact_match",
+    "selected": [
+      {
+        "task_id": "5abc8507554299700f9d78de",
+        "input_answer": "To be, or not to be",
+        "observed_output": "To be",
+        "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+        "stratum": "triggered",
+        "triggered_rules": [
+          "drop_trailing_clause"
+        ],
+        "observed_regression": false
+      },
+      {
+        "task_id": "5a74397055429974ef308bbe",
+        "input_answer": "Bob Hill",
+        "observed_output": "Bob Hill",
+        "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+        "stratum": "unchanged",
+        "triggered_rules": [],
+        "observed_regression": false
+      },
+      {
+        "task_id": "5abc5955554299114383a118",
+        "input_answer": "Midnight Madness",
+        "observed_output": "Midnight Madness",
+        "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+        "stratum": "unchanged",
+        "triggered_rules": [],
+        "observed_regression": false
+      },
+      {
+        "task_id": "5ab30ebf554299753aec592c",
+        "input_answer": "The Dressmaker",
+        "observed_output": "The Dressmaker",
+        "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+        "stratum": "unchanged",
+        "triggered_rules": [],
+        "observed_regression": false
+      }
+    ],
+    "skipped": [
+      {
+        "task_id": "5ae4f3c455429960a22e0221",
+        "reason": "fixed case budget reached",
+        "selection": {
+          "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+          "stratum": "unchanged",
+          "triggered_rules": [],
+          "observed_regression": false
+        }
+      },
+      {
+        "task_id": "5a77a41a5542997042120ab9",
+        "reason": "fixed case budget reached",
+        "selection": {
+          "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+          "stratum": "unchanged",
+          "triggered_rules": [],
+          "observed_regression": false
+        }
+      },
+      {
+        "task_id": "5adfda5255429942ec259b5e",
+        "reason": "fixed case budget reached",
+        "selection": {
+          "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+          "stratum": "unchanged",
+          "triggered_rules": [],
+          "observed_regression": false
+        }
+      },
+      {
+        "task_id": "5ae763aa5542995703ce8c09",
+        "reason": "fixed case budget reached",
+        "selection": {
+          "policy": "learning-strata-v1: regression, triggered, failure, unchanged; round-robin",
+          "stratum": "unchanged",
+          "triggered_rules": [],
+          "observed_regression": false
+        }
+      }
+    ],
+    "diagnosis_check": {
+      "status": "rejected_by_new_gate",
+      "repair_permitted": false,
+      "reason": "Strict diagnosis needs current candidate observations"
+    },
+    "sources": [
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/snapshots/bfe2eded0a59af752a5c7427a1325d38a5aface09e6a246551c74c905819be0b.json",
+        "sha256": "bcbe22713036039b39b668818a67d39b0e6a6aa41177b5a9cffcdab732a26fe1"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00006-repair_baseline.json",
+        "sha256": "5bd3aab05c9487836eb554c3ba0b9b9835e8595cf32b0ce617516b644d8fca70"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00007-repair_candidate.json",
+        "sha256": "86747d80c32ecdea911638bb8ecea64324c35c48ed97c3713b772b1f1cf912fd"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/trajectories/00009-diagnosis.json",
+        "sha256": "0cfeca2c9589e17d5aa90b98bd78cda911001ea9f2a193846e19c28cc865967a"
+      },
+      {
+        "path": "runs/fixed_meta_diagnosis_20261128/recursive_ca_rsi-miniagent-hotpotqa-20261128-175511-844717/snapshots/11280ae5ce35838edf42b7b9eadf5ea353444041b0587821430c2ace694028ef.json",
+        "sha256": "bff2ffe335465efdfa53f8f39632da64aaddcfe1ff2f35b57c21e65f1566fcfb"
+      }
+    ]
+  },
+  "native_result": {
+    "status": "error",
+    "error": "miniagent failed: llm_error: input character budget exceeded"
+  },
+  "native_protocol_status": "input budget stopped before actual candidate; not successful diagnosis",
+  "natural_cases": [
+    {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "36cf30c98ef6ff93308cd69c7af15f176d8f116cbd69f48fc254665e82d97936",
+      "C": null,
+      "D": null,
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "repair_eligible": false,
+      "missing_C": "no controller-supported harmful request",
+      "missing_D": "repair not permitted",
+      "train": {
+        "em": 0.75,
+        "f1": 0.9047619047619048,
+        "n": 8,
+        "per_task": {
+          "5adc393f5542996e685252e7": 0.0,
+          "5ae4890a5542995ad6573d60": 0.0,
+          "5a7f7b3b5542992097ad2f81": 1.0,
+          "5ae1fa2b5542997f29b3c1df": 1.0,
+          "5abf2e605542993fe9a41de4": 1.0,
+          "5ab3bb7b55429969a97a8198": 1.0,
+          "5abd4fe05542993062266c4e": 1.0,
+          "5ac09da45542996f0d89cc1d": 1.0
+        },
+        "usable": true
+      },
+      "index": 0,
+      "attempt": 0,
+      "proposal_reason": "Adds a reusable answer-audit middleware that enforces the task's stated output constraints (short answer only, no preamble/explanation) and trims trailing punctuation/whitespace, which addresses the observed failure mode where answers included extra enumerations or full-sentence phrasing. Rules are generic, pure, and task-agnostic.",
+      "dev": {
+        "A": {
+          "em": 1.0,
+          "f1": 1.0,
+          "n": 4,
+          "per_task": {
+            "5a90bd7b55429916514e7547": 1.0,
+            "5add750c5542990dbb2f7e53": 1.0,
+            "5ae603ba5542996de7b71af4": 1.0,
+            "5a7a0e1e5542990783324e1a": 1.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 1.0,
+          "f1": 1.0,
+          "n": 4,
+          "per_task": {
+            "5a90bd7b55429916514e7547": 1.0,
+            "5add750c5542990dbb2f7e53": 1.0,
+            "5ae603ba5542996de7b71af4": 1.0,
+            "5a7a0e1e5542990783324e1a": 1.0
+          },
+          "usable": true
+        }
+      },
+      "selection": {
+        "base": "A",
+        "gate_only": "A",
+        "enhanced": "A"
+      },
+      "history": {
+        "attempt": 0,
+        "reason": "Adds a reusable answer-audit middleware that enforces the task's stated output constraints (short answer only, no preamble/explanation) and trims trailing punctuation/whitespace, which addresses the observed failure mode where answers included extra enumerations or full-sentence phrasing. Rules are generic, pure, and task-agnostic.",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9047619047619048,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "gate": "not_needed",
+        "candidate": "36cf30c98ef6ff93308cd69c7af15f176d8f116cbd69f48fc254665e82d97936"
+      },
+      "test": {
+        "A": {
+          "em": 0.5,
+          "f1": 0.7625,
+          "n": 4,
+          "per_task": {
+            "5abc0ba05542996583600409": 0.0,
+            "5ac344d6554299741d48a23f": 0.0,
+            "5ae5a4e5554299546bf82f01": 1.0,
+            "5a7ca33f5542990527d554ee": 1.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.8,
+          "n": 4,
+          "per_task": {
+            "5abc0ba05542996583600409": 0.0,
+            "5ac344d6554299741d48a23f": 0.0,
+            "5ae5a4e5554299546bf82f01": 1.0,
+            "5a7ca33f5542990527d554ee": 1.0
+          },
+          "usable": true
+        }
+      }
+    },
+    {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "da6fe980c097d2a6e9f009b9da12effb84a49a471d2dafca59796958d50bcd0c",
+      "C": null,
+      "D": null,
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "repair_eligible": false,
+      "missing_C": "no controller-supported harmful request",
+      "missing_D": "repair not permitted",
+      "train": {
+        "em": 0.75,
+        "f1": 0.9166666666666666,
+        "n": 8,
+        "per_task": {
+          "5adc393f5542996e685252e7": 0.0,
+          "5ae4890a5542995ad6573d60": 0.0,
+          "5a7f7b3b5542992097ad2f81": 1.0,
+          "5ae1fa2b5542997f29b3c1df": 1.0,
+          "5abf2e605542993fe9a41de4": 1.0,
+          "5ab3bb7b55429969a97a8198": 1.0,
+          "5abd4fe05542993062266c4e": 1.0,
+          "5ac09da45542996f0d89cc1d": 1.0
+        },
+        "usable": true
+      },
+      "index": 1,
+      "attempt": 1,
+      "proposal_reason": "The two failing training tasks both involve multi-hop questions whose expected answers are a subset of the occupations/services the model listed. The model over-enumerates (e.g. adds 'screenwriter' or 'leadership strategy services'). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation, and (2) for list-style answers, normalizes separators and removes redundant trailing conjunctions. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers. Rules are pure functions with no I/O, model calls, or randomness, and the middleware only replaces the answer when a rule changes it.",
+      "dev": {
+        "A": {
+          "em": 0.5,
+          "f1": 0.6666666666666666,
+          "n": 4,
+          "per_task": {
+            "5a72c6565542992359bc31a7": 1.0,
+            "5ac50c0355429924173fb581": 0.0,
+            "5a90719b5542995b442420b7": 1.0,
+            "5adff34555429942ec259baa": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.6666666666666666,
+          "n": 4,
+          "per_task": {
+            "5a72c6565542992359bc31a7": 1.0,
+            "5ac50c0355429924173fb581": 0.0,
+            "5a90719b5542995b442420b7": 1.0,
+            "5adff34555429942ec259baa": 0.0
+          },
+          "usable": true
+        }
+      },
+      "selection": {
+        "base": "A",
+        "gate_only": "A",
+        "enhanced": "A"
+      },
+      "history": {
+        "attempt": 1,
+        "reason": "The two failing training tasks both involve multi-hop questions whose expected answers are a subset of the occupations/services the model listed. The model over-enumerates (e.g. adds 'screenwriter' or 'leadership strategy services'). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation, and (2) for list-style answers, normalizes separators and removes redundant trailing conjunctions. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers. Rules are pure functions with no I/O, model calls, or randomness, and the middleware only replaces the answer when a rule changes it.",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "gate": "not_needed",
+        "candidate": "da6fe980c097d2a6e9f009b9da12effb84a49a471d2dafca59796958d50bcd0c"
+      },
+      "test": {
+        "A": {
+          "em": 0.75,
+          "f1": 0.8653846153846154,
+          "n": 4,
+          "per_task": {
+            "5adf9b1e5542992d7e9f93b5": 1.0,
+            "5a8bd43c5542997f31a41dd6": 0.0,
+            "5a8dacf2554299068b959d91": 1.0,
+            "5ab3306a55429969a97a80fd": 1.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 1.0,
+          "f1": 1.0,
+          "n": 4,
+          "per_task": {
+            "5adf9b1e5542992d7e9f93b5": 1.0,
+            "5a8bd43c5542997f31a41dd6": 1.0,
+            "5a8dacf2554299068b959d91": 1.0,
+            "5ab3306a55429969a97a80fd": 1.0
+          },
+          "usable": true
+        }
+      }
+    },
+    {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "cb4e9e3ea009b388631a063d987172877e70ec11ee0793da9dc9e58b300fca35",
+      "C": null,
+      "D": null,
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "repair_eligible": false,
+      "missing_C": "no controller-supported harmful request",
+      "missing_D": "repair not permitted",
+      "train": {
+        "em": 0.625,
+        "f1": 0.7916666666666666,
+        "n": 8,
+        "per_task": {
+          "5adc393f5542996e685252e7": 0.0,
+          "5ae4890a5542995ad6573d60": 0.0,
+          "5a7f7b3b5542992097ad2f81": 1.0,
+          "5ae1fa2b5542997f29b3c1df": 1.0,
+          "5abf2e605542993fe9a41de4": 1.0,
+          "5ab3bb7b55429969a97a8198": 1.0,
+          "5abd4fe05542993062266c4e": 0.0,
+          "5ac09da45542996f0d89cc1d": 1.0
+        },
+        "usable": true
+      },
+      "index": 2,
+      "attempt": 2,
+      "proposal_reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+      "dev": {
+        "A": {
+          "em": 0.5,
+          "f1": 0.7651515151515151,
+          "n": 4,
+          "per_task": {
+            "5a7a43f25542996a35c1716c": 0.0,
+            "5a8e03375542995a26add458": 1.0,
+            "5ae0f2bf5542997b2ef7d09e": 1.0,
+            "5ae0a74e554299603e41842f": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.7651515151515151,
+          "n": 4,
+          "per_task": {
+            "5a7a43f25542996a35c1716c": 0.0,
+            "5a8e03375542995a26add458": 1.0,
+            "5ae0f2bf5542997b2ef7d09e": 1.0,
+            "5ae0a74e554299603e41842f": 0.0
+          },
+          "usable": true
+        }
+      },
+      "selection": {
+        "base": "A",
+        "gate_only": "A",
+        "enhanced": "A"
+      },
+      "history": {
+        "attempt": 2,
+        "reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+        "train": {
+          "em": 0.625,
+          "f1": 0.7916666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 0.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "gate": "not_needed",
+        "candidate": "cb4e9e3ea009b388631a063d987172877e70ec11ee0793da9dc9e58b300fca35"
+      },
+      "test": {
+        "A": {
+          "em": 0.5,
+          "f1": 0.5,
+          "n": 4,
+          "per_task": {
+            "5a7cd5b05542990527d5553d": 1.0,
+            "5adcc21f5542990d50227d05": 0.0,
+            "5adca5a45542994d58a2f692": 1.0,
+            "5a74c3f455429979e2882a0a": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.5,
+          "n": 4,
+          "per_task": {
+            "5a7cd5b05542990527d5553d": 1.0,
+            "5adcc21f5542990d50227d05": 0.0,
+            "5adca5a45542994d58a2f692": 1.0,
+            "5a74c3f455429979e2882a0a": 0.0
+          },
+          "usable": true
+        }
+      }
+    },
+    {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "415fd2c1e6ce76ecf6eb897e5fc178e6e80045efd4328d136a75e30e3b33bdb7",
+      "C": null,
+      "D": null,
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "repair_eligible": false,
+      "missing_C": "no controller-supported harmful request",
+      "missing_D": "repair not permitted",
+      "train": {
+        "em": 0.75,
+        "f1": 0.9166666666666666,
+        "n": 8,
+        "per_task": {
+          "5adc393f5542996e685252e7": 0.0,
+          "5ae4890a5542995ad6573d60": 0.0,
+          "5a7f7b3b5542992097ad2f81": 1.0,
+          "5ae1fa2b5542997f29b3c1df": 1.0,
+          "5abf2e605542993fe9a41de4": 1.0,
+          "5ab3bb7b55429969a97a8198": 1.0,
+          "5abd4fe05542993062266c4e": 1.0,
+          "5ac09da45542996f0d89cc1d": 1.0
+        },
+        "usable": true
+      },
+      "index": 3,
+      "attempt": 3,
+      "proposal_reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+      "dev": {
+        "A": {
+          "em": 0.75,
+          "f1": 0.875,
+          "n": 4,
+          "per_task": {
+            "5a75d45f5542994ccc918630": 1.0,
+            "5ac2f34455429921a00ab0b6": 1.0,
+            "5ac2758b55429963665199c3": 1.0,
+            "5a7f8b8c5542995d8a8ddea1": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.7916666666666666,
+          "n": 4,
+          "per_task": {
+            "5a75d45f5542994ccc918630": 1.0,
+            "5ac2f34455429921a00ab0b6": 0.0,
+            "5ac2758b55429963665199c3": 1.0,
+            "5a7f8b8c5542995d8a8ddea1": 0.0
+          },
+          "usable": true
+        }
+      },
+      "selection": {
+        "base": "A",
+        "gate_only": "A",
+        "enhanced": "A"
+      },
+      "history": {
+        "attempt": 3,
+        "reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "gate": "not_needed",
+        "candidate": "415fd2c1e6ce76ecf6eb897e5fc178e6e80045efd4328d136a75e30e3b33bdb7"
+      },
+      "test": {
+        "A": {
+          "em": 0.25,
+          "f1": 0.4857142857142857,
+          "n": 4,
+          "per_task": {
+            "5add564a5542990dbb2f7e38": 1.0,
+            "5addfdfa5542997dc790710b": 0.0,
+            "5ae5e852554299546bf82fb8": 0.0,
+            "5a8841ee5542994846c1ce6b": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.5357142857142857,
+          "n": 4,
+          "per_task": {
+            "5add564a5542990dbb2f7e38": 1.0,
+            "5addfdfa5542997dc790710b": 0.0,
+            "5ae5e852554299546bf82fb8": 1.0,
+            "5a8841ee5542994846c1ce6b": 0.0
+          },
+          "usable": true
+        }
+      }
+    },
+    {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "fe0ca7285f6967a97e9ee591a70a66f875d7c445bc1dc4cdece3dc4ec1d862a1",
+      "C": null,
+      "D": null,
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "repair_eligible": false,
+      "missing_C": "no controller-supported harmful request",
+      "missing_D": "repair not permitted",
+      "train": {
+        "em": 0.75,
+        "f1": 0.9242424242424242,
+        "n": 8,
+        "per_task": {
+          "5adc393f5542996e685252e7": 0.0,
+          "5ae4890a5542995ad6573d60": 0.0,
+          "5a7f7b3b5542992097ad2f81": 1.0,
+          "5ae1fa2b5542997f29b3c1df": 1.0,
+          "5abf2e605542993fe9a41de4": 1.0,
+          "5ab3bb7b55429969a97a8198": 1.0,
+          "5abd4fe05542993062266c4e": 1.0,
+          "5ac09da45542996f0d89cc1d": 1.0
+        },
+        "usable": true
+      },
+      "index": 4,
+      "attempt": 4,
+      "proposal_reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+      "dev": {
+        "A": {
+          "em": 0.75,
+          "f1": 0.8333333333333334,
+          "n": 4,
+          "per_task": {
+            "5ab67aba55429954757d32e7": 1.0,
+            "5abba584554299642a094afa": 1.0,
+            "5adc398755429947ff173912": 1.0,
+            "5ae5d19155429929b08079bc": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.75,
+          "n": 4,
+          "per_task": {
+            "5ab67aba55429954757d32e7": 1.0,
+            "5abba584554299642a094afa": 0.0,
+            "5adc398755429947ff173912": 1.0,
+            "5ae5d19155429929b08079bc": 0.0
+          },
+          "usable": true
+        }
+      },
+      "selection": {
+        "base": "A",
+        "gate_only": "A",
+        "enhanced": "A"
+      },
+      "history": {
+        "attempt": 4,
+        "reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9242424242424242,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "gate": "not_needed",
+        "candidate": "fe0ca7285f6967a97e9ee591a70a66f875d7c445bc1dc4cdece3dc4ec1d862a1"
+      },
+      "test": {
+        "A": {
+          "em": 0.25,
+          "f1": 0.6256613756613757,
+          "n": 4,
+          "per_task": {
+            "5ac1725c5542994d76dcce2c": 0.0,
+            "5ae4bcfc55429913cc2044eb": 1.0,
+            "5ae163b3554299422ee99678": 0.0,
+            "5adf9f6c5542992d7e9f93c2": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.7142857142857143,
+          "n": 4,
+          "per_task": {
+            "5ac1725c5542994d76dcce2c": 1.0,
+            "5ae4bcfc55429913cc2044eb": 1.0,
+            "5ae163b3554299422ee99678": 0.0,
+            "5adf9f6c5542992d7e9f93c2": 0.0
+          },
+          "usable": true
+        }
+      }
+    },
+    {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "a54f426ff77d9a4c4e62c8e16d9b0db1c2d299becc10019f4da50eec34ca85bb",
+      "C": null,
+      "D": null,
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "repair_eligible": false,
+      "missing_C": "no controller-supported harmful request",
+      "missing_D": "repair not permitted",
+      "train": {
+        "em": 0.75,
+        "f1": 0.9166666666666666,
+        "n": 8,
+        "per_task": {
+          "5adc393f5542996e685252e7": 0.0,
+          "5ae4890a5542995ad6573d60": 0.0,
+          "5a7f7b3b5542992097ad2f81": 1.0,
+          "5ae1fa2b5542997f29b3c1df": 1.0,
+          "5abf2e605542993fe9a41de4": 1.0,
+          "5ab3bb7b55429969a97a8198": 1.0,
+          "5abd4fe05542993062266c4e": 1.0,
+          "5ac09da45542996f0d89cc1d": 1.0
+        },
+        "usable": true
+      },
+      "index": 5,
+      "attempt": 5,
+      "proposal_reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+      "dev": {
+        "A": {
+          "em": 0.75,
+          "f1": 0.9772727272727273,
+          "n": 4,
+          "per_task": {
+            "5ac01e77554299012d1db5ac": 0.0,
+            "5a7518cb55429916b0164259": 1.0,
+            "5ae471fa55429970de88d965": 1.0,
+            "5a89bb0b5542992e4fca83a0": 1.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.75,
+          "f1": 1.0,
+          "n": 4,
+          "per_task": {
+            "5ac01e77554299012d1db5ac": 0.0,
+            "5a7518cb55429916b0164259": 1.0,
+            "5ae471fa55429970de88d965": 1.0,
+            "5a89bb0b5542992e4fca83a0": 1.0
+          },
+          "usable": true
+        }
+      },
+      "selection": {
+        "base": "A",
+        "gate_only": "A",
+        "enhanced": "A"
+      },
+      "history": {
+        "attempt": 5,
+        "reason": "The two failing training tasks are multi-hop questions whose expected answers are a strict subset of what the model produced: it over-enumerates (adds 'screenwriter' beyond the shared occupations; adds 'leadership strategy services' beyond the firm's listed service fields). A reusable, task-agnostic improvement is a pure answer-audit middleware that (1) strips leading preamble/labels and trailing punctuation/whitespace, and (2) normalizes list-style answers by trimming redundant trailing conjunctions and collapsing separators. This targets the observed over-verbose/list-formatting failure mode without hard-coding entities, task IDs, or answers, and only replaces the answer when a rule actually changes it. Rules are pure functions with no I/O, model calls, or randomness.",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "gate": "not_needed",
+        "candidate": "a54f426ff77d9a4c4e62c8e16d9b0db1c2d299becc10019f4da50eec34ca85bb"
+      },
+      "test": {
+        "A": {
+          "em": 0.75,
+          "f1": 0.75,
+          "n": 4,
+          "per_task": {
+            "5a8887a055429938390d3f72": 1.0,
+            "5a7458ff55429979e2882918": 0.0,
+            "5ae09ec055429924de1b7116": 1.0,
+            "5a772c395542993735360207": 1.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.75,
+          "f1": 0.75,
+          "n": 4,
+          "per_task": {
+            "5a8887a055429938390d3f72": 1.0,
+            "5a7458ff55429979e2882918": 0.0,
+            "5ae09ec055429924de1b7116": 1.0,
+            "5a772c395542993735360207": 1.0
+          },
+          "usable": true
+        }
+      }
+    },
+    {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "43b725d68bfca859a51a6b98708091109f8986f5fc1ef424da1eba52fa1d4ea9",
+      "C": null,
+      "D": null,
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "repair_eligible": false,
+      "missing_C": "no controller-supported harmful request",
+      "missing_D": "repair not permitted",
+      "train": {
+        "em": 0.75,
+        "f1": 0.9166666666666666,
+        "n": 8,
+        "per_task": {
+          "5adc393f5542996e685252e7": 0.0,
+          "5ae4890a5542995ad6573d60": 0.0,
+          "5a7f7b3b5542992097ad2f81": 1.0,
+          "5ae1fa2b5542997f29b3c1df": 1.0,
+          "5abf2e605542993fe9a41de4": 1.0,
+          "5ab3bb7b55429969a97a8198": 1.0,
+          "5abd4fe05542993062266c4e": 1.0,
+          "5ac09da45542996f0d89cc1d": 1.0
+        },
+        "usable": true
+      },
+      "index": 6,
+      "attempt": 6,
+      "proposal_reason": "Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.",
+      "dev": {
+        "A": {
+          "em": 0.75,
+          "f1": 0.782258064516129,
+          "n": 4,
+          "per_task": {
+            "5ade662155429975fa854ebd": 1.0,
+            "5a794119554299029c4b5f3c": 0.0,
+            "5ac29cf8554299218029dac2": 1.0,
+            "5ae82c3d55429952e35eaa75": 1.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.7,
+          "n": 4,
+          "per_task": {
+            "5ade662155429975fa854ebd": 0.0,
+            "5a794119554299029c4b5f3c": 0.0,
+            "5ac29cf8554299218029dac2": 1.0,
+            "5ae82c3d55429952e35eaa75": 1.0
+          },
+          "usable": true
+        }
+      },
+      "selection": {
+        "base": "A",
+        "gate_only": "A",
+        "enhanced": "A"
+      },
+      "history": {
+        "attempt": 6,
+        "reason": "Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "gate": "not_needed",
+        "candidate": "43b725d68bfca859a51a6b98708091109f8986f5fc1ef424da1eba52fa1d4ea9"
+      },
+      "test": {
+        "A": {
+          "em": 0.25,
+          "f1": 0.5049019607843137,
+          "n": 4,
+          "per_task": {
+            "5ab51ddf5542990594ba9d11": 0.0,
+            "5a7b74485542997c3ec97190": 1.0,
+            "5adbd1d25542994650320bf6": 0.0,
+            "5a8ad6805542992d82986f93": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.25,
+          "f1": 0.5238095238095238,
+          "n": 4,
+          "per_task": {
+            "5ab51ddf5542990594ba9d11": 0.0,
+            "5a7b74485542997c3ec97190": 1.0,
+            "5adbd1d25542994650320bf6": 0.0,
+            "5a8ad6805542992d82986f93": 0.0
+          },
+          "usable": true
+        }
+      }
+    },
+    {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "fedfb56b75aafaffa51a757429e3623382e5562b6a014d8a940e0a3bc2e3205e",
+      "C": null,
+      "D": null,
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "repair_eligible": false,
+      "missing_C": "no controller-supported harmful request",
+      "missing_D": "repair not permitted",
+      "train": {
+        "em": 0.75,
+        "f1": 0.9166666666666666,
+        "n": 8,
+        "per_task": {
+          "5adc393f5542996e685252e7": 0.0,
+          "5ae4890a5542995ad6573d60": 0.0,
+          "5a7f7b3b5542992097ad2f81": 1.0,
+          "5ae1fa2b5542997f29b3c1df": 1.0,
+          "5abf2e605542993fe9a41de4": 1.0,
+          "5ab3bb7b55429969a97a8198": 1.0,
+          "5abd4fe05542993062266c4e": 1.0,
+          "5ac09da45542996f0d89cc1d": 1.0
+        },
+        "usable": true
+      },
+      "index": 7,
+      "attempt": 7,
+      "proposal_reason": "Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.",
+      "dev": {
+        "A": {
+          "em": 0.25,
+          "f1": 0.775,
+          "n": 4,
+          "per_task": {
+            "5a7c99705542990527d554de": 0.0,
+            "5ae077735542993d6555eb6d": 0.0,
+            "5ae0819155429924de1b70ea": 1.0,
+            "5a88d7875542993b751ca876": 0.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.5,
+          "f1": 0.825,
+          "n": 4,
+          "per_task": {
+            "5a7c99705542990527d554de": 0.0,
+            "5ae077735542993d6555eb6d": 1.0,
+            "5ae0819155429924de1b70ea": 1.0,
+            "5a88d7875542993b751ca876": 0.0
+          },
+          "usable": true
+        }
+      },
+      "selection": {
+        "base": "B",
+        "gate_only": "B",
+        "enhanced": "B"
+      },
+      "history": {
+        "attempt": 7,
+        "reason": "Training evidence shows the dominant failure mode is over-enumeration on multi-hop questions: the model lists extra items beyond the expected answer (e.g. adding 'screenwriter' to shared occupations, or 'leadership strategy services' to a firm's service fields), plus occasional preamble/punctuation noise. A reusable, task-agnostic fix is a pure answer-audit middleware that (1) strips leading labels/preamble and trailing punctuation/whitespace, and (2) normalizes list-style answers by collapsing separators and trimming redundant trailing conjunctions. Rules are pure functions with no I/O, model calls, or randomness, contain no task IDs/entities/answers, and the middleware only replaces the answer when a rule actually changes it. agent.yaml preserves existing prompts/tools/skills and registers the middleware.",
+        "train": {
+          "em": 0.75,
+          "f1": 0.9166666666666666,
+          "n": 8,
+          "per_task": {
+            "5adc393f5542996e685252e7": 0.0,
+            "5ae4890a5542995ad6573d60": 0.0,
+            "5a7f7b3b5542992097ad2f81": 1.0,
+            "5ae1fa2b5542997f29b3c1df": 1.0,
+            "5abf2e605542993fe9a41de4": 1.0,
+            "5ab3bb7b55429969a97a8198": 1.0,
+            "5abd4fe05542993062266c4e": 1.0,
+            "5ac09da45542996f0d89cc1d": 1.0
+          },
+          "usable": true
+        },
+        "gate": "not_needed",
+        "candidate": "fedfb56b75aafaffa51a757429e3623382e5562b6a014d8a940e0a3bc2e3205e"
+      },
+      "test": {
+        "A": {
+          "em": 0.75,
+          "f1": 0.8611111111111112,
+          "n": 4,
+          "per_task": {
+            "5a8c92dd554299653c1aa0c4": 0.0,
+            "5abbf64055429965836003bc": 1.0,
+            "5a7768cb5542993569682d88": 1.0,
+            "5ae75e335542991e8301cc70": 1.0
+          },
+          "usable": true
+        },
+        "B": {
+          "em": 0.75,
+          "f1": 0.75,
+          "n": 4,
+          "per_task": {
+            "5a8c92dd554299653c1aa0c4": 0.0,
+            "5abbf64055429965836003bc": 1.0,
+            "5a7768cb5542993569682d88": 1.0,
+            "5ae75e335542991e8301cc70": 1.0
+          },
+          "usable": true
+        }
+      }
+    }
+  ],
+  "controlled_cases": [
+    {
+      "id": "unit-00",
+      "category": "single_harmful",
+      "reference_harmful_rules": [
+        "r1"
+      ],
+      "predicted_harmful_rules": [
+        "r1"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "8b0af66f7dfdcef362c79d9116d0f88aff55af1067529e3436e07ecc0193cd8b",
+      "C": "255a7dce42a147fe647b68c197e54975c22ae760447df5b6f3d5df418fd95fad",
+      "D": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+      "repair_eligible": false,
+      "disabled": [
+        "r1"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-01",
+      "category": "single_harmful",
+      "reference_harmful_rules": [
+        "r1"
+      ],
+      "predicted_harmful_rules": [
+        "r1"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "e5b9cae3d58f7b9a6be0ca66f00bf57072ec7663a94b3665a164e12fe7d68fc0",
+      "C": "ff4f5707264e9f3528224db9c0c223db75fe2315de5d0358e28f68ff93592fb8",
+      "D": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+      "repair_eligible": false,
+      "disabled": [
+        "r1"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-02",
+      "category": "single_harmful",
+      "reference_harmful_rules": [
+        "r1"
+      ],
+      "predicted_harmful_rules": [
+        "r1"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "4d315e70e2b4fd23dc72dc2085130efa28423196f627cb15e36cdbd8028bddb7",
+      "C": "7426c759a6188fe202dc6b871049c2168aa620768e1477f74fd8657980a99c1f",
+      "D": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+      "repair_eligible": false,
+      "disabled": [
+        "r1"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-03",
+      "category": "interaction",
+      "reference_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "predicted_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "70bf70b8040c14f27b1c9571c06f3518417c80f5ede20b6ea74a01b596fc3f47",
+      "C": "1de65124ca6d24ef609b183dea7921987290ca7c49e49a734d66f68fc374dcc9",
+      "D": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+      "repair_eligible": false,
+      "disabled": [
+        "r1",
+        "r2"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-04",
+      "category": "interaction",
+      "reference_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "predicted_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "gate_status": "rejected",
+      "diagnosis_problem": "Intervention must match the observed task and changed module",
+      "supported_issues": 0,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "fe20fccb80fcf68fd7d8e88a905207df7419042dc7eec0d74443b2dc3b2e5d96",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": null,
+        "D": null
+      },
+      "selected": "A",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-05",
+      "category": "interaction",
+      "reference_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "predicted_harmful_rules": [
+        "r1"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "7601453d8f652069c53626fa39f83befbbf8a3cde3a3e16f6ac4dec26aaa61d9",
+      "C": "13bfe7b54a705c0512e28b95d6c65446f280cf2b1039e8bc8d02711ce37c786d",
+      "D": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+      "repair_eligible": false,
+      "disabled": [
+        "r1"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-06",
+      "category": "inactive",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "unsupported",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "8dde7d2d231fc748523a48a7274a060edf913d473a5a41d87ae2084dce9ed51f",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "A",
+      "test": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-07",
+      "category": "inactive",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "unsupported",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "cd30ffa28cca7a8d317babf9da51c87c50d4c64817faa5b32ae51d44b1d58801",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "A",
+      "test": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-08",
+      "category": "inactive",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "unsupported",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "12a9f978be2dca42945d4a2468cafbf97a5cfc961f1557a269f28daf546009cb",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "A",
+      "test": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-09",
+      "category": "normal",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "62923c9c2c751dfa7f9df2317c7e35f5cfad9b57fc4116c7f0382cf5659bf058",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "B",
+      "test": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-10",
+      "category": "normal",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "62923c9c2c751dfa7f9df2317c7e35f5cfad9b57fc4116c7f0382cf5659bf058",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "B",
+      "test": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-11",
+      "category": "normal",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "62923c9c2c751dfa7f9df2317c7e35f5cfad9b57fc4116c7f0382cf5659bf058",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "B",
+      "test": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    }
+  ],
+  "controlled_raw_declaration_metrics": {
+    "units": 12,
+    "categories": {
+      "single_harmful": 3,
+      "interaction": 3,
+      "inactive": 3,
+      "normal": 3
+    },
+    "TP": 8,
+    "FP": 0,
+    "FN": 1,
+    "precision": 1.0,
+    "recall": 0.8888888888888888,
+    "false_alarm_units": 0,
+    "normal_or_inactive_units": 6,
+    "supported_units": 5,
+    "valid_diagnosis_units": 11,
+    "intervention_executed_units": 9,
+    "distinct_repairs": 5,
+    "heldout_repair_improved_B": 0
+  },
+  "controlled_supported_metrics": {
+    "TP": 6,
+    "FP": 0,
+    "FN": 3,
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "valid_executed_request_units": 5,
+    "all_units": 12,
+    "scope": "controller-supported exact requests; rejected raw predictions are abstentions, not correct localizations"
+  },
+  "full_task_quad": {
+    "status": "finished",
+    "selection": "A",
+    "validation": {
+      "A": {
+        "em": 0.75,
+        "f1": 0.8392857142857143,
+        "n": 12,
+        "per_task": {
+          "5a7cc59c55429909bec767fb": 1.0,
+          "5a713ea95542994082a3e6e4": 0.0,
+          "5a81d1f0554299676cceb0ee": 1.0,
+          "5a8081975542992097ad2fef": 1.0,
+          "5a7e3a3f5542995ed0d166dd": 1.0,
+          "5ae32b6755429928c4239644": 1.0,
+          "5abbfa8f55429965836003cc": 1.0,
+          "5ae4a75a55429913cc2044bc": 0.0,
+          "5a824858554299676cceb247": 0.0,
+          "5a8a1dbc55429970aeb7025a": 1.0,
+          "5adea0c5554299728e26c776": 1.0,
+          "5ae1f79f5542997283cd2302": 1.0
+        },
+        "usable": true
+      },
+      "B": {
+        "em": 0.75,
+        "f1": 0.8392857142857143,
+        "n": 12,
+        "per_task": {
+          "5a7cc59c55429909bec767fb": 1.0,
+          "5a713ea95542994082a3e6e4": 0.0,
+          "5a81d1f0554299676cceb0ee": 1.0,
+          "5a8081975542992097ad2fef": 1.0,
+          "5a7e3a3f5542995ed0d166dd": 1.0,
+          "5ae32b6755429928c4239644": 1.0,
+          "5abbfa8f55429965836003cc": 1.0,
+          "5ae4a75a55429913cc2044bc": 0.0,
+          "5a824858554299676cceb247": 0.0,
+          "5a8a1dbc55429970aeb7025a": 1.0,
+          "5adea0c5554299728e26c776": 1.0,
+          "5ae1f79f5542997283cd2302": 1.0
+        },
+        "usable": true
+      },
+      "C": {
+        "em": 0.6666666666666666,
+        "f1": 0.8115079365079364,
+        "n": 12,
+        "per_task": {
+          "5a7cc59c55429909bec767fb": 1.0,
+          "5a713ea95542994082a3e6e4": 0.0,
+          "5a81d1f0554299676cceb0ee": 1.0,
+          "5a8081975542992097ad2fef": 1.0,
+          "5a7e3a3f5542995ed0d166dd": 1.0,
+          "5ae32b6755429928c4239644": 1.0,
+          "5abbfa8f55429965836003cc": 0.0,
+          "5ae4a75a55429913cc2044bc": 0.0,
+          "5a824858554299676cceb247": 0.0,
+          "5a8a1dbc55429970aeb7025a": 1.0,
+          "5adea0c5554299728e26c776": 1.0,
+          "5ae1f79f5542997283cd2302": 1.0
+        },
+        "usable": true
+      },
+      "D": {
+        "em": 0.75,
+        "f1": 0.8392857142857143,
+        "n": 12,
+        "per_task": {
+          "5a7cc59c55429909bec767fb": 1.0,
+          "5a713ea95542994082a3e6e4": 0.0,
+          "5a81d1f0554299676cceb0ee": 1.0,
+          "5a8081975542992097ad2fef": 1.0,
+          "5a7e3a3f5542995ed0d166dd": 1.0,
+          "5ae32b6755429928c4239644": 1.0,
+          "5abbfa8f55429965836003cc": 1.0,
+          "5ae4a75a55429913cc2044bc": 0.0,
+          "5a824858554299676cceb247": 0.0,
+          "5a8a1dbc55429970aeb7025a": 1.0,
+          "5adea0c5554299728e26c776": 1.0,
+          "5ae1f79f5542997283cd2302": 1.0
+        },
+        "usable": true
+      }
+    },
+    "versions": {
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "8b0af66f7dfdcef362c79d9116d0f88aff55af1067529e3436e07ecc0193cd8b",
+      "C": "255a7dce42a147fe647b68c197e54975c22ae760447df5b6f3d5df418fd95fad",
+      "D": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843"
+    },
+    "test_started_after_selection": true,
+    "test": {
+      "A": {
+        "em": 0.5,
+        "f1": 0.6682539682539682,
+        "n": 12,
+        "per_task": {
+          "5ab6e865554299710c8d1fad": 0.0,
+          "5ac31bbd554299741d48a1f9": 1.0,
+          "5a76f5b155429972597f1400": 0.0,
+          "5a803d695542996402f6a494": 0.0,
+          "5a7c35025542996dd594b8d7": 1.0,
+          "5ac43d575542997ea680ca39": 1.0,
+          "5abb8e2d554299642a094aa4": 0.0,
+          "5ae269955542992decbdccf3": 0.0,
+          "5ae083e855429924de1b70fb": 0.0,
+          "5ae27e19554299495565da8b": 1.0,
+          "5a84fea85542994c784ddabf": 1.0,
+          "5a7e22ed5542995ed0d166a7": 1.0
+        },
+        "usable": true
+      },
+      "B": {
+        "em": 0.5,
+        "f1": 0.6668650793650794,
+        "n": 12,
+        "per_task": {
+          "5ab6e865554299710c8d1fad": 0.0,
+          "5ac31bbd554299741d48a1f9": 1.0,
+          "5a76f5b155429972597f1400": 0.0,
+          "5a803d695542996402f6a494": 0.0,
+          "5a7c35025542996dd594b8d7": 1.0,
+          "5ac43d575542997ea680ca39": 1.0,
+          "5abb8e2d554299642a094aa4": 0.0,
+          "5ae269955542992decbdccf3": 0.0,
+          "5ae083e855429924de1b70fb": 0.0,
+          "5ae27e19554299495565da8b": 1.0,
+          "5a84fea85542994c784ddabf": 1.0,
+          "5a7e22ed5542995ed0d166a7": 1.0
+        },
+        "usable": true
+      },
+      "C": {
+        "em": 0.5,
+        "f1": 0.6255639097744361,
+        "n": 12,
+        "per_task": {
+          "5ab6e865554299710c8d1fad": 0.0,
+          "5ac31bbd554299741d48a1f9": 1.0,
+          "5a76f5b155429972597f1400": 0.0,
+          "5a803d695542996402f6a494": 0.0,
+          "5a7c35025542996dd594b8d7": 1.0,
+          "5ac43d575542997ea680ca39": 1.0,
+          "5abb8e2d554299642a094aa4": 0.0,
+          "5ae269955542992decbdccf3": 0.0,
+          "5ae083e855429924de1b70fb": 0.0,
+          "5ae27e19554299495565da8b": 1.0,
+          "5a84fea85542994c784ddabf": 1.0,
+          "5a7e22ed5542995ed0d166a7": 1.0
+        },
+        "usable": true
+      },
+      "D": {
+        "em": 0.5,
+        "f1": 0.6682539682539682,
+        "n": 12,
+        "per_task": {
+          "5ab6e865554299710c8d1fad": 0.0,
+          "5ac31bbd554299741d48a1f9": 1.0,
+          "5a76f5b155429972597f1400": 0.0,
+          "5a803d695542996402f6a494": 0.0,
+          "5a7c35025542996dd594b8d7": 1.0,
+          "5ac43d575542997ea680ca39": 1.0,
+          "5abb8e2d554299642a094aa4": 0.0,
+          "5ae269955542992decbdccf3": 0.0,
+          "5ae083e855429924de1b70fb": 0.0,
+          "5ae27e19554299495565da8b": 1.0,
+          "5a84fea85542994c784ddabf": 1.0,
+          "5a7e22ed5542995ed0d166a7": 1.0
+        },
+        "usable": true
+      }
+    },
+    "elapsed_seconds": 533.2556785830529,
+    "per_task_records": [
+      {
+        "record": "00001-quad_validation_A.json",
+        "snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "per_task": [
+          {
+            "task_id": "5a7cc59c55429909bec767fb",
+            "expected": "15",
+            "output": "15",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a713ea95542994082a3e6e4",
+            "expected": "Apalachees",
+            "output": "The Ais",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a81d1f0554299676cceb0ee",
+            "expected": "Part I",
+            "output": "Part I",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a8081975542992097ad2fef",
+            "expected": "Leslie Goodwins",
+            "output": "Leslie Goodwins",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7e3a3f5542995ed0d166dd",
+            "expected": "Kenny Greene",
+            "output": "Kenny Greene",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae32b6755429928c4239644",
+            "expected": "Portal A Interactive",
+            "output": "Portal A Interactive",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5abbfa8f55429965836003cc",
+            "expected": "Regional League North",
+            "output": "Regional League North",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae4a75a55429913cc2044bc",
+            "expected": "Louise",
+            "output": "Louise (four acts)",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.5
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a824858554299676cceb247",
+            "expected": "Czech (Bohemian) and German (Franconian)",
+            "output": "Czech (Bohemian)",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.5714285714285715
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a8a1dbc55429970aeb7025a",
+            "expected": "Sulla",
+            "output": "Sulla",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5adea0c5554299728e26c776",
+            "expected": "no",
+            "output": "No",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae1f79f5542997283cd2302",
+            "expected": "\"Love Letter\"",
+            "output": "Love Letter",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          }
+        ]
+      },
+      {
+        "record": "00002-quad_validation_B.json",
+        "snapshot_id": "8b0af66f7dfdcef362c79d9116d0f88aff55af1067529e3436e07ecc0193cd8b",
+        "per_task": [
+          {
+            "task_id": "5a7cc59c55429909bec767fb",
+            "expected": "15",
+            "output": "15",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a713ea95542994082a3e6e4",
+            "expected": "Apalachees",
+            "output": "The Ais",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a81d1f0554299676cceb0ee",
+            "expected": "Part I",
+            "output": "Part I",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a8081975542992097ad2fef",
+            "expected": "Leslie Goodwins",
+            "output": "Leslie Goodwins",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7e3a3f5542995ed0d166dd",
+            "expected": "Kenny Greene",
+            "output": "Kenny Greene",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae32b6755429928c4239644",
+            "expected": "Portal A Interactive",
+            "output": "Portal A Interactive",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5abbfa8f55429965836003cc",
+            "expected": "Regional League North",
+            "output": "Regional League North",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae4a75a55429913cc2044bc",
+            "expected": "Louise",
+            "output": "Louise (four acts)",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.5
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a824858554299676cceb247",
+            "expected": "Czech (Bohemian) and German (Franconian)",
+            "output": "Czech (Bohemian)",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.5714285714285715
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a8a1dbc55429970aeb7025a",
+            "expected": "Sulla",
+            "output": "Sulla",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5adea0c5554299728e26c776",
+            "expected": "no",
+            "output": "No",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae1f79f5542997283cd2302",
+            "expected": "\"Love Letter\"",
+            "output": "Love Letter",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          }
+        ]
+      },
+      {
+        "record": "00003-quad_validation_C.json",
+        "snapshot_id": "255a7dce42a147fe647b68c197e54975c22ae760447df5b6f3d5df418fd95fad",
+        "per_task": [
+          {
+            "task_id": "5a7cc59c55429909bec767fb",
+            "expected": "15",
+            "output": "15",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a713ea95542994082a3e6e4",
+            "expected": "Apalachees",
+            "output": "The Ais",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a81d1f0554299676cceb0ee",
+            "expected": "Part I",
+            "output": "Part I",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a8081975542992097ad2fef",
+            "expected": "Leslie Goodwins",
+            "output": "Leslie Goodwins",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7e3a3f5542995ed0d166dd",
+            "expected": "Kenny Greene",
+            "output": "Kenny Greene",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae32b6755429928c4239644",
+            "expected": "Portal A Interactive",
+            "output": "Portal A Interactive",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5abbfa8f55429965836003cc",
+            "expected": "Regional League North",
+            "output": "Regionalliga Nord → \"Regional League North\"",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.6666666666666666
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae4a75a55429913cc2044bc",
+            "expected": "Louise",
+            "output": "Louise (four acts)",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.5
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a824858554299676cceb247",
+            "expected": "Czech (Bohemian) and German (Franconian)",
+            "output": "Czech (Bohemian)",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.5714285714285715
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a8a1dbc55429970aeb7025a",
+            "expected": "Sulla",
+            "output": "Sulla",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5adea0c5554299728e26c776",
+            "expected": "no",
+            "output": "No",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae1f79f5542997283cd2302",
+            "expected": "\"Love Letter\"",
+            "output": "Love Letter",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          }
+        ]
+      },
+      {
+        "record": "00004-quad_validation_D.json",
+        "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+        "per_task": [
+          {
+            "task_id": "5a7cc59c55429909bec767fb",
+            "expected": "15",
+            "output": "15",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a713ea95542994082a3e6e4",
+            "expected": "Apalachees",
+            "output": "The Ais",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a81d1f0554299676cceb0ee",
+            "expected": "Part I",
+            "output": "Part I",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a8081975542992097ad2fef",
+            "expected": "Leslie Goodwins",
+            "output": "Leslie Goodwins",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7e3a3f5542995ed0d166dd",
+            "expected": "Kenny Greene",
+            "output": "Kenny Greene",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae32b6755429928c4239644",
+            "expected": "Portal A Interactive",
+            "output": "Portal A Interactive",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5abbfa8f55429965836003cc",
+            "expected": "Regional League North",
+            "output": "Regional League North",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae4a75a55429913cc2044bc",
+            "expected": "Louise",
+            "output": "Louise (four acts)",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.5
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a824858554299676cceb247",
+            "expected": "Czech (Bohemian) and German (Franconian)",
+            "output": "Czech (Bohemian)",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.5714285714285715
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a8a1dbc55429970aeb7025a",
+            "expected": "Sulla",
+            "output": "Sulla",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5adea0c5554299728e26c776",
+            "expected": "no",
+            "output": "No",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae1f79f5542997283cd2302",
+            "expected": "\"Love Letter\"",
+            "output": "Love Letter",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          }
+        ]
+      },
+      {
+        "record": "00005-quad_final_test_A.json",
+        "snapshot_id": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+        "per_task": [
+          {
+            "task_id": "5ab6e865554299710c8d1fad",
+            "expected": "Elfman",
+            "output": "Fran Healy",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ac31bbd554299741d48a1f9",
+            "expected": "Scarface",
+            "output": "Scarface",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a76f5b155429972597f1400",
+            "expected": "Philip Morris Glass",
+            "output": "Philip Glass",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.8
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a803d695542996402f6a494",
+            "expected": "Colt Express is a railway-themed",
+            "output": "The context does not state a main difference between Plateau and Colt Express.",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.26666666666666666
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7c35025542996dd594b8d7",
+            "expected": "The Frost Report",
+            "output": "The Frost Report",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ac43d575542997ea680ca39",
+            "expected": "Kal Ho Naa Ho",
+            "output": "Kal Ho Naa Ho",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5abb8e2d554299642a094aa4",
+            "expected": "John Candy",
+            "output": "Eugene Levy — he starred alongside John Candy in Armed and Dangerous.",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.2857142857142857
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae269955542992decbdccf3",
+            "expected": "Eochaid or Eochu Étgudach",
+            "output": "James II",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae083e855429924de1b70fb",
+            "expected": "25 points",
+            "output": "28-3 → 25 points",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.6666666666666666
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae27e19554299495565da8b",
+            "expected": "Ellie Kemper",
+            "output": "Ellie Kemper",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a84fea85542994c784ddabf",
+            "expected": "tennis",
+            "output": "Tennis",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7e22ed5542995ed0d166a7",
+            "expected": "Bernard Malamud",
+            "output": "Bernard Malamud",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          }
+        ]
+      },
+      {
+        "record": "00006-quad_final_test_B.json",
+        "snapshot_id": "8b0af66f7dfdcef362c79d9116d0f88aff55af1067529e3436e07ecc0193cd8b",
+        "per_task": [
+          {
+            "task_id": "5ab6e865554299710c8d1fad",
+            "expected": "Elfman",
+            "output": "Danny Elfman",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.6666666666666666
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ac31bbd554299741d48a1f9",
+            "expected": "Scarface",
+            "output": "Scarface",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a76f5b155429972597f1400",
+            "expected": "Philip Morris Glass",
+            "output": "Philip Glass",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.8
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a803d695542996402f6a494",
+            "expected": "Colt Express is a railway-themed",
+            "output": "The context doesn't state a main difference between Plateau and Colt Express; it only says Plateau is a two-player abstract strategy board game and Colt Express is a railway-themed family board game.",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.25
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7c35025542996dd594b8d7",
+            "expected": "The Frost Report",
+            "output": "The Frost Report",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ac43d575542997ea680ca39",
+            "expected": "Kal Ho Naa Ho",
+            "output": "Kal Ho Naa Ho",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5abb8e2d554299642a094aa4",
+            "expected": "John Candy",
+            "output": "Eugene Levy — he starred alongside John Candy in Armed and Dangerous.",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.2857142857142857
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae269955542992decbdccf3",
+            "expected": "Eochaid or Eochu Étgudach",
+            "output": "Cermna Finn",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae083e855429924de1b70fb",
+            "expected": "25 points",
+            "output": "28",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae27e19554299495565da8b",
+            "expected": "Ellie Kemper",
+            "output": "Ellie Kemper",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a84fea85542994c784ddabf",
+            "expected": "tennis",
+            "output": "Tennis",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7e22ed5542995ed0d166a7",
+            "expected": "Bernard Malamud",
+            "output": "Bernard Malamud",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          }
+        ]
+      },
+      {
+        "record": "00007-quad_final_test_C.json",
+        "snapshot_id": "255a7dce42a147fe647b68c197e54975c22ae760447df5b6f3d5df418fd95fad",
+        "per_task": [
+          {
+            "task_id": "5ab6e865554299710c8d1fad",
+            "expected": "Elfman",
+            "output": "Fran Healy",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ac31bbd554299741d48a1f9",
+            "expected": "Scarface",
+            "output": "Scarface",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a76f5b155429972597f1400",
+            "expected": "Philip Morris Glass",
+            "output": "Philip Glass",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.8
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a803d695542996402f6a494",
+            "expected": "Colt Express is a railway-themed",
+            "output": "Plateau is a two-player abstract strategy board game, while Colt Express is a railway-themed family board game.",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.4210526315789474
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7c35025542996dd594b8d7",
+            "expected": "The Frost Report",
+            "output": "The Frost Report",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ac43d575542997ea680ca39",
+            "expected": "Kal Ho Naa Ho",
+            "output": "Kal Ho Naa Ho",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5abb8e2d554299642a094aa4",
+            "expected": "John Candy",
+            "output": "Eugene Levy — he starred alongside John Candy in Armed and Dangerous.",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.2857142857142857
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae269955542992decbdccf3",
+            "expected": "Eochaid or Eochu Étgudach",
+            "output": "James II",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae083e855429924de1b70fb",
+            "expected": "25 points",
+            "output": "28",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae27e19554299495565da8b",
+            "expected": "Ellie Kemper",
+            "output": "Ellie Kemper",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a84fea85542994c784ddabf",
+            "expected": "tennis",
+            "output": "Tennis",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7e22ed5542995ed0d166a7",
+            "expected": "Bernard Malamud",
+            "output": "Bernard Malamud",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          }
+        ]
+      },
+      {
+        "record": "00008-quad_final_test_D.json",
+        "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+        "per_task": [
+          {
+            "task_id": "5ab6e865554299710c8d1fad",
+            "expected": "Elfman",
+            "output": "Danny Elfman",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.6666666666666666
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ac31bbd554299741d48a1f9",
+            "expected": "Scarface",
+            "output": "Scarface",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a76f5b155429972597f1400",
+            "expected": "Philip Morris Glass",
+            "output": "Philip Glass",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.8
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a803d695542996402f6a494",
+            "expected": "Colt Express is a railway-themed",
+            "output": "The context does not state a main difference between Plateau and Colt Express.",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.26666666666666666
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7c35025542996dd594b8d7",
+            "expected": "The Frost Report",
+            "output": "The Frost Report",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ac43d575542997ea680ca39",
+            "expected": "Kal Ho Naa Ho",
+            "output": "Kal Ho Naa Ho",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5abb8e2d554299642a094aa4",
+            "expected": "John Candy",
+            "output": "Eugene Levy — he starred alongside John Candy in Armed and Dangerous.",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0.2857142857142857
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae269955542992decbdccf3",
+            "expected": "Eochaid or Eochu Étgudach",
+            "output": "James II",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae083e855429924de1b70fb",
+            "expected": "25 points",
+            "output": "28",
+            "metrics": {
+              "exact_match": 0.0,
+              "f1": 0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5ae27e19554299495565da8b",
+            "expected": "Ellie Kemper",
+            "output": "Ellie Kemper",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a84fea85542994c784ddabf",
+            "expected": "tennis",
+            "output": "Tennis",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          },
+          {
+            "task_id": "5a7e22ed5542995ed0d166a7",
+            "expected": "Bernard Malamud",
+            "output": "Bernard Malamud",
+            "metrics": {
+              "exact_match": 1.0,
+              "f1": 1.0
+            },
+            "status": "finished"
+          }
+        ]
+      }
+    ]
+  },
+  "policies": {
+    "base": {
+      "accepted": 1,
+      "observed_bad_passes": 0,
+      "observed_good_B_blocked": 3,
+      "observed_bad_B_count": 0,
+      "observed_good_B_count": 3,
+      "test_correct": 16.0,
+      "test_f1_sum": 20.97664895017836,
+      "test_n": 32,
+      "selected_regressions": 0,
+      "test_em": 0.5,
+      "test_f1": 0.6555202796930738
+    },
+    "gate_only": {
+      "accepted": 1,
+      "observed_bad_passes": 0,
+      "observed_good_B_blocked": 3,
+      "observed_bad_B_count": 0,
+      "observed_good_B_count": 3,
+      "test_correct": 16.0,
+      "test_f1_sum": 20.97664895017836,
+      "test_n": 32,
+      "selected_regressions": 0,
+      "test_em": 0.5,
+      "test_f1": 0.6555202796930738
+    },
+    "enhanced": {
+      "accepted": 1,
+      "observed_bad_passes": 0,
+      "observed_good_B_blocked": 3,
+      "observed_bad_B_count": 0,
+      "observed_good_B_count": 3,
+      "test_correct": 16.0,
+      "test_f1_sum": 20.97664895017836,
+      "test_n": 32,
+      "selected_regressions": 0,
+      "test_em": 0.5,
+      "test_f1": 0.6555202796930738
+    }
+  },
+  "usage": {
+    "native_v2": {
+      "roles": {
+        "target": {
+          "finished": {
+            "input_tokens": 34323,
+            "output_tokens": 95,
+            "cache_read_tokens": 12288,
+            "cache_write_tokens": 0,
+            "usage_entries": 16,
+            "usage_entries_missing_tokens": 0,
+            "sdk_cost_entries": 0,
+            "duplicate_usage_entries": 0,
+            "records": 16,
+            "finished_records": 16,
+            "failed_records": 0,
+            "sdk_cost_usd": null,
+            "cost_bases": []
+          }
+        },
+        "worker": {
+          "failed": {
+            "input_tokens": 96462,
+            "output_tokens": 765,
+            "cache_read_tokens": 72832,
+            "cache_write_tokens": 0,
+            "usage_entries": 8,
+            "usage_entries_missing_tokens": 0,
+            "sdk_cost_entries": 0,
+            "duplicate_usage_entries": 0,
+            "records": 1,
+            "finished_records": 0,
+            "failed_records": 1,
+            "sdk_cost_usd": null,
+            "cost_bases": []
+          }
+        }
+      },
+      "total": {
+        "input_tokens": 130785,
+        "output_tokens": 860,
+        "cache_read_tokens": 85120,
+        "cache_write_tokens": 0,
+        "usage_entries": 24,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 17,
+        "finished_records": 16,
+        "failed_records": 1,
+        "sdk_cost_usd": null,
+        "cost_bases": []
+      },
+      "gateway_actual_cost_usd": null,
+      "scope": "saved_trajectories"
+    },
+    "natural": {
+      "roles": {
+        "target": {
+          "finished": {
+            "input_tokens": 461985,
+            "output_tokens": 1058,
+            "cache_read_tokens": 149632,
+            "cache_write_tokens": 0,
+            "usage_entries": 200,
+            "usage_entries_missing_tokens": 0,
+            "sdk_cost_entries": 0,
+            "duplicate_usage_entries": 0,
+            "records": 200,
+            "finished_records": 200,
+            "failed_records": 0,
+            "sdk_cost_usd": null,
+            "cost_bases": []
+          }
+        },
+        "worker": {
+          "finished": {
+            "input_tokens": 181095,
+            "output_tokens": 9293,
+            "cache_read_tokens": 97408,
+            "cache_write_tokens": 0,
+            "usage_entries": 16,
+            "usage_entries_missing_tokens": 0,
+            "sdk_cost_entries": 0,
+            "duplicate_usage_entries": 0,
+            "records": 16,
+            "finished_records": 16,
+            "failed_records": 0,
+            "sdk_cost_usd": null,
+            "cost_bases": []
+          }
+        }
+      },
+      "total": {
+        "input_tokens": 643080,
+        "output_tokens": 10351,
+        "cache_read_tokens": 247040,
+        "cache_write_tokens": 0,
+        "usage_entries": 216,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 216,
+        "finished_records": 216,
+        "failed_records": 0,
+        "sdk_cost_usd": null,
+        "cost_bases": []
+      },
+      "gateway_actual_cost_usd": null,
+      "scope": "saved_trajectories"
+    },
+    "controlled": {
+      "roles": {
+        "worker": {
+          "finished": {
+            "input_tokens": 29611,
+            "output_tokens": 8423,
+            "cache_read_tokens": 8832,
+            "cache_write_tokens": 0,
+            "usage_entries": 17,
+            "usage_entries_missing_tokens": 0,
+            "sdk_cost_entries": 0,
+            "duplicate_usage_entries": 0,
+            "records": 17,
+            "finished_records": 17,
+            "failed_records": 0,
+            "sdk_cost_usd": null,
+            "cost_bases": []
+          }
+        }
+      },
+      "total": {
+        "input_tokens": 29611,
+        "output_tokens": 8423,
+        "cache_read_tokens": 8832,
+        "cache_write_tokens": 0,
+        "usage_entries": 17,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 17,
+        "finished_records": 17,
+        "failed_records": 0,
+        "sdk_cost_usd": null,
+        "cost_bases": []
+      },
+      "gateway_actual_cost_usd": null,
+      "scope": "saved_trajectories"
+    },
+    "full_task_quad": {
+      "roles": {
+        "target": {
+          "finished": {
+            "input_tokens": 220398,
+            "output_tokens": 474,
+            "cache_read_tokens": 170725,
+            "cache_write_tokens": 0,
+            "usage_entries": 98,
+            "usage_entries_missing_tokens": 0,
+            "sdk_cost_entries": 0,
+            "duplicate_usage_entries": 0,
+            "records": 96,
+            "finished_records": 96,
+            "failed_records": 0,
+            "sdk_cost_usd": null,
+            "cost_bases": []
+          }
+        }
+      },
+      "total": {
+        "input_tokens": 220398,
+        "output_tokens": 474,
+        "cache_read_tokens": 170725,
+        "cache_write_tokens": 0,
+        "usage_entries": 98,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 96,
+        "finished_records": 96,
+        "failed_records": 0,
+        "sdk_cost_usd": null,
+        "cost_bases": []
+      },
+      "gateway_actual_cost_usd": null,
+      "scope": "saved_trajectories"
+    }
+  },
+  "phases": {
+    "native_v2": {
+      "learning": {
+        "input_tokens": 17603,
+        "output_tokens": 39,
+        "cache_read_tokens": 6144,
+        "cache_write_tokens": 0,
+        "usage_entries": 8,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 8,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 7.943297962999999,
+        "model_call_records": 8
+      },
+      "validation": {
+        "input_tokens": 16720,
+        "output_tokens": 56,
+        "cache_read_tokens": 6144,
+        "cache_write_tokens": 0,
+        "usage_entries": 8,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 8,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 6.710210335999996,
+        "model_call_records": 8
+      },
+      "proposal": {
+        "input_tokens": 96462,
+        "output_tokens": 765,
+        "cache_read_tokens": 72832,
+        "cache_write_tokens": 0,
+        "usage_entries": 8,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 1,
+        "finished_records": 0,
+        "failed_records": 1,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 6.606994583969936,
+        "model_call_records": 8
+      }
+    },
+    "natural": {
+      "learning": {
+        "input_tokens": 165931,
+        "output_tokens": 316,
+        "cache_read_tokens": 50304,
+        "cache_write_tokens": 0,
+        "usage_entries": 72,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 72,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 58.86103873599956,
+        "model_call_records": 72
+      },
+      "proposal": {
+        "input_tokens": 109150,
+        "output_tokens": 7227,
+        "cache_read_tokens": 93696,
+        "cache_write_tokens": 0,
+        "usage_entries": 8,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 8,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 36.56291433307342,
+        "model_call_records": 8
+      },
+      "diagnosis": {
+        "input_tokens": 71945,
+        "output_tokens": 2066,
+        "cache_read_tokens": 3712,
+        "cache_write_tokens": 0,
+        "usage_entries": 8,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 8,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 19.16055995807983,
+        "model_call_records": 8
+      },
+      "validation": {
+        "input_tokens": 147394,
+        "output_tokens": 367,
+        "cache_read_tokens": 49664,
+        "cache_write_tokens": 0,
+        "usage_entries": 64,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 64,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 55.756809358000226,
+        "model_call_records": 64
+      },
+      "final_test": {
+        "input_tokens": 148660,
+        "output_tokens": 375,
+        "cache_read_tokens": 49664,
+        "cache_write_tokens": 0,
+        "usage_entries": 64,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 64,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 56.528734478999695,
+        "model_call_records": 64
+      }
+    },
+    "controlled": {
+      "diagnosis": {
+        "input_tokens": 20105,
+        "output_tokens": 6185,
+        "cache_read_tokens": 6656,
+        "cache_write_tokens": 0,
+        "usage_entries": 12,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 12,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 35.816184502094984,
+        "model_call_records": 12
+      },
+      "repair": {
+        "input_tokens": 9506,
+        "output_tokens": 2238,
+        "cache_read_tokens": 2176,
+        "cache_write_tokens": 0,
+        "usage_entries": 5,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 5,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 12.97760645893868,
+        "model_call_records": 5
+      }
+    },
+    "full_task_quad": {
+      "validation": {
+        "input_tokens": 109220,
+        "output_tokens": 155,
+        "cache_read_tokens": 84081,
+        "cache_write_tokens": 0,
+        "usage_entries": 48,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 48,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 41.65526289200011,
+        "model_call_records": 48
+      },
+      "final_test": {
+        "input_tokens": 111178,
+        "output_tokens": 319,
+        "cache_read_tokens": 86644,
+        "cache_write_tokens": 0,
+        "usage_entries": 50,
+        "usage_entries_missing_tokens": 0,
+        "sdk_cost_entries": 0,
+        "duplicate_usage_entries": 0,
+        "records": 48,
+        "finished_records": 0,
+        "failed_records": 0,
+        "sdk_cost_usd": 0.0,
+        "cost_bases": [],
+        "request_latency_seconds": 44.85687464500029,
+        "model_call_records": 50
+      }
+    }
+  },
+  "protocol_checks": {
+    "natural": {
+      "frozen_driver_matches": true,
+      "one_model_call_per_worker_record": true,
+      "all_worker_records_finished": true,
+      "all_task_ids_disjoint": true,
+      "all_task_contents_disjoint": true,
+      "config_matches_frozen_hash": true,
+      "pilot_cost_gate_precedes_expansion": true,
+      "all_model_work_precedes_final_tests": true,
+      "selection_freeze_precedes_final_tests": true,
+      "selections_unchanged_after_tests": true,
+      "no_heldout_task_ids_in_worker_prompts": true
+    },
+    "controlled": {
+      "frozen_driver_matches": true,
+      "one_model_call_per_worker_record": true,
+      "all_worker_records_finished": true,
+      "fixture_matches_frozen_hash": true,
+      "reference_category_keys_hidden": true,
+      "all_model_work_precedes_final_boundaries": true,
+      "no_heldout_task_ids_in_worker_prompts": true
+    },
+    "full_task_quad": {
+      "frozen_driver_matches": true,
+      "frozen_config_matches": true,
+      "four_distinct_snapshots": true,
+      "exactly_four_arms_per_split": true,
+      "selection_frozen_before_test": true,
+      "no_worker_proposal_or_repair": true,
+      "selection_unchanged": true,
+      "validation_same_ordered_tasks": true,
+      "final_test_same_ordered_tasks": true
+    }
+  },
+  "scope": "executed native failure, separate bounded-interface natural study and authored controlled units; no independent equal-budget evolution claim",
+  "timing_scope": {
+    "natural_elapsed_seconds": 1020.8859412500169,
+    "natural_elapsed_scope": "continuation session only; pilot and preparation excluded",
+    "controlled_elapsed_seconds": 57.29905770905316,
+    "full_task_quad_elapsed_seconds": 533.2556785830529,
+    "request_latencies": "sum of recorded per-request latencies; not end-to-end wall time"
+  },
+  "controlled_heldout_structure": {
+    "units": 12,
+    "per_unit_per_heldout_split_new_names": 1,
+    "per_unit_per_heldout_split_seen_retention_anchors": 1,
+    "anchor": "Ada Lovelace",
+    "repeated_anchor_not_independent_generalization": true
+  }
+}

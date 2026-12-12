@@ -1,0 +1,13 @@
+{
+  "versions": {
+    "torch": "2.4.0",
+    "transformers": "4.57.1",
+    "datasets": "3.6.0",
+    "openai": "2.54.0",
+    "pytest": "8.4.2",
+    "huggingface-hub": "0.36.2"
+  },
+  "torch_cuda": "12.1",
+  "time": 1797057677.9528131,
+  "status": "downloading_model"
+}

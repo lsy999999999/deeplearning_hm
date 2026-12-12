@@ -1,0 +1,271 @@
+% !TEX program = xelatex
+\documentclass[lang=cn,a4paper,twocolumn,newtx]{elegantpaper}
+\usepackage{float,cuted}
+\def\UrlBreaks{\do\/\do-\do\_\do\.\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\definecolor{captionink}{HTML}{4B4B4B}
+\DeclareCaptionFont{reportcaption}{\fontsize{8}{10}\selectfont\color{captionink}}
+\captionsetup{font=reportcaption,labelfont=bf,textfont=normalfont}
+\newcommand{\figurenote}[1]{\par\smallskip{\raggedright\fontsize{7.5}{9.5}\selectfont\color{captionink}#1\par}}
+\title{基于局部熵风险门控与递归元策略的 Qwen2.5-7B-Instruct 主实验报告}
+\author{\fontsize{12}{15}\selectfont 实验项目组}
+\date{2026 年 12 月 9 日}
+\IfFontExistsTF{Consolas}
+  {\setmonofont{Consolas}}
+  {\setmonofont{lmmono10-regular.otf}}
+\setlength{\emergencystretch}{2.5em}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\epath}[1]{{\footnotesize\path{#1}}}
+
+\geometry{left=19mm,right=19mm,top=21mm,bottom=22mm}
+\setlength{\columnsep}{15pt}
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {5pt}{2pt}{\normalfont\large\bfseries}}
+\def\subsection@cntformat{\thesubsection.\enspace}
+\let\report@seccntformat\@seccntformat
+\renewcommand{\@seccntformat}[1]{%
+  \ifcsname #1@cntformat\endcsname
+    \csname #1@cntformat\endcsname
+  \else
+    \report@seccntformat{#1}%
+  \fi}
+\makeatother
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+本报告依据 2026-12-09 完成的 E0 主实验冻结日志、汇总指标与独立审计证据，如实汇报以本地 \code{Qwen2.5-7B-Instruct}（FP16 推理、原始末层 logits FP32 全词表 Shannon 熵）为 Task 模型、以 Matpool \code{DeepSeek-V4.1-Flash}（回执模型 \code{deepseek/deepseek-v4.1-flash}，\code{temperature=0}）为 Meta 模型的多轮策略演化与选择对照结果。实验在 1,080 题五池互斥冻结题库（最终测试集三域共 600 题）上完成 3 个运行种子（43/44/45）的四轮配对分支搜索，并在统一冻结选择后评估全部 5 个去重最终策略快照。实测结果表明：在同候选池选择对比中，平均分选择 \code{B1} 的三域宏平均 EM 为 $67.44 \pm 0.69\%$（较初始基线 \code{B0} 的 $62.50\%$ 提升 4.94 个百分点，分层配对 Bootstrap 95\% 区间 $[+2.39, +7.56]$ 百分点），但平均伴随 $27.67/600$ 道原对变错退步及 $7.00/600$ 道答案熵不升退步；平均熵选择 \code{B2} 宏平均 EM 为 $64.67 \pm 2.93\%$（区间 $[+0.28, +4.06]$ 百分点），跨种子波动大、最差域差值区间跨零（$[-0.33, +6.84]$ 百分点）且平均仍有 $25.67/600$ 道退步；而 \code{B3}（CVaR$_{0.25}(\Delta H)$）、完整选择方法 \code{Full-selector} 以及两条真实 Meta 演化分支 \code{M(fixed)}、\code{M(self)} 在全部三个种子上均退回初始策略 \code{seed\_task}，宏平均 EM 均为 $62.50 \pm 0.00\%$（差值 $0.00$ 百分点）。三次 Meta 自改检查晋级 $0/3$ 次。本轮未观察到完整保守选择方法的得分增益或 Meta 自改的递归收益，保守退回的零退步系保留原始策略的平凡结果，不能作为门控优越的独立证据。
+\end{abstract}
+
+\section{实验目的与研究假设}
+在大语言模型不更新权重、仅通过提示词与可执行后处理规则进行迭代改进的场景中，单纯追求开发集平均分上升往往会引入大量“原对变错”的逐题退步，且部分退步伴随模型输出熵下降（即高置信度错误）。E0 主实验旨在受控、可复现的工程协议下检验两项核心研究假设：
+
+\begin{enumerate}
+  \item \textbf{H1（选择控制假设）}：在由真实 Meta 模型生成的同一批候选策略池中，引入基于答案片段全词表熵变化（$\Delta H$）尾部风险聚合（CVaR$_{0.25}$）与严格逐题零退步门槛的完整选择方法（\code{Full-selector}），能否在控制逐题退步的同时保留有效净改进，并避免平均分选择（\code{B1}）或平均熵选择（\code{B2}）带来的高退步风险？
+  \item \textbf{H2（Meta 递归自改假设）}：在第 2 轮共享演化后允许 Meta 策略修改自身选例、提议与修复源码，并经独立开发探针影子验证晋级后，真实自改分支 \code{M(self)} 在第 3--4 轮演化及最终测试集上能否相对固定分支 \code{M(fixed)} 产生可观测的后续收益？
+\end{enumerate}
+
+依据事前实验计划（\epath{evidence/FOLLOWUP_EXPERIMENT_PLAN.md}），本轮验收以流程完整、数据隔离、统计准确与日志可审计为准，不预设“完整方法必然获得正增益”或“Meta 自改必然晋级”；无提升、负结果与保守退回均作为真实实验发现完整报告。
+
+\section{方法与实际实现}
+\subsection{模型角色与可修改边界}
+系统由本地 Task 执行器与远程 Meta 优化器构成，全程\textbf{不更新模型权重，不做 LoRA 或微调}：
+\begin{itemize}
+  \item \textbf{Task 模型}：本地 \code{Qwen2.5-7B-Instruct}（权重修订哈希 \code{a09a3545...8bc28}），采用 FP16（\code{torch.float16}）推理，无 INT8/INT4 量化；贪婪解码并沿用权重 \code{generation\_config} 中的 \code{repetition\_penalty=1.05}；左填充，正式运行批量大小 \code{batch\_size=8}。按域统一设置生成上限：HotpotQA 与 2WikiMultihopQA 为 256 tokens，GSM8K 为 512 tokens。
+  \item \textbf{全词表 Shannon 熵定义}：记第 $t$ 个生成步的原始末层 logits 为 $\mathbf{z}_t \in \mathbb{R}^{|V|}$（不经过 repetition penalty 处理后的生成 scores，配置标记 \code{raw\_last\_layer\_logits\_v1}），先转为 FP32 再计算全词表概率分布 $p_t = \mathrm{softmax}(\mathrm{float32}(\mathbf{z}_t))$ 及 Shannon 熵：
+  \begin{equation}
+    H_t = -\!\sum_{v=1}^{|V|} p_t(v)\log p_t(v), \; H_{\mathrm{ans}} = \frac{1}{|S_{\mathrm{ans}}|}\!\sum_{t \in S_{\mathrm{ans}}} H_t
+  \end{equation}
+  其中 $S_{\mathrm{ans}}$ 为答案片段 token 集合。需明确：纯 Python 后处理规则不重新运行语言模型、不产生新 logits，因此 $H_{\mathrm{ans}}$ 与 $\Delta H$ 对应模型原始生成草稿，不能解释为规则处理后答案的重新校准置信度。
+  \item \textbf{Meta 模型}：调用 Matpool 托管接口 \code{DeepSeek-V4.1-Flash}（供应商回执模型名统一为 \code{deepseek/deepseek-v4.1-flash}），统一配置 \code{temperature=0}、关闭 thinking、最大输出 3,000 tokens、自动重试次数 \code{max\_retries=0}。失败、截断或非法 JSON 均保留原记录并消耗预算额度，不重抽、不人工改写模型补丁。
+  \item \textbf{修改范围与标签可见性}：模型仅可修改 Task 的 \code{system\_prompt} 与沙箱受限的纯 Python 后处理规则 \code{post\_rules\_code}，以及 Meta 的选例/提议/修复策略源码。门控抽查选题阶段不读取正确性标签，仅依赖答案与熵变化；但候选采用判定、反事实正确性检查及统计汇总使用开发集标签，因此整个流程\textbf{不是}无标签方法。
+\end{itemize}
+
+\subsection{两条真实演化分支与七组对照定义}
+为避免将“静态候选池内事后择优”与“递归元策略在线演化”混淆，主实验严格区分表 A（同候选池选择对照）与表 B（真实 Meta 轨迹对照）：
+
+\begin{enumerate}
+  \item \textbf{真实双分支演化流程}：每个运行种子（43/44/45）均从完全相同的初始策略 \code{seed\_task} 与固定 Meta 出发。第 1--2 轮使用固定 Meta，共享状态与历史；每轮生成 1 次主 Task 提议，若被退步或反事实证据阻断，则至多触发 1 次定向修复，无有效合格候选时保留父版本。第 2 轮结束后执行 1 次 Meta 自改检查：生成 1 份新 Meta 源码，新旧 Meta 从相同当前 Task 与学习反馈出发各做 1 次影子提议，并在独立开发探针 \code{dev\_meta\_probe} 上比较；仅当新 Meta 严格得分更高且不新增探针退步时晋级。第 3--4 轮拆分为固定分支 \code{M(fixed)} 与自改分支 \code{M(self)}，分别按各自实际加载的 Meta 源码继续演化（若未晋级，自改分支继续加载旧 Meta 并如实记录）。每种子最大预算为 $4+3+8=15$ 次 Meta 请求，三种子正式上限 45 次。
+  \item \textbf{同候选池选择器（表 A）}：每种子汇总两分支产生的所有合法可评估主 Task 候选（含未采用者与修复版）及 \code{seed\_task} 构成共同池，独立应用五种事前固定规则：
+  \begin{itemize}
+    \item \code{B0}：保持初始 \code{seed\_task}，不做修改。
+    \item \code{B1}：选择 \code{dev\_task} 平均 EM 最高的候选。
+    \item \code{B2}：选择 \code{dev\_task} 平均答案片段熵 $H_{\mathrm{ans}}$ 最低的候选。
+    \item \code{B3}：以相对共同 \code{seed\_task} 的逐题熵差 $\Delta H_i = H_i^{\mathrm{cand}} - H_i^{\mathrm{seed}}$ 计算上尾 25\% 条件风险价值 $\mathrm{CVaR}_{0.25}(\Delta H)$，选择最低者（纯风险准则可能选回 \code{seed\_task}）。
+    \item \code{Full-selector}：先在共同池中剔除相对 \code{seed\_task} 存在任意逐题退步（原对变错）、无正净改善或触发反事实否决的候选，再按 $\mathrm{CVaR}_{0.25}(\Delta H)$ 择优；若无合格者则保留 \code{seed\_task}。
+  \end{itemize}
+  \item \textbf{真实演化分支（表 B）}：\code{M(fixed)} 与 \code{M(self)} 分别取各自真实演化至第 4 轮时的有效 Task 状态，不允许跨分支借用对方候选。
+\end{enumerate}
+
+\section{实验设置、环境与数据边界}
+\subsection{硬件、软件环境与开跑前工程验收}
+主实验在单卡服务器运行，核心软硬件环境来自 \epath{evidence/main/preflight/environment.json}：GPU 为 NVIDIA GeForce RTX 5090（32,607 MiB 显存，驱动 595.58.03），操作系统 Linux 5.15.0-140-generic (x86\_64, glibc 2.35)，Python 3.12.16，PyTorch 2.9.0+cu128（CUDA 12.8），Transformers 4.57.1，Datasets 3.6.0，NumPy 2.5.5，OpenAI Python SDK 3.66.0，pytest 9.2.0。
+
+正式开跑前完成 24 题批推理等价性预检（\epath{evidence/main/preflight/batch_equivalence.json}），要求标准化答案一致率达到 $100\%$ 且答案片段熵平均绝对误差（MAE）小于 $0.005$。如表~\ref{tab:preflight} 与图~\ref{fig:boot_preflight}(b) 所示，\code{batch\_size=4} 与 \code{batch\_size=8} 均实现 $100\%$ 答案一致，熵 MAE 分别为 $0.00151$ 与 $0.00157$（均远低于 $0.005$ 阈值），且 \code{batch\_size=8} 较 \code{batch\_size=1} 将 24 题耗时由 29.14\,s 缩短至 11.17\,s（加速 $2.61\times$），峰值显存 15.87\,GiB（17,036,281,344 bytes），故正式实验冻结采用 \code{batch\_size=8}。
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+    \toprule
+    Batch & 耗时(s) & 答案一致 & 熵 MAE & 峰值显存(GiB) & 验收 \\
+    \midrule
+    1 & 29.14 & 100.0\% & 0.00000 & 14.43 & 通过 \\
+    4 & 16.23 & 100.0\% & 0.00151 & 15.07 & 通过 \\
+    8 & 11.17 & 100.0\% & 0.00157 & 15.87 & 通过 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{正式开跑前 24 题批推理一致性与显存预检结果}
+  \label{tab:preflight}
+\end{table}
+
+\subsection{五池数据冻结与隔离边界}
+正式题库覆盖 HotpotQA（\code{distractor}）、2WikiMultihopQA（\code{default}）与 GSM8K（\code{main}）三个任务域，按每域 360 题、总计 1,080 题划分为五个完全互斥的数据池（清单哈希 \code{12ccb23e...d87b19}）：\code{train\_task}（每域 50，共 150）、\code{train\_meta\_probe}（每域 30，共 90）、\code{dev\_task}（每域 40，共 120）、\code{dev\_meta\_probe}（每域 40，共 120）以及最终测试集 \code{final}（每域 200，共 600）。历史开发材料与工程 smoke 题均加入曝光账本，600 题最终集历史曝光检查为零。
+
+\textbf{数据抽样与统计边界}：数据采用固定种子 \code{20261202}、\code{buffer\_size=2048} 的流式打乱并依次切分，\textbf{并非}对全量基准数据集的均匀随机抽样；同时，本轮防泄漏仅保证实验过程中 \code{final} 题面与金答案不进入 Meta 输入，\textbf{不能}证明基础模型 \code{Qwen2.5-7B-Instruct} 在预训练阶段未见过公开数据集。此外，全部选择结果均在解封 \code{final} 之前统一写入 \code{selection\_all\_seeds.before-final.json} 冻结；三个运行种子最终仅产生 5 个去重策略快照，在 600 题最终集上各推理一次并缓存复用。因此，三个种子的重复测量共享同一批 600 题最终测试样本，\textbf{不能}将 3 个种子误算作 $3 \times 600 = 1,800$ 道独立测试题。
+
+\section{实验结果}
+\subsection{最终测试集性能：同候选池与真实 Meta 分支}
+表~\ref{tab:main_agg} 汇总了 600 题最终测试集上全部七组对照的三运行种子均值、宏平均 EM 样本标准差（SD）、最差域 EM（均为 2Wiki）、QA 答案 F1、逐题改善/退步均值及分层配对 Bootstrap 95\% 置信区间（10,000 次重采样，随机种子 \code{20261202}，同题配对、按域分层，条件于已观察到的三次运行）。图~\ref{fig:main_comp}(a) 与图~\ref{fig:boot_preflight}(a) 直观展示了各方法对比。
+
+\begin{table*}[!t]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrr@{}}
+    \toprule
+    对照类别 & 方法 & Hotpot EM & 2Wiki EM & GSM8K EM & Macro EM (均值$\pm$SD) & 最差域 EM & Hotpot F1 & 2Wiki F1 & 改善均值 & 退步均值 \\
+    \midrule
+    \multirow{5}{*}{同候选池选择} & B0 & 51.00\% & 45.50\% & 91.00\% & $62.50 \pm 0.00\%$ & 45.50\% & 65.17\% & 52.36\% & 0.00 & 0.00 \\
+     & B1 & 57.33\% & 53.17\% & 91.83\% & $67.44 \pm 0.69\%$ & 53.17\% & 69.24\% & 59.55\% & 57.33 & 27.67 \\
+     & B2 & 53.33\% & 48.67\% & 92.00\% & $64.67 \pm 2.93\%$ & 48.67\% & 66.42\% & 56.41\% & 38.67 & 25.67 \\
+     & B3 & 51.00\% & 45.50\% & 91.00\% & $62.50 \pm 0.00\%$ & 45.50\% & 65.17\% & 52.36\% & 0.00 & 0.00 \\
+     & Full-selector & 51.00\% & 45.50\% & 91.00\% & $62.50 \pm 0.00\%$ & 45.50\% & 65.17\% & 52.36\% & 0.00 & 0.00 \\
+    \midrule
+    \multirow{2}{*}{真实 Meta 轨迹} & M(fixed) & 51.00\% & 45.50\% & 91.00\% & $62.50 \pm 0.00\%$ & 45.50\% & 65.17\% & 52.36\% & 0.00 & 0.00 \\
+     & M(self) & 51.00\% & 45.50\% & 91.00\% & $62.50 \pm 0.00\%$ & 45.50\% & 65.17\% & 52.36\% & 0.00 & 0.00 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{600 题最终测试集主实验汇总结果（三种子 43/44/45 均值；每域 200 题；改善与退步均相对 B0 统计）}
+  \label{tab:main_agg}
+\end{table*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_main_comparison.pdf}
+  \caption{E0 主实验最终测试集结果对比：(a) 七组方法三域宏平均 EM（均值$\pm$SD）与最差域 EM；(b) B1 与 B2 逐种子改善数、退步数及答案熵不升退步数（$\Delta H \le 0$）。}
+  \label{fig:main_comp}
+  \figurenote{数据来源：\epath{evidence/main/summary_aggregate.json}、\epath{main_results.csv} 与 \epath{uncertainty_summary.json}。样本口径：三域各 200 题共 600 题最终测试集；同策略快照仅推理一次并缓存复用。}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_bootstrap_and_preflight.pdf}
+  \caption{(a) 相对 B0 的分层配对 Bootstrap 95\% 区间（10,000 次重采样，百分点）；(b) 开跑前 24 题批推理等价性预检的耗时与答案熵 MAE。}
+  \label{fig:boot_preflight}
+  \figurenote{数据来源：\epath{evidence/main/paired_bootstrap.json} 与 \epath{preflight/batch_equivalence.json}。Bootstrap 区间条件于已观察到的三次运行，不代表跨独立搜索轨迹的总体不确定性。}
+\end{figure*}
+
+表~\ref{tab:per_seed} 进一步列出全部 5 个去重最终策略快照在不同种子下的逐域 EM、改善数、退步数、答案熵不升退步数（$\Delta H \le 0$ 且原对变错）与达到生成长度上限题数（\code{generated\_at\_limit}）。结合表~\ref{tab:main_agg} 与表~\ref{tab:per_seed}，实测结果呈现四项关键事实：
+
+\begin{enumerate}
+  \item \textbf{B1（平均分选择）取得最高均值但伴随高退步}：B1 在三个种子上分别选中 \code{s43\_self\_r3\_candidate}（66.67\%）、\code{s44\_shared\_r2\_candidate}（67.67\%）与 \code{s45\_fixed\_r3\_candidate}（68.00\%），三域宏平均 EM 为 $67.44 \pm 0.69\%$（较 B0 高 4.94 个百分点，95\% 配对区间 $[+2.39, +7.56]$ 百分点），最差域 2Wiki EM 提升至 $53.17\%$（差值 $+7.67$ 百分点，区间 $[+2.67, +12.67]$ 百分点）。但其净增背后平均存在 $27.67/600$ 道原对变错（三种子分别为 29、26、28 道），且其中平均 $7.00/600$ 道为答案熵不升退步（三种子分别为 7、5、9 道）。
+  \item \textbf{B2（平均熵选择）有均值提升但跨种子高度不稳定}：B2 在种子 43 退回 \code{seed\_task}（62.50\%），在种子 44 选中 \code{s44\_self\_r3\_candidate}（63.50\%，55 改善伴随 49 退步、10 道熵不升退步、23 题触及长度上限，且 HotpotQA F1 由 65.17\% 降至 64.19\%），在种子 45 选中与 B1 相同的 \code{s45\_fixed\_r3\_candidate}（68.00\%）。最终 B2 宏平均 EM 为 $64.67 \pm 2.93\%$（区间 $[+0.28, +4.06]$ 百分点），但最差域差值区间为 $[-0.33, +6.84]$ 百分点（跨零），平均退步 $25.67/600$ 道，熵不升退步均值 $6.33/600$ 道。
+  \item \textbf{B3 与 Full-selector 全部退回初始策略}：无论仅按 $\mathrm{CVaR}_{0.25}(\Delta H)$ 排序的 B3，还是叠加逐题零退步、正净改善与反事实否决门槛的 \code{Full-selector}，在种子 43、44、45 上均选择 \code{seed\_task}，最终宏平均 EM 为 $62.50 \pm 0.00\%$，相对 B0 差值及配对区间均为 $0.00\ [0.00, 0.00]$ 百分点。
+  \item \textbf{真实 Meta 分支完全持平}：\code{M(fixed)} 与 \code{M(self)} 在三个种子上均未能采纳任何主 Task 候选，最终状态均为 \code{seed\_task}，宏平均 EM 均为 $62.50 \pm 0.00\%$。
+\end{enumerate}
+
+\begin{table*}[!t]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cllrrrrrrrr@{}}
+    \toprule
+    种子 & 方法 & 选中策略 ID & Hotpot & 2Wiki & GSM8K & Macro EM & 改善 & 退步 & 熵不升 & 达上限 \\
+    \midrule
+    全部 & B0/B3/Full/M(fixed)/M(self) & \code{seed\_task} & 51.00\% & 45.50\% & 91.00\% & 62.50\% & 0 & 0 & 0 & 1 \\
+    \midrule
+    43 & B1 & \code{s43\_self\_r3\_candidate} & 56.50\% & 51.50\% & 92.00\% & 66.67\% & 54 & 29 & 7 & 9 \\
+    43 & B2 & \code{seed\_task} & 51.00\% & 45.50\% & 91.00\% & 62.50\% & 0 & 0 & 0 & 1 \\
+    \midrule
+    44 & B1 & \code{s44\_shared\_r2\_candidate} & 58.00\% & 54.00\% & 91.00\% & 67.67\% & 57 & 26 & 5 & 8 \\
+    44 & B2 & \code{s44\_self\_r3\_candidate} & 51.50\% & 46.50\% & 92.50\% & 63.50\% & 55 & 49 & 10 & 23 \\
+    \midrule
+    45 & B1 & \code{s45\_fixed\_r3\_candidate} & 57.50\% & 54.00\% & 92.50\% & 68.00\% & 61 & 28 & 9 & 9 \\
+    45 & B2 & \code{s45\_fixed\_r3\_candidate} & 57.50\% & 54.00\% & 92.50\% & 68.00\% & 61 & 28 & 9 & 9 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{逐种子最终选中策略及 600 题测试明细（去重后共 5 个唯一策略快照，空输出均为 0）}
+  \label{tab:per_seed}
+\end{table*}
+
+\subsection{候选搜索统计、Meta 自改与实际资源开销}
+表~\ref{tab:search_usage} 给出了三个种子的候选尝试、可评估数量、精确源码去重数及 Meta 自改晋级结果，以及全部阶段的 API 与本地 GPU 实测开销。
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}crrrr@{}}
+    \toprule
+    种子 & 主 Task 尝试 & 可评估尝试 & 源码去重 & Meta 晋级 \\
+    \midrule
+    43 & 9 & 6 & 4 & 否 (0/1) \\
+    44 & 9 & 5 & 5 & 否 (0/1) \\
+    45 & 10 & 7 & 6 & 否 (0/1) \\
+    \midrule
+    合计 & 28 & 18 & 15 & 0/3 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{三种子主 Task 候选池规模与第 2 轮后 Meta 自改晋级记录}
+  \label{tab:search_usage}
+\end{table}
+
+在 28 次主 Task 尝试中，10 次在本地格式、语法或沙箱检查阶段被拒绝，实际进入 \code{dev\_task} 完整评估的候选机会为 18 次（精确源码去重后 15 份），略低于事前计划中 24--30 个可评估候选的目标区间；依据协议未人为补造候选或重抽。
+
+在 Meta 自改检查方面，3 个种子合计消耗 9 次检查调用（每种子 1 次自改提议 + 2 次新旧影子提议），均未晋级：种子 43 的新 Meta 影子提议（\code{call\_id=6}, \code{s43\_meta\_shadow\_new}）生成达 3,000 tokens 截断（\code{finish\_reason=length}），触发 \code{MetaResponseError} 导致分支非法；种子 44 与种子 45 的新旧影子分支均合法，但在独立探针上的开发 EM 均持平于 $73.33\%$（\code{dev\_gain=0.0}），不满足“严格更优且不新增退步”的晋级条件。
+
+实际资源与用量回执（\epath{evidence/main/total_usage_receipt.json}）记录如下：
+\begin{itemize}
+  \item \textbf{正式阶段}：实际 Meta API 请求 36/45 次（含 35 次 \code{valid\_json} 与 1 次上述截断错误），输入 331,897 tokens（其中缓存命中 61,056 tokens），输出 40,578 tokens，累计 API 等待 253.54\,s。
+  \item \textbf{全流程累计}：加上服务器连通性检查 1/1 次（输入 18、输出 6 tokens，2.28\,s）与工程 smoke 4/5 次（输入 24,895、输出 4,592 tokens，26.41\,s），记录阶段尝试共 41 次；另计 1 次早期本地 TLS 失败尝试（无 usage 回执，不推定收费），累计预留/尝试 42/52 次。已知总输入 356,810 tokens，总输出 45,176 tokens。
+  \item \textbf{本地 GPU 与墙钟耗时}：正式阶段新增 Qwen2.5-7B-Instruct 推理批次 708 个，累计批量推理耗时 3,993.88\,s（含分词、FP32 熵计算与缓存写入，不含模型加载与 API 等待，不重复计缓存命中），正式主实验总墙钟时间 4,263.23\,s（约 71.1 分钟）。
+  \item \textbf{货币费用说明}：本轮回执仅记录精确 token 数与请求次数，未直接采集供应商账单人民币/美元金额；按规范将货币费用记为“未直接测量”，不写成零。
+\end{itemize}
+
+\section{现象分析与讨论}
+以下分析严格区分\textbf{实测事实}与\textbf{可能解释}（待后续独立实验验证）。
+
+\subsection{保守门槛为何导致零采纳与无得分增益}
+\textbf{实测事实}：在 18 次可评估候选机会中，不存在任何同时满足“正净改善 + \code{dev\_task} 逐题零退步 + 无反事实否决”的候选，导致 \code{Full-selector}、\code{M(fixed)} 与 \code{M(self)} 在三种子全部退回 \code{seed\_task}；而无安全门槛的 \code{B1} 在最终集上获得了 $+4.94$ 个百分点的宏平均 EM 提升。
+
+\textbf{可能解释}：提示词与全局后处理规则作用于跨三域的异构样本（多跳百科抽取与小学数学应用题），单次修改在修复某一类格式或抽取错误时，较易在另一小部分原本答对的边缘样本上引入副作用。在 120 题开发集上要求严格的“0 道逐题退步”与单轮最多 1 次修复的预算组合下，系统对风险的容忍度可能过低，从而一并拒绝了净收益为正的候选（如 \code{s45\_fixed\_r3\_candidate} 在开发集仅 1 退步、9 改善，在最终集达 68.00\%）。另一方面，纯尾部熵风险准则 \code{B3} 也全部选回 \code{seed\_task}，说明所有候选在至少部分题目上产生了正的熵尾跃升（$\mathrm{CVaR}_{0.25}(\Delta H) > 0$），而 \code{seed\_task} 相对自身的 $\Delta H \equiv 0$ 使其在无收益项约束时天然占据风险下界。
+
+\subsection{平均熵选择 B2 的双面现象与熵不升退步}
+\textbf{实测事实}：B2 相对 B0 均值上升 2.17 个百分点（64.67\% vs 62.50\%），并未出现“平均熵选择必然使总分下降”的结果；但 B2 的跨种子标准差达 2.93 个百分点（远高于 B1 的 0.69 个百分点），且在种子 44 上选出的策略虽然平均熵更低，却带来 49/600 道退步（几乎抵消 55 道改善）与 10 道答案熵不升退步。
+
+\textbf{可能解释}：更规范的提示词或格式约束往往会压缩模型输出分布的熵，在部分候选上这与更准确的答案抽取正相关（如种子 45），但在另一些候选上（如种子 44）模型可能以更高置信度输出被截断或偏离题意的错误答案（该策略达长度上限题数由 1 激增至 23）。B1（均值 7.00 题）与 B2（均值 6.33 题）均稳定存在 $\Delta H \le 0$ 的原对变错样本，这证实了“低熵/熵不升错误”在自然模型生成的候选中确实存在，但需要强调该指标衡量的是原始生成草稿的相对熵变化，而非后处理后的绝对校准概率。
+
+\subsection{Meta 自改零晋级的原因观察}
+\textbf{实测事实}：三次自改检查均未晋级（1 次因输出触及 3,000 tokens 上限截断失败，2 次在 \code{dev\_meta\_probe} 上与旧 Meta 同为 73.33\%）。
+
+\textbf{可能解释}：一是第 2 轮前主 Task 状态始终停留在 \code{seed\_task}，传给 Meta 的历史成功轨迹信息匮乏；二是单次影子提议且不允许修复的评估粒度较粗，较难在 120 题探针上拉开稳定差距；三是输出上限 3,000 tokens 在复杂源码改写时偶发截断风险。由于未晋级，\code{M(self)} 在第 3--4 轮仍沿用旧 Meta 源码，因此本轮实质上未触发有效的递归策略差异。
+
+\section{审计结果、失败与局限}
+依据 \epath{evidence/main/delivery_audit.json} 与 \epath{independent_audit.json}，独立复算审计全部通过：开跑前冻结源码 54 份哈希零不一致，228 份历史受保护文件零篡改，5 个唯一最终快照共 3,000 条评测输出中空输出数为 0、评分复算误差为 0，23 份模型编写 Task 源码与 3 份 Meta 源码均通过合规检查，且主实验未产生任何机制消融 API 调用。
+
+但必须明确区分\textbf{工程审计通过}与\textbf{算法有效}：审计仅证明日志真实、无泄漏、复算一致，不证明方法取得性能优势。本轮主要局限包括：
+\begin{enumerate}
+  \item \textbf{单一底座与有限搜索深度}：仅测试 \code{Qwen2.5-7B-Instruct} 一个 Task 模型与 4 轮搜索，可评估候选仅 18 次（去重 15 份），不能外推至其他模型家族或更长演化周期。
+  \item \textbf{样本依赖与重复测量}：三个种子在相同 600 题最终集上复测，且共享同一 1,080 题流式冻结子集；Bootstrap 区间仅反映题目抽样误差，不刻画跨独立演化运行的方差。
+  \item \textbf{门槛定义边界}：零退步门槛按 EM 原对变错定义，不保证 F1 或截断行为不退步；且开发集零退步即使达成，在分布偏移下也不保证最终测试集零退步。
+  \item \textbf{失败与无效尝试}：28 次主 Task 尝试中有 10 次无效/未评估，正式 36 次 Meta 请求中有 1 次长度截断失败（\code{s43\_meta\_shadow\_new}），另计 1 次本地 TLS 失败尝试。
+\end{enumerate}
+
+\section{可支持与不可支持的结论}
+\subsection{本轮证据可支持的结论}
+\begin{itemize}
+  \item 在本轮冻结的 600 题三域测试集上，基于 28 次主 Task 尝试中进入完整评估的 18 次候选机会（精确源码去重 15 份），平均分选择 \code{B1} 的宏平均 EM 较 \code{B0} 高出 4.94 个百分点（分层配对 Bootstrap 95\% 区间 $[+2.39, +7.56]$ 百分点，最差域高出 7.67 个百分点），但在本轮同时观察到较高的逐题退步代价（均值 $27.67/600$，含 $7.00/600$ 道答案熵不升退步）。
+  \item 严格逐题零退步门槛与纯 $\mathrm{CVaR}_{0.25}(\Delta H)$ 排序在本轮自然候选池中过于保守，导致 \code{B3}、\code{Full-selector}、\code{M(fixed)} 与 \code{M(self)} 全部退回初始策略（$62.50\%$）。
+  \item 平均熵选择 \code{B2} 在本轮表现出高跨种子方差（SD 2.93 个百分点）与高退步风险（种子 44 达 49 退步），且最差域差值区间跨零。
+  \item 本轮 3 次 Meta 自改检查均未晋级（$0/3$），未观察到递归自改的下游收益。
+\end{itemize}
+
+\subsection{本轮证据不可支持的结论}
+\begin{itemize}
+  \item \textbf{不可宣称} \code{Full-selector} 在得分上优于基线，或以“零退步”本身作为门控拦截有效的独立证明（退回初始策略的零退步是平凡结果）。
+  \item \textbf{不可宣称} 平均熵选择必然降低总分（实测 B2 均值高于 B0 2.17 个百分点）。
+  \item \textbf{不可宣称} 表 A 的同候选池选择结果等价于各选择器各自独立在线演化的长期结果，或将 3 个种子当作 1,800 道独立题目。
+  \item \textbf{不可宣称} 跨模型泛化、全基准排行榜代表性，或模型预训练阶段未接触公开基准。
+\end{itemize}
+
+\section{证据来源清单}
+本报告全部数值与陈述均严格核对自只读证据目录 \epath{docs/experiment-reports/2026-12-09/evidence/}（14 份主实验公开证据均已逐项核对对应仓库提交 \code{6267671}，SHA256 与提交核验见 \epath{evidence/source_manifest.json} 及 \epath{source_commit_verification.json}）：
+\begin{itemize}
+  \item 实验设计与完成记录：\epath{FOLLOWUP_EXPERIMENT_PLAN.md}、\epath{main/COMPLETED.json}、\epath{main/run_config.json}、\epath{main/REPORT_CN.md}。
+  \item 指标与统计：\epath{main/main_results.csv}、\epath{main/summary_aggregate.json}、\epath{main/summary_tables.json}、\epath{main/paired_bootstrap.json}、\epath{main/uncertainty_summary.json}。
+  \item 环境、预检与用量：\epath{main/preflight/environment.json}、\epath{main/preflight/batch_equivalence.json}、\epath{main/usage_receipt.json}、\epath{main/total_usage_receipt.json}。
+  \item 审计证据：\epath{main/delivery_audit.json}、\epath{main/independent_audit.json}。
+\end{itemize}
+
+\end{document}

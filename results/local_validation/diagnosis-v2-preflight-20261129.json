@@ -1,0 +1,10 @@
+{
+  "requested_config": "configs/fixed_meta_diagnosis_v2.yaml",
+  "requested_config_sha256": "797c99629d5175bc3af504e2f6a5d25688011fa8d87c4dd73546e31572e8f525",
+  "status": "stopped_before_model_calls",
+  "reason": "Previously exposed task in train: 5ac5461d5542993e66e82296",
+  "model_calls": 0,
+  "replacement_config": "configs/fixed_meta_diagnosis_v2_20261129.yaml",
+  "replacement_seed": 20261201,
+  "selection_basis": "calendar-next-seed, fixed before outputs; no task/score based resampling"
+}

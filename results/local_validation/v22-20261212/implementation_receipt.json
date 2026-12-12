@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-12T06:43:07.591931+00:00",
+  "local_head": "66fd526233d08124a8ffebe148ea3073ee3ce855",
+  "github_push_performed": false,
+  "cloud_synced_files_sha256": {
+    "scripts/run_v22_pareto.py": "8a368cd27cf7241eb7f20dafc334ca35acd09326ce23982a64abab907e873309",
+    "scripts/audit_v22_final_coverage.py": "13903202df494e612f943ab7e7ddcb421fb60cb55093b8b658c77279b349fe9e",
+    "tests/test_v22_pareto.py": "319b555079c660636751bcb28618968aa7252374f5521ffe8870c3a8bfa75dec",
+    "tests/test_v22_hard_mechanism.py": "eb04153a43815c305a8b63efbc907a1499ae4b35ffb7c2404bf12ae11d301562",
+    "research/verifiable_rsi_v2/policy_sandbox.py": "de404d1ea10aec291e2220a7768b7b72863eff4694605b8df32696231c5ea05c",
+    "research/mechanism_suite_v2_hard/__init__.py": "c936480deb05a36193728c0eba5a190b7734fae0382d9ba19f6771a0cb905bec",
+    "research/mechanism_suite_v2_hard/validate_hard_suite.py": "dd70e6bca9aa4d4fe279346ccec55ea23d8978cb6417ac08b41ee59bc0570f78",
+    "research/mechanism_suite_v2_hard/evidence.py": "0521a28b70686576f9e5679d9e772129aeeb20ae2de1ea3b1982f7afdbdc7970",
+    "research/mechanism_suite_v2_hard/README.md": "b21598dabb5b99a467cd0aea49e6a6d18c85b7eb32876525b3fcc9108263dd55",
+    "docs/verifiable-rsi-v2/EXECUTION_PLAN_V2_2_20261212.md": "178531d8d26b92a4631b7d41d5c9ff6dce61fcfec053471cb0c7cf3ecdf63c03",
+    "results/qwen2.5-7b-v2.2-pareto-20261212/development_audit.json": "2cc268276bf8b855a7d44dc6fba9a8eefd095a26ab4ffcd71fdc04764261bdad",
+    "results/qwen2.5-7b-v2.2-pareto-20261212/final_coverage_audit.json": "7675bd50d58ad4c5fd29a4fa62205c80b2b55bfea5acb5e3cf569a29a2cb9013",
+    "results/qwen2.5-7b-v2.2-pareto-20261212/DEVELOPMENT_STATUS.md": "f10f71e6dcd048fc30d6154b9348a39d093d1087a2b24519aba6c239553a52ec",
+    "scripts/bootstrap_v22_remote.sh": "0e825cb520d0c0973c078d87dc657f91b04b04a8934ea3f582a2d7db80a053e3"
+  },
+  "cloud_tests": {
+    "passed": 49,
+    "skipped": 0,
+    "log": "results/local_validation/v22-20261212/v22-tests.log"
+  },
+  "local_tests": {
+    "passed": 9,
+    "skipped": 1,
+    "reason": "Linux sandbox RLIMIT_AS unavailable on macOS"
+  },
+  "new_api_calls": 0,
+  "new_task_gpu_inference_calls": 0,
+  "private_input_migration": "awaiting_user_confirmation",
+  "model_weights": "background_download_not_yet_verified",
+  "fp16_matrix_check": true,
+  "model_batch_entropy_acceptance": false
+}

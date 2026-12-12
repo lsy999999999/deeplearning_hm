@@ -1,0 +1,35 @@
+{
+  "natural": {
+    "frozen_driver_matches": true,
+    "one_model_call_per_worker_record": true,
+    "all_worker_records_finished": true,
+    "all_task_ids_disjoint": true,
+    "all_task_contents_disjoint": true,
+    "config_matches_frozen_hash": true,
+    "pilot_cost_gate_precedes_expansion": true,
+    "all_model_work_precedes_final_tests": true,
+    "selection_freeze_precedes_final_tests": true,
+    "selections_unchanged_after_tests": true,
+    "no_heldout_task_ids_in_worker_prompts": true
+  },
+  "controlled": {
+    "frozen_driver_matches": true,
+    "one_model_call_per_worker_record": true,
+    "all_worker_records_finished": true,
+    "fixture_matches_frozen_hash": true,
+    "reference_category_keys_hidden": true,
+    "all_model_work_precedes_final_boundaries": true,
+    "no_heldout_task_ids_in_worker_prompts": true
+  },
+  "full_task_quad": {
+    "frozen_driver_matches": true,
+    "frozen_config_matches": true,
+    "four_distinct_snapshots": true,
+    "exactly_four_arms_per_split": true,
+    "selection_frozen_before_test": true,
+    "no_worker_proposal_or_repair": true,
+    "selection_unchanged": true,
+    "validation_same_ordered_tasks": true,
+    "final_test_same_ordered_tasks": true
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "repository_base": "6267671",
+  "files": [
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/REPORT_CN.md",
+      "copy": "evidence/main/REPORT_CN.md",
+      "sha256": "6b5260cb17f51654be3fee199d31b34c5c8ff377ab6f3fb003384aefb4f10981"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/COMPLETED.json",
+      "copy": "evidence/main/COMPLETED.json",
+      "sha256": "e02bc28e5d1d510b233828f727d5a976425a44d04f4e954dded1023bef4bc092"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/run_config.json",
+      "copy": "evidence/main/run_config.json",
+      "sha256": "9f14ac5ad0ac3ddc1f3252e21d15fff9043f23b52f228ca57397d85e6f634784"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/main_results.csv",
+      "copy": "evidence/main/main_results.csv",
+      "sha256": "35f0ccbb55744a7effc6d236aa22230a2d43f2d22b1fd86efbe1ef4e6889fac1"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/summary_aggregate.json",
+      "copy": "evidence/main/summary_aggregate.json",
+      "sha256": "714d4d5a7acb5d813593281a08e0b37d316151a0be4f5e35673b5a7873c2de12"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/summary_tables.json",
+      "copy": "evidence/main/summary_tables.json",
+      "sha256": "c5d5fbe41292e43453ead23b66e32c6138d00b85bc3c5b7c1c4af2fd45a66c93"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/paired_bootstrap.json",
+      "copy": "evidence/main/paired_bootstrap.json",
+      "sha256": "995558a20e268ef617c6c41940a3290d3cd3ad1086baec30bda282285eb02e5f"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/uncertainty_summary.json",
+      "copy": "evidence/main/uncertainty_summary.json",
+      "sha256": "896528cb4be98b7c31360fe00f0e3b3f4f021884b88d2e0cde1f7104d95a44ab"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/total_usage_receipt.json",
+      "copy": "evidence/main/total_usage_receipt.json",
+      "sha256": "b8ccea1580b07384adfbd8d35d2b177d8a3427bd87af2d436501561ee191063f"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/usage_receipt.json",
+      "copy": "evidence/main/usage_receipt.json",
+      "sha256": "6925d2a9aa141601dc73c92af1b79426e4ae4dd3792e4e552c705403157b8040"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/independent_audit.json",
+      "copy": "evidence/main/independent_audit.json",
+      "sha256": "fb6fd95db366e62483812805da43bece499c1642986abe00def3d9f08fed252a"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/delivery_audit.json",
+      "copy": "evidence/main/delivery_audit.json",
+      "sha256": "0af82e3bcc9b4e6e8587b976e243fb984b65e33a52ab46d0c5e0960c11764098"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/preflight/environment.json",
+      "copy": "evidence/main/preflight/environment.json",
+      "sha256": "30aa3f218c6d4e4168e28795114a78cffd56e85893947f6e7306554cafdba49e"
+    },
+    {
+      "source": "/private/tmp/dp-report-workflow-20261209/results/qwen2.5-7b-followup-main-public/preflight/batch_equivalence.json",
+      "copy": "evidence/main/preflight/batch_equivalence.json",
+      "sha256": "96d31b6e50591afe77ac66e94ff7ae049e5637bf543023fccc98f07d9d420a5a"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/REPORT_CN.md",
+      "copy": "evidence/ablations/REPORT_CN.md",
+      "sha256": "a8bd40a9c41b65712f23ec064ed3e30a89c3ce28aac348ae9fce795692ac96a1"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/log_replay/REPORT_CN.md",
+      "copy": "evidence/ablations/log_replay/REPORT_CN.md",
+      "sha256": "b93de40094e2d4eaa681b188e701f0d3664914e1ed67feb4edad7d811e29dd77"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/log_replay/SUMMARY.json",
+      "copy": "evidence/ablations/log_replay/SUMMARY.json",
+      "sha256": "0cb2b95d19a319e7abc1e46c45104ecd0a07a7f52bf4bbf92b406d4b954b8859"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/log_replay/A1_aggregation.json",
+      "copy": "evidence/ablations/log_replay/A1_aggregation.json",
+      "sha256": "e96a26becae1cb005c030f3bf67822a46e940fdc7bbf8102d9a414b273636a37"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/log_replay/A2_gate_summary.json",
+      "copy": "evidence/ablations/log_replay/A2_gate_summary.json",
+      "sha256": "3a93f4e8770479ac0e93d57088cab6627519f61cff49b16a02718a94f6f6bf06"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/log_replay/A5_meta.json",
+      "copy": "evidence/ablations/log_replay/A5_meta.json",
+      "sha256": "63464e3d1e9f2f740bc3e31b9626b2bbd1363cf9c3b554536b69d0f2af60daf6"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/log_replay/A6_acceptance.json",
+      "copy": "evidence/ablations/log_replay/A6_acceptance.json",
+      "sha256": "dfd63dbb8e413d50489329643e1aded9baf26a83a26d82d70b9678b899dd03c2"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/log_replay/validation.json",
+      "copy": "evidence/ablations/log_replay/validation.json",
+      "sha256": "aacc6e22ad6210aa969001297a561ac730724a8978371675bf4aa009ac9b4ab4"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/mechanism/protocol.json",
+      "copy": "evidence/ablations/mechanism/protocol.json",
+      "sha256": "ac83d7b3aea9b4498e385c9b8e7227a07caa709e4412fb3992c673160ad671e0"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/mechanism/summary.json",
+      "copy": "evidence/ablations/mechanism/summary.json",
+      "sha256": "278196fb069b3968b54a494ae91d07adec7874aa2d671ddc4850611b6788ceea"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/mechanism/family_summary.json",
+      "copy": "evidence/ablations/mechanism/family_summary.json",
+      "sha256": "ab94435a0b45027dbabe22631aa1dfefd331fca633425e6ec368e243a9a4a787"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/mechanism/family_cluster_bootstrap.json",
+      "copy": "evidence/ablations/mechanism/family_cluster_bootstrap.json",
+      "sha256": "658fcd6861de03a28d9953c6b42cb9ca24d924300d29e3ebe68818c5adc16069"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/mechanism/usage_receipts.json",
+      "copy": "evidence/ablations/mechanism/usage_receipts.json",
+      "sha256": "3921c9a49f05f86d2bd7457ca0250897f08989655407c4d3ef56a28f2f3b9fde"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/mechanism/independent_audit.json",
+      "copy": "evidence/ablations/mechanism/independent_audit.json",
+      "sha256": "ba414a042d914bcdc2145b8038cf381275e035f101b08d0bf534f81f6c40242a"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/mechanism/test_COMPLETED.json",
+      "copy": "evidence/ablations/mechanism/test_COMPLETED.json",
+      "sha256": "f91882d1d378b844984d9c4ae582a75e5b916f70c5a302b24a28b41cf8e25815"
+    },
+    {
+      "source": "/Users/wangqibo/cs3.1/deeplearning/dp/results/qwen2.5-7b-followup-ablations-public/mechanism/validation.json",
+      "copy": "evidence/ablations/mechanism/validation.json",
+      "sha256": "fd37bef45f4c30b7ad1309ee2a719416d1e236f77d3d938ec27ba440851b1a83"
+    }
+  ]
+}

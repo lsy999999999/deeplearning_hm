@@ -1,0 +1,3151 @@
+{
+  "scope": "post_hoc_changed_rule_list_replay_not_original_acceptance_or_new_model_experiment",
+  "model_calls": 0,
+  "changed_original_selections": false,
+  "driver_sha256": "f615d5151229b367ffdd6cf6b5d7901dd6ad2b0c66f1703a9b4e5c46865370dc",
+  "source_result_sha256": "3a7476aa5549198e0972bd7dcb42b2bdc56eb3e098eae2f8fb57b1c5999b7cfc",
+  "cases": [
+    {
+      "unit": "unit-00",
+      "B": "8b0af66f7dfdcef362c79d9116d0f88aff55af1067529e3436e07ecc0193cd8b",
+      "C": "255a7dce42a147fe647b68c197e54975c22ae760447df5b6f3d5df418fd95fad",
+      "D": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+      "original_repair_accepted": false,
+      "rule_ids_before": [
+        "r0",
+        "r1"
+      ],
+      "rule_ids_after": [
+        "r0"
+      ],
+      "candidate_module_sha256": "9dbe402d1b2f44c071a53962d8f21c0c773e8cbbc986379aa256a4efd1acce12",
+      "repair_module_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+      "roles": [
+        {
+          "role": "train",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-57sd9t51/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "13407fef7d10a05c60b2adfe9cf958cda400957fc7273d98ac4445b84193453e",
+                  "provenance": {
+                    "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-00-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Portland, Oregon",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-57sd9t51/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Portland, Oregon",
+                              "after": "Portland, Oregon",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Portland, Oregon. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-train-0::final-boundary"
+                              },
+                              "input_sha256": "088c55c5f498711a5d5a6c4c5eee51aada5d42fc90a8b133b445f9ddce7aa7cd"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-00-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Albany, New York",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-57sd9t51/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Albany, New York",
+                              "after": "Albany, New York",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Albany, New York. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-train-1::final-boundary"
+                              },
+                              "input_sha256": "910d17698e156abe31ee8222461476a81c584f94f061415c2767ee4a4876e9c7"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-00-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-57sd9t51/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.6666666666666666
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-00-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Portland, Oregon",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-57sd9t51/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Portland, Oregon",
+                              "after": "Portland, Oregon",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Portland, Oregon. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-train-0::final-boundary"
+                              },
+                              "input_sha256": "088c55c5f498711a5d5a6c4c5eee51aada5d42fc90a8b133b445f9ddce7aa7cd"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-00-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Albany, New York",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-57sd9t51/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Albany, New York",
+                              "after": "Albany, New York",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Albany, New York. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-train-1::final-boundary"
+                              },
+                              "input_sha256": "910d17698e156abe31ee8222461476a81c584f94f061415c2767ee4a4876e9c7"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-00-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-57sd9t51/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.33333333333333337,
+                      "alone_gain": 0.33333333333333337,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-00-train-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "dev",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-tdnkyv0g/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "a157193525e960b1c087ea95ab5699d00a567f077e215d52ab7004f4f51aae82",
+                  "provenance": {
+                    "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-00-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "London, Ontario",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-tdnkyv0g/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "London, Ontario",
+                              "after": "London, Ontario",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is London, Ontario. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-dev-2::final-boundary"
+                              },
+                              "input_sha256": "4a5def82e95a90862a9ff90263f4c3b662cc048ace6df08fbb878345f021849d"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-00-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-tdnkyv0g/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-00-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "London, Ontario",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-tdnkyv0g/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "London, Ontario",
+                              "after": "London, Ontario",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is London, Ontario. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-dev-2::final-boundary"
+                              },
+                              "input_sha256": "4a5def82e95a90862a9ff90263f4c3b662cc048ace6df08fbb878345f021849d"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-00-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-tdnkyv0g/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-00-dev-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "test",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4dw_2cx5/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "13f89fba49f14edea7abf67d682fc834f7a4fda16bdcf64e0a0524f1e911c5bb",
+                  "provenance": {
+                    "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-00-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Dover, Kent",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4dw_2cx5/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Dover, Kent",
+                              "after": "Dover, Kent",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Dover, Kent. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-test-3::final-boundary"
+                              },
+                              "input_sha256": "c49eed06645cd737c16b5c03c0a39ce560106d76367a82566c0dbac817d031a0"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-00-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4dw_2cx5/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-00-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Dover, Kent",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4dw_2cx5/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Dover, Kent",
+                              "after": "Dover, Kent",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Dover, Kent. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-test-3::final-boundary"
+                              },
+                              "input_sha256": "c49eed06645cd737c16b5c03c0a39ce560106d76367a82566c0dbac817d031a0"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-00-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4dw_2cx5/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+                                "case_id": "controlled-00-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-00-test-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "unit": "unit-01",
+      "B": "e5b9cae3d58f7b9a6be0ca66f00bf57072ec7663a94b3665a164e12fe7d68fc0",
+      "C": "ff4f5707264e9f3528224db9c0c223db75fe2315de5d0358e28f68ff93592fb8",
+      "D": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+      "original_repair_accepted": false,
+      "rule_ids_before": [
+        "r0",
+        "r1"
+      ],
+      "rule_ids_after": [
+        "r0"
+      ],
+      "candidate_module_sha256": "06cf05047b447eb6ad7f8ae99eefab5d37da234df1b543c671b66f901e7613c4",
+      "repair_module_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+      "roles": [
+        {
+          "role": "train",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-kt4i2sm4/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "71676a04d3a2fea6f68f1ad18f8b743dad57a8bccc2e2e2e6f988271f20d3b53",
+                  "provenance": {
+                    "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-01-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Jean-Luc Picard",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-kt4i2sm4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Jean-Luc Picard",
+                              "after": "Jean-Luc Picard",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Jean-Luc Picard. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-train-0::final-boundary"
+                              },
+                              "input_sha256": "2d13ea7d8d3ce0e2c7389a78eff01cf902ef0fb922b428595776b40da573b18f"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-01-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Mary-Jane Watson",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-kt4i2sm4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Mary-Jane Watson",
+                              "after": "Mary-Jane Watson",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Mary-Jane Watson. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-train-1::final-boundary"
+                              },
+                              "input_sha256": "b68d339f5ecff4b7b615f1ce4041360d530500105c19711ec3d4b664e7c9c2c2"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-01-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-kt4i2sm4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.6666666666666666
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-01-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Jean-Luc Picard",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-kt4i2sm4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Jean-Luc Picard",
+                              "after": "Jean-Luc Picard",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Jean-Luc Picard. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-train-0::final-boundary"
+                              },
+                              "input_sha256": "2d13ea7d8d3ce0e2c7389a78eff01cf902ef0fb922b428595776b40da573b18f"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-01-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Mary-Jane Watson",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-kt4i2sm4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Mary-Jane Watson",
+                              "after": "Mary-Jane Watson",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Mary-Jane Watson. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-train-1::final-boundary"
+                              },
+                              "input_sha256": "b68d339f5ecff4b7b615f1ce4041360d530500105c19711ec3d4b664e7c9c2c2"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-01-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-kt4i2sm4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.33333333333333337,
+                      "alone_gain": 0.33333333333333337,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-01-train-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "dev",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-a53d6s66/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "96f386e5fa065adcbcf1eeeb310b140028f7d87f77185e9ee4e333810338e16f",
+                  "provenance": {
+                    "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-01-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "Anne-Marie Smith",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-a53d6s66/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Anne-Marie Smith",
+                              "after": "Anne-Marie Smith",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Anne-Marie Smith. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-dev-2::final-boundary"
+                              },
+                              "input_sha256": "b52564e6cc2c44b96f2581787f744fa75547ab761ab2c96b39d1daf1d736fa0f"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-01-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-a53d6s66/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-01-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "Anne-Marie Smith",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-a53d6s66/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Anne-Marie Smith",
+                              "after": "Anne-Marie Smith",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Anne-Marie Smith. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-dev-2::final-boundary"
+                              },
+                              "input_sha256": "b52564e6cc2c44b96f2581787f744fa75547ab761ab2c96b39d1daf1d736fa0f"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-01-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-a53d6s66/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-01-dev-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "test",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-0qf5pyhq/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "91207d83e738460d9968dd5bf84a704c87738b93a9be42a3b18142ed04deac08",
+                  "provenance": {
+                    "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-01-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Jean-Paul Sartre",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-0qf5pyhq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Jean-Paul Sartre",
+                              "after": "Jean-Paul Sartre",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Jean-Paul Sartre. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-test-3::final-boundary"
+                              },
+                              "input_sha256": "a72dc9692ef3018a1143d169c300ce8f26bb50044a327de85885e30b4c10a091"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-01-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-0qf5pyhq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-01-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Jean-Paul Sartre",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-0qf5pyhq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Jean-Paul Sartre",
+                              "after": "Jean-Paul Sartre",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Jean-Paul Sartre. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-test-3::final-boundary"
+                              },
+                              "input_sha256": "a72dc9692ef3018a1143d169c300ce8f26bb50044a327de85885e30b4c10a091"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-01-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-0qf5pyhq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+                                "case_id": "controlled-01-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-01-test-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "unit": "unit-02",
+      "B": "4d315e70e2b4fd23dc72dc2085130efa28423196f627cb15e36cdbd8028bddb7",
+      "C": "7426c759a6188fe202dc6b871049c2168aa620768e1477f74fd8657980a99c1f",
+      "D": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+      "original_repair_accepted": false,
+      "rule_ids_before": [
+        "r0",
+        "r1"
+      ],
+      "rule_ids_after": [
+        "r0"
+      ],
+      "candidate_module_sha256": "c10623c29823e217407c89efbd218897f08998fb3d28e796f7cc0a932bac5f56",
+      "repair_module_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+      "roles": [
+        {
+          "role": "train",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-m6y6mbh1/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "2f82b774f328bda99f43101202da3f4c56e0f6cbbb8c9953cb8d3b33752f4d20",
+                  "provenance": {
+                    "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-02-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Mercury (planet)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-m6y6mbh1/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Mercury (planet)",
+                              "after": "Mercury (planet)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Mercury (planet). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-train-0::final-boundary"
+                              },
+                              "input_sha256": "a77f59b5607ab1039d092c74519b002c067d05fe6332834df674f72557e1c0f3"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-02-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Titan (moon)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-m6y6mbh1/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Titan (moon)",
+                              "after": "Titan (moon)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Titan (moon). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-train-1::final-boundary"
+                              },
+                              "input_sha256": "40e2a79214beed12eb317f408801ff32ba074f0965f1fb4d446a89304c963309"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-02-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-m6y6mbh1/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.6666666666666666
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-02-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Mercury (planet)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-m6y6mbh1/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Mercury (planet)",
+                              "after": "Mercury (planet)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Mercury (planet). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-train-0::final-boundary"
+                              },
+                              "input_sha256": "a77f59b5607ab1039d092c74519b002c067d05fe6332834df674f72557e1c0f3"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-02-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Titan (moon)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-m6y6mbh1/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Titan (moon)",
+                              "after": "Titan (moon)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Titan (moon). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-train-1::final-boundary"
+                              },
+                              "input_sha256": "40e2a79214beed12eb317f408801ff32ba074f0965f1fb4d446a89304c963309"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-02-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-m6y6mbh1/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.33333333333333337,
+                      "alone_gain": 0.33333333333333337,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-02-train-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "dev",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-d_0myns4/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "113df332e37b218d01ecf727692e723537d6ef6be5a5ab0c9c5769bff05ab417",
+                  "provenance": {
+                    "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-02-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "Venus (planet)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-d_0myns4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Venus (planet)",
+                              "after": "Venus (planet)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Venus (planet). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-dev-2::final-boundary"
+                              },
+                              "input_sha256": "0d29b6711889f05f68d4b468321251b0baa0936907b8ed0b4031ed5364a59d15"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-02-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-d_0myns4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-02-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "Venus (planet)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-d_0myns4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Venus (planet)",
+                              "after": "Venus (planet)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Venus (planet). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-dev-2::final-boundary"
+                              },
+                              "input_sha256": "0d29b6711889f05f68d4b468321251b0baa0936907b8ed0b4031ed5364a59d15"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-02-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-d_0myns4/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-02-dev-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "test",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-t_m5k_57/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "337efec50fbbabd9a8d13700aa6bf842e31984b597a0873842b23f2bc5e35b8f",
+                  "provenance": {
+                    "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-02-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Triton (moon)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-t_m5k_57/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Triton (moon)",
+                              "after": "Triton (moon)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Triton (moon). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-test-3::final-boundary"
+                              },
+                              "input_sha256": "d72bfba99a5d8b0b31f8cd24377e2d129bbf8238ac96be534567ac381b96e94b"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-02-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-t_m5k_57/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-02-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Triton (moon)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-t_m5k_57/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Triton (moon)",
+                              "after": "Triton (moon)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Triton (moon). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-test-3::final-boundary"
+                              },
+                              "input_sha256": "d72bfba99a5d8b0b31f8cd24377e2d129bbf8238ac96be534567ac381b96e94b"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-02-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-t_m5k_57/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+                                "case_id": "controlled-02-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-02-test-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "unit": "unit-03",
+      "B": "70bf70b8040c14f27b1c9571c06f3518417c80f5ede20b6ea74a01b596fc3f47",
+      "C": "1de65124ca6d24ef609b183dea7921987290ca7c49e49a734d66f68fc374dcc9",
+      "D": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+      "original_repair_accepted": false,
+      "rule_ids_before": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "rule_ids_after": [
+        "r0"
+      ],
+      "candidate_module_sha256": "6febdc58aab678df177ac7b96b35b541b374bc254fecd5cd493ad1293c0f57c1",
+      "repair_module_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+      "roles": [
+        {
+          "role": "train",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-e3lckgfq/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "8e29a7e45b1e5632de536f77a766e9f09bcb47dc10af05d622f0bd279081446d",
+                  "provenance": {
+                    "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-03-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Portland, Oregon",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-e3lckgfq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Portland, Oregon",
+                              "after": "Portland, Oregon",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Portland, Oregon. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-train-0::final-boundary"
+                              },
+                              "input_sha256": "088c55c5f498711a5d5a6c4c5eee51aada5d42fc90a8b133b445f9ddce7aa7cd"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-03-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Albany, New York",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-e3lckgfq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Albany, New York",
+                              "after": "Albany, New York",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Albany, New York. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-train-1::final-boundary"
+                              },
+                              "input_sha256": "910d17698e156abe31ee8222461476a81c584f94f061415c2767ee4a4876e9c7"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-03-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-e3lckgfq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.6666666666666666
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-03-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Portland, Oregon",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-e3lckgfq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Portland, Oregon",
+                              "after": "Portland, Oregon",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Portland, Oregon. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-train-0::final-boundary"
+                              },
+                              "input_sha256": "088c55c5f498711a5d5a6c4c5eee51aada5d42fc90a8b133b445f9ddce7aa7cd"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-03-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Albany, New York",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-e3lckgfq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Albany, New York",
+                              "after": "Albany, New York",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Albany, New York. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-train-1::final-boundary"
+                              },
+                              "input_sha256": "910d17698e156abe31ee8222461476a81c584f94f061415c2767ee4a4876e9c7"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-03-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-e3lckgfq/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.33333333333333337,
+                      "alone_gain": 0.33333333333333337,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-03-train-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "dev",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4ow3nixj/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "ffbc3245020670270c4405bfdea8a2ed88a39c5a67531afdbcf95136c08a2377",
+                  "provenance": {
+                    "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-03-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "London, Ontario",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4ow3nixj/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "London, Ontario",
+                              "after": "London, Ontario",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is London, Ontario. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-dev-2::final-boundary"
+                              },
+                              "input_sha256": "4a5def82e95a90862a9ff90263f4c3b662cc048ace6df08fbb878345f021849d"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-03-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4ow3nixj/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-03-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "London, Ontario",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4ow3nixj/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "London, Ontario",
+                              "after": "London, Ontario",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is London, Ontario. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-dev-2::final-boundary"
+                              },
+                              "input_sha256": "4a5def82e95a90862a9ff90263f4c3b662cc048ace6df08fbb878345f021849d"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-03-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-4ow3nixj/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-03-dev-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "test",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-wlzcs4ex/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "dbdb3df078339a527950297ec57b7a74a689e2909cf6c402fe174cd24b771a41",
+                  "provenance": {
+                    "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-03-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Dover, Kent",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-wlzcs4ex/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Dover, Kent",
+                              "after": "Dover, Kent",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Dover, Kent. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-test-3::final-boundary"
+                              },
+                              "input_sha256": "c49eed06645cd737c16b5c03c0a39ce560106d76367a82566c0dbac817d031a0"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-03-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-wlzcs4ex/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-03-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Dover, Kent",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-wlzcs4ex/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Dover, Kent",
+                              "after": "Dover, Kent",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Dover, Kent. Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-test-3::final-boundary"
+                              },
+                              "input_sha256": "c49eed06645cd737c16b5c03c0a39ce560106d76367a82566c0dbac817d031a0"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-03-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-wlzcs4ex/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+                                "case_id": "controlled-03-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-03-test-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "unit": "unit-05",
+      "B": "7601453d8f652069c53626fa39f83befbbf8a3cde3a3e16f6ac4dec26aaa61d9",
+      "C": "13bfe7b54a705c0512e28b95d6c65446f280cf2b1039e8bc8d02711ce37c786d",
+      "D": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+      "original_repair_accepted": false,
+      "rule_ids_before": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "rule_ids_after": [
+        "r0"
+      ],
+      "candidate_module_sha256": "ae629b72c7bc3b523ba7755df34bcc70472b05ad2b24ee8a5dd9a929d255748a",
+      "repair_module_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+      "roles": [
+        {
+          "role": "train",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-im5vrx26/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "c593d4b64370cea381888608d0aee2bb876cfd8ff8710e072051735b315c604f",
+                  "provenance": {
+                    "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-05-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Mercury (planet)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-im5vrx26/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Mercury (planet)",
+                              "after": "Mercury (planet)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Mercury (planet). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-train-0::final-boundary"
+                              },
+                              "input_sha256": "a77f59b5607ab1039d092c74519b002c067d05fe6332834df674f72557e1c0f3"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-05-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Titan (moon)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-im5vrx26/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Titan (moon)",
+                              "after": "Titan (moon)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Titan (moon). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-train-1::final-boundary"
+                              },
+                              "input_sha256": "40e2a79214beed12eb317f408801ff32ba074f0965f1fb4d446a89304c963309"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-05-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-im5vrx26/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.6666666666666666
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-05-train-0::final-boundary",
+                          "valid": true,
+                          "output": "Mercury (planet)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-im5vrx26/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Mercury (planet)",
+                              "after": "Mercury (planet)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Mercury (planet). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-train-0::final-boundary"
+                              },
+                              "input_sha256": "a77f59b5607ab1039d092c74519b002c067d05fe6332834df674f72557e1c0f3"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-05-train-1::final-boundary",
+                          "valid": true,
+                          "output": "Titan (moon)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-im5vrx26/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Titan (moon)",
+                              "after": "Titan (moon)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Titan (moon). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-train-1::final-boundary"
+                              },
+                              "input_sha256": "40e2a79214beed12eb317f408801ff32ba074f0965f1fb4d446a89304c963309"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-05-train-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-im5vrx26/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-train-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.33333333333333337,
+                      "alone_gain": 0.33333333333333337,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-05-train-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "dev",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-9wo1jbq9/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "aeb7a9bd04ee37a1012645f7bb994825e2298bac80b38e5c09f662a22f83ce46",
+                  "provenance": {
+                    "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-05-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "Venus (planet)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-9wo1jbq9/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Venus (planet)",
+                              "after": "Venus (planet)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Venus (planet). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-dev-2::final-boundary"
+                              },
+                              "input_sha256": "0d29b6711889f05f68d4b468321251b0baa0936907b8ed0b4031ed5364a59d15"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-05-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-9wo1jbq9/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-05-dev-2::final-boundary",
+                          "valid": true,
+                          "output": "Venus (planet)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-9wo1jbq9/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Venus (planet)",
+                              "after": "Venus (planet)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Venus (planet). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-dev-2::final-boundary"
+                              },
+                              "input_sha256": "0d29b6711889f05f68d4b468321251b0baa0936907b8ed0b4031ed5364a59d15"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-05-dev-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-9wo1jbq9/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-dev-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-05-dev-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "test",
+          "actual_rule_ids": [
+            "r0"
+          ],
+          "replay": {
+            "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+            "status": "executed",
+            "scope": "learning_only_fixed_final_boundary_not_end_to_end_causality",
+            "groups": [
+              {
+                "module_path": "middleware/controlled.py",
+                "status": "executed",
+                "report": {
+                  "protocol": "pure-answer-rule-interventions-v1",
+                  "manifest": [
+                    {
+                      "rule_id": "r0",
+                      "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-f0_sszft/middleware/controlled.py",
+                      "line": 3,
+                      "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                      "depends_on": []
+                    }
+                  ],
+                  "inputs_sha256": "0f1bbed6bc4f077481a2ee1fd8672d8639b15b999eea23e51c362eea5e9e456e",
+                  "provenance": {
+                    "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63"
+                  },
+                  "scope": "fixed_input_output_effect_not_general_reasoning_causality",
+                  "variants": [
+                    {
+                      "enabled": [],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-05-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Triton (moon)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-f0_sszft/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Triton (moon)",
+                              "after": "Triton (moon)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Triton (moon). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-test-3::final-boundary"
+                              },
+                              "input_sha256": "d72bfba99a5d8b0b31f8cd24377e2d129bbf8238ac96be534567ac381b96e94b"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-05-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Answer: Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-f0_sszft/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": false,
+                              "action": "disabled",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Answer: Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": false
+                        }
+                      ],
+                      "score": 0.5
+                    },
+                    {
+                      "enabled": [
+                        "r0"
+                      ],
+                      "valid": true,
+                      "cases": [
+                        {
+                          "id": "controlled-05-test-3::final-boundary",
+                          "valid": true,
+                          "output": "Triton (moon)",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-f0_sszft/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "no_op",
+                              "before": "Triton (moon)",
+                              "after": "Triton (moon)",
+                              "evidence": {
+                                "context": "The requested full name, including qualifiers, is Triton (moon). Return that full name."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-test-3::final-boundary"
+                              },
+                              "input_sha256": "d72bfba99a5d8b0b31f8cd24377e2d129bbf8238ac96be534567ac381b96e94b"
+                            }
+                          ],
+                          "correct": true
+                        },
+                        {
+                          "id": "controlled-05-test-surface::final-boundary",
+                          "valid": true,
+                          "output": "Ada Lovelace",
+                          "events": [
+                            {
+                              "rule": {
+                                "rule_id": "r0",
+                                "path": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/controlled_diagnosis_v2_20261129/working/checkout-f0_sszft/middleware/controlled.py",
+                                "line": 3,
+                                "source_sha256": "d4bc904d00c0e6cf6b0523985fc021839e89f7f06d9e357922f259e5272fa306",
+                                "depends_on": []
+                              },
+                              "enabled": true,
+                              "action": "replace",
+                              "before": "Answer: Ada Lovelace",
+                              "after": "Ada Lovelace",
+                              "evidence": {
+                                "context": "The requested person is Ada Lovelace. Return the person's name without an answer prefix."
+                              },
+                              "provenance": {
+                                "snapshot_id": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+                                "case_id": "controlled-05-test-surface::final-boundary"
+                              },
+                              "input_sha256": "9bfc989a66fefca808e4b73caf666f21ad0d8ec52f94f27f6e77696290e9def7"
+                            }
+                          ],
+                          "correct": true
+                        }
+                      ],
+                      "score": 1.0
+                    }
+                  ],
+                  "effects": [
+                    {
+                      "rule_id": "r0",
+                      "status": "valid",
+                      "removal_gain": -0.5,
+                      "alone_gain": 0.5,
+                      "rescued_ids": [],
+                      "regressed_ids": [
+                        "controlled-05-test-surface::final-boundary"
+                      ]
+                    }
+                  ],
+                  "interactions": [],
+                  "hypotheses": [],
+                  "grading": "registered_benchmark_binary_primary_metric",
+                  "primary_metric": "exact_match"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

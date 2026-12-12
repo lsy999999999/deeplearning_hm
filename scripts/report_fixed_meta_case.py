@@ -5,15 +5,20 @@ import json
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "FlashRSI"))
 from flashrsi._run_summary import _collect_usage
 from public_evidence import public_evidence
 
 
-def report(directory, output):
+def report(directory, output, plan=None):
     read = lambda p: json.loads(p.read_text())
-    result = read(directory / "result.json")
+    result = read(directory / ("result.json" if (directory / "result.json").exists() else "error.json"))
+    config = yaml.safe_load((directory / "config.yaml").read_text())
+    benchmark, target = config["benchmark"], config["agent"]
+    worker = config["algorithm"]["worker"]
     records = [
         (p.name, read(p)) for p in sorted((directory / "trajectories").glob("*.json"))
     ]
@@ -51,8 +56,12 @@ def report(directory, output):
         "repairs": selected("repair"),
         "audits": selected("audit"),
         "meta_decisions": selected("meta_decision"),
+        "rule_case_selections": selected("rule_case_selection"),
+        "repair_gates": selected("repair_gate"),
+        "config": config,
+        "frozen_plan": read(plan) if plan is not None else None,
         "usage": _collect_usage(directory),
-        "execution": read(directory / "execution.json"),
+        "execution": read(directory / "execution.json") if (directory / "execution.json").exists() else {"status": "launcher_stopped_before_completion"},
         "scope": "single natural candidate; no general precision/recall or repair efficacy claim",
     }
     output.mkdir(parents=True, exist_ok=True)
@@ -60,13 +69,16 @@ def report(directory, output):
         json.dumps(public_evidence(payload), ensure_ascii=False, indent=2) + "\n"
     )
     lines = [
-        "# 固定 Meta：首个自然候选诊断实验（2026-11-28）",
+        "# 固定 Meta：自然候选诊断实验",
         "",
-        "本次为真实 MiniAgent + DeepSeek-V4-Flash 实验。Meta 自更新关闭，规则验证开启。",
-        "训练/验证/测试为 8/8/16，seed 20261129，temperature 0，单次最大输出 8000 token。",
-        "任务 ID 和题目内容在调用前与本地历史记录去重。清单见 [冻结计划](../fixed-meta-diagnosis-20261128-plan.json)。",
+        f"本次为真实 {target['name']} + {target['llm']['model_name']} 实验。Meta 自更新 {config['algorithm']['meta_self_update']}，规则验证 {config['algorithm']['rule_verification']}。",
+        f"训练/验证/测试为 {benchmark['split_counts']}，seed {benchmark['seed']}。",
+        f"Target 单次最大输出 {target['llm'].get('max_tokens')} token；Worker 单次最大输出 {worker['llm'].get('max_tokens')} token，最多 {worker.get('max_turns')} 轮。",
+        "任务 ID 和题目内容在调用前与本地历史记录去重；冻结清单及实际配置见 evidence.json。",
         "",
         "## 结果",
+        "",
+        f"运行状态：{result['status']}；停止原因：{result.get('error', '正常完成')}。",
         "",
         "| 评估记录 | EM | F1 | 题数 | 规则回执 | 失败题 |",
         "|---|---:|---:|---:|---:|---:|",
@@ -90,6 +102,20 @@ def report(directory, output):
             )
     lines += [
         "",
+        "## 选择、门槛与修复",
+        "",
+    ]
+    for item in payload["rule_case_selections"]:
+        lines.append(f"- 案例选择：选中 {len(item['selected'])}，跳过 {len(item['skipped'])}；策略 `{item['policy']}`。")
+    for item in payload["repair_gates"]:
+        lines.append(f"- 修复门槛：允许 {item['permitted']}；支持问题 {item['supported_issues']}，拒绝 {len(item['rejected'])}。")
+    for item in payload["repairs"]:
+        lines.append(f"- 修复：{item.get('status', 'attempted')}；学习检查采用 {item.get('accepted_on_train')}；原因：{item.get('problem')}。")
+    for item in payload["diagnoses"]:
+        if item.get("status") == "unavailable":
+            lines.append(f"- 诊断未通过：{item.get('problem')}。")
+    lines += [
+        "",
         "以上是 Meta 的原始声明，不是报告作者认可的结论。控制器的原始组合结果与预测核验保存在 evidence.json。",
         "",
         "## 调用成本",
@@ -103,7 +129,7 @@ def report(directory, output):
         "## 证据边界",
         "",
         "每个文件的模型理由、诊断、干预和修复决定保留在 evidence.json。公开导出以哈希代替数据集上下文和完整评估轨迹，原始证据留在本地 runs。所有测试结果在版本选择之后产生；未反馈给修复。",
-        "一个候选不足以估计定位 precision/recall；尚未完成 12 个受控案例和至少 8 个自然案例。",
+        "一个候选不足以估计定位 precision/recall；本报告不将其他协议下的历史案例合并成当前版本的样本。",
         "",
         f"原始运行：`{directory.relative_to(ROOT)}`。",
     ]
@@ -115,5 +141,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--plan", type=Path)
     args = parser.parse_args()
-    report(args.run.resolve(), args.output.resolve())
+    report(args.run.resolve(), args.output.resolve(), args.plan.resolve() if args.plan else None)

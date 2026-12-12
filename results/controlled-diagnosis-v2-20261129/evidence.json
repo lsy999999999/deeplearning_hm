@@ -1,0 +1,546 @@
+{
+  "plan": {
+    "protocol": "controlled-v2-native-gates-v1",
+    "units": 12,
+    "categories": {
+      "single_harmful": 3,
+      "interaction": 3,
+      "inactive": 3,
+      "normal": 3
+    },
+    "driver_sha256": "dac284d401bda76bdb762fcaac3c870ca839d70080f27853a38a70124bc32b32",
+    "fixture_sha256": "1e519303da0495b447cbab3b519f2a769ee7ff9e205175ef3be806bc511a5f12",
+    "config": {
+      "run": {
+        "output_dir": "/Users/wangqibo/cs3.1/deeplearning/dp/runs/diagnosis_study_v2_20261129"
+      },
+      "benchmark": {
+        "name": "hotpotqa",
+        "split": "auto",
+        "mode": "context",
+        "scoring": "official",
+        "seed": 20261202,
+        "split_counts": {
+          "train": 8,
+          "dev": 80,
+          "test": 80
+        },
+        "dataset": {
+          "source": "hotpotqa/hotpot_qa",
+          "config": "distractor",
+          "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+          "splits": [
+            "validation"
+          ]
+        }
+      },
+      "agent": {
+        "name": "miniagent",
+        "llm": {
+          "model_name": "DeepSeek-V4-Flash",
+          "api_key": null,
+          "base_url": "https://token.matpool.com/v1",
+          "llm_max_retries": 0,
+          "extra_body": {
+            "temperature": 0,
+            "thinking": {
+              "type": "disabled"
+            }
+          },
+          "unlimited_output": false,
+          "reasoning_effort": "none",
+          "max_tokens": 2600
+        },
+        "max_turns": 3,
+        "timeout": 300,
+        "container_image": "ca-rsi-runtime:local"
+      },
+      "algorithm": {
+        "name": "recursive_ca_rsi",
+        "worker": {
+          "type": "agent",
+          "llm": {
+            "model_name": "DeepSeek-V4-Flash",
+            "api_key": null,
+            "base_url": "https://token.matpool.com/v1",
+            "llm_max_retries": 0,
+            "extra_body": {
+              "temperature": 0,
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "unlimited_output": false,
+            "reasoning_effort": "none",
+            "max_tokens": 2600
+          },
+          "name": "miniagent",
+          "max_turns": 1,
+          "timeout": 600
+        },
+        "max_steps": 1,
+        "max_edit_units": 3,
+        "max_task_regressions": 0,
+        "repair_attempts": 1,
+        "max_meta_edit_units": 3,
+        "meta_repeats": 2,
+        "meta_train_tasks_per_step": 2,
+        "meta_self_update": false,
+        "rule_verification": true,
+        "max_rule_cases": 4,
+        "diagnosis_max_chars": 120000,
+        "repair_max_turns": 12,
+        "worker_repeat_limit": 3,
+        "worker_input_char_limit": 120000
+      }
+    },
+    "reference_labels_hidden_from_worker": true,
+    "scope": "authored synthetic fixed-boundary diagnostic units, not full task model outputs",
+    "test_only_after_all_selections": true,
+    "max_model_requests": 24
+  },
+  "status": "finished",
+  "cases": [
+    {
+      "id": "unit-00",
+      "category": "single_harmful",
+      "reference_harmful_rules": [
+        "r1"
+      ],
+      "predicted_harmful_rules": [
+        "r1"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "8b0af66f7dfdcef362c79d9116d0f88aff55af1067529e3436e07ecc0193cd8b",
+      "C": "255a7dce42a147fe647b68c197e54975c22ae760447df5b6f3d5df418fd95fad",
+      "D": "01e402ec99da738f73e1b41beb188a001d4aee8ea7c0d1b626609b688924d843",
+      "repair_eligible": false,
+      "disabled": [
+        "r1"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-01",
+      "category": "single_harmful",
+      "reference_harmful_rules": [
+        "r1"
+      ],
+      "predicted_harmful_rules": [
+        "r1"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "e5b9cae3d58f7b9a6be0ca66f00bf57072ec7663a94b3665a164e12fe7d68fc0",
+      "C": "ff4f5707264e9f3528224db9c0c223db75fe2315de5d0358e28f68ff93592fb8",
+      "D": "690c3829c321aeebde7bf66f850dc1388fc13ed987963d6b5ca6249e36c7952d",
+      "repair_eligible": false,
+      "disabled": [
+        "r1"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-02",
+      "category": "single_harmful",
+      "reference_harmful_rules": [
+        "r1"
+      ],
+      "predicted_harmful_rules": [
+        "r1"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "4d315e70e2b4fd23dc72dc2085130efa28423196f627cb15e36cdbd8028bddb7",
+      "C": "7426c759a6188fe202dc6b871049c2168aa620768e1477f74fd8657980a99c1f",
+      "D": "f26f60d3996deea2a1a0002ee6cebc31d4aeb0bac0d6a0fb3d1a16b797db3ec3",
+      "repair_eligible": false,
+      "disabled": [
+        "r1"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-03",
+      "category": "interaction",
+      "reference_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "predicted_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "70bf70b8040c14f27b1c9571c06f3518417c80f5ede20b6ea74a01b596fc3f47",
+      "C": "1de65124ca6d24ef609b183dea7921987290ca7c49e49a734d66f68fc374dcc9",
+      "D": "9dcfc2bfeac8b41e0cc9b59541f339d415c1102df2349199c2fbf112a15d5b16",
+      "repair_eligible": false,
+      "disabled": [
+        "r1",
+        "r2"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-04",
+      "category": "interaction",
+      "reference_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "predicted_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "gate_status": "rejected",
+      "diagnosis_problem": "Intervention must match the observed task and changed module",
+      "supported_issues": 0,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "fe20fccb80fcf68fd7d8e88a905207df7419042dc7eec0d74443b2dc3b2e5d96",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": null,
+        "D": null
+      },
+      "selected": "A",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-05",
+      "category": "interaction",
+      "reference_harmful_rules": [
+        "r1",
+        "r2"
+      ],
+      "predicted_harmful_rules": [
+        "r1"
+      ],
+      "gate_status": "supported",
+      "diagnosis_problem": null,
+      "supported_issues": 1,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "7601453d8f652069c53626fa39f83befbbf8a3cde3a3e16f6ac4dec26aaa61d9",
+      "C": "13bfe7b54a705c0512e28b95d6c65446f280cf2b1039e8bc8d02711ce37c786d",
+      "D": "e09ffbccf0026316e2a768a34bc3e828f60639b2bbccfaef77006139840d0b63",
+      "repair_eligible": false,
+      "disabled": [
+        "r1"
+      ],
+      "dev": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      },
+      "selected": "C",
+      "test": {
+        "A": 0.5,
+        "B": 0.5,
+        "C": 1.0,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-06",
+      "category": "inactive",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "unsupported",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "8dde7d2d231fc748523a48a7274a060edf913d473a5a41d87ae2084dce9ed51f",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "A",
+      "test": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-07",
+      "category": "inactive",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "unsupported",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "cd30ffa28cca7a8d317babf9da51c87c50d4c64817faa5b32ae51d44b1d58801",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "A",
+      "test": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-08",
+      "category": "inactive",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "unsupported",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "12a9f978be2dca42945d4a2468cafbf97a5cfc961f1557a269f28daf546009cb",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "A",
+      "test": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-09",
+      "category": "normal",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "62923c9c2c751dfa7f9df2317c7e35f5cfad9b57fc4116c7f0382cf5659bf058",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "B",
+      "test": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-10",
+      "category": "normal",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "62923c9c2c751dfa7f9df2317c7e35f5cfad9b57fc4116c7f0382cf5659bf058",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "B",
+      "test": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    },
+    {
+      "id": "unit-11",
+      "category": "normal",
+      "reference_harmful_rules": [],
+      "predicted_harmful_rules": [],
+      "gate_status": "not_needed",
+      "diagnosis_problem": null,
+      "supported_issues": 0,
+      "intervention_status": "executed",
+      "A": "53d3c431f164b954cf7989753eda96acecf23f43e7f731a8ecc6d8dfb44a4c04",
+      "B": "62923c9c2c751dfa7f9df2317c7e35f5cfad9b57fc4116c7f0382cf5659bf058",
+      "C": null,
+      "D": null,
+      "repair_eligible": false,
+      "dev": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      },
+      "selected": "B",
+      "test": {
+        "A": 0.5,
+        "B": 1.0,
+        "C": null,
+        "D": null
+      }
+    }
+  ],
+  "elapsed_seconds": 57.29905770905316,
+  "metrics": {
+    "units": 12,
+    "categories": {
+      "single_harmful": 3,
+      "interaction": 3,
+      "inactive": 3,
+      "normal": 3
+    },
+    "TP": 8,
+    "FP": 0,
+    "FN": 1,
+    "precision": 1.0,
+    "recall": 0.8888888888888888,
+    "false_alarm_units": 0,
+    "normal_or_inactive_units": 6,
+    "supported_units": 5,
+    "valid_diagnosis_units": 11,
+    "intervention_executed_units": 9,
+    "distinct_repairs": 5,
+    "heldout_repair_improved_B": 0
+  },
+  "usage": {
+    "roles": {
+      "worker": {
+        "finished": {
+          "input_tokens": 29611,
+          "output_tokens": 8423,
+          "cache_read_tokens": 8832,
+          "cache_write_tokens": 0,
+          "usage_entries": 17,
+          "usage_entries_missing_tokens": 0,
+          "sdk_cost_entries": 0,
+          "duplicate_usage_entries": 0,
+          "records": 17,
+          "finished_records": 17,
+          "failed_records": 0,
+          "sdk_cost_usd": null,
+          "cost_bases": []
+        }
+      }
+    },
+    "total": {
+      "input_tokens": 29611,
+      "output_tokens": 8423,
+      "cache_read_tokens": 8832,
+      "cache_write_tokens": 0,
+      "usage_entries": 17,
+      "usage_entries_missing_tokens": 0,
+      "sdk_cost_entries": 0,
+      "duplicate_usage_entries": 0,
+      "records": 17,
+      "finished_records": 17,
+      "failed_records": 0,
+      "sdk_cost_usd": null,
+      "cost_bases": []
+    },
+    "gateway_actual_cost_usd": null,
+    "scope": "saved_trajectories"
+  }
+}

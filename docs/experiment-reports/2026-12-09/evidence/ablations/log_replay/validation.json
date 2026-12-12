@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "label_invariance": [
+    {
+      "seed": 43,
+      "policy_id": "s43_shared_r1_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 43,
+      "policy_id": "s43_shared_r1_repaired",
+      "label_invariance": true
+    },
+    {
+      "seed": 43,
+      "policy_id": "s43_fixed_r3_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 43,
+      "policy_id": "s43_fixed_r3_repaired",
+      "label_invariance": true
+    },
+    {
+      "seed": 43,
+      "policy_id": "s43_self_r3_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 43,
+      "policy_id": "s43_self_r3_repaired",
+      "label_invariance": true
+    },
+    {
+      "seed": 44,
+      "policy_id": "s44_shared_r2_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 44,
+      "policy_id": "s44_shared_r2_repaired",
+      "label_invariance": true
+    },
+    {
+      "seed": 44,
+      "policy_id": "s44_fixed_r4_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 44,
+      "policy_id": "s44_fixed_r4_repaired",
+      "label_invariance": true
+    },
+    {
+      "seed": 44,
+      "policy_id": "s44_self_r3_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 45,
+      "policy_id": "s45_shared_r2_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 45,
+      "policy_id": "s45_shared_r2_repaired",
+      "label_invariance": true
+    },
+    {
+      "seed": 45,
+      "policy_id": "s45_fixed_r3_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 45,
+      "policy_id": "s45_fixed_r3_repaired",
+      "label_invariance": true
+    },
+    {
+      "seed": 45,
+      "policy_id": "s45_self_r3_candidate",
+      "label_invariance": true
+    },
+    {
+      "seed": 45,
+      "policy_id": "s45_self_r3_repaired",
+      "label_invariance": true
+    },
+    {
+      "seed": 45,
+      "policy_id": "s45_self_r4_candidate",
+      "label_invariance": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Actual P0 implementation frozen for source provenance; no model calls in this recorder",
+  "source_sha256": {
+    "scripts/run_v22_pareto.py": "8a368cd27cf7241eb7f20dafc334ca35acd09326ce23982a64abab907e873309",
+    "scripts/run_v22_pareto_final.py": "9ac01867e292a22f25a323564ad6fb6d516a32005af5063706b50ff20189ebde",
+    "scripts/v22_p0_worker.py": "cf98741d13462f9b2610a49b4ad04e853ec4171adf0c18b9adb13414b5b26c73",
+    "scripts/report_v22_pareto.py": "da3d62fbfd9db3a2edab1c0cd418b399d761d77de3ffd5712293bb3824732ce8",
+    "research/verifiable_rsi_v2/local_logits_runner.py": "a2a7ec91483697bc3da0180c52fb0435378922877e54fe6d4308cce341d2924b",
+    "research/verifiable_rsi_v2/followup_study.py": "9dcf5cfb03e0576183cfa4d6a85c5f5feb2c6379131bb857c629b6e51c4556d6",
+    "research/verifiable_rsi_v2/scoring.py": "e37227ce62c9e70b9ac54b96a3af2dba7d886f65e866565c582aab5fd0d86139",
+    "research/verifiable_rsi_v2/policy_sandbox.py": "de404d1ea10aec291e2220a7768b7b72863eff4694605b8df32696231c5ea05c"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "tests": 36,
+  "test_files": [
+    "tests/test_diagnosis_study_v2.py",
+    "tests/test_continuous_diagnosis.py",
+    "tests/test_fixed_case_exposure.py",
+    "FlashRSI/tests/test_diagnosis_guards.py",
+    "FlashRSI/tests/test_fixed_meta_mode.py",
+    "FlashRSI/tests/test_miniagent_loop_guard.py"
+  ],
+  "scope": "offline software behavior; not evidence that models reliably diagnose or repair",
+  "fixture_units_checked": 12,
+  "git_diff_check": "passed_at_validation",
+  "warnings": [
+    "existing datetime.utcnow deprecation in MiniAgent trace.py"
+  ]
+}

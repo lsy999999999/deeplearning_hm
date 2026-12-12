@@ -1,0 +1,12 @@
+{
+  "tool": "/Users/wangqibo/.local/bin/agy",
+  "started_utc": "2026-12-09T14:28:51.230938+00:00",
+  "prompt_sha256": "35ed72efdad1ce9ac41dc2d5ac96f7de844060d7003ada9d9de1e1b3304c4fbe",
+  "purpose": "Write and compile truthful main-experiment and ablation LaTeX/PDF reports",
+  "finished_utc": "2026-12-09T14:37:59.384881+00:00",
+  "returncode": 0,
+  "pdfs_exist": {
+    "main": true,
+    "ablations": true
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "seeds": [
+    {
+      "seed": 43,
+      "checkpoint": {
+        "attempted": true,
+        "promoted": false,
+        "dev_gain": 0.0,
+        "no_new_regressions": true,
+        "branches": {
+          "old": {
+            "valid": true,
+            "dev_em": 0.7333333333333333
+          },
+          "new": {
+            "valid": false,
+            "dev_em": 0.7333333333333333
+          }
+        }
+      },
+      "final": {
+        "M(fixed)": {
+          "policy_id": "seed_task",
+          "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+          "n": 600,
+          "mean_em": 0.625,
+          "domain_em": {
+            "hotpotqa": 0.51,
+            "twowiki": 0.455,
+            "gsm8k": 0.91
+          },
+          "domain_f1": {
+            "hotpotqa": 0.651680257922905,
+            "twowiki": 0.5235565998329156,
+            "gsm8k": 0.91
+          },
+          "generated_at_limit": 1,
+          "worst_domain_em": 0.455,
+          "improvements": 0,
+          "regressions": 0
+        },
+        "M(self)": {
+          "policy_id": "seed_task",
+          "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+          "n": 600,
+          "mean_em": 0.625,
+          "domain_em": {
+            "hotpotqa": 0.51,
+            "twowiki": 0.455,
+            "gsm8k": 0.91
+          },
+          "domain_f1": {
+            "hotpotqa": 0.651680257922905,
+            "twowiki": 0.5235565998329156,
+            "gsm8k": 0.91
+          },
+          "generated_at_limit": 1,
+          "worst_domain_em": 0.455,
+          "improvements": 0,
+          "regressions": 0
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "checkpoint": {
+        "attempted": true,
+        "promoted": false,
+        "dev_gain": 0.0,
+        "no_new_regressions": true,
+        "branches": {
+          "old": {
+            "valid": true,
+            "dev_em": 0.7333333333333333
+          },
+          "new": {
+            "valid": true,
+            "dev_em": 0.7333333333333333
+          }
+        }
+      },
+      "final": {
+        "M(fixed)": {
+          "policy_id": "seed_task",
+          "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+          "n": 600,
+          "mean_em": 0.625,
+          "domain_em": {
+            "hotpotqa": 0.51,
+            "twowiki": 0.455,
+            "gsm8k": 0.91
+          },
+          "domain_f1": {
+            "hotpotqa": 0.651680257922905,
+            "twowiki": 0.5235565998329156,
+            "gsm8k": 0.91
+          },
+          "generated_at_limit": 1,
+          "worst_domain_em": 0.455,
+          "improvements": 0,
+          "regressions": 0
+        },
+        "M(self)": {
+          "policy_id": "seed_task",
+          "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+          "n": 600,
+          "mean_em": 0.625,
+          "domain_em": {
+            "hotpotqa": 0.51,
+            "twowiki": 0.455,
+            "gsm8k": 0.91
+          },
+          "domain_f1": {
+            "hotpotqa": 0.651680257922905,
+            "twowiki": 0.5235565998329156,
+            "gsm8k": 0.91
+          },
+          "generated_at_limit": 1,
+          "worst_domain_em": 0.455,
+          "improvements": 0,
+          "regressions": 0
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "checkpoint": {
+        "attempted": true,
+        "promoted": false,
+        "dev_gain": 0.0,
+        "no_new_regressions": true,
+        "branches": {
+          "old": {
+            "valid": true,
+            "dev_em": 0.7333333333333333
+          },
+          "new": {
+            "valid": true,
+            "dev_em": 0.7333333333333333
+          }
+        }
+      },
+      "final": {
+        "M(fixed)": {
+          "policy_id": "seed_task",
+          "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+          "n": 600,
+          "mean_em": 0.625,
+          "domain_em": {
+            "hotpotqa": 0.51,
+            "twowiki": 0.455,
+            "gsm8k": 0.91
+          },
+          "domain_f1": {
+            "hotpotqa": 0.651680257922905,
+            "twowiki": 0.5235565998329156,
+            "gsm8k": 0.91
+          },
+          "generated_at_limit": 1,
+          "worst_domain_em": 0.455,
+          "improvements": 0,
+          "regressions": 0
+        },
+        "M(self)": {
+          "policy_id": "seed_task",
+          "snapshot_sha256": "30d52fd31ca9ada0576360e6f2889086e454a72a6b55d16f8924d8468e1524cd",
+          "n": 600,
+          "mean_em": 0.625,
+          "domain_em": {
+            "hotpotqa": 0.51,
+            "twowiki": 0.455,
+            "gsm8k": 0.91
+          },
+          "domain_f1": {
+            "hotpotqa": 0.651680257922905,
+            "twowiki": 0.5235565998329156,
+            "gsm8k": 0.91
+          },
+          "generated_at_limit": 1,
+          "worst_domain_em": 0.455,
+          "improvements": 0,
+          "regressions": 0
+        }
+      }
+    }
+  ],
+  "meta_checkpoint_receipts": [
+    {
+      "call_id": 4,
+      "purpose": "s43_meta_self",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 1266,
+      "completion_tokens": 605,
+      "cached_tokens": 0,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "0e3b817c66cb1ffeb9f5cee7e8cbc2d4",
+      "finish_reason": "stop",
+      "content_sha256": "69a1e9c975d9ac9deec2afee8dadddc9f91d6e8460a6b8548649472094ddf7ab",
+      "api_latency_sec": 3.3798447389999637
+    },
+    {
+      "call_id": 5,
+      "purpose": "s43_meta_shadow_old",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 9777,
+      "completion_tokens": 2126,
+      "cached_tokens": 0,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "f5af55ac1ba16435cf80496406f17a39",
+      "finish_reason": "stop",
+      "content_sha256": "31558792ca0c911d573529e17c1f8d014d8abed671fb7433bf5e0baa3c05a512",
+      "api_latency_sec": 12.097186500002863
+    },
+    {
+      "call_id": 6,
+      "purpose": "s43_meta_shadow_new",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 9805,
+      "completion_tokens": 3000,
+      "cached_tokens": 0,
+      "status": "response_received",
+      "request_attempted": true,
+      "response_id": "5fcb31d3e3c2fe303f3b9cbf12009d12",
+      "finish_reason": "length",
+      "error_type": "MetaResponseError",
+      "api_latency_sec": 15.70087634799711
+    },
+    {
+      "call_id": 16,
+      "purpose": "s44_meta_self",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 1219,
+      "completion_tokens": 659,
+      "cached_tokens": 0,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "8163940c805f9c387e81dfa3fe488a55",
+      "finish_reason": "stop",
+      "content_sha256": "93bac1d74adcdc0f50fa47a46fb8758ee6d55b0626318c8adca38dc55ec8c85c",
+      "api_latency_sec": 3.9725612139955047
+    },
+    {
+      "call_id": 17,
+      "purpose": "s44_meta_shadow_old",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 9460,
+      "completion_tokens": 755,
+      "cached_tokens": 0,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "587c14f12197c0791531a173ad134bf4",
+      "finish_reason": "stop",
+      "content_sha256": "5705e731509c0b7ac6e9be9e31f0c8d2ab1ed48999d4ac69998c47d5d4f72e2f",
+      "api_latency_sec": 5.1608250709978165
+    },
+    {
+      "call_id": 18,
+      "purpose": "s44_meta_shadow_new",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 9490,
+      "completion_tokens": 990,
+      "cached_tokens": 0,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "2b12dbbcc4d5491f58395e38737f9c4d",
+      "finish_reason": "stop",
+      "content_sha256": "4a0cd0264a387f4f5b8e6c462a8c773ccce82346099f928a2ad82182c3b9770b",
+      "api_latency_sec": 6.464463213000272
+    },
+    {
+      "call_id": 27,
+      "purpose": "s45_meta_self",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 1202,
+      "completion_tokens": 900,
+      "cached_tokens": 0,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "32254bfbbde08f377bfa18c84ada6739",
+      "finish_reason": "stop",
+      "content_sha256": "205afa97e9663add19bb27943f1be9028d4ed467fa71b6c51d978670e875ebec",
+      "api_latency_sec": 4.978187838998565
+    },
+    {
+      "call_id": 28,
+      "purpose": "s45_meta_shadow_old",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 9443,
+      "completion_tokens": 1547,
+      "cached_tokens": 2048,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "2ebccd2494ef8c0ff50191ac82e1beac",
+      "finish_reason": "stop",
+      "content_sha256": "3864800f24c1b1266a97dc3ef6fbf61aa6c27297fd6b2b943845ee6f689163fd",
+      "api_latency_sec": 8.980420750995108
+    },
+    {
+      "call_id": 29,
+      "purpose": "s45_meta_shadow_new",
+      "requested_model": "DeepSeek-V4.1-Flash",
+      "response_model": "deepseek/deepseek-v4.1-flash",
+      "prompt_tokens": 9478,
+      "completion_tokens": 1546,
+      "cached_tokens": 0,
+      "status": "valid_json",
+      "request_attempted": true,
+      "response_id": "c4ab06b5536c4c08d70d654fc5d46ace",
+      "finish_reason": "stop",
+      "content_sha256": "b8772931253b10beba030f4a87d3a3a058a1b1967ae16337509ed1389d3d3692",
+      "api_latency_sec": 8.650748589003342
+    }
+  ]
+}

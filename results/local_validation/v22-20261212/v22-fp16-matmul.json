@@ -1,0 +1,10 @@
+{
+  "checked_unix": 1797057672.4971995,
+  "torch": "2.4.0+cu121",
+  "cuda_build": "12.1",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "dtype": "torch.float16",
+  "matmul_passed": true,
+  "model_inference_passed": false,
+  "batch_entropy_acceptance_passed": false
+}

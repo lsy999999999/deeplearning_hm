@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": {
+    "journal_reimport_idempotent": true,
+    "all_protocol_checks": true,
+    "normalized_questions_unique_in_each_new_full_task_study": true,
+    "raw_tasks_env_and_hidden_references_git_ignored": true,
+    "software_tests": 36
+  },
+  "recorded_tokens": 1043982,
+  "model_call_usage_entries": 355,
+  "experiments_finished": [
+    "native_v2_budget_stop",
+    "eight_bounded_interface_natural_candidates",
+    "twelve_controlled_units",
+    "four_controlled_source_versions_full_tasks"
+  ]
+}

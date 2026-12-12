@@ -1,0 +1,26 @@
+{
+  "1": {
+    "seconds": 29.141861998999957,
+    "answer_agreement": 1.0,
+    "entropy_mae": 0.0,
+    "peak_memory_bytes": 15492459520,
+    "tokens": 2411,
+    "passed": true
+  },
+  "4": {
+    "seconds": 16.234222888997465,
+    "answer_agreement": 1.0,
+    "entropy_mae": 0.0015124568684259886,
+    "peak_memory_bytes": 16176498688,
+    "tokens": 2412,
+    "passed": true
+  },
+  "8": {
+    "seconds": 11.173555039997154,
+    "answer_agreement": 1.0,
+    "entropy_mae": 0.0015683455129163121,
+    "peak_memory_bytes": 17036281344,
+    "tokens": 2414,
+    "passed": true
+  }
+}
