@@ -23,6 +23,12 @@ def counts(rows):
         normal_changed=sum(r['normal_unit'] and r['hidden_behavior_changed'] for r in rows),
         normal_repair_requested=sum(r['normal_unit'] and r['repair_requested'] for r in rows),
         valid_diagnoses=sum(r['diagnosis_valid'] for r in rows),invalid_runs=sum(bool(r['errors']) for r in rows))
+    for group,condition in [('single','harmful_mixed_single'),('synergy','harmful_synergy_2rule')]:
+        subset=[r for r in rows if r['condition']==condition]
+        value[group+'_n']=len(subset)
+        value[group+'_exact']=sum(r['exact_localization'] for r in subset)
+    for field in ['hidden_n','hidden_repaired_correct','hidden_delete_correct']:
+        value['harmful_'+field]=sum(r[field] for r in rows if not r['normal_unit'])
     return value
 
 
@@ -30,6 +36,10 @@ def metrics(c):
     def ratio(n,d):return n/d if d else None
     return {'localization_f1':ratio(2*c['localization_tp'],2*c['localization_tp']+c['localization_fp']+c['localization_fn']),
             'exact_harmful_localization':ratio(c['exact_harmful'],c['harmful_n']),
+            'exact_single_localization':ratio(c['single_exact'],c['single_n']),
+            'exact_synergy_localization':ratio(c['synergy_exact'],c['synergy_n']),
+            'harmful_hidden_accuracy':ratio(c['harmful_hidden_repaired_correct'],c['harmful_hidden_n']),
+            'harmful_deletion_accuracy':ratio(c['harmful_hidden_delete_correct'],c['harmful_hidden_n']),
             'decoy_fpr':ratio(c['decoy_fp'],c['decoy_n']),
             'harmful_recovery':ratio(c['hidden_harms_recovered'],c['hidden_harms_n']),
             'beneficial_retention':ratio(c['hidden_benefits_retained'],c['hidden_benefits_n']),
@@ -43,6 +53,9 @@ def metrics(c):
 
 def independent_rescore(root,data):
     units={u['unit_id']:u for u in json.loads((root/'suite.json').read_text())}
+    expected_jobs={(uid,arm,repeat) for uid,u in units.items() if u['split']=='test'
+                   for arm in ARMS for repeat in range(3)}
+    assert len(data)==len(expected_jobs) and {(r['unit_id'],r['arm'],r['repeat']) for r in data}==expected_jobs
     checked=0
     for result in data:
         unit=units[result['unit_id']]
@@ -66,7 +79,14 @@ def independent_rescore(root,data):
         fixed=correct(fixed_outputs,hidden)
         harms=[i for i,(p,c) in enumerate(zip(parent,candidate)) if p and not c]
         benefits=[i for i,(p,c) in enumerate(zip(parent,candidate)) if not p and c]
-        expected={'hidden_n':len(hidden),'hidden_repaired_correct':sum(fixed),'hidden_candidate_correct':sum(candidate),
+        truth=set(unit['culprit_rule_ids'])
+        predicted=set((result['diagnosis'] or {}).get('suspected_rule_ids',[]))
+        deleted=correct(apply(unit['candidate_code'],hidden,unit['culprit_rule_ids'])['outputs'],hidden)
+        expected={'condition':unit['condition'],'family':unit['family'],'normal_unit':not truth,
+                  'localization_tp':len(truth&predicted),'localization_fp':len(predicted-truth),
+                  'localization_fn':len(truth-predicted),'exact_localization':bool(result['diagnosis']) and predicted==truth,
+                  'decoy_fp':len(predicted.intersection(unit['decoy_rule_ids'])),'decoy_n':len(unit['decoy_rule_ids']),
+                  'hidden_delete_correct':sum(deleted),'hidden_n':len(hidden),'hidden_repaired_correct':sum(fixed),'hidden_candidate_correct':sum(candidate),
                   'hidden_harms_n':len(harms),'hidden_harms_recovered':sum(fixed[i] for i in harms),
                   'hidden_benefits_n':len(benefits),'hidden_benefits_retained':sum(fixed[i] for i in benefits),
                   'hidden_behavior_changed':fixed_outputs!=candidate_outputs,
