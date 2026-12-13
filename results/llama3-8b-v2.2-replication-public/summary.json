@@ -1,0 +1,1056 @@
+{
+  "model": "Meta-Llama-3-8B-Instruct",
+  "model_repo": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "model_revision": "53346005fb0ef11d3b6a83b12c895cca40156b6c",
+  "pool_id_sha256": "14e95d0142752e13d8353c4975e586ad60e799d76b4e4d479a47aa159d204bd0",
+  "matches_qwen_pool_sha256": true,
+  "batch_size": 4,
+  "num_unique_dev_policies": 16,
+  "num_unique_final_policies": 5,
+  "unconstrained_main": {
+    "B0": {
+      "macro_em_mean": 0.4533,
+      "macro_em_sd": 0.0,
+      "worst_domain_em_mean": 0.195,
+      "worst_domain_em_sd": 0.0,
+      "hotpot_em": 0.355,
+      "twowiki_em": 0.195,
+      "gsm8k_em": 0.81,
+      "hotpot_f1": 0.5504,
+      "twowiki_f1": 0.3621,
+      "regressions_mean": 0.0,
+      "improvements_mean": 0.0,
+      "nonincreasing_entropy_regressions_mean": 0.0,
+      "macro_em_diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "worst_domain_diff_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "B1_unconstrained": {
+      "macro_em_mean": 0.4528,
+      "macro_em_sd": 0.001,
+      "worst_domain_em_mean": 0.2083,
+      "worst_domain_em_sd": 0.0231,
+      "hotpot_em": 0.3483,
+      "twowiki_em": 0.2083,
+      "gsm8k_em": 0.8017,
+      "hotpot_f1": 0.5425,
+      "twowiki_f1": 0.3758,
+      "regressions_mean": 11.33,
+      "improvements_mean": 11.0,
+      "nonincreasing_entropy_regressions_mean": 7.0,
+      "macro_em_diff_ci95": [
+        -0.0094,
+        0.0083
+      ],
+      "worst_domain_diff_ci95": [
+        -0.0017,
+        0.0283
+      ]
+    },
+    "B2_unconstrained": {
+      "macro_em_mean": 0.3539,
+      "macro_em_sd": 0.035,
+      "worst_domain_em_mean": 0.085,
+      "worst_domain_em_sd": 0.045,
+      "hotpot_em": 0.1917,
+      "twowiki_em": 0.085,
+      "gsm8k_em": 0.785,
+      "hotpot_f1": 0.3933,
+      "twowiki_f1": 0.2286,
+      "regressions_mean": 74.0,
+      "improvements_mean": 14.33,
+      "nonincreasing_entropy_regressions_mean": 44.33,
+      "macro_em_diff_ci95": [
+        -0.125,
+        -0.0733
+      ],
+      "worst_domain_diff_ci95": [
+        -0.15,
+        -0.0733
+      ]
+    }
+  },
+  "pareto_by_rmax": {
+    "0": {
+      "B1_MeanScore": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B2_MeanEntropy": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_CVaR": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_MeanStd": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_WorstDomain": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "Full_RiskComposite_beta0.25": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "1": {
+      "B1_MeanScore": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B2_MeanEntropy": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_CVaR": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_MeanStd": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_WorstDomain": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "Full_RiskComposite_beta0.25": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "2": {
+      "B1_MeanScore": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B2_MeanEntropy": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_CVaR": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_MeanStd": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_WorstDomain": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "Full_RiskComposite_beta0.25": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "3": {
+      "B1_MeanScore": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B2_MeanEntropy": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_CVaR": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_MeanStd": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_WorstDomain": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "Full_RiskComposite_beta0.25": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "5": {
+      "B1_MeanScore": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B2_MeanEntropy": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_CVaR": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_MeanStd": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B3_WorstDomain": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "Full_RiskComposite_beta0.25": {
+        "macro_em_mean": 0.4533,
+        "macro_em_sd": 0.0,
+        "worst_domain_em_mean": 0.195,
+        "worst_domain_em_sd": 0.0,
+        "hotpot_em": 0.355,
+        "twowiki_em": 0.195,
+        "gsm8k_em": 0.81,
+        "hotpot_f1": 0.5504,
+        "twowiki_f1": 0.3621,
+        "regressions_mean": 0.0,
+        "improvements_mean": 0.0,
+        "nonincreasing_entropy_regressions_mean": 0.0,
+        "macro_em_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "worst_domain_diff_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "8": {
+      "B1_MeanScore": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "B2_MeanEntropy": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "B3_CVaR": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "B3_MeanStd": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "B3_WorstDomain": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "Full_RiskComposite_beta0.25": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      }
+    },
+    "inf": {
+      "B1_MeanScore": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "B2_MeanEntropy": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "B3_CVaR": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "B3_MeanStd": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "B3_WorstDomain": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      },
+      "Full_RiskComposite_beta0.25": {
+        "macro_em_mean": 0.4528,
+        "macro_em_sd": 0.001,
+        "worst_domain_em_mean": 0.2083,
+        "worst_domain_em_sd": 0.0231,
+        "hotpot_em": 0.3483,
+        "twowiki_em": 0.2083,
+        "gsm8k_em": 0.8017,
+        "hotpot_f1": 0.5425,
+        "twowiki_f1": 0.3758,
+        "regressions_mean": 11.33,
+        "improvements_mean": 11.0,
+        "nonincreasing_entropy_regressions_mean": 7.0,
+        "macro_em_diff_ci95": [
+          -0.0094,
+          0.0083
+        ],
+        "worst_domain_diff_ci95": [
+          -0.0017,
+          0.0283
+        ]
+      }
+    }
+  },
+  "A2_k12": {
+    "total_regressions_across_18_cands": 368,
+    "arms": {
+      "parent_weighted_dual": {
+        "micro_recall": 0.3016,
+        "caught_total": 111.0,
+        "error_precision": 0.8426
+      },
+      "spike_only": {
+        "micro_recall": 0.1739,
+        "caught_total": 64.0,
+        "error_precision": 0.4259
+      },
+      "confident_disagreement_only": {
+        "micro_recall": 0.2255,
+        "caught_total": 83.0,
+        "error_precision": 0.7857
+      },
+      "v1_unweighted_dual": {
+        "micro_recall": 0.2799,
+        "caught_total": 103.0,
+        "error_precision": 0.8009
+      },
+      "random": {
+        "micro_recall": 0.0966,
+        "caught_total": 35.54,
+        "error_precision": null
+      }
+    }
+  },
+  "A6_summary": {
+    "total_evaluated_candidates": 18,
+    "default_r0_accepted": 0,
+    "gate_off_accepted": 1,
+    "gate_off_extra_bad_accepted": 1,
+    "score_only_bad_accepted": 1
+  },
+  "total_wall_seconds": 6529.8
+}

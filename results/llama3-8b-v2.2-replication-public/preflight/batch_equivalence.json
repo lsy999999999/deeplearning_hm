@@ -1,0 +1,14 @@
+{
+  "model_repo": "NousResearch/Meta-Llama-3-8B-Instruct",
+  "model_revision": "53346005fb0ef11d3b6a83b12c895cca40156b6c",
+  "dtype": "float16",
+  "entropy_dtype": "float32",
+  "num_tasks": 12,
+  "batch1_sec": 16.3273,
+  "batch4_sec": 11.0633,
+  "speedup": 1.4758,
+  "answer_match_rate": 1.0,
+  "answer_span_entropy_mae": 0.000561,
+  "passed": true,
+  "selected_batch_size": 4
+}
