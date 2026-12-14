@@ -1,0 +1,650 @@
+{
+  "by_rmax": {
+    "0": {
+      "B1_MeanScore": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        }
+      },
+      "B2_MeanEntropy": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        }
+      },
+      "B3_CVaR": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        }
+      },
+      "B3_MeanStd": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        }
+      },
+      "B3_WorstDomain": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        }
+      },
+      "Full_RiskComposite_beta0.25": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        }
+      }
+    },
+    "1": {
+      "B1_MeanScore": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B2_MeanEntropy": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_CVaR": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_MeanStd": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_WorstDomain": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "Full_RiskComposite_beta0.25": {
+        "43": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      }
+    },
+    "2": {
+      "B1_MeanScore": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B2_MeanEntropy": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_CVaR": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_MeanStd": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_WorstDomain": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "Full_RiskComposite_beta0.25": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      }
+    },
+    "3": {
+      "B1_MeanScore": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B2_MeanEntropy": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_CVaR": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_MeanStd": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_WorstDomain": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_self_r4_candidate",
+          "policy_sha": "9691444b4ae58533cd78e51b9b7631c3f4d3ed49a533be2abca8612c5f4fdff7"
+        }
+      },
+      "Full_RiskComposite_beta0.25": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      }
+    },
+    "5": {
+      "B1_MeanScore": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B2_MeanEntropy": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_CVaR": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_MeanStd": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_WorstDomain": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_shared_r2_repaired",
+          "policy_sha": "8cc53e9271a3cf43731ebf2196711f80af5b035ee988af20a02b96a3972a651f"
+        }
+      },
+      "Full_RiskComposite_beta0.25": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "seed_task",
+          "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      }
+    },
+    "8": {
+      "B1_MeanScore": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B2_MeanEntropy": {
+        "43": {
+          "policy_id": "s43_fixed_r3_candidate",
+          "policy_sha": "e0e92b58ecd64ba402a94629ae46542edfc46899180958ba416ec883eec22d11"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_CVaR": {
+        "43": {
+          "policy_id": "s43_fixed_r3_candidate",
+          "policy_sha": "e0e92b58ecd64ba402a94629ae46542edfc46899180958ba416ec883eec22d11"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_MeanStd": {
+        "43": {
+          "policy_id": "s43_fixed_r3_candidate",
+          "policy_sha": "e0e92b58ecd64ba402a94629ae46542edfc46899180958ba416ec883eec22d11"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_WorstDomain": {
+        "43": {
+          "policy_id": "s43_fixed_r3_candidate",
+          "policy_sha": "e0e92b58ecd64ba402a94629ae46542edfc46899180958ba416ec883eec22d11"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_shared_r2_repaired",
+          "policy_sha": "8cc53e9271a3cf43731ebf2196711f80af5b035ee988af20a02b96a3972a651f"
+        }
+      },
+      "Full_RiskComposite_beta0.25": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      }
+    },
+    "inf": {
+      "B1_MeanScore": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B2_MeanEntropy": {
+        "43": {
+          "policy_id": "s43_fixed_r3_candidate",
+          "policy_sha": "e0e92b58ecd64ba402a94629ae46542edfc46899180958ba416ec883eec22d11"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_CVaR": {
+        "43": {
+          "policy_id": "s43_fixed_r3_candidate",
+          "policy_sha": "e0e92b58ecd64ba402a94629ae46542edfc46899180958ba416ec883eec22d11"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_MeanStd": {
+        "43": {
+          "policy_id": "s43_fixed_r3_candidate",
+          "policy_sha": "e0e92b58ecd64ba402a94629ae46542edfc46899180958ba416ec883eec22d11"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      },
+      "B3_WorstDomain": {
+        "43": {
+          "policy_id": "s43_fixed_r3_candidate",
+          "policy_sha": "e0e92b58ecd64ba402a94629ae46542edfc46899180958ba416ec883eec22d11"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_shared_r2_repaired",
+          "policy_sha": "8cc53e9271a3cf43731ebf2196711f80af5b035ee988af20a02b96a3972a651f"
+        }
+      },
+      "Full_RiskComposite_beta0.25": {
+        "43": {
+          "policy_id": "s43_self_r3_candidate",
+          "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+        },
+        "44": {
+          "policy_id": "s44_shared_r2_candidate",
+          "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+        },
+        "45": {
+          "policy_id": "s45_fixed_r3_candidate",
+          "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+        }
+      }
+    }
+  },
+  "unconstrained": {
+    "B0": {
+      "43": {
+        "policy_id": "seed_task",
+        "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+      },
+      "44": {
+        "policy_id": "seed_task",
+        "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+      },
+      "45": {
+        "policy_id": "seed_task",
+        "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+      }
+    },
+    "B1_unconstrained": {
+      "43": {
+        "policy_id": "s43_self_r3_candidate",
+        "policy_sha": "eaa9035700d7f4a1634e15587ca6944eac42e5ce50ec208fc5bd8f51eb5a572c"
+      },
+      "44": {
+        "policy_id": "s44_shared_r2_candidate",
+        "policy_sha": "bfb7d696b46f7a30db69fa62145472feb8fd18669116fcdac3671f6e42af1240"
+      },
+      "45": {
+        "policy_id": "s45_fixed_r3_candidate",
+        "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+      }
+    },
+    "B2_unconstrained": {
+      "43": {
+        "policy_id": "seed_task",
+        "policy_sha": "06289b6861853927e7d4896b8d89ff946318e6c505824866ff004e98130bb748"
+      },
+      "44": {
+        "policy_id": "s44_self_r3_candidate",
+        "policy_sha": "20f60cfde9ef613ce2332c7d30e5f24c4a3a23e572b317ef5b52cfb877f6a0d7"
+      },
+      "45": {
+        "policy_id": "s45_fixed_r3_candidate",
+        "policy_sha": "1b0c2188a6a1cbaac5df33b213cbeaaa3807df4736df3a19f85381cf40525b4c"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "model_repo": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "source_manifest_sha256:18c650c60baacad093aa33cfa07c6325d6391d97d5318d028ea4ae8db73eb625",
+  "dtype": "float16",
+  "entropy_dtype": "float32",
+  "num_tasks": 12,
+  "batch1_sec": 23.3924,
+  "batch4_sec": 10.4954,
+  "speedup": 2.2288,
+  "answer_match_rate": 1.0,
+  "answer_span_entropy_mae": 0.000542,
+  "passed": true,
+  "selected_batch_size": 4
+}
