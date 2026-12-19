@@ -1,0 +1,117 @@
+\section{方法}\label{sec:method}
+
+\subsection{问题设定与符号}
+
+设任务智能体由一个冻结的模型与一个可修改的 harness 策略 $P$ 组成。$P$ 包含一段提示和一组按顺序执行的后处理规则 $R=\{r_1,\dots,r_m\}$，每条规则是一个纯函数
+\begin{equation}
+  r_j(\text{answer},\text{question},\text{context})\rightarrow\text{answer}.
+\end{equation}
+元智能体读取开发集的执行反馈，提出候选策略 $P'$。$P'$ 可以是提示修改、规则修改，或二者兼有。本文只对规则修改做因果归因，原因见第~\ref{sec:method-replay} 节。
+
+对开发集 $\mathcal{D}=\{1,\dots,n\}$ 中的每道题 $i$，父版本 $P$ 与候选 $P'$ 各执行一次。记答案片段上的平均 token 熵为 $H_i(P)$，精确匹配为 $\mathrm{EM}_i(P)\in\{0,1\}$。逐题配对量为
+\begin{equation}
+  \Delta H_i = H_i(P')-H_i(P),\qquad
+  \Delta \mathrm{EM}_i = \mathrm{EM}_i(P')-\mathrm{EM}_i(P),
+\end{equation}
+\begin{equation}
+  c_i = \mathbb{1}\left[\mathrm{norm}\left(a_i(P')\right)\neq \mathrm{norm}\left(a_i(P)\right)\right],
+\end{equation}
+其中 $c_i$ 表示答案在归一化后是否发生变化。采纳决策是一个二值函数 $\alpha(P,P')\in\{0,1\}$。与只最大化平均分的做法不同，本文要求候选同时满足整体不差与没有把原本对的题改错，并在拒绝时给出可执行的归因证据。
+
+熵在答案片段上计算。对答案片段中的每个生成位置 $t$，取全词表 logits 经 FP32 后的 softmax 分布 $p_t$，计算 Shannon 熵
+\begin{equation}
+  H(p_t)=-\sum_{v} p_{t,v}\log p_{t,v},
+\end{equation}
+再对答案片段内的有效 token 取平均。生成在首个停止符或 padding 处截断，停止符本身不计入统计。这一信号是 token 级而非语义级，它便宜，可与每条 rollout 一一对应，但不像语义熵那样对同义改写不变~\cite{kuhn2023,farquhar2024}。因此本文不把 $H_i$ 解释为校准概率，只在父子配对、同题同模型的条件下使用其变化量。
+
+\subsection{风险敏感聚合}\label{sec:method-agg}
+
+平均分会把方向相反的逐题变化抵消成一个净收益，平均熵则可能奖励低熵但答错的自信捷径。VeriRSI 用三种尾部风险量替代这两个平均值。第一种是熵变的上尾条件风险价值
+\begin{equation}
+  \mathrm{CVaR}_\alpha(\Delta H)=\frac{1}{k}\sum_{j=1}^{k}\Delta H_{(j)},\qquad k=\lceil \alpha n\rceil,
+\end{equation}
+其中 $\Delta H_{(j)}$ 是降序第 $j$ 个熵变。它只看熵变最大的 $k$ 道题，对少数题严重退化最敏感。第二种是最差域
+\begin{equation}
+  \mathrm{WorstDomain}=\max_{d}\ \frac{1}{|\mathcal{D}_d|}\sum_{i\in\mathcal{D}_d}\Delta H_i,
+\end{equation}
+它先按领域求均值再取最大，对一个领域整体退化、其他领域提升最敏感。第三种是均值加波动
+\begin{equation}
+  \mathrm{MeanStd}=\frac{1}{n}\sum_{i=1}^{n}\Delta H_i+\lambda\cdot \mathrm{Std}(\Delta H),
+\end{equation}
+它在惩罚整体熵上升的同时惩罚题间不一致。三种量都不读取 $\mathrm{EM}$ 标签，因此可以在无标签条件下对候选排序。它们与平均分、平均熵的对比放在第~\ref{sec:exp-ablation} 节的消融中报告。
+
+\subsection{无标签双信号门控}\label{sec:method-gate}
+
+在预算有限时，逐题检查所有题目并不现实。VeriRSI 用父置信度加权的双信号门控挑选 Top-$k$ 高风险题。对每题定义权重
+\begin{equation}
+  w_i=\frac{1}{\max\left(0,H_i(P)\right)+\epsilon},\qquad \epsilon=0.05,
+\end{equation}
+父版本越自信，同一熵变在该题上的权重越大。风险分数按以下互斥分支计算，阈值 $\tau=0.05$：
+\begin{equation}
+  R_i =
+  \begin{cases}
+    w_i\left(1.5+2.0\,\Delta H_i\right), & c_i=1\ \text{且}\ \Delta H_i>\tau,\\
+    w_i\left(1.2+|\Delta H_i|\right), & c_i=1\ \text{且}\ \Delta H_i\le 0,\\
+    w_i\left(1.0+\Delta H_i\right), & c_i=1\ \text{且}\ 0<\Delta H_i\le\tau,\\
+    w_i\,\Delta H_i, & c_i=0\ \text{且}\ \Delta H_i>\tau,\\
+    0, & \text{其他}.
+  \end{cases}
+\end{equation}
+按 $R_i$ 降序取前 $k$ 题。整个选择过程只使用父子熵与答案是否变化，不使用 $\mathrm{EM}$。两个信号分别对应两类错误。低父熵上的相对熵暴涨刻画原本很确定、改完却变得不确定的情况。低熵答案变脸刻画改完仍然很确定、但答案已经换掉的情况，后者正是平均熵会奖励的自信捷径。门控与同预算随机抽查的对比放在第~\ref{sec:exp-ablation} 节。
+
+\subsection{离线反事实重放}\label{sec:method-replay}
+
+门控只告诉我们哪些题值得看，不告诉我们哪条规则有问题。后者由离线反事实重放回答。我们冻结父版本在开发集上的真实草稿，包括模型原始输出、问题与上下文，把它们作为回放世界。对候选的规则序列 $R'$，先按顺序执行得到完整候选输出，再逐条关闭规则 $r_j$ 重放：
+\begin{equation}
+  \mathrm{implicated}(r_j)=\mathbb{1}\left[\mathrm{EM}(\text{full})<\mathrm{EM}(\text{base})\ \wedge\ \mathrm{EM}(\text{full}_{-r_j})>\mathrm{EM}(\text{full})\right].
+\end{equation}
+也就是说，只有当完整候选把这道题改错、而关掉这条规则又把它改对时，才把这道题的退步归因到 $r_j$。这一判据要求同一份草稿上的可逆干预，不接受模型说它可能有关作为证据。它只适用于可开关的后处理规则，不能归因提示修改。若候选改变了草稿本身，需要重新执行而不能离线重放。规则之间也可能存在交互，逐条关闭只能找到单独关掉就能恢复的规则，两条规则合起来才致错的情况需要额外的组合干预。归因成立的规则会与题号、父子答案和开关后答案一起打包，作为定向修复的输入。
+
+\subsection{采纳门槛、定向修复与元智能体自改}\label{sec:method-adopt}
+
+采纳规则是显式的。候选必须同时满足四个条件，才允许替换父版本：
+\begin{equation}
+  \alpha(P,P')=1 \iff
+  \begin{cases}
+    \frac{1}{n}\sum_i \mathrm{EM}_i(P')>\frac{1}{n}\sum_i \mathrm{EM}_i(P),\\
+    \sum_i \mathbb{1}\left[\mathrm{EM}_i(P')<\mathrm{EM}_i(P)\right]=0,\\
+    \forall d,\ \frac{1}{|\mathcal{D}_d|}\sum_{i\in\mathcal{D}_d}\mathrm{EM}_i(P')\ge \frac{1}{|\mathcal{D}_d|}\sum_{i\in\mathcal{D}_d}\mathrm{EM}_i(P),\\
+    I=\varnothing,
+  \end{cases}
+\end{equation}
+其中 $I$ 是门控切片上被反事实证据支持的坏规则集合。任一条件不满足则保留父版本，并把候选成绩原样记录。若 $I$ 非空，控制器阻断采用，把证据包交回元智能体做至多一次定向修复。修复后的候选重新走同一套聚合、门控与重放，仍不通过则终止，不重抽直到成功。失败、重复补丁与越界修改都计入提议分母。
+
+元智能体自改走单独的配对验证。模型生成新的元智能体策略源码后，在独立子进程中加载。新旧策略拿到相同的初始 Task、相同的学习反馈与各自独立的探针，各获得一次提议机会。只有当新策略的下游开发结果严格更好、且没有新增训练或探针退步时，才晋级为下一轮使用的元智能体。否则保留旧版。这一设计把元智能体改了代码与元智能体变得更好分开记录，前者是执行事实，后者是需要配对证据支持的结论。第~\ref{sec:case-meta} 节会展示一个代码确实执行了、但下游没有胜出的案例。
+
+\begin{algorithm}[t]\footnotesize
+\caption{VeriRSI 采纳前验证，单候选单轮}
+\label{alg:adopt}
+\begin{algorithmic}[1]
+\Require 父策略 $P$，候选 $P'$，开发集 $\mathcal{D}$，预算 $k$，尾部比例 $\alpha$
+\Ensure 采纳决定 $a\in\{0,1\}$，高风险切片 $S$，归因规则集 $I$
+\State 在 $\mathcal{D}$ 上执行 $P$ 与 $P'$，保存答案、草稿与答案片段熵
+\State 计算逐题配对量，并按第~\ref{sec:method-agg} 节得到尾部风险
+\State $S\gets$ 按第~\ref{sec:method-gate} 节风险分数取 Top-$k$
+\State $I\gets\varnothing$
+\For{$i\in S$ 且 $\mathrm{EM}_i(P')<\mathrm{EM}_i(P)$}
+  \State 在冻结草稿上重放 $P'$ 的规则序列，逐条关闭并比较 EM
+  \State 若存在 $r_j$ 使关闭后恢复正确，则 $I\gets I\cup\{(i,r_j)\}$
+\EndFor
+\If{平均分上升，逐题零退步，无领域均值下降，且 $I=\varnothing$}
+  \State \Return $1,S,I$
+\Else
+  \State \Return $0,S,I$ \Comment{若 $I\neq\varnothing$，允许一次定向修复}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{复杂度与实现}\label{sec:method-impl}
+
+离线重放的成本是 $O(nm)$，其中 $n$ 是开发题数，$m$ 是候选规则数，整个过程不调用模型，也不需要 GPU。任务智能体的熵在一次前向中顺带得到，不需要额外采样。VeriRSI 只要求日志中保存原始草稿、问题、上下文与逐 token 熵，因此可以直接接在已有的 RSI 框架后面，不需要改变候选生成方式。图~\ref{fig:flow} 给出完整流程。
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/flow_main.tex}}
+\caption{VeriRSI 的系统流程。左侧是任务智能体与元智能体的双层循环，右侧是采纳前验证。配对熵与分数进入尾部聚合与双信号门控，高风险题进入离线反事实重放，重放证据与零退步门槛共同决定采用、拒绝或定向修复。}
+\label{fig:flow}
+\end{figure}

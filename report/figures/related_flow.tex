@@ -1,0 +1,46 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  prior/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, fill=blue!4, draw=blue!40!black},
+  ours/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, fill=orange!8, draw=orange!55!black},
+  gate/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, fill=green!6, draw=green!45!black},
+  flow/.style={->, line width=0.6pt},
+  lbl/.style={font=\scriptsize\bfseries, align=right}
+]
+
+\node[lbl] at (-0.5,5.0) {分数驱动};
+\node[prior, text width=2.3cm] (a1) at (1.6,5.0) {候选修改};
+\node[prior, text width=2.3cm] (a2) at (5.0,5.0) {开发集执行};
+\node[prior, text width=2.3cm] (a3) at (8.4,5.0) {平均分};
+\node[prior, text width=2.0cm] (a4) at (11.6,5.0) {采用};
+\draw[flow] (a1) -- (a2);
+\draw[flow] (a2) -- (a3);
+\draw[flow] (a3) -- (a4);
+
+
+\node[lbl] at (-0.5,3.2) {熵驱动};
+\node[prior, text width=2.3cm] (b1) at (1.6,3.2) {候选修改};
+\node[prior, text width=2.3cm] (b2) at (5.0,3.2) {逐题熵};
+\node[prior, text width=2.3cm] (b3) at (8.4,3.2) {平均熵};
+\node[prior, text width=2.0cm] (b4) at (11.6,3.2) {采用};
+\draw[flow] (b1) -- (b2);
+\draw[flow] (b2) -- (b3);
+\draw[flow] (b3) -- (b4);
+
+
+\node[lbl] at (-0.5,0.7) {VeriRSI};
+\node[ours, text width=2.0cm] (c1) at (1.4,0.7) {候选修改};
+\node[ours, text width=2.6cm] (c2) at (4.5,0.7) {配对熵与分数};
+\node[gate, text width=3.0cm] (c3) at (8.0,0.7) {尾部聚合 + 双信号门控};
+\node[ours, text width=2.7cm] (c4) at (11.5,0.7) {离线反事实重放};
+\node[ours, text width=2.2cm] (c5) at (14.7,0.7) {零退步门槛};
+\node[gate, text width=2.0cm] (c6) at (17.7,0.7) {采用或修复};
+\draw[flow] (c1) -- (c2);
+\draw[flow] (c2) -- (c3);
+\draw[flow] (c3) -- (c4);
+\draw[flow] (c4) -- (c5);
+\draw[flow] (c5) -- (c6);
+
+\node[lbl, text width=2.6cm, align=left, color=black!55] at (20.3,0.7) {先找高风险题\\再要可执行证据};
+
+\end{tikzpicture}

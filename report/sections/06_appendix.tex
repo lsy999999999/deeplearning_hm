@@ -1,0 +1,180 @@
+\section{数据划分与隔离}\label{sec:appendix-data}
+
+每个数据集按固定种子 20261202 划分为五个互不重叠的池。Task 学习 16 题，元智能体学习探针 8 题，Task 选择 12 题，元智能体审计 12 题，最终测试 40 题，每域合计 88 题。最终测试的题目与参考答案在选择记录写入之前封存。元智能体的输入只包含学习池与开发池，不包含最终题编号、答案或专属实体。同一候选的最终成绩不回流到本轮选择。若研究者已经用某题指导过改法，该题即降级为开发材料，不再计作未知测试。
+
+采样前扫描仓库中的历史运行记录，排除已曝光题与重复题。排除依据是曝光、重复与数据有效性，不看模型答对与否。数据清单、曝光台账与许可证核验由数据工程模块生成，正式运行前记录清单哈希。早期规格曾采用每域 50/30/40/40/200 的较大协议，本文统一采用课程规模的 16/8/12/12/40，两版协议不混用。
+
+\section{指标与聚合定义}\label{sec:appendix-metrics}
+
+任务指标为各域 EM 与 F1、最差域分数、逐题改善数与退步数。置信区间使用同题配对 Bootstrap，报告原始对数与区间。诊断指标只在有参考机制的样本上计算，包括有害修改检出的精确率与召回率、正常修改被误报的比例、首个预测节点是否命中参考故障节点、修复后目标错误是否修好且保留案例是否保住。成本指标按 Task 解题、Task 提议、诊断、干预、修复、元智能体自改、开发验证与最终测试分阶段记录请求数、输入输出缓存 token 与耗时。供应商耗时与墙钟时间分列。没有坏修改时召回率记为不适用，不以零个坏修改被放行推断拦截能力。
+
+聚合指标的定义见表~\ref{tab:aggregators}。三种尾部风险量分别对应少数题严重退化、单个领域整体退化与退化分散但每处都不极端的情况。
+
+\section{案例补充材料}\label{sec:appendix-cases}
+
+\subsection{案例一：双人主演被截成单人}\label{sec:case-upstream}
+
+HotpotQA 题 \texttt{5abef05f5542993fe9a41dab} 问 Who stars in the movie that Beautiful Accident is a remake of。上下文说明 Beautiful Accident 翻拍自 Wonderful Nightmare，后者由 Uhm Jung-hwa 与 Song Seung-heon 主演。参考答案是两位主演。模型原始草稿与上游内部的辅助提取模型都输出了完整的两位主演，问题出在其后的确定性后处理。
+
+上游 \longcode{middleware/answer\_normalizer.py} 的 \longcode{\_deterministic\_rescues} 对以 who 开头的问题调用 \longcode{\_first\_name\_in\_conjunction}，遇到两个由 and 连接且在上下文中出现的姓名时返回第一个。该机制最早出现在原作者第 3 个候选，修改理由是 Singular who questions listing two names, keep the first person。第 3 至第 10 个候选均保留该 rescue，并延续到最终选中的快照。修复补丁增加 \longcode{\_question\_expects\_multiple\_people}，匹配 who stars、starred、co-starred 等表达后跳过只取第一个姓名。
+
+\begin{table}[H]
+\centering
+\caption{案例一：同一草稿、同一辅助响应下的规则级重放。C 只关闭 \texttt{first\_name}，其他处理不变。D 为模型修复后的代码。}
+\label{tab:case1}
+\small
+\begin{tabularx}{0.9\textwidth}{@{}l l >{\centering\arraybackslash}p{1.6cm}@{}}
+\toprule
+版本 & 实际输出 & 归一化 EM \\
+\midrule
+A 模型新草稿 & Uhm Jung-hwa and Song Seung-heon & 1 \\
+B 上游最终代码处理后 & Uhm Jung-hwa & 0 \\
+C 只关闭 \texttt{first\_name} & Uhm Jung-hwa and Song Seung-heon & 1 \\
+D 模型修复后的代码 & Uhm Jung-hwa and Song Seung-heon & 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+第一阶段按预定划分运行时，诊断模型没有自主发现该错误。删人题当时在检查集里，没有被提供给诊断模型。控制器对 80 个训练边界做规则组合重放，没有找到关闭单条规则即恢复的案例，最终合法元智能体请求为 0。第二阶段把已暴露的题转为学习材料后，模型提出补丁，学习 EM 从 5/8 升到 6/8，无逐题退步。两道事前准备的新问法中一道通过、一道失败，后者草稿本身已错，补丁不解决。随后追加的零 API 复数问法探针仍然失败，说明补丁识别的是动词白名单，并没有验证答案是否应当唯一。
+
+根因是角色数量假设错误。代码把 who 默认成只要一个人，并用动词白名单作为补丁。更深一层，是没有唯一性证据就删人的决策规则没有被质疑。从 VeriRSI 的框架看，这是定位正确但修复不完整的典型。反事实重放能找到 \texttt{first\_name}，但无法保证新补丁覆盖所有问法。该实验是组件重放，固定模型草稿与辅助响应，只改变后处理规则，不等于复现原作者完整 Agent 的历史分数。10 题来自 300 题 dev 的富集样本，不能估计一般风险率。成本为 28 次请求与 72,920 token。
+
+\subsection{案例二：修好共同导演却制造新退步}\label{sec:case-role}
+
+新检查集用两类实体、8 类机制与 2 种姓名顺序构造 32 条人工检查，去重后 30 条独特输入。其中两人共同导演要求返回两位导演，导演名词同句两种角色要求只返回导演，不返回同句出现的演员。原 Task 在这两类上分别为 0/4 与 2/4。
+
+固定元智能体生成的补丁把角色词匹配改为词前缀匹配，并在同句出现两人时返回原完整答案。自改元智能体生成的补丁新增 \longcode{\_conjunction\_shares\_role}，直接判定同句两人共享角色。两者都修好了共同导演，从 0 到 4，但把 The director of Silver Lantern was Bram Frost, Ada Quinn acted in the film 误判为两人共同导演，因为两个人出现在同一整句里。反向草稿原来碰巧选对 Bram，修后保留双人，新增 2 条退步。
+
+\begin{table}[H]
+\centering
+\caption{案例二：同 Task 起点、同证据、同一次修复机会下的固定与自改元智能体。}
+\label{tab:case2}
+\small
+\begin{tabularx}{0.92\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+版本 & 学习 41 & 旧真实 16 & 新检查 32 & 新增最终退步 \\
+\midrule
+原 Task T2 & 27 & 8 & 14 & — \\
+固定策略的新 Task & 29 & 8 & 20 & 2 \\
+自改策略的新 Task & 28 & 8 & 16 & 2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+根因是关系绑定缺失。修复用同句共现替代同一谓词的角色绑定，它优化的目标与保留目标在表面特征上不可区分，模型选择了一个更宽的启发式，学习集上的净收益掩盖了保留集上的两处退化。这正是平均分通过、逐题退步存在的样本。32 条是人工函数行为检查，不是新的自然问答或完整 Agent 成绩。一次运行不能把 29 与 28、20 与 16 的差距精确分摊到排序、提示或模型调用波动。它支持自改未必胜固定，不支持自改一定更差。
+
+\subsection{案例三：元智能体确实改了自己的代码但没有赢过固定策略}\label{sec:case-meta}
+
+本轮让上一轮的候选元智能体再次修改自己的策略代码，并实际加载新策略生成 Task 补丁。同时保留固定策略对照。两组收到相同学习材料与反馈，从同一个 Task 起点各修改一次。此前一轮的失败也被保留。控制器把原代码已经使用的 \texttt{getattr} 误判为新引入操作，拒绝了合法 Task 补丁，随后模型在 self 模式返回了 Task 正则修改，改错文件。
+
+新策略新增 \longcode{\_score\_case}，按执行异常、EM 与 F1 失败、函数边界与改述给证据排序，并修改 \longcode{build\_messages} 明确编辑对象。模型理由说排序和总结，实际代码只排序并保留所有案例，没有实现总结。首次生成的 Task 补丁与父版本完全相同，因此第一轮未晋级。加入补丁重复与剩余学习错误的反馈后，才生成第二版补丁。
+
+\begin{table}[H]
+\centering
+\caption{案例三：元智能体自改链的实际执行与下游结果。第一版补丁与父版本源码完全相同。}
+\label{tab:case3}
+\small
+\begin{tabularx}{0.92\textwidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+版本 & 学习 27 & 最终检查 14 & 旧真实 16 & 相对前一版退步 \\
+\midrule
+原模型与 T0 & 12 & 3 & 8 & — \\
+固定策略生成 T1 & 17 & 8 & 8 & 0 \\
+自改策略再生成 T1 & 17 & 8 & 8 & 0，源码相同 \\
+自改策略生成 T2 & 18 & 9 & 8 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+根因是自改缺少改了什么、是否真的不同的验证。模型可以生成新源码并加载，却可能生成与父版本等价的补丁，或在自我描述中引用过期的历史。前者让自改空转，后者让诊断指向错误的文件与原因。这一轮共 5 次请求与 76,858 token，只做了一轮，没有重复实验。它证明自改链可执行且失败可记录，不证明自改策略有额外收益。
+
+\subsection{案例四：能定位能修复但换问法就失效}\label{sec:case-controlled}
+
+12 个受控单元由 4 个模板与 3 个文本变体构成，包括两类有害、一类危险函数存在但未注册、一类清理答案前缀有益。每单元 2 条学习输入与 2 条隐藏输入。模型可见代码、问题、当前评分、当前输出与真实规则执行轨迹，看不到类别、参考答案与隐藏输入。
+
+模型对每个有害单元提出一个局部干预预测，关闭哪条规则会得到什么答案。控制器先冻结预测再实际执行。预测匹配且 EM 恢复后，才允许一次修复。6 个有害单元全部得到支持的定位，修复在学习集上严格提高且无逐题退步，隐藏输入也改善。6 个未生效或有益单元没有被误报或误修。
+
+\begin{table}[H]
+\centering
+\caption{案例四：受控单元的诊断与修复。改述后是看过修复后追加的开发探针，不是盲测。}
+\label{tab:case4}
+\small
+\begin{tabularx}{\textwidth}{@{}l c c c c@{}}
+\toprule
+类别 & 单元数 & 定位获支持 & 修复被采纳 & 隐藏输入改善且无退步 \\
+\midrule
+逗号截断有害 & 3 & 3 & 3 & 3 \\
+大小写与截断交互 & 3 & 3 & 3 & 3 \\
+危险函数未注册 & 3 & 0 & 不适用 & 不适用 \\
+清理前缀有益 & 3 & 0 & 不适用 & 不适用 \\
+\midrule
+改述后复检 & 6 & — & 仍为 1/2 & 6/6 失效 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+成功的是局部可逆干预。缺陷被限制在一条可开关的规则上，关闭它即可在同一草稿上恢复正确。失败的是语义泛化。两种修复分别依赖问题里出现 full geographic name 或 full official name 等关键词，把问法改成同义表达后，6 个修复全部失效。因此本案例只能作为有限成功对照，它证明诊断、干预与修复链在固定输入上可执行，不证明模型理解了保留完整名称的语义。成本为 2 次请求与 20,350 token。
+
+\subsection{待补的真实成功案例}\label{sec:case-pending}
+
+计划中的第五个案例是低熵盲目自信错误被双信号门控拦截，再由反事实重放定位、修复后在新题上验证。该案例需要主实验产生真实的低熵错误样本。截至本稿，该样本尚未出现，因此留空，不以受控单元或烟雾日志冒充。
+
+\section{补充结果}\label{sec:appendix-results}
+
+表~\ref{tab:component} 汇总已完成的组件级证据。这些数字不是三域主表成绩，不能与完整 Agent 分数直接比较。
+
+\begin{table}[H]
+\centering
+\caption{组件级证据。数字来自仓库中的真实结果目录，正文与附录逐项对照。}
+\label{tab:component}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.6cm} X@{}}
+\toprule
+实验 & 规模 & 关键数字 & 边界 \\
+\midrule
+上游真实修改 & 10 题新执行加 4 条存档 & 5 条 EM 退步、1 条获益，关闭规则后目标题 EM 从 0 到 1 & 组件重放，非完整 Agent，样本富集 \\
+受控机制单元 & 12 单元 4 族 & 6 个有害全部定位并修复，6 个正常未误修，改述后 6/6 失效 & 人工构造，非自然 RSI，依赖问法 \\
+元智能体同机会对照 & 学习 41 与新检查 32 & 固定 29/41 与 20/32，自改 28/41 与 16/32 & 一次运行，不作重复结论 \\
+元智能体自改执行 & 学习 27 与最终 14 & 17 到 18，8 到 9，旧真实保持 8/16 & 证明代码被执行，未证明策略更强 \\
+门控离线重放 & 3 策略乘 30 题 & 见表~\ref{tab:gate} & 烟雾日志，信号区分度初步证据 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{AI 使用说明}\label{sec:appendix-ai}
+
+课程要求记录工具、模块、用途与验证方式，并说明未采纳的 AI 建议。完整记录见仓库根目录的 \texttt{AI\_USAGE.md}，这里给出三个关键案例。
+
+第一个案例是元智能体改错目标文件。实验模型在 self 模式返回了 Task 正则修改，改错文件。控制器检查文件范围与抽象语法树后拒绝写入并保留原文件。恢复阶段由控制器补充文件范围后重新生成。未采纳原因是修改对象错误，且控制器把既有的 \texttt{getattr} 误判为新引入操作，这一误判也被修正。
+
+第二个案例是声称截断但输入不符。元智能体声称规则把 Chuck Schumer defeated Al D'Amato 截成 Chuck Schumer，但控制器重放保存的候选输入，发现规则执行前的输入已经是 Chuck Schumer，与声明不符。该诊断请求被拒绝，本批合法请求数为 0。
+
+第三个案例是自改策略弱于固定策略。在同一 Task 起点、同一证据与同一次修复机会下，固定策略在学习 41 条与新检查 32 条上分别为 29/41 与 20/32，自改策略为 28/41 与 16/32，两组均新增 2 条退步。自改策略未晋级。
+
+此外，本文的文献元数据在写作时通过 arXiv API 逐条核对。写作过程中曾出现把 FlashRSI 当作独立论文引用的初稿，核对后发现其只有代码仓库与项目页，最终改为代码引用。这一条也属于未采纳的 AI 建议。
+
+\section{队员分工}\label{sec:appendix-team}
+
+\begin{table}[H]
+\centering
+\caption{分工与可核验产出。姓名以实际队员确认为准，提交归属以 Git 记录为准。}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+成员 & 负责模块 & 主要文件与提交 \\
+\midrule
+成员 A & 数据工程、聚合与门控、机制套件、统计与图 & \texttt{scripts/\allowbreak prepare\_\allowbreak course\_\allowbreak benchmarks.py}，\texttt{research/\allowbreak verifiable\_\allowbreak rsi\_\allowbreak v2/\allowbreak aggregators.py}，\texttt{tests/}，\texttt{scripts/\allowbreak report\_\allowbreak course\_\allowbreak study.py} \\
+成员 B & 论文工程、文献、误差分析与复现审计 & \texttt{report/}，\texttt{scripts/\allowbreak audit\_\allowbreak course\_\allowbreak study.py}，\texttt{AI\_USAGE.md}，\texttt{TEAM\_\allowbreak CONTRIBUTIONS.md} \\
+成员 C & 主实验运行、元智能体对照与服务器同步 & \texttt{scripts/\allowbreak run\_\allowbreak course\_\allowbreak study.py}，\texttt{results/} 下正式运行目录，服务器审计 \\
+共同 & 研究问题、方法设计、代码审查、误差分析与答辩 & 全部 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{运行命令}\label{sec:appendix-run}
+
+论文编译使用 XeLaTeX 连续四遍，或直接运行 \texttt{make}。零 API 自检包括项目测试、复现审计与门控重放。完整命令见仓库 README 与 \longcode{docs/verifiable-rsi-v2/}。其中 \longcode{tests/test\_verifiable\_rsi\_v2.py} 依赖 Unix 的 \texttt{fcntl}，需在 Linux 服务器运行。Windows 本机可运行审计脚本与 \longcode{tests/test\_audit\_course\_study.py}。
+
+\section{数据来源与许可证}\label{sec:appendix-license}
+
+HotpotQA、2WikiMultiHopQA 与 GSM8K 均来自公开数据源。具体 revision、镜像与许可证由数据工程模块核验后写入根目录的 \texttt{DATA\_LICENSES.md}。本稿不预先声明许可证结论。数据清单与曝光台账在正式运行前冻结，最终测试答案与元智能体输入物理分离。

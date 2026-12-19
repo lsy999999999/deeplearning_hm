@@ -1,0 +1,105 @@
+\section{实验}\label{sec:exp}
+
+\subsection{数据集}\label{sec:exp-data}
+
+本文在三个公开数据集上评测。HotpotQA 使用 distractor 设定~\cite{hotpotqa2018}，2WikiMultiHopQA 使用 default 设定~\cite{twowiki2020}，GSM8K 是小学数学应用题~\cite{gsm8k2021}。前两个是多跳阅读理解，第三个是数学推理。每条样本组织为问题、上下文与短答案，模型在给定上下文下生成答案。评分采用答案级 EM 与 F1，HotpotQA 使用官方归一化，2Wiki 使用标准答案文本，GSM8K 使用数值答案。数据划分、去重规则与最终测试封存见附录~\ref{sec:appendix-data}。
+
+\subsection{基线、模型与指标}\label{sec:exp-baselines}
+
+我们把实验线按选择信号分为四类。第一类不修改，作为原始能力基线。第二类按开发集平均分选择候选。第三类按开发集平均熵选择候选。第四类按尾部风险聚合选择候选。在第四类之上，M-fixed 加入双信号门控、离线反事实重放与逐题零退步门槛。M-self 进一步允许元智能体修改自身策略，新策略经配对验证后才用于后续 Task。六条实验线共享同一初始 Task、同一数据池与同一修改机会。
+
+任务智能体使用 Qwen2.5-7B-Instruct，元智能体使用 DeepSeek-V4-Flash。两者均采用温度 0、关闭 thinking、单次最大输出 3000 token、无自动重试的同一套请求参数。公平性由三点保证。所有实验线从同一份初始 Task 快照出发。所有实验线看到相同的数据划分与相同的修改机会。所有实验线的 token 与请求数按阶段单独记录，元智能体自改的额外调用不混入 Task 成本。任务指标为各域 EM 与 F1、最差域分数、逐题改善与退步数。成本指标为请求数、输入输出 token 与耗时。完整定义见附录~\ref{sec:appendix-metrics}。
+
+\subsection{主结果}\label{sec:exp-main}
+
+表~\ref{tab:main} 给出三域主结果的报告结构。每个单元报告 EM 与 F1，最后一列报告最差域分数与总成本。最优结果加粗，次优结果加下划线。三域主表仍在按统一协议采集，本稿不预填数字。\pending{A 组正式运行后填入，并由统计脚本生成配对 Bootstrap 区间}
+
+\begin{table}[t]
+\centering
+\caption{三域主结果。每域报告 EM 与 F1，最后一列报告最差域与成本。最优加粗，次优加下划线。}
+\label{tab:main}
+\small
+\begin{tabularx}{\textwidth}{@{}l *{3}{>{\centering\arraybackslash}X} >{\centering\arraybackslash}p{2.8cm}@{}}
+\toprule
+组别 & HotpotQA & 2Wiki & GSM8K & 最差域与成本 \\
+\midrule
+B0 不修改 & \pending{EM/F1} & \pending{EM/F1} & \pending{EM/F1} & \pending{} \\
+B1 平均分 & \pending{} & \pending{} & \pending{} & \pending{} \\
+B2 平均熵 & \pending{} & \pending{} & \pending{} & \pending{} \\
+B3 尾部风险 & \pending{} & \pending{} & \pending{} & \pending{} \\
+M-fixed & \pending{} & \pending{} & \pending{} & \pending{} \\
+M-self & \pending{} & \pending{} & \pending{} & \pending{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{消融实验}\label{sec:exp-ablation}
+
+第一组消融比较选择信号。表~\ref{tab:aggregators} 给出平均分、平均熵与三种尾部风险量的定义。B1 与 B2 是传统基线，B3a 到 B3c 分别刻画最坏的少数题、最差的领域与题间波动。所有指标统一为越高越好，便于同一套选择规则使用。
+
+\begin{table}[t]
+\centering
+\caption{选择信号的消融定义。$n$ 为开发题数，$\mathcal{D}_d$ 为领域 $d$ 的题集，$\alpha$ 为尾部比例，$\lambda$ 为波动惩罚系数。}
+\label{tab:aggregators}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+编号 & 名称 & 定义与方向 \\
+\midrule
+B1 & 平均分 & $\mathrm{MeanScore}=\frac{1}{n}\sum_i \mathrm{EM}_i(P')$，越高越好 \\
+B2 & 平均熵 & $\mathrm{MeanEntropy}=\frac{1}{n}\sum_i H_i(P')$，越低越好 \\
+B3a & 尾部熵变 & $\mathrm{CVaR}_\alpha(\Delta H)=\frac{1}{k}\sum_{j=1}^{k}\Delta H_{(j)}$，越低越好 \\
+B3b & 最差域 & $\mathrm{WorstDomain}=\max_{d}\frac{1}{|\mathcal{D}_d|}\sum_{i\in\mathcal{D}_d}\Delta H_i$，越低越好 \\
+B3c & 均值加波动 & $\mathrm{MeanStd}=\frac{1}{n}\sum_i\Delta H_i+\lambda\cdot\mathrm{Std}(\Delta H)$，越低越好 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+第二组消融每次只去掉一个部件。去掉元智能体自改，比较 M-fixed 与 M-self。去掉执行轨迹，只保留问题、原文与最小预测核对数据。去掉干预验证，不执行规则关闭实验。去掉逐题退步门槛，允许原对变错、只看总分上涨。最后一组把双信号门控与同预算随机抽查比较。前四组随主表一起采集，门控组已在 30 题烟雾日志上完成零 API 重放，结果见表~\ref{tab:gate}。
+
+\begin{table}[t]
+\centering
+\caption{30 题烟雾日志上的同预算门控消融，$k=6$，随机抽查 200 次取平均。标签只用于评价，不参与选择。}
+\label{tab:gate}
+\small
+\begin{tabularx}{0.92\textwidth}{@{}l c c c c@{}}
+\toprule
+策略 & 退步与总题数 & 双信号召回 & 随机召回 & 选中且答错精度 \\
+\midrule
+P1 捷径过拟合 & 3/30 & 1.00 & 0.19 & 0.83 \\
+P2 领域过拟合 & 6/30 & 0.83 & 0.20 & 1.00 \\
+P3 结构化泛化 & 3/30 & 1.00 & 0.21 & 0.83 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{案例分析}\label{sec:exp-cases}
+
+表~\ref{tab:cases} 用一张表汇总四个真实案例。前三行是失败案例，最后一行是有限成功对照。红色表示该方法造成了新的退步，绿色表示干预恢复了正确答案。每个案例的完整轨迹、代码差异与成本见附录~\ref{sec:appendix-cases}。
+
+\begin{table}[t]
+\centering
+\caption{四个真实案例。红色为失败，绿色为有限成功。关闭规则指在同一草稿上关闭候选新增的后处理规则。}
+\label{tab:cases}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+案例 & 问题与上下文 & 错误做法 & 可执行证据 & 根因 \\
+\midrule
+\rowcolor{red!7}
+双人主演被截 & 上下文给出两位主演 & 规则只保留第一个姓名 & 关闭规则后 EM 从 0 恢复到 1 & 角色数量假设错误 \\
+\rowcolor{red!7}
+共同导演误判 & 两人共同导演，同句另有演员 & 同句共现被当作共同角色 & 目标类从 0 到 4，新增 2 条退步 & 关系绑定缺失 \\
+\rowcolor{red!7}
+元智能体自改 & 同一 Task 起点与修复机会 & 新策略未胜固定策略 & 固定 20/32，自改 16/32 & 自改缺少等价性检查 \\
+\rowcolor{green!8}
+受控单元修复 & 逗号截断与大小写交互 & 修复依赖问法关键词 & 隐藏 6/6 通过，改述 6/6 失效 & 局部可逆但语义不泛化 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+前两个失败案例说明同一个现象。平均分可以通过，逐题退步仍然存在。双人主演案例中，补丁把学习 EM 从 5/8 提到 6/8，却没有改变没有唯一性证据就删人的决策依据。共同导演案例中，固定策略与自改策略都修好了目标类，却把同句出现的导演与演员误判为共同角色，各新增两条退步。如果只看总分，这两个补丁都变好了。
+
+第三个失败案例说明元智能体自改的另一类问题。代码确实被执行，但首次补丁与父版本完全相同，后续收益也无法与多一次反馈机会分离。固定策略在学习与新检查上分别为 29/41 与 20/32，自改策略为 28/41 与 16/32。这支持一个保守判断，元智能体改了代码，不等于元智能体变得更好。
+
+第四个案例是有限成功。六个有害单元全部得到支持的定位与修复，六个正常或未生效单元没有被误修。但把问法改成同义表达后，六个修复全部失效。它证明诊断、干预与修复链在固定输入上可执行，不证明模型理解了保留完整名称的语义。

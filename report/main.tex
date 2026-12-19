@@ -1,0 +1,76 @@
+% !TEX program = xelatex
+% 中文 LaTeX 主文件。编译：make 或 build.bat（XeLaTeX 连续两遍）。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{seqsplit}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds,calc}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+
+\captionsetup{font=small,labelsep=quad}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+
+% 未完成内容统一标红，防止把计划当成结果。
+\newcommand{\pending}[1]{\textcolor{red}{【待补：#1】}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\longcode}[1]{\texttt{\small\seqsplit{#1}}}
+
+\lstdefinestyle{pydiff}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!2},
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+\title{\bfseries VeriRSI：面向可验证递归自改进的\\风险敏感聚合与离线反事实重放}
+\author{成员 A\quad 成员 B\quad 成员 C\\[2pt]
+\small 姓名与分工以 \texttt{TEAM\_CONTRIBUTIONS.md} 及 Git 提交记录为准}
+\date{2026 年 12 月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+智能体在递归自改进中反复改写自身的提示、控制流与可执行代码，但现有流程只用开发集平均分决定是否采用候选修改，少数题或单个领域的严重退步会被平均收益掩盖。我们提出 VeriRSI，一套面向可验证自改进的采纳前验证方法。VeriRSI 先把候选修改前后的逐题答案与末层熵配对，用尾部风险聚合代替平均分与平均熵，再用无标签双信号门控筛出高风险题目，最后在冻结草稿上逐条关闭候选规则做反事实重放，只有关掉某条规则能恢复正确答案时才阻断采用。在真实上游修改中，关闭单条规则把目标题 EM 从 0 恢复到 1。在 30 题烟雾日志上，双信号门控把同一预算下的退步召回率从随机抽查的 0.19 提升到 1.00。在 12 个受控单元上，修复在换用新问法后 6/6 失效，说明定位一条规则与理解它的语义仍是两件事。代码与复现材料见 \url{https://github.com/lsy999999999/deeplearning_hm}。
+\end{abstract}
+
+\noindent\textbf{关键词：}递归自改进、智能体自修改、不确定性估计、尾部风险、反事实重放、可复现性
+
+\input{sections/01_intro}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_conclusion}
+
+\appendix
+\input{sections/06_appendix}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
